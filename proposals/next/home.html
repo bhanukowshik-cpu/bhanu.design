@@ -53,12 +53,19 @@ a{color:inherit;text-decoration:none}
 .talk{justify-self:end;display:grid;justify-items:center;gap:6px;border:0;background:none;font:inherit;cursor:pointer;padding:0;color:var(--ink)}
 .talk .orbm{width:200px;height:200px;transition:scale .6s var(--ease-out)}
 .talk .orbm canvas{display:block}
-.tpill{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 18px 0 14px;border-radius:var(--radius-pill);background:var(--ink);color:#fff;font-size:15px;font-weight:500;letter-spacing:-.005em;
-  box-shadow:0 1px 0 rgb(255 255 255 / .12) inset,0 8px 24px -10px rgb(24 23 21 / .45);transition:translate .3s var(--ease-out),box-shadow .3s var(--ease-out)}
-.tdot{width:7px;height:7px;border-radius:50%;background:#3DDC97;box-shadow:0 0 0 0 rgb(61 220 151 / .55);animation:beat 2.2s var(--ease-out) infinite}
+.tpill{position:relative;z-index:1;margin-top:-30px;display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:0 18px 0 15px;border-radius:var(--radius-pill);
+  background:rgb(255 255 255 / .72);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  border:1px solid rgb(24 23 21 / .08);color:var(--ink);font-family:var(--font-display);font-size:15px;font-weight:500;letter-spacing:-.015em;
+  box-shadow:0 1px 0 rgb(255 255 255 / .9) inset,0 10px 30px -12px rgb(60 90 120 / .35);transition:translate .4s var(--ease-out),box-shadow .4s var(--ease-out)}
+.twave{display:inline-flex;align-items:center;gap:2.5px;height:14px}
+.twave i{width:2.5px;height:100%;border-radius:2px;background:linear-gradient(#7FB6E8,#3F7FC0);transform-origin:50% 50%;animation:tw 1.6s ease-in-out infinite}
+.twave i:nth-child(1){scale:1 .45;animation-delay:-.2s}.twave i:nth-child(2){animation-delay:-.6s}.twave i:nth-child(3){animation-delay:-1s}.twave i:nth-child(4){scale:1 .45;animation-delay:-1.3s}
 @keyframes beat{0%{box-shadow:0 0 0 0 rgb(61 220 151 / .55)}70%{box-shadow:0 0 0 7px rgb(61 220 151 / 0)}100%{box-shadow:0 0 0 0 rgb(61 220 151 / 0)}}
-@media (hover:hover){.talk:hover .orbm{scale:1.04}.talk:hover .tpill{translate:0 -1px;box-shadow:0 1px 0 rgb(255 255 255 / .12) inset,0 12px 28px -10px rgb(24 23 21 / .55)}}
-@media (max-width:1023px){.top{grid-template-columns:1fr;gap:28px;align-items:start}.talk{order:-1;justify-self:start;grid-auto-flow:column;align-items:center;gap:14px}.talk .orbm{width:96px;height:96px}}
+@keyframes tw{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.tsub{font-size:13px;color:var(--ink-3);letter-spacing:-.005em;margin-top:2px}
+@media (hover:hover){.talk:hover .orbm{scale:1.04}.talk:hover .tpill{translate:0 -2px;box-shadow:0 1px 0 rgb(255 255 255 / .9) inset,0 16px 36px -12px rgb(60 90 120 / .45)}.talk:hover .twave i{animation-duration:.7s}}
+.talk:focus-visible{outline:none}.talk:focus-visible .tpill{outline:2px solid var(--ink);outline-offset:3px}
+@media (max-width:1023px){.top{grid-template-columns:1fr;gap:28px;align-items:start}.talk{order:-1;justify-self:start;grid-template-columns:auto auto;justify-items:start;align-items:center;column-gap:14px;row-gap:0}.talk .orbm{width:96px;height:96px;grid-row:span 2}.tpill{margin-top:0;align-self:end}.tsub{align-self:start;padding-left:4px;margin-top:6px}}
 
 /* ── the call: a focused room over the page ─────────────────────────────── */
 .call{position:fixed;inset:0;z-index:50;display:grid;grid-template-rows:auto 1fr auto;padding:20px clamp(20px,4vw,40px);
@@ -146,10 +153,14 @@ a{color:inherit;text-decoration:none}
 .fun .intro{margin-top:8px;color:var(--ink-3);font-size:16px}
 .flist{list-style:none;margin-top:24px;border-top:1px solid var(--line)}
 .flist li{border-bottom:1px solid var(--line)}
-.flist a{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2fr) auto;gap:24px;align-items:baseline;min-height:56px;padding:16px 0}
+.flist a{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2fr) 130px;gap:24px;align-items:center;min-height:56px;padding:18px 0}
 .flist .fn{color:var(--ink);font-size:17px}
-.flist .fd,.flist .fy{color:var(--ink-3);font-size:16px}
+.flist .fd{color:var(--ink-3);font-size:16px}
+.flist .fy{display:inline-flex;align-items:center;gap:6px;justify-self:end;white-space:nowrap;font-size:14px;color:var(--ink);border:1px solid var(--line-strong,rgba(24,23,21,.16));border-radius:999px;padding:6px 12px 6px 14px;transition:background .25s,color .25s,border-color .25s}
+.flist .fy svg{width:14px;height:14px;transition:transform .3s cubic-bezier(.23,1,.32,1)}
 .flist a:hover .fn{text-decoration:underline;text-underline-offset:4px}
+.flist a:hover .fy,.flist a:focus-visible .fy{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.flist a:hover .fy svg{transform:translate(2px,-2px)}
 @media (max-width:767px){.flist a{grid-template-columns:1fr auto;gap:4px 16px}.flist .fd{grid-column:1 / -1;grid-row:2}.fun{margin-top:96px}}
 
 /* footer */
@@ -194,7 +205,8 @@ a{color:inherit;text-decoration:none}
       </div>
       <button type="button" class="talk" id="talk" aria-haspopup="dialog" aria-label="Talk to me: a voice call with my AI, in my voice">
         <span class="orbm" id="heroOrb" aria-hidden="true"></span>
-        <span class="tpill"><i class="tdot" aria-hidden="true"></i>Talk to me</span>
+        <span class="tpill"><span class="twave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Talk to me</span>
+        <span class="tsub" aria-hidden="true">AI, in my voice</span>
       </button>
     </section>
 
@@ -269,9 +281,8 @@ a{color:inherit;text-decoration:none}
       <h2 id="fh">Fun</h2>
       <p class="intro">Smaller things I made between projects.</p>
       <ul class="flist">
-        <li><a href="#top" data-talk><span class="fn">Bhanu's orb</span><span class="fd">The voice orb from my site, playing on its own.</span><span class="fy">2026</span></a></li>
-        <li><a href="https://github.com/bhanukowshik-cpu/verified-call-eval-kit"><span class="fn">Verified Call evaluation kit</span><span class="fd">Three of Verified Call's evaluation rules, as open-source code.</span><span class="fy">2026</span></a></li>
-        <li><a href="../../bridge-demo.html"><span class="fn">Golden Gate, 1:1</span><span class="fd">The bridge at one unit per metre, in Three.js.</span><span class="fy">2026</span></a></li>
+        <li><a href="https://github.com/bhanukowshik-cpu/verified-call-eval-kit" target="_blank" rel="noopener"><span class="fn">Verified Call evaluation kit</span><span class="fd">Three tools from Verified Call's evaluation system: exact confidence bounds, rules pinned before results, and a claim guard for product copy.</span><span class="fy">GitHub <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+        <li><a href="../../bridge-demo.html"><span class="fn">Golden Gate, 1:1</span><span class="fd">The Golden Gate at true scale, in Three.js. Watch it build, roll in the fog, take it to night.</span><span class="fy">Open demo <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
       </ul>
     </section>
   </main>
