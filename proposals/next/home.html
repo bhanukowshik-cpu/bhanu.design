@@ -19,7 +19,7 @@
   --font-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
   --bg:#FEFDFC; --bg-alt:#F6F6F4; --line:#E3E3E1; --line-strong:#BEBEBB;
   --ink:#181715; --ink-2:#3E3D3A; --ink-3:#686764; --ink-4:#9A9995;
-  --field-vc:#0E0E10; --field-stressie:#D9CFEE; --field-live:#020705; --field-studio:#01704B; --field-dearly:#4F93E6; --field-analytics:#E4ECE6; --field-gg:#B7C4CC;
+  --field-vc:#0E0E10; --field-stressie:#D8CCF6; --field-live:#04120D; --field-studio:#03140D; --field-dearly:#4F93E6; --field-analytics:#D6EADF; --field-gg:#DCE1E6;
   --radius-card:20px; --radius-control:10px; --radius-pill:999px;
   --ease-out:cubic-bezier(.23,1,.32,1);
 }
@@ -129,6 +129,16 @@ a{color:inherit;text-decoration:none}
 .card{display:block;color:var(--ink);opacity:0;translate:0 28px;transition:opacity .9s var(--ease-out),translate .9s var(--ease-out)}
 .card.in{opacity:1;translate:0 0}
 .card.wide{grid-column:1 / -1}
+.ggnote{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;padding:0 8% 0 4%;opacity:0;translate:0 28px;transition:opacity .9s var(--ease-out) .08s,translate .9s var(--ease-out) .08s}
+.ggnote.in{opacity:1;translate:0 0}
+.ggnote .ggk{font-size:14px;color:var(--ink-3)}
+.ggnote h3{font-family:var(--font-display);font-weight:450;font-size:clamp(26px,2.4vw,34px);line-height:1.1;letter-spacing:-.03em;color:var(--ink)}
+.ggnote p{color:var(--ink-3);font-size:16px;line-height:1.5;max-width:40ch}
+.ggnote .ggp{color:var(--ink);font-weight:500}
+.ggnote .ggl{margin-top:6px;color:var(--ink);font-size:16px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.ggnote .ggl span{display:inline-block;margin-left:7px;transition:translate .3s var(--ease-out)}
+.ggnote .ggl:hover span{translate:4px 0}
+@media (max-width:767px){.ggnote{padding:0}}
 .grid .card:nth-child(even){transition-delay:.08s}
 .media{position:relative;aspect-ratio:16/10;border-radius:var(--radius-card);overflow:hidden;isolation:isolate}
 .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .8s var(--ease-out)}
@@ -359,7 +369,7 @@ h1,h2,.h1{text-wrap:balance}
           <div class="cap"><b>EverTutor Analytics</b><span class="role">Sole product designer</span><span class="proof">One district’s 4,000 tutoring hours, readable at a glance</span><p>Who is struggling, on which step, without leaving the page.</p></div>
         </a>
 
-        <a class="card wide" href="golden-gate.html">
+        <a class="card" href="golden-gate.html">
           <div class="media" style="background:var(--field-gg)">
             <video aria-hidden="true" muted loop playsinline preload="metadata" width="1600" height="1000" poster="../thumbs-manual/posters/golden-gate.jpg">
               <source src="../thumbs-manual/golden-gate.mp4" type="video/mp4"></video>
@@ -367,6 +377,13 @@ h1,h2,.h1{text-wrap:balance}
           </div>
           <div class="cap"><b>Golden Gate, 1:1</b><span class="role">Designer and builder</span><span class="proof">13 chapters · true scale · live water and sound</span><p>The bridge at true scale in WebGL, built again from the first blast in 1933 to opening day, with live water and sound.</p></div>
         </a>
+        <div class="ggnote">
+          <span class="ggk">Side project</span>
+          <h3>Golden Gate, 1:1</h3>
+          <p>The bridge at true scale in the browser, built again from the first blast in 1933 to opening day in 1937.</p>
+          <p class="ggp">13 chapters · live water and sound</p>
+          <a class="ggl" href="golden-gate.html">Open the bridge<span aria-hidden="true">→</span></a>
+        </div>
 
       </div>
     </section>
@@ -587,7 +604,7 @@ h1,h2,.h1{text-wrap:balance}
     if (e.isIntersecting){ e.target.classList.add('in'); if (v){ var p=v.play(); if(p&&p.catch)p.catch(function(){}); } }
     else if (v) v.pause();
   }); }, { threshold: 0.15 });
-  document.querySelectorAll('.card').forEach(function(c){ io.observe(c); });
+  document.querySelectorAll('.card,.ggnote').forEach(function(c){ io.observe(c); });
   var b = document.getElementById('copy');
   b.addEventListener('click', function(){ var done=function(t){ b.textContent=t; setTimeout(function(){ b.textContent='Copy email'; },1800); }; var fail=function(){ location.href='mailto:kowshikbhanu1000@gmail.com'; }; try { navigator.clipboard.writeText('kowshikbhanu1000@gmail.com').then(function(){ done('Copied'); }, fail); } catch(_){ fail(); } });
 })();
