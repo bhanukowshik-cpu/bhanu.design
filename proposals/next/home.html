@@ -64,7 +64,7 @@ a{color:inherit;text-decoration:none}
 @keyframes tw{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
 .tsub{font-size:13px;color:var(--ink-3);letter-spacing:-.005em;margin-top:2px}
 @media (hover:hover){.talk:hover .orbm{scale:1.04}.talk:hover .tpill{translate:0 -2px;box-shadow:0 1px 0 rgb(255 255 255 / .9) inset,0 16px 36px -12px rgb(60 90 120 / .45)}.talk:hover .twave i{animation-duration:.7s}}
-.talk:focus-visible{outline:none}.talk:focus-visible .tpill{outline:2px solid var(--ink);outline-offset:3px}
+.talk:focus-visible{outline:none}.talk:focus-visible .orbm{outline:2px solid var(--ink);outline-offset:6px;border-radius:50%}
 @media (max-width:1023px){.top{grid-template-columns:1fr;gap:28px;align-items:start}.talk{order:-1;justify-self:start;grid-template-columns:auto auto;justify-items:start;align-items:center;column-gap:14px;row-gap:0}.talk .orbm{width:96px;height:96px;grid-row:span 2}.tpill{margin-top:0;align-self:end}.tsub{align-self:start;padding-left:4px;margin-top:6px}}
 
 /* ── the call: a focused room over the page ─────────────────────────────── */
@@ -189,7 +189,6 @@ a{color:inherit;text-decoration:none}
     <a class="name" href="#top">Bhanu Kowshik</a>
     <nav aria-label="Main"><ul>
       <li><a href="#work">Work</a></li>
-      <li><a href="#fun">Fun</a></li>
       <li><a href="#about">Contact</a></li>
     </ul></nav>
   </header>
@@ -205,8 +204,6 @@ a{color:inherit;text-decoration:none}
       </div>
       <button type="button" class="talk" id="talk" aria-haspopup="dialog" aria-label="Talk to me: a voice call with my AI, in my voice">
         <span class="orbm" id="heroOrb" aria-hidden="true"></span>
-        <span class="tpill"><span class="twave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Talk to me</span>
-        <span class="tsub" aria-hidden="true">AI, in my voice</span>
       </button>
     </section>
 
@@ -218,17 +215,15 @@ a{color:inherit;text-decoration:none}
           <div class="media" style="background:var(--field-vc)">
             <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="../thumbs-manual/posters/verified-call.jpg" aria-label="Verified Call: clicking the badge next to Alex Chen opens five checks that turn Verified one by one">
               <source src="../thumbs-manual/verified-call.mp4" type="video/mp4"></video>
-            <span class="pill">Verified Call · Currently building</span>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
-          <div class="cap"><b>Verified Call</b><span class="role">Currently building</span><p>The trust layer for remote hiring: it reads the camera route, matches the face and finds hidden AI copilots, then answers in one badge inside Google Meet.</p></div>
+          <div class="cap"><b>Verified Call</b><span class="role">Designer and builder</span><p>The trust layer for remote hiring: it reads the camera route, matches the face and finds hidden AI copilots, then answers in one badge inside Google Meet.</p></div>
         </a>
 
         <a class="card" href="cs-evertutor.html">
           <div class="media" style="background:var(--field-live)">
             <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-live.jpg" aria-label="EverTutor Live: a student asks for Pythagoras' theorem and the tutor's voice draws the triangle">
               <source src="../thumbs-manual/evertutor-live.mp4" type="video/mp4"></video>
-            <span class="pill">EverTutor Live · Designed, not built</span>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
           <div class="cap"><b>EverTutor Live</b><span class="role">Sole product designer</span><p>A voice tutor that teaches at a whiteboard, for ~2,000 learners in 8+ schools.</p></div>
@@ -238,7 +233,6 @@ a{color:inherit;text-decoration:none}
           <div class="media" style="background:var(--field-stressie)">
             <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="../thumbs-manual/posters/stressie-v2.jpg" aria-label="Stressie's check-in: a cursor drags the slider and the app's circles and words change with the answer">
               <source src="../thumbs-manual/stressie-v2.mp4" type="video/mp4"></video>
-            <span class="pill">Stressie · Built</span>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
           <div class="cap"><b>Stressie</b><span class="role">Founding product designer</span><p>A stress check-in that earns coins you spend after work. Designed in Figma, built in SwiftUI.</p></div>
@@ -248,7 +242,6 @@ a{color:inherit;text-decoration:none}
           <div class="media" style="background:var(--field-dearly)">
             <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="../thumbs-manual/posters/dearly.jpg" aria-label="Dearly: a letter writes itself in hand-drawn strokes, a photo and a voice note are added, and the cursor plays the note">
               <source src="../thumbs-manual/dearly.mp4" type="video/mp4"></video>
-            <span class="pill">Dearly · Built solo</span>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
           <div class="cap"><b>Dearly</b><span class="role">Designer and builder</span><p>Letters in my own drawn handwriting, with a voice note and a photo. First version live in about 48 hours.</p></div>
@@ -258,7 +251,6 @@ a{color:inherit;text-decoration:none}
           <div class="media" style="background:var(--field-studio)">
             <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-studio.jpg" aria-label="EverTutor Studio: the Draw, Shapes, Text and Underline tools build a Pythagoras slide">
               <source src="../thumbs-manual/evertutor-studio.mp4" type="video/mp4"></video>
-            <span class="pill">EverTutor Studio · Designed, not built</span>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
           <div class="cap"><b>EverTutor Studio</b><span class="role">Sole product designer</span><p>The lesson tool that cut a lesson from 104 hours to about 4.</p></div>
@@ -268,7 +260,6 @@ a{color:inherit;text-decoration:none}
           <div class="media" style="background:var(--field-analytics)">
             <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-analytics.jpg" aria-label="EverTutor Analytics: a teacher's dashboard fills in and one lesson step opens to show the 1st attempt in red and the 4th in green">
               <source src="../thumbs-manual/evertutor-analytics.mp4" type="video/mp4"></video>
-            <span class="pill">EverTutor Analytics · Designed, not built</span>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
           <div class="cap"><b>EverTutor Analytics</b><span class="role">Sole product designer</span><p>Who is struggling, on which step, without leaving the page.</p></div>
@@ -277,14 +268,6 @@ a{color:inherit;text-decoration:none}
       </div>
     </section>
 
-    <section class="fun" id="fun" aria-labelledby="fh">
-      <h2 id="fh">Fun</h2>
-      <p class="intro">Smaller things I made between projects.</p>
-      <ul class="flist">
-        <li><a href="https://github.com/bhanukowshik-cpu/verified-call-eval-kit" target="_blank" rel="noopener"><span class="fn">Verified Call evaluation kit</span><span class="fd">Three tools from Verified Call's evaluation system: exact confidence bounds, rules pinned before results, and a claim guard for product copy.</span><span class="fy">GitHub <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-        <li><a href="../../bridge-demo.html"><span class="fn">Golden Gate, 1:1</span><span class="fd">The Golden Gate at true scale, in Three.js. Watch it build, roll in the fog, take it to night.</span><span class="fy">Open demo <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-      </ul>
-    </section>
   </main>
 
   <footer class="foot" id="about">
@@ -292,7 +275,9 @@ a{color:inherit;text-decoration:none}
       <h2>Get in touch</h2>
       <div class="links">
         <button type="button" id="copy">Copy email</button>
-        <a href="https://www.linkedin.com/in/bhanukowshik/">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/bhanukowshik/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/bhanukowshik-cpu" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.producthunt.com/products/dearly-notes-that-feel-personal" target="_blank" rel="noopener">Product Hunt</a>
         <a href="../../Bhanu_Kowshik_Resume.pdf">Résumé (PDF)</a>
       </div>
     </div>
