@@ -122,7 +122,7 @@ a{color:inherit;text-decoration:none}
 /* work */
 .work{margin-top:112px}
 .whead{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:40px}
-.whead h2,.fun h2,.foot h2{font-size:24px;line-height:1.2;font-weight:400;letter-spacing:-.02em;color:var(--ink)}
+.whead h2,.fun h2,.films h2,.foot h2{font-size:24px;line-height:1.2;font-weight:400;letter-spacing:-.02em;color:var(--ink)}
 .whead span{color:var(--ink-3);font-size:16px}
 .grid{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;row-gap:64px}
 .card{display:block;color:var(--ink);opacity:0;translate:0 28px;transition:opacity .9s var(--ease-out),translate .9s var(--ease-out)}
@@ -148,6 +148,29 @@ a{color:inherit;text-decoration:none}
 .cap p{grid-column:1 / -1;color:var(--ink-3);font-size:16px;max-width:46ch}
 @media (max-width:767px){.grid{grid-template-columns:1fr;row-gap:48px}.work{margin-top:64px}.pill{left:10px;bottom:10px;min-height:24px;padding:4px 9px;font-size:11px}}
 
+/* films */
+.films{margin-top:144px}
+.films .intro{margin-top:8px;color:var(--ink-3);font-size:16px;max-width:52ch}
+.frail{display:grid;grid-template-columns:3.16fr 1fr;gap:20px;margin-top:32px;align-items:start}
+.film{display:block;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.film .fm{display:block;position:relative;width:100%;border-radius:var(--radius-card,20px);overflow:hidden;background:#111}
+.film.wide .fm{aspect-ratio:16/9}.film.tall .fm{aspect-ratio:9/16}
+.film video,.film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.film .fplay{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 12px;border-radius:999px;
+  background:rgb(255 255 255 / .82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--ink);font-size:14px;font-weight:500;transition:translate .3s var(--ease-out),background .3s}
+.film .fplay svg{width:14px;height:14px}
+.film:hover .fplay,.film:focus-visible .fplay{translate:0 -2px;background:#fff}
+.film:focus-visible{outline:none}.film:focus-visible .fm{outline:2px solid var(--ink);outline-offset:3px}
+.film .fcap{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:12px}
+.film .fcap b{font-family:var(--font-display);font-weight:500;font-size:18px;letter-spacing:-.02em;color:var(--ink)}
+.film .fcap span{color:var(--ink-3);font-size:15px}
+@media (max-width:767px){.frail{grid-template-columns:1fr}.film.tall{width:62%}.films{margin-top:96px}}
+.fdlg{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100dvh;margin:0;display:none;place-items:center}
+.fdlg[open]{display:grid}
+.fdlg::backdrop{background:rgb(12 12 11 / .86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.fdlg video{max-width:min(92vw,1280px);max-height:86dvh;border-radius:16px;background:#000}
+.fdlg .fx{position:fixed;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:0;background:rgb(255 255 255 / .14);color:#fff;font-size:20px;cursor:pointer}
+.fdlg .fx:hover{background:rgb(255 255 255 / .24)}
 /* fun */
 .fun{margin-top:144px}
 .fun .intro{margin-top:8px;color:var(--ink-3);font-size:16px}
@@ -175,9 +198,9 @@ a{color:inherit;text-decoration:none}
 /* Headings in Zalando Sans, our own type system (same face as the loops); body stays Inter */
 @font-face{font-family:'Zalando Sans';src:url('fonts/zalandosans/zalandosans-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 :root{--font-display:'Zalando Sans','Inter',system-ui,sans-serif}
-.h1,.whead h2,.fun h2,.foot h2,.cap b,.flist .fn,.chead b,.ccap{font-family:var(--font-display)}
+.h1,.whead h2,.fun h2,.films h2,.foot h2,.cap b,.flist .fn,.chead b,.ccap{font-family:var(--font-display)}
 .h1{font-weight:430;letter-spacing:-.045em}
-.whead h2,.fun h2,.foot h2{font-weight:450;letter-spacing:-.03em}
+.whead h2,.fun h2,.films h2,.foot h2{font-weight:450;letter-spacing:-.03em}
 .cap b,.flist .fn{font-weight:500;letter-spacing:-.02em}
 </style>
 </head>
@@ -189,6 +212,7 @@ a{color:inherit;text-decoration:none}
     <a class="name" href="#top">Bhanu Kowshik</a>
     <nav aria-label="Main"><ul>
       <li><a href="#work">Work</a></li>
+      <li><a href="#films">Films</a></li>
       <li><a href="#about">Contact</a></li>
     </ul></nav>
   </header>
@@ -268,7 +292,28 @@ a{color:inherit;text-decoration:none}
       </div>
     </section>
 
-  </main>
+      <section class="films" id="films" aria-labelledby="flh">
+      <h2 id="flh">Films</h2>
+      <p class="intro">Short films on the psychology behind products people trust.</p>
+      <div class="frail">
+        <button type="button" class="film wide" data-src="../../shorts/labor-illusion.mp4" aria-label="Play film: The Labor Illusion, 2 minutes 25 seconds" aria-haspopup="dialog">
+          <span class="fm"><img src="../../shorts/labor-illusion-poster-wide.webp" alt="" width="1280" height="720" loading="lazy"><video muted loop playsinline preload="none" src="../../shorts/labor-illusion-preview-wide.mp4" aria-hidden="true"></video>
+            <span class="fplay"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch</span></span>
+          <span class="fcap"><b>The Labor Illusion</b><span>2:25</span></span>
+        </button>
+        <button type="button" class="film tall" data-src="../../shorts/endowment-effect.mp4" aria-label="Play film: The Endowment Effect, 1 minute 21 seconds" aria-haspopup="dialog">
+          <span class="fm"><img src="../../shorts/endowment-effect-poster.webp" alt="" width="720" height="1290" loading="lazy"><video muted loop playsinline preload="none" src="../../shorts/endowment-effect-preview.mp4" aria-hidden="true"></video>
+            <span class="fplay"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch</span></span>
+          <span class="fcap"><b>The Endowment Effect</b><span>1:21</span></span>
+        </button>
+      </div>
+    </section>
+    <dialog class="fdlg" id="filmDlg" aria-label="Film">
+      <button type="button" class="fx" id="filmX" aria-label="Close film">×</button>
+      <video id="filmV" controls playsinline></video>
+    </dialog>
+
+</main>
 
   <footer class="foot" id="about">
     <div class="frow">
@@ -431,6 +476,21 @@ a{color:inherit;text-decoration:none}
   document.querySelectorAll('.card').forEach(function(c){ io.observe(c); });
   var b = document.getElementById('copy');
   b.addEventListener('click', function(){ try { navigator.clipboard.writeText('kowshikbhanu1000@gmail.com'); } catch(_){} b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy email'; }, 1500); });
+})();
+</script>
+<script>
+(function(){
+  /* films: silent preview plays on hover/visible; click opens the full film with sound */
+  var dlg=document.getElementById('filmDlg'), v=document.getElementById('filmV'), last=null;
+  var fio=new IntersectionObserver(function(es){es.forEach(function(e){var pv=e.target.querySelector('video'); if(e.isIntersecting){pv.preload='auto'; var p=pv.play(); if(p&&p.catch)p.catch(function(){});} else pv.pause();});},{threshold:.4});
+  document.querySelectorAll('.film').forEach(function(b){
+    fio.observe(b);
+    b.addEventListener('click',function(){ last=b; v.src=b.dataset.src; dlg.showModal(); v.muted=false; var p=v.play(); if(p&&p.catch)p.catch(function(){}); });
+  });
+  function shut(){ v.pause(); v.removeAttribute('src'); v.load(); if(dlg.open) dlg.close(); if(last) setTimeout(function(){ last.focus(); },0); }
+  document.getElementById('filmX').addEventListener('click',shut);
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) shut(); });
+  dlg.addEventListener('close',function(){ v.pause(); if(last) last.focus(); });
 })();
 </script>
 </body>
