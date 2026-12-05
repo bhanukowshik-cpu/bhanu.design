@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verified Call · Bhanu Kowshik</title>
-<meta name="description" content="Case study: Verified Call, a trust layer for remote hiring. It reads the camera route, matches the face and finds hidden AI copilots, and shows the interviewer one badge in Google Meet. Currently building: closed beta, no live interviews yet.">
+<meta name="description" content="Case study: Verified Call, a trust layer for remote hiring. It checks where the camera feed really comes from, matches the face and finds hidden AI copilots, and shows the interviewer one badge in Google Meet. Currently building: closed beta, no live interviews yet.">
 <!--
   Case-study page, built from 03-case-studies-v3.md (Verified Call). Owner: case-studies workstream, round 2.
   Claims ledger (HR-01): cs-verified-call-claims.md. Type: Inter (SIL OFL 1.1), the DS working default; no mono is loaded (QA round 2, fix 6).
@@ -308,7 +308,7 @@ h2,h3{font-weight:450;letter-spacing:-.03em}
   <div class="title">
     <h1>A trust layer for remote hiring, inside the call itself</h1>
     <dl class="facts">
-      <div><dt class="meta">Role</dt><dd>Currently building it</dd></div>
+      <div><dt class="meta">Role</dt><dd>Designer and builder</dd></div>
       <div><dt class="meta">Built with</dt><dd>AI coding agents</dd></div>
       <div><dt class="meta">Timeline</dt><dd>Sep–Nov 2026</dd></div>
       <div><dt class="meta">Status</dt><dd>Closed beta, still building</dd></div>
@@ -316,7 +316,7 @@ h2,h3{font-weight:450;letter-spacing:-.03em}
     <div class="short">
       <span class="meta">In short</span>
       <ul>
-        <li>A native probe on the candidate's computer reads where the camera feed really comes from, matches the face to the recruiter's photo and finds AI copilots hiding in other windows. The interviewer sees one badge in Google Meet, and nobody joins the call.</li>
+        <li>A native probe on the candidate's computer reads where the camera feed really comes from, checks that the face on camera is the face in the call, and finds AI copilots hiding in other windows. The interviewer sees one badge in Google Meet, and no bot joins the call.</li>
         <li>Each check was tested before release against the attack it exists for, and a separate verifier marked every result.</li>
         <li>I attacked my own build too. Of 15 attacks, 7 still get through, in 6 kinds, and they are listed below.</li>
         <li>The beta is closed, capped at 20 companies, with no live interviews yet. This study covers the 19 October build.</li>
@@ -366,14 +366,14 @@ h2,h3{font-weight:450;letter-spacing:-.03em}
 <section class="block" aria-labelledby="s-role">
   <span class="meta label">My role</span>
   <h2 id="s-role">I set the rules the system was built under, and made every product call</h2>
-  <p>I'm currently building it, and I own the product, the design system, the evaluation design and the engineering direction. The first working version took 3 weeks. AI agents wrote most of the code, to my specs. A planner pinned each test before it ran, builders worked only on development data, and a fresh verifier was the only one allowed to mark a result.</p>
+  <p>I own the product, the design system, the evaluation design and the engineering direction. The first working version took 3 weeks. AI agents wrote most of the code, to my specs. I split the AI agents into roles: one wrote each test before it ran, others built only against development data, and a separate agent that never saw the code marked every result.</p>
 
   <figure class="wide" data-eval="media" aria-labelledby="f2">
     <span class="meta">Figure 2</span>
     <h3 id="f2">Each check climbed a ladder of tests, and the failures stayed on it</h3>
     <span class="meta swipe">Scrolls sideways</span>
     <div class="scroll">
-      <div class="ladder" role="img" aria-label="Two tracks, camera route and face match, rungs 10 to 100. Camera route passed 10, 20, 30, 40, 60, 70, 80 and 90. Face match passed 50, 60, 70 and 90. Rung 100 is not started on either. Four failed or thrown-out runs are kept on record.">
+      <div class="ladder" role="img" aria-label="Two tracks, camera route and face match, steps 10 to 100. Camera route passed 10, 20, 30, 40, 60, 70, 80 and 90. Face match passed 50, 60, 70 and 90. Rung 100 is not started on either. Four failed or thrown-out runs are kept on record.">
         <span></span>
         <span class="meta h">10</span><span class="meta h">20</span><span class="meta h">30</span><span class="meta h">40</span><span class="meta h">50</span>
         <span class="meta h">60</span><span class="meta h">70</span><span class="meta h">80</span><span class="meta h">90</span><span class="meta h">100</span>
@@ -405,11 +405,11 @@ h2,h3{font-weight:450;letter-spacing:-.03em}
       <li><span class="meta">Face 90</span>Two failed attempts stay on record before the one that passed</li>
     </ul>
     <div class="record" role="note">
-      <span class="meta">From the scorecard, rung 60R, 30 Sep 2026</span>
-      <p>Windows run <code>win30-v034-4s-1</code> ruled infrastructure-invalid (PC clock 7 h ahead after an Ubuntu reboot; the receiver's own clock check correctly broke it at the first record), recorded, not counted.</p>
+      <span class="meta">From the scorecard, 30 Sep 2026</span>
+      <p>One Windows run was thrown out because the test PC's clock was 7 hours off. The system's own clock check caught it at the first record; it stays on record, not counted.</p>
     </div>
     <figcaption>
-      <p>A rung is the share of the target reached, and it counts only when the verifier passed it. Small open squares are failed or thrown-out runs, kept on record. Route 80 is Linux, where one known camera spoof is still open.</p>
+      <p>Each step, 10 to 100, is the share of the target reached, and it counts only when the independent checking agent passed it. Small open squares are failed or thrown-out runs, kept on record. Camera-route step 80 is Linux, where one known camera spoof is still open.</p>
     </figcaption>
   </figure>
 </section>
@@ -566,8 +566,8 @@ h2,h3{font-weight:450;letter-spacing:-.03em}
       </ul>
     </div>
     <figcaption>
-      <p>From the team's system scorecard draft of 17 October 2026, on the 19 October build. Each cell shows a state only. The two numbers are already public: camera software recognised 29 of 29 times per kind, and each hidden AI tool found 30 of 30 times on one Windows laptop.</p>
-      <div class="btns"><button type="button" id="again">Fill again</button></div>
+      <p>From the system scorecard draft of 17 October 2026, on the 19 October build. Each cell shows a state only. The two numbers are already public: camera software recognised 29 of 29 times per kind, and each hidden AI tool found 30 of 30 times on one Windows laptop.</p>
+      <div class="btns"><button type="button" id="again">Replay</button></div>
     </figcaption>
   </figure>
 </section>
@@ -646,7 +646,7 @@ h2,h3{font-weight:450;letter-spacing:-.03em}
       </div>
     </article>
       <p class="name"><a class="cardlink" href="cs-evertutor.html#s-sol">EverTutor Studio</a></p>
-      <p class="line">Teachers set what the tutor says, step by step, in one tool instead of three.</p>
+      <p class="line">The lesson tool that cut a lesson from 104 hours to about 4.</p>
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media light" data-eval="media" style="background:var(--field-analytics)">
