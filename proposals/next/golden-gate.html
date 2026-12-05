@@ -70,17 +70,16 @@
   .dock { position:fixed; z-index:3; left:var(--gut); right:var(--gut); bottom:var(--gut); display:flex; flex-direction:column; align-items:flex-start; gap:10px; pointer-events:none; }
   .dock > * { pointer-events:auto; }
   .chap { width:min(440px, 100%); border-radius:18px; padding:16px 20px 16px; }
-  .chap .meta { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:13px; color:var(--ink-3); font-variant-numeric:tabular-nums; }
   .chap .body { transition:opacity .22s var(--ease-out), translate .22s var(--ease-out); }
   .chap .body.out { opacity:0; translate:0 4px; }
-  .chap .date { font-family:var(--font-display); font-weight:450; font-size:34px; line-height:1.08; letter-spacing:-.038em; color:var(--ink); margin-top:6px; text-wrap:balance; }
+  .chap .date { font-family:var(--font-display); font-weight:450; font-size:34px; line-height:1.08; letter-spacing:-.038em; color:var(--ink); text-wrap:balance; }
   .chap h2 { font-size:17px; font-weight:500; color:var(--ink); letter-spacing:-.012em; margin-top:6px; }
   .chap .story { font-size:15px; color:var(--ink-2); margin-top:4px; max-width:46ch; }
+  .chap .story:empty { display:none !important; }
   .chap .chip { display:inline-flex; align-items:center; gap:7px; margin-top:10px; padding:5px 11px; border-radius:999px;
                 background:rgb(24 23 21 / .055); font-size:12.5px; color:var(--ink-2); font-variant-numeric:tabular-nums; }
   .chap .chip::before { content:''; width:5px; height:5px; border-radius:50%; background:var(--orange); }
   .chap .chip:empty { display:none; }
-  .chap .credit { margin-top:12px; font-size:12px; color:var(--ink-4); }
   .chap .more { display:none; border:0; background:none; cursor:pointer; font-size:13px; color:var(--ink-2); text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--ink-4); padding:6px 0 0; min-height:32px; }
 
   .track { width:min(1100px, 100%); border-radius:18px; padding:10px 18px 10px 10px; display:flex; align-items:center; gap:14px; }
@@ -125,12 +124,12 @@
     .ctrls { flex-direction:column; align-items:flex-end; gap:6px; }
     .tog { min-height:34px; padding:0 12px; font-size:13px; }
     .chap { padding:12px 15px 12px; border-radius:16px; }
-    .chap .date { font-size:25px; margin-top:3px; }
+    .chap .date { font-size:25px; }
     .chap h2 { font-size:15.5px; margin-top:3px; }
-    .chap .story, .chap .chip, .chap .credit { display:none; }
-    .chap.open .story, .chap.open .credit { display:block; }
+    .chap .story, .chap .chip { display:none; }
+    .chap.open .story { display:block; }
     .chap.open .chip:not(:empty) { display:inline-flex; }
-    .chap .more { display:inline-block; }
+    .chap .more:not([hidden]) { display:inline-block; }
     .track { padding:8px 14px 8px 6px; gap:8px; }
     .tb { width:36px; height:36px; }
     .tbtns { gap:0; }
@@ -139,12 +138,12 @@
 </head>
 <body>
 
-<div id="gl" role="img" aria-label="A 3D model of the Golden Gate Bridge being built over the strait. Drag to look around, scroll to zoom, click the water to make a ripple."></div>
+<div id="gl" role="img" aria-label="3D model of the Golden Gate Bridge under construction. Drag to look around, scroll to zoom, click the water."></div>
 
 <header class="plate panel">
   <a class="back" href="home.html"><span aria-hidden="true">←</span> Bhanu Kowshik</a>
   <h1>Golden Gate, 1:1</h1>
-  <p class="lede">The bridge at true scale, built in Three.js. Drag to look around, scroll to zoom, click the water.</p>
+  <p class="lede">Drag to look around, scroll to zoom, click the water.</p>
   <details>
     <summary>The real numbers</summary>
     <div class="specs">
@@ -155,7 +154,7 @@
       <div class="row"><span>Wires per main cable</span><b>27,572</b></div>
       <div class="row"><span>Deck width</span><b>27.4 m</b></div>
       <div class="row"><span>Suspenders in the model</span><b id="suspCount">—</b></div>
-      <p class="foot">The cables follow a true parabola, the shape a uniformly loaded span takes. Figures from the bridge district.</p>
+      <p class="foot">Cables follow a true parabola. Figures and history: Golden Gate Bridge, Highway and Transportation District.</p>
     </div>
   </details>
 </header>
@@ -169,20 +168,18 @@
 
 <section class="dock" aria-label="Construction timeline">
   <article class="chap panel" id="chap" aria-live="polite">
-    <div class="meta"><span id="cMeta">Chapter 1 of 13</span><span id="cPlace"></span></div>
     <div class="body" id="cBody">
       <p class="date" id="cDate">January 5, 1933</p>
       <h2 id="cTitle">Work begins</h2>
       <p class="story" id="cStory"></p>
       <span class="chip" id="cChip"></span>
-      <p class="credit">History: Golden Gate Bridge, Highway and Transportation District.</p>
     </div>
-    <button class="more" id="cMore" aria-expanded="false" aria-controls="cStory">Read the story</button>
+    <button class="more" id="cMore" aria-expanded="false" aria-controls="cStory">More</button>
   </article>
   <div class="track panel">
     <div class="tbtns">
       <button class="tb" id="bPrev" aria-label="Previous chapter"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
-      <button class="tb play" id="bPlay" aria-label="Play the build"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="playIco" d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg></button>
+      <button class="tb play" id="bPlay" aria-label="Play"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="playIco" d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg></button>
       <button class="tb" id="bNext" aria-label="Next chapter"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></button>
     </div>
     <div class="rail-wrap">
@@ -1513,56 +1510,56 @@ function applyConstruction(t) {
    +z the Pacific side, −z the bay. */
 const CH = [
   { m: 0.2, date: 'January 5, 1933', title: 'Work begins',
-    story: 'Construction officially starts on a bridge many said could not be built. Joseph Strauss is chief engineer; much of the structural design is by Charles Ellis and Leon Moisseiff.',
-    chip: 'Contracts: $23.8 million', place: 'Marin Headlands',
+    story: 'Joseph Strauss is chief engineer; Charles Ellis and Leon Moisseiff do much of the structural design.',
+    chip: 'Contracts: $23.8 million',
     shot: { azim: 0.5, elev: 0.25, dist: 2700, target: [-120, 20, 0] } },
   { m: 7.5, date: '1933', title: 'Anchorages and the Marin pier',
-    story: 'Crews dig into both shores for the anchorages, the concrete blocks that will take the pull of the cables. On the Marin side the north pier rises close to shore.',
-    chip: '', place: 'Water level, Marin shore',
+    story: 'Concrete blocks dug into both shores will take the pull of the cables.',
+    chip: '',
     shot: { azim: 2.6, elev: 0.12, dist: 620, target: [860, 24, 0] } },
   { m: 13.4, date: 'November 1933 – 1934', title: 'The Marin tower climbs',
-    story: 'Steel cells are lifted into place and riveted, lift by lift, by derricks that ride up the tower as it grows. It will stand 227 m (746 ft) above the water.',
-    chip: '227 m above the water', place: 'Battery Spencer',
+    story: 'Derricks ride up the tower as it grows, lifting steel cells into place to be riveted.',
+    chip: '227 m above the water',
     shot: { azim: 2.2, elev: 0.16, dist: 640, target: [640, 110, 0] } },
   { m: 14.6, date: '1933 – 1934', title: 'Blasting for the south pier',
-    story: 'The south tower stands about 1,100 ft offshore, in open ocean. Divers placed dynamite charges on the seafloor and cleared loose rock down to bedrock. A freighter hit the access trestle in fog in August 1933; a gale wrecked it that December.',
-    chip: 'Divers worked down to 110 ft', place: 'Water level, south pier', event: 'blast', dwell: 7,
+    story: 'About 1,100 ft offshore, divers set dynamite on the seafloor and cleared loose rock down to bedrock. A freighter hit the access trestle in fog in August 1933; a gale wrecked it that December.',
+    chip: 'Divers worked down to 110 ft', event: 'blast', dwell: 7,
     shot: { azim: -0.5, elev: 0.06, dist: 300, target: [-640, 24, 0] } },
   { m: 23.2, date: 'November 27, 1934', title: 'The fender is pumped dry',
-    story: 'A concrete fender ring now encloses the site. Crews pumped it dry and poured the pier inside it, below the level of the sea around them.',
-    chip: '', place: 'Above the south pier',
+    story: 'Crews poured the pier inside a concrete fender ring, below the level of the sea around them.',
+    chip: '',
     shot: { azim: -0.35, elev: 0.55, dist: 300, target: [-640, 0, 0] } },
   { m: 27.3, date: 'January – June 1935', title: 'The south tower climbs',
-    story: 'The second tower rises on the finished pier in about six months. Hard hats were required on the job.',
-    chip: '', place: 'Fort Point',
+    story: 'Hard hats were required on the job.',
+    chip: '',
     shot: { azim: -1.9, elev: -0.1, dist: 410, target: [-640, 112, 0] } },
   { m: 32, date: 'August – September 1935', title: 'Catwalks across the strait',
-    story: 'The first wires are strung tower to tower, and catwalks hung just below where each main cable will lie, so crews can work in the air.',
-    chip: '', place: 'South tower top',
+    story: 'Each hangs just below where a main cable will lie, so crews can work in the air.',
+    chip: '',
     shot: { azim: -1.38, elev: 0.06, dist: 760, target: [-80, 175, 10] } },
   { m: 37.2, date: 'October 1935 – May 1936', title: 'Spinning the cables',
-    story: 'Spinning wheels run back and forth along the catwalks, laying wire. Each main cable holds 27,572 wires; the two together hold about 80,000 miles of it.',
-    chip: '27,572 wires per cable', place: 'Along the cable',
+    story: 'The two main cables hold about 80,000 miles of wire.',
+    chip: '27,572 wires per cable',
     shot: { azim: -0.62, elev: 0.12, dist: 360, target: [-260, 125, 15] } },
   { m: 43.6, date: 'Summer – autumn 1936', title: 'The deck hangs out from both towers',
-    story: 'Steel is hung out from each tower in balance. A safety net slung under the work caught 19 men, who called themselves the Halfway to Hell Club.',
-    chip: '19 men caught by the net', place: 'Under the deck',
+    story: 'The men the safety net caught called themselves the Halfway to Hell Club.',
+    chip: '19 men caught by the net',
     shot: { azim: -1.34, elev: -0.14, dist: 280, target: [-300, 66, 0] } },
   { m: 46.6, date: 'November 18, 1936', title: 'Midspan closes',
-    story: 'The two halves of the main span meet in the middle. The bridge is one structure.',
-    chip: '', place: 'Battery Spencer',
+    story: '',
+    chip: '',
     shot: { azim: 2.45, elev: 0.2, dist: 1350, target: [60, 80, 0] } },
   { m: 49.6, date: 'February 17, 1937', title: 'Ten men lost',
-    story: 'A scaffold fell through the safety net and ten men died. Eleven men died building the bridge.',
-    chip: '', place: 'Baker Beach', dwell: 7,
+    story: 'A scaffold fell through the safety net. Eleven men died building the bridge.',
+    chip: '', dwell: 7,
     shot: { azim: -0.62, elev: 0.03, dist: 1900, target: [0, 60, 0] } },
   { m: 51.4, date: 'Spring 1937', title: 'International Orange',
-    story: 'Architect Irving Morrow chose the colour, taking his cue from the red primer on the steel. It reads in fog and sits with the hills.',
-    chip: '', place: 'Ocean side, near the Marin tower',
+    story: 'Architect Irving Morrow chose the colour, taking his cue from the red primer on the steel.',
+    chip: '',
     shot: { azim: 0.55, elev: 0.1, dist: 460, target: [480, 100, 0] } },
   { m: M_END, date: 'May 27, 1937', title: 'Opening day',
-    story: 'About 200,000 people walked across on Pedestrian Day. Cars crossed the next day.',
-    chip: 'About 200,000 people on foot', place: 'Deck level', event: 'crowd',
+    story: 'Pedestrian Day. Cars crossed the next day.',
+    chip: 'About 200,000 people on foot', event: 'crowd',
     shot: { azim: -1.3, elev: 0.05, dist: 300, target: [-180, 82, 0] } },
 ];
 const chapterAt = m => { let i = 0; CH.forEach((c, k) => { if (m >= c.m - 0.05) i = k; }); return i; };
@@ -1570,7 +1567,7 @@ const chapterAt = m => { let i = 0; CH.forEach((c, k) => { if (m >= c.m - 0.05) 
 /* ═════════════════════════ UI ══════════════════════════════ */
 const $ = id => document.getElementById(id);
 const scrub = $('scrub'), dotsEl = $('dots'), fillEl = $('fill'), rail = $('rail');
-const cMeta = $('cMeta'), cPlace = $('cPlace'), cDate = $('cDate'), cTitle = $('cTitle'), cStory = $('cStory'), cChip = $('cChip'), cBody = $('cBody');
+const cDate = $('cDate'), cTitle = $('cTitle'), cStory = $('cStory'), cChip = $('cChip'), cBody = $('cBody');
 const bPlay = $('bPlay'), bPrev = $('bPrev'), bNext = $('bNext'), playIco = $('playIco');
 const dotEls = CH.map((c, i) => {
   const b = document.createElement('button');
@@ -1590,12 +1587,11 @@ function setCard(i, instant) {
   cardShown = i;
   const c = CH[i];
   const fill = () => {
-    cMeta.textContent = `Chapter ${i + 1} of ${CH.length}`;
-    cPlace.textContent = c.place;
     cDate.textContent = c.date;
     cTitle.textContent = c.title;
     cStory.textContent = c.story;
     cChip.textContent = c.chip;
+    $('cMore').hidden = !c.story && !c.chip;
   };
   dotEls.forEach((d, k) => { d.classList.toggle('on', k === i); d.classList.toggle('done', k < i); d.setAttribute('aria-current', k === i ? 'step' : 'false'); });
   if (instant || CAPTURE) { fill(); cBody.classList.remove('out'); return; }
@@ -1611,7 +1607,7 @@ function updateTrack(mth) {
 $('cMore').addEventListener('click', e => {
   const open = $('chap').classList.toggle('open');
   e.currentTarget.setAttribute('aria-expanded', open);
-  e.currentTarget.textContent = open ? 'Show less' : 'Read the story';
+  e.currentTarget.textContent = open ? 'Less' : 'More';
 });
 
 /* ═══════════════ CAMERA — orbit state + chapter flights ═══════════════ */
@@ -1661,7 +1657,7 @@ function scheduleBlasts() {
 let blastQueue = [];
 function setPlayIcon() {
   playIco.setAttribute('d', playing ? 'M4.5 3h2.6v10H4.5zM8.9 3h2.6v10H8.9z' : 'M5 3.2v9.6L12.6 8z');
-  bPlay.setAttribute('aria-label', playing ? 'Pause' : 'Play the build');
+  bPlay.setAttribute('aria-label', playing ? 'Pause' : 'Play');
 }
 function startPlay() {
   playing = true; setPlayIcon();
