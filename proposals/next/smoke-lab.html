@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smoke + wave lab</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'Zalando Sans';src:url('fonts/zalandosans/zalandosans-normal.woff2') format('woff2');font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+body{background:#FEFDFC;font:15px/1.5 Inter,system-ui,sans-serif;color:#181715;padding:48px clamp(20px,6vw,80px)}
+h1{font:450 28px 'Zalando Sans',sans-serif;letter-spacing:-.03em;margin-bottom:8px}
+p.n{color:#686764;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:1280px}
+figure{margin:0}
+.tile{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:2px;background:#000}
+.tile canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.say{position:absolute;left:0;right:0;bottom:22%;text-align:center;font:430 clamp(14px,1.5vw,21px)/1.3 'Zalando Sans',sans-serif;letter-spacing:-.02em;color:rgb(255 255 255/.38)}
+.say b{font-weight:430;color:#fff}.say i{font-style:normal;color:#7CF0C0}
+.ttl{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:500 clamp(18px,2vw,28px) 'Zalando Sans',sans-serif;letter-spacing:-.02em}
+figcaption{margin-top:10px;font-size:14px}figcaption span{color:#9F9E9C}
+</style>
+</head>
+<body>
+<h1>Smoke + wave lab</h1>
+<p class="n">One WebGL smoke shader (domain-warped noise, slow drift, film grain), tinted per product. Voice wave rebuilt as one thick ribbon with a single travelling pulse.</p>
+<div class="grid">
+ <figure><div class="tile"><canvas class="smoke" data-p="live"></canvas><canvas class="wave"></canvas><div class="say"><i>“Hey,</i> <b>can you teach me</b> Pythagoras’ theorem?”</div></div><figcaption>EverTutor Live <span>/ dark green smoke + ribbon wave</span></figcaption></figure>
+ <figure><div class="tile"><canvas class="smoke" data-p="warm"></canvas><div class="ttl">Stressie</div></div><figcaption>Stressie <span>/ bright mesh smoke, lilac to peach</span></figcaption></figure>
+ <figure><div class="tile"><canvas class="smoke" data-p="vc"></canvas><div class="ttl">Verified Call</div></div><figcaption>Verified Call <span>/ graphite smoke with a green pool</span></figcaption></figure>
+ <figure><div class="tile"><canvas class="smoke" data-p="sky"></canvas><div class="ttl">Dearly</div></div><figcaption>Dearly <span>/ sky haze</span></figcaption></figure>
+</div>
+<script>
+var PAL={ // base, mid, light, accent  (0..1 rgb) + dark flag
+ live:[[.005,.02,.015],[0,.30,.19],[.05,.62,.40],[.4,1,.75],1],
+ vc:[[.05,.05,.06],[.16,.17,.19],[.30,.31,.33],[.12,.55,.35],1],
+ warm:[[.91,.52,.19],[.95,.63,.40],[.80,.70,.96],[.84,.42,.62],0],
+ sky:[[.30,.55,.92],[.52,.73,.98],[.80,.89,1],[.97,.98,1],0]};
+var FS=`precision highp float;uniform vec2 R;uniform float T;uniform vec3 C0,C1,C2,C3;uniform float D;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+1.),u.x),u.y);}
+float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<4;i++){v+=a*n(p);p=m*p;a*=.5;}return v;}
+void main(){vec2 uv=gl_FragCoord.xy/R;vec2 p=(gl_FragCoord.xy-.5*R)/R.y*.85;float t=T*.035;
+ vec2 q=vec2(fbm(p+vec2(0,t)),fbm(p+vec2(5.2,1.3)-t));
+ vec2 r=vec2(fbm(p+2.2*q+vec2(1.7,9.2)+t*.8),fbm(p+2.2*q+vec2(8.3,2.8)-t*.6));
+ float f=fbm(p+1.8*r);
+ vec3 c;
+ if(D>.5){float mass=exp(-pow(length((uv-vec2(.48,.38))*vec2(1.2,1.7)),2.)*1.8);float s=smoothstep(.22,.8,f)*(.3+1.15*mass);c=mix(C0,C1*1.8,s);c=mix(c,C2,smoothstep(.5,.9,f)*mass*.85);c+=C3*mass*mass*.05;c*=1.-.6*pow(length(uv-.5)*1.3,2.4);}
+ else{float a=fbm(p*.5+q*1.1+vec2(t*.6,0.)),b=fbm(p*.42+r*.9+vec2(3.,t*.4));c=mix(C0,C1,smoothstep(.35,.62,a));c=mix(c,C2,smoothstep(.40,.6,b));c=mix(c,C3,smoothstep(.55,.75,a*b*1.9)*.5);}
+ c+=(h(gl_FragCoord.xy+fract(T)*100.)-.5)*.035;gl_FragColor=vec4(c,1);}`;
+var VS='attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}';
+var smokes=[].map.call(document.querySelectorAll('canvas.smoke'),function(cv){var gl=cv.getContext('webgl',{preserveDrawingBuffer:true});if(!gl)return null;
+ function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o}
+ var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+ var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);var al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+ var P=PAL[cv.dataset.p],U=function(n){return gl.getUniformLocation(pr,n)};['C0','C1','C2','C3'].forEach(function(k,i){gl.uniform3fv(U(k),P[i])});gl.uniform1f(U('D'),P[4]);
+ var uR=U('R'),uT=U('T');
+ return function(t){var w=cv.clientWidth*Math.min(devicePixelRatio,1.5)|0,hh=cv.clientHeight*Math.min(devicePixelRatio,1.5)|0;if(cv.width!==w){cv.width=w;cv.height=hh;gl.viewport(0,0,w,hh)}gl.uniform2f(uR,w,hh);gl.uniform1f(uT,t+17);gl.drawArrays(gl.TRIANGLES,0,3)}});
+// ribbon wave: one thick bundle; a single S-shaped pulse (gaussian derivative) near the centre, brightest at the pulse
+var wv=document.querySelector('canvas.wave'),wx=wv.getContext('2d');
+function wave(t){var dpr=Math.min(devicePixelRatio,2),W=wv.clientWidth*dpr,H=wv.clientHeight*dpr;if(wv.width!==W){wv.width=W;wv.height=H}
+ wx.clearRect(0,0,W,H);
+ var y0=H*.47,cx=W*(.5+.035*Math.sin(t*.7)),amp=H*(.115+.03*Math.sin(t*2.3)),x0=W*.07,x1=W*.93;
+ for(var s=2;s>=0;s--){var sig=W*(.030+.0025*s),g=wx.createLinearGradient(x0,0,x1,0),c=(cx-x0)/(x1-x0);
+  g.addColorStop(0,'rgba(30,170,115,0)');g.addColorStop(.18,'rgba(35,185,125,.75)');g.addColorStop(Math.max(.2,c-.12),'rgba(45,205,140,.95)');
+  g.addColorStop(c,s===0?'rgba(150,255,210,1)':'rgba(80,235,170,.9)');g.addColorStop(Math.min(.8,c+.12),'rgba(45,205,140,.95)');g.addColorStop(.82,'rgba(35,185,125,.75)');g.addColorStop(1,'rgba(30,170,115,0)');
+  wx.beginPath();for(var x=x0;x<=x1;x+=1.5){var d=(x-cx)/sig,e=Math.exp(-d*d/2);
+   var y=y0-amp*(1-.07*s)*d*e*1.65*Math.cos(t*1.9+s*.35)+H*.004*Math.sin(x/W*22+t*2+s*2.1)*(1-e);x===x0?wx.moveTo(x,y):wx.lineTo(x,y)}
+  wx.lineCap='round';wx.strokeStyle=g;wx.lineWidth=W*(s===0?.0062:.0042);wx.shadowColor='rgba(60,230,160,.55)';wx.shadowBlur=W*.006;wx.stroke()}}
+var t0=performance.now();
+function loop(now){var t=(now-t0)/1000;smokes.forEach(function(f){f&&f(t)});wave(t);requestAnimationFrame(loop)}
+if(/shot/.test(location.search)){smokes.forEach(function(f){f&&f(6)});wave(3.307)}else requestAnimationFrame(loop);
+</script>
+</body>
+</html>
