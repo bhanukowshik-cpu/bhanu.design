@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..500&display=swap">
 <style>
-:root{
+:root{--field-dearly:#4F93E6;--field-analytics:#E4ECE6;
   --font-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; --font-code:ui-monospace,SFMono-Regular,Menlo,monospace; /* system only, for the one code block; nothing loaded */
   --bg:#FEFDFC; --bg-alt:#F6F6F4; --line:#E3E3E1; --line-strong:#BEBEBB;
   --ink:#181715; --ink-2:#3E3D3A; --ink-3:#686764; --ink-4:#9F9E9C;
@@ -283,7 +283,7 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
 
 /* Headings in Zalando Sans, our own type system (same face as the loops); body stays Inter */
 @font-face{font-family:'Zalando Sans';src:url('fonts/zalandosans/zalandosans-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
-:root{--font-display:'Zalando Sans','Inter',system-ui,sans-serif}
+:root{--field-dearly:#4F93E6;--field-analytics:#E4ECE6;--font-display:'Zalando Sans','Inter',system-ui,sans-serif}
 h1,h2,h3,.cards .name,.vis .ptitle{font-family:var(--font-display)}
 h1{font-weight:430;letter-spacing:-.04em}
 h2,h3{font-weight:450;letter-spacing:-.03em}
@@ -605,6 +605,18 @@ h2,h3{font-weight:450;letter-spacing:-.03em}
   <span class="meta" id="s-more" role="heading" aria-level="2">More work</span>
   <div class="cards">
     <div class="cardwrap"><article class="card" data-eval="card">
+      <div class="media" data-eval="media" style="background:var(--field-live)">
+        <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-live.jpg"
+               aria-label="EverTutor Live: a student asks for Pythagoras' theorem and the tutor's voice draws the triangle">
+          <source src="../thumbs-manual/evertutor-live.mp4" type="video/mp4">
+        </video>
+        <span class="pill">EverTutor Live · Designed, not built</span>
+      </div>
+    </article>
+      <p class="name"><a class="cardlink" href="cs-evertutor.html">EverTutor Live</a></p>
+      <p class="line">A voice tutor that teaches at a whiteboard instead of in a chat window.</p>
+    </div>
+    <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-stressie)">
         <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="../thumbs-manual/posters/stressie-v2.jpg"
                aria-label="Stressie's check-in: a cursor drags the slider and the app's circles and words change with the answer">
@@ -617,30 +629,6 @@ h2,h3{font-weight:450;letter-spacing:-.03em}
       <p class="line">A stress check-in that earns coins you spend after work. Designed in Figma and built in SwiftUI.</p>
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
-      <div class="media" data-eval="media" style="background:var(--field-live)">
-        <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-live.jpg"
-               aria-label="EverTutor Live: a student asks for Pythagoras' theorem and the tutor's voice draws the triangle">
-          <source src="../thumbs-manual/evertutor-live.mp4" type="video/mp4">
-        </video>
-        <span class="pill">EverTutor Live · Designed, not built</span>
-      </div>
-    </article>
-      <p class="name"><a class="cardlink" href="cs-evertutor.html#s-sol">EverTutor Live</a></p>
-      <p class="line">A voice tutor that teaches at a whiteboard instead of in a chat window.</p>
-    </div>
-    <div class="cardwrap"><article class="card" data-eval="card">
-      <div class="media" data-eval="media" style="background:var(--field-studio)">
-        <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-studio.jpg"
-               aria-label="EverTutor Studio: the Draw, Shapes, Text and Underline tools build a Pythagoras slide">
-          <source src="../thumbs-manual/evertutor-studio.mp4" type="video/mp4">
-        </video>
-        <span class="pill">EverTutor Studio · Designed, not built</span>
-      </div>
-    </article>
-      <p class="name"><a class="cardlink" href="cs-evertutor.html">EverTutor Studio</a></p>
-      <p class="line">Teachers set what the tutor says, step by step, in one tool instead of three.</p>
-    </div>
-    <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-dearly)">
         <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="../thumbs-manual/posters/dearly.jpg"
                aria-label="Dearly: a letter writes itself in hand-drawn strokes, a photo and a voice note are added, and the cursor plays the note">
@@ -651,6 +639,18 @@ h2,h3{font-weight:450;letter-spacing:-.03em}
     </article>
       <p class="name"><a class="cardlink" href="cs-dearly.html">Dearly</a></p>
       <p class="line">Letters in my own drawn handwriting, with a voice note and a photo. Built alone; first version live in about 48 hours.</p>
+    </div>
+    <div class="cardwrap"><article class="card" data-eval="card">
+      <div class="media" data-eval="media" style="background:var(--field-studio)">
+        <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-studio.jpg"
+               aria-label="EverTutor Studio: the Draw, Shapes, Text and Underline tools build a Pythagoras slide">
+          <source src="../thumbs-manual/evertutor-studio.mp4" type="video/mp4">
+        </video>
+        <span class="pill">EverTutor Studio · Designed, not built</span>
+      </div>
+    </article>
+      <p class="name"><a class="cardlink" href="cs-evertutor.html#s-sol">EverTutor Studio</a></p>
+      <p class="line">Teachers set what the tutor says, step by step, in one tool instead of three.</p>
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media light" data-eval="media" style="background:var(--field-analytics)">

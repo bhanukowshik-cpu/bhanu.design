@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..500&display=swap">
 <style>
-:root{--ink-4:#686764;
+:root{--field-dearly:#4F93E6;--field-analytics:#E4ECE6;--ink-4:#686764;
   --font-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
   --bg:#FEFDFC; --bg-alt:#F6F6F4; --line:#E3E3E1; --line-strong:#BEBEBB;
   --ink:#181715; --ink-2:#3E3D3A; --ink-3:#686764;
@@ -177,7 +177,7 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
 
 /* Headings in Zalando Sans, our own type system (same face as the loops); body stays Inter */
 @font-face{font-family:'Zalando Sans';src:url('fonts/zalandosans/zalandosans-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
-:root{--font-display:'Zalando Sans','Inter',system-ui,sans-serif}
+:root{--field-dearly:#4F93E6;--field-analytics:#E4ECE6;--font-display:'Zalando Sans','Inter',system-ui,sans-serif}
 h1,h2,h3,.cards .name,.vis .ptitle{font-family:var(--font-display)}
 h1{font-weight:430;letter-spacing:-.04em}
 h2,h3{font-weight:450;letter-spacing:-.03em}
@@ -331,18 +331,6 @@ h2,h3{font-weight:450;letter-spacing:-.03em}
   <span class="meta" id="s-more" role="heading" aria-level="2">More work</span>
   <div class="cards">
     <div class="cardwrap"><article class="card" data-eval="card">
-      <div class="media" data-eval="media" style="background:var(--field-stressie)">
-        <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="../thumbs-manual/posters/stressie-v2.jpg"
-               aria-label="Stressie's check-in: a cursor drags the slider and the app's circles and words change with the answer">
-          <source src="../thumbs-manual/stressie-v2.mp4" type="video/mp4">
-        </video>
-        <span class="pill">Stressie · Built</span>
-      </div>
-    </article>
-      <p class="name"><a class="cardlink" href="cs-stressie.html">Stressie</a></p>
-      <p class="line">A stress check-in that earns coins you spend after work. Designed in Figma and built in SwiftUI.</p>
-    </div>
-    <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-vc)">
         <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="../thumbs-manual/posters/verified-call.jpg"
                aria-label="Verified Call: clicking the badge next to Alex Chen opens five checks that turn Verified one by one">
@@ -353,6 +341,18 @@ h2,h3{font-weight:450;letter-spacing:-.03em}
     </article>
       <p class="name"><a class="cardlink" href="cs-verified-call.html">Verified Call</a></p>
       <p class="line">The trust layer for remote hiring: it reads the camera route, matches the face and finds hidden AI copilots, then answers in one badge inside Google Meet. Its open gaps are published too.</p>
+    </div>
+    <div class="cardwrap"><article class="card" data-eval="card">
+      <div class="media" data-eval="media" style="background:var(--field-stressie)">
+        <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="../thumbs-manual/posters/stressie-v2.jpg"
+               aria-label="Stressie's check-in: a cursor drags the slider and the app's circles and words change with the answer">
+          <source src="../thumbs-manual/stressie-v2.mp4" type="video/mp4">
+        </video>
+        <span class="pill">Stressie · Built</span>
+      </div>
+    </article>
+      <p class="name"><a class="cardlink" href="cs-stressie.html">Stressie</a></p>
+      <p class="line">A stress check-in that earns coins you spend after work. Designed in Figma and built in SwiftUI.</p>
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-dearly)">
