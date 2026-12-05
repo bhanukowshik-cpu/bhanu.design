@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verified Call · Bhanu Kowshik</title>
-<meta name="description" content="Case study: a check for video interviews that looks at the camera route, the face and hidden windows, and shows the interviewer one badge in Google Meet. Currently building: closed beta, no live interviews yet.">
+<meta name="description" content="Case study: Verified Call, a trust layer for remote hiring. It reads the camera route, matches the face and finds hidden AI copilots, and shows the interviewer one badge in Google Meet. Currently building: closed beta, no live interviews yet.">
 <!--
   Case-study page, built from 03-case-studies-v3.md (Verified Call). Owner: case-studies workstream, round 2.
   Claims ledger (HR-01): cs-verified-call-claims.md. Type: Inter (SIL OFL 1.1), the DS working default; no mono is loaded (QA round 2, fix 6).
@@ -297,7 +297,7 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
     </div>
   </article>
   <div class="title">
-    <h1>Checking a video interview without joining the call</h1>
+    <h1>A trust layer for remote hiring, inside the call itself</h1>
     <dl class="facts">
       <div><dt class="meta">Role</dt><dd>Currently building it</dd></div>
       <div><dt class="meta">Built with</dt><dd>AI coding agents</dd></div>
@@ -307,7 +307,7 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
     <div class="short">
       <span class="meta">In short</span>
       <ul>
-        <li>A desktop app checks the candidate's camera, face and hidden windows, and the interviewer sees one badge in Google Meet.</li>
+        <li>A native probe on the candidate's computer reads where the camera feed really comes from, matches the face to the recruiter's photo and finds AI copilots hiding in other windows. The interviewer sees one badge in Google Meet, and nobody joins the call.</li>
         <li>Each check was tested before release against the attack it exists for, and a separate verifier marked every result.</li>
         <li>I attacked my own build too. Of 15 attacks, 7 still get through, in 6 kinds, and they are listed below.</li>
         <li>The beta is closed, capped at 20 companies, with no live interviews yet. This study covers the 19 October build.</li>
