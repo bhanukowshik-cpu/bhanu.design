@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verified Call · Bhanu Kowshik</title>
-<meta name="description" content="Case study: a check for video interviews that looks at the camera route, the face and hidden windows, and shows the interviewer one badge in Google Meet. Built, closed beta, no live interviews yet.">
+<meta name="description" content="Case study: a check for video interviews that looks at the camera route, the face and hidden windows, and shows the interviewer one badge in Google Meet. Currently building: closed beta, no live interviews yet.">
 <!--
   Case-study page, built from 03-case-studies-v3.md (Verified Call). Owner: case-studies workstream, round 2.
   Claims ledger (HR-01): cs-verified-call-claims.md. Type: Inter (SIL OFL 1.1), the DS working default; no mono is loaded (QA round 2, fix 6).
@@ -273,7 +273,7 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
     opacity:0;pointer-events:none;transition:opacity .3s var(--ease-out)}
   .toc.on{opacity:1;pointer-events:auto}
   .toc a{display:block;min-height:0;padding:6px 0 6px 14px;border-left:1px solid var(--line);font-size:13px;font-weight:500;line-height:1.3;
-    color:var(--ink-4);text-decoration:none;transition:color .2s var(--ease-out),border-color .2s var(--ease-out)}
+    color:var(--ink-3);text-decoration:none;transition:color .2s var(--ease-out),border-color .2s var(--ease-out)}
   .toc a:hover{color:var(--ink-2)}
   .toc a.cur{color:var(--ink);border-left-color:var(--ink)}
 }
@@ -283,7 +283,7 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
 </head>
 <body data-eval="case-study">
 <div class="wrap">
-<nav aria-label="Site"><a href="wireframe.html">Bhanu Kowshik</a><a href="wireframe.html#work">All work</a></nav>
+<nav aria-label="Site"><a href="home.html">Bhanu Kowshik</a><a href="home.html#work">All work</a></nav>
 
 <header class="hero" data-eval="hero">
   <article class="card" data-eval="card">
@@ -293,16 +293,16 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
              aria-label="Verified Call: clicking the badge next to Alex Chen opens five checks that turn Verified one by one">
         <source src="../thumbs-manual/verified-call.mp4" type="video/mp4">
       </video>
-      <span class="pill">Verified Call · Founder, built</span>
+      <span class="pill">Verified Call · Currently building</span>
     </div>
   </article>
   <div class="title">
     <h1>Checking a video interview without joining the call</h1>
     <dl class="facts">
-      <div><dt class="meta">Role</dt><dd>Founder</dd></div>
+      <div><dt class="meta">Role</dt><dd>Currently building it</dd></div>
       <div><dt class="meta">Built with</dt><dd>AI coding agents</dd></div>
       <div><dt class="meta">Timeline</dt><dd>Sep–Nov 2026</dd></div>
-      <div><dt class="meta">Status</dt><dd>Built, closed beta</dd></div>
+      <div><dt class="meta">Status</dt><dd>Closed beta, still building</dd></div>
     </dl>
     <div class="short">
       <span class="meta">In short</span>
@@ -357,7 +357,7 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
 <section class="block" aria-labelledby="s-role">
   <span class="meta label">My role</span>
   <h2 id="s-role">I set the rules the system was built under, and made every product call</h2>
-  <p>As founder I owned the product, the design system, the evaluation design and the engineering direction. The first working version took 3 weeks. AI agents wrote most of the code, to my specs. A planner pinned each test before it ran, builders worked only on development data, and a fresh verifier was the only one allowed to mark a result.</p>
+  <p>I'm currently building it, and I own the product, the design system, the evaluation design and the engineering direction. The first working version took 3 weeks. AI agents wrote most of the code, to my specs. A planner pinned each test before it ran, builders worked only on development data, and a fresh verifier was the only one allowed to mark a result.</p>
 
   <figure class="wide" data-eval="media" aria-labelledby="f2">
     <span class="meta">Figure 2</span>
@@ -566,7 +566,7 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
 <section class="block" aria-labelledby="s-eng">
   <span class="meta label">Engineering × design</span>
   <h2 id="s-eng">The camera check never reads a camera's name</h2>
-  <p>A virtual camera can call itself "FaceTime HD Camera", so a native probe asks the operating system what backs each camera. The first rule scored 14 of 17; the rewrite held at 29 of 29 per attack family, at about 1% of one CPU core.</p>
+  <p>A virtual camera can call itself "FaceTime HD Camera", so a native probe asks the operating system what backs each camera. The first rule scored 14 of 17; the rewrite held at 29 of 29 per kind, at about 1% of one CPU core.</p>
 <pre aria-label="Code excerpt: the camera rule"><code>function classify(d: ProbeDevice): { cls: DeviceClass; reason: string } {
   const kind = d.backing?.kind ?? "unknown";
   if (kind === "camera-extension") return { cls: "software", reason: "device-backed-by-camera-extension" };
@@ -593,7 +593,7 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
 </section>
 
 <section class="more" aria-labelledby="s-more">
-  <span class="meta" id="s-more">More work</span>
+  <span class="meta" id="s-more" role="heading" aria-level="2">More work</span>
   <div class="cards">
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-stressie)">
@@ -616,7 +616,7 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
         <span class="pill">EverTutor Live · Designed, not built</span>
       </div>
     </article>
-      <p class="name"><a class="cardlink" href="cs-evertutor.html">EverTutor Live</a></p>
+      <p class="name"><a class="cardlink" href="cs-evertutor.html#s-sol">EverTutor Live</a></p>
       <p class="line">A voice tutor that teaches at a whiteboard instead of in a chat window.</p>
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
@@ -659,7 +659,7 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
 </section>
 </main>
 
-<footer><span>Bhanu Kowshik</span><span>Verified Call case study, proposal draft</span></footer>
+<footer><span>Bhanu Kowshik</span><span>© 2026</span></footer>
 </div>
 
 <script>

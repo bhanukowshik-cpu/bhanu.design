@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhanu Kowshik · AI product designer who builds</title>
+<meta name="description" content="Bhanu Kowshik designs AI products and builds them too: Verified Call, EverTutor, Stressie and Dearly.">
+<!--
+  Home, rebuilt 4 Dec 2026 around the six hand-made loops (proposals/thumbs-manual/*.mp4), beside wireframe.html (untouched).
+  Same light system as the five case studies (cs-*.html): Inter, ink scale, radii 20/10/999, 16:10 cards with the on-card pill.
+  Every card opens its case study. Loops play only while on screen (performance), always on otherwise.
+  Orb = his real arctic orb capture (thumbs/orb.mp4) on its dark disc.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..500&display=swap">
+<style>
+:root{
+  --font-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --bg:#FEFDFC; --bg-alt:#F6F6F4; --line:#E3E3E1; --line-strong:#BEBEBB;
+  --ink:#181715; --ink-2:#3E3D3A; --ink-3:#686764; --ink-4:#9A9995;
+  --field-vc:#0E0E10; --field-stressie:#D9CFEE; --field-live:#020705; --field-studio:#01704B; --field-dearly:#4F93E6; --field-analytics:#E4ECE6;
+  --radius-card:20px; --radius-control:10px; --radius-pill:999px;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink-2);font-family:var(--font-sans);font-optical-sizing:auto;font-size:17px;line-height:1.55;letter-spacing:-.006em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sr:focus{position:fixed;left:16px;top:12px;width:auto;height:auto;clip:auto;z-index:100;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:14px;text-decoration:none}
+.wrap{padding-inline:10%}
+.c{max-width:1280px;margin-inline:auto}
+@media (max-width:767px){.wrap{padding-inline:max(20px,5%)}}
+
+/* nav */
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:72px}
+.nav .name{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:17px}
+.nav ul{display:flex;gap:4px;list-style:none}
+.nav li a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--ink-3);font-size:16px;transition:color .2s var(--ease-out)}
+.nav li a:hover,.nav li a[aria-current="page"]{color:var(--ink)}
+
+/* hero */
+.top{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:64px;align-items:end;padding-top:72px}
+.h1{font-size:clamp(40px,1rem + 4.6vw,92px);line-height:1;font-weight:400;letter-spacing:-.04em;color:var(--ink);max-width:15ch;text-wrap:balance}
+.cp{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:40px;row-gap:6px;margin-top:36px;font-size:16px}
+.cp dt{color:var(--ink-3)}
+.cp dd{color:var(--ink)}
+.cp dd a{text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px;transition:text-decoration-color .2s var(--ease-out)}
+.cp dd a:hover{text-decoration-color:var(--ink)}
+/* talk: his real orb (orb/bhanu-orb.js, arctic), transparent canvas, nothing around it; the pill is the door */
+.talk{justify-self:end;display:grid;justify-items:center;gap:6px;border:0;background:none;font:inherit;cursor:pointer;padding:0;color:var(--ink)}
+.talk .orbm{width:200px;height:200px;transition:scale .6s var(--ease-out)}
+.talk .orbm canvas{display:block}
+.tpill{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 18px 0 14px;border-radius:var(--radius-pill);background:var(--ink);color:#fff;font-size:15px;font-weight:500;letter-spacing:-.005em;
+  box-shadow:0 1px 0 rgb(255 255 255 / .12) inset,0 8px 24px -10px rgb(24 23 21 / .45);transition:translate .3s var(--ease-out),box-shadow .3s var(--ease-out)}
+.tdot{width:7px;height:7px;border-radius:50%;background:#3DDC97;box-shadow:0 0 0 0 rgb(61 220 151 / .55);animation:beat 2.2s var(--ease-out) infinite}
+@keyframes beat{0%{box-shadow:0 0 0 0 rgb(61 220 151 / .55)}70%{box-shadow:0 0 0 7px rgb(61 220 151 / 0)}100%{box-shadow:0 0 0 0 rgb(61 220 151 / 0)}}
+@media (hover:hover){.talk:hover .orbm{scale:1.04}.talk:hover .tpill{translate:0 -1px;box-shadow:0 1px 0 rgb(255 255 255 / .12) inset,0 12px 28px -10px rgb(24 23 21 / .55)}}
+@media (max-width:1023px){.top{grid-template-columns:1fr;gap:28px;align-items:start}.talk{order:-1;justify-self:start;grid-auto-flow:column;align-items:center;gap:14px}.talk .orbm{width:96px;height:96px}}
+
+/* ── the call: a focused room over the page ─────────────────────────────── */
+.call{position:fixed;inset:0;z-index:50;display:grid;grid-template-rows:auto 1fr auto;padding:20px clamp(20px,4vw,40px);
+  background:rgb(254 253 252 / .8);-webkit-backdrop-filter:blur(28px) saturate(1.3);backdrop-filter:blur(28px) saturate(1.3);
+  opacity:0;visibility:hidden;transition:opacity .45s var(--ease-out),visibility 0s linear .45s}
+.call.open{opacity:1;visibility:visible;transition:opacity .45s var(--ease-out),visibility 0s}
+.chead{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.chead .who{font-size:15px;color:var(--ink)}
+.chead .who span{color:var(--ink-3)}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgb(255 255 255 / .7);display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:border-color .2s var(--ease-out)}
+.x:hover{border-color:var(--ink)}
+.x svg{width:14px;height:14px}
+.cbody{display:grid;justify-items:center;align-content:center;gap:0;text-align:center}
+.corb{width:300px;height:300px;transform-origin:50% 50%;transition:scale .7s var(--ease-out)}
+.call[data-s="assistant-speaking"] .corb{scale:1.06}
+.call[data-s="ended"] .corb,.call[data-s="error"] .corb,.call[data-s="mic-denied"] .corb{scale:.86;opacity:.55;transition:scale .7s var(--ease-out),opacity .7s var(--ease-out)}
+.spill{margin-top:20px;display:inline-flex;align-items:center;gap:9px;min-height:36px;padding:0 16px 0 13px;border-radius:var(--radius-pill);
+  background:#fff;border:1px solid var(--line);font-size:14px;font-weight:500;color:var(--ink)}
+.spill i{width:7px;height:7px;border-radius:50%;background:var(--ink-4)}
+.call[data-s="connecting"] .spill i{animation:blink 1s ease-in-out infinite}
+.call[data-s="listening"] .spill i{background:#22A06B}
+.call[data-s="user-speaking"] .spill i{background:#22A06B;animation:beat 1s var(--ease-out) infinite}
+.call[data-s="thinking"] .spill i{background:var(--ink-3);animation:blink .7s ease-in-out infinite}
+.call[data-s="assistant-speaking"] .spill i{background:#3372B8;box-shadow:0 0 0 4px rgb(51 114 184 / .16)}
+.call[data-s="scheduling"] .spill i,.call[data-s="scheduled"] .spill i{background:#3372B8}
+.call[data-s="mic-denied"] .spill,.call[data-s="error"] .spill{border-color:rgb(217 83 79 / .35);color:#B0322E}
+.call[data-s="mic-denied"] .spill i,.call[data-s="error"] .spill i{background:#D9534F}
+@keyframes blink{50%{opacity:.25}}
+.ccap{margin-top:14px;font-size:17px;color:var(--ink-2);max-width:34ch;min-height:1.55em;text-wrap:balance}
+.cctl{margin-top:28px;display:flex;align-items:center;justify-content:center;gap:16px;min-height:56px}
+.cctl [data-when]{display:none}
+.timer{font-size:15px;color:var(--ink-3);font-variant-numeric:tabular-nums;min-width:40px;text-align:left}
+.end{width:56px;height:56px;border-radius:50%;border:0;background:#E5484D;color:#fff;display:grid;place-items:center;cursor:pointer;transition:scale .2s var(--ease-out),background .2s}
+.end:hover{background:#D93D42;scale:1.04}
+.end svg{width:24px;height:24px}
+.btn{min-height:44px;display:inline-flex;align-items:center;padding:0 20px;border-radius:var(--radius-pill);font:inherit;font-size:15px;cursor:pointer;border:1px solid var(--line-strong);background:#fff;color:var(--ink)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.call.live .cctl [data-when~="live"],
+.call[data-s="ended"] .cctl [data-when~="over"],.call[data-s="error"] .cctl [data-when~="over"],.call[data-s="mic-denied"] .cctl [data-when~="over"]{display:inline-flex}
+.call.live .cctl .timer[data-when]{display:inline-block}
+.sched{margin-top:24px;display:none;flex-direction:column;align-items:center;gap:10px}
+.call[data-s="scheduling"] .sched{display:flex}
+.sched label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sched .row{display:flex;gap:8px}
+.sched input{width:min(300px,62vw);min-height:46px;padding:0 18px;border-radius:var(--radius-pill);border:1px solid var(--line-strong);background:#fff;font:inherit;font-size:16px;color:var(--ink);outline:none}
+.sched input:focus{border-color:#3372B8;box-shadow:0 0 0 3px rgb(51 114 184 / .14)}
+.sched input.err{border-color:#D9534F}
+.sched button{width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer}
+.sched button svg{width:16px;height:16px}
+.cfoot{text-align:center;font-size:13px;color:var(--ink-3);padding-bottom:4px}
+@media (max-width:767px){.corb{width:220px;height:220px}.ccap{font-size:16px}}
+@media (max-width:767px){.top{padding-top:24px}.cp{grid-template-columns:1fr;row-gap:0}.cp dd{margin-bottom:12px}}
+
+/* work */
+.work{margin-top:112px}
+.whead{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:40px}
+.whead h2,.fun h2,.foot h2{font-size:24px;line-height:1.2;font-weight:400;letter-spacing:-.02em;color:var(--ink)}
+.whead span{color:var(--ink-3);font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;row-gap:64px}
+.card{display:block;color:var(--ink);opacity:0;translate:0 28px;transition:opacity .9s var(--ease-out),translate .9s var(--ease-out)}
+.card.in{opacity:1;translate:0 0}
+.grid .card:nth-child(even){transition-delay:.08s}
+.media{position:relative;aspect-ratio:16/10;border-radius:var(--radius-card);overflow:hidden;isolation:isolate}
+.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .8s var(--ease-out)}
+.media::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .06);pointer-events:none}
+.pill{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;min-height:32px;padding:6px 12px;border-radius:var(--radius-pill);
+  background:rgb(255 255 255 / .74);border:1px solid rgb(255 255 255 / .55);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  font-size:13px;font-weight:500;color:var(--ink);line-height:1;white-space:nowrap;z-index:1}
+.go{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:rgb(255 255 255 / .86);display:grid;place-items:center;z-index:1;
+  opacity:0;scale:.8;transition:opacity .35s var(--ease-out),scale .35s var(--ease-out)}
+.go svg{width:16px;height:16px}
+@media (hover:hover){
+  .card:hover .media video{scale:1.025}
+  .card:hover .go{opacity:1;scale:1}
+  .card:hover .cap b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;margin-top:18px}
+.cap b{font-weight:400;font-size:18px;color:var(--ink);letter-spacing:-.012em}
+.cap .role{color:var(--ink-3);font-size:15px;text-align:right}
+.cap p{grid-column:1 / -1;color:var(--ink-3);font-size:16px;max-width:46ch}
+@media (max-width:767px){.grid{grid-template-columns:1fr;row-gap:48px}.work{margin-top:64px}.pill{left:10px;bottom:10px;min-height:24px;padding:4px 9px;font-size:11px}}
+
+/* fun */
+.fun{margin-top:144px}
+.fun .intro{margin-top:8px;color:var(--ink-3);font-size:16px}
+.flist{list-style:none;margin-top:24px;border-top:1px solid var(--line)}
+.flist li{border-bottom:1px solid var(--line)}
+.flist a{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2fr) auto;gap:24px;align-items:baseline;min-height:56px;padding:16px 0}
+.flist .fn{color:var(--ink);font-size:17px}
+.flist .fd,.flist .fy{color:var(--ink-3);font-size:16px}
+.flist a:hover .fn{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:767px){.flist a{grid-template-columns:1fr auto;gap:4px 16px}.flist .fd{grid-column:1 / -1;grid-row:2}.fun{margin-top:96px}}
+
+/* footer */
+.foot{margin-top:144px;border-top:1px solid var(--line);padding:48px 0 64px;display:grid;gap:24px}
+.frow{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a,.links button{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--line-strong);border-radius:var(--radius-control);background:transparent;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;transition:border-color .2s var(--ease-out)}
+.links a:hover,.links button:hover{border-color:var(--ink)}
+.muted{color:var(--ink-3);font-size:16px}
+@media (max-width:767px){.foot{margin-top:96px}}
+</style>
+</head>
+<body>
+<a class="sr" href="#work">Skip to work</a>
+<div class="wrap"><div class="c">
+
+  <header class="nav">
+    <a class="name" href="#top">Bhanu Kowshik</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#fun">Fun</a></li>
+      <li><a href="#about">Contact</a></li>
+    </ul></nav>
+  </header>
+
+  <main id="top">
+    <section class="top" aria-labelledby="h1">
+      <div>
+        <h1 class="h1" id="h1">I design AI products, and I build them too.</h1>
+        <dl class="cp">
+          <dt>Currently</dt><dd>Building <a href="cs-verified-call.html">Verified Call</a></dd>
+          <dt>Previously</dt><dd>Founding product designer, <a href="cs-stressie.html">Stressie</a> · Sole product designer, <a href="cs-evertutor.html">EverTutor</a></dd>
+        </dl>
+      </div>
+      <button type="button" class="talk" id="talk" aria-haspopup="dialog" aria-label="Talk to me: a voice call with my AI, in my voice">
+        <span class="orbm" id="heroOrb" aria-hidden="true"></span>
+        <span class="tpill"><i class="tdot" aria-hidden="true"></i>Talk to me</span>
+      </button>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="wh">
+      <div class="whead"><h2 id="wh">Selected work</h2><span>2024 – 2026</span></div>
+      <div class="grid">
+
+        <a class="card" href="cs-verified-call.html">
+          <div class="media" style="background:var(--field-vc)">
+            <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="../thumbs-manual/posters/verified-call.jpg" aria-label="Verified Call: clicking the badge next to Alex Chen opens five checks that turn Verified one by one">
+              <source src="../thumbs-manual/verified-call.mp4" type="video/mp4"></video>
+            <span class="pill">Verified Call · Currently building</span>
+            <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <div class="cap"><b>Verified Call</b><span class="role">Currently building</span><p>A check for video interviews: the camera route, face match and hidden windows.</p></div>
+        </a>
+
+        <a class="card" href="cs-evertutor.html">
+          <div class="media" style="background:var(--field-live)">
+            <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-live.jpg" aria-label="EverTutor Live: a student asks for Pythagoras' theorem and the tutor's voice draws the triangle">
+              <source src="../thumbs-manual/evertutor-live.mp4" type="video/mp4"></video>
+            <span class="pill">EverTutor · Designed, not built</span>
+            <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <div class="cap"><b>EverTutor Live</b><span class="role">Sole product designer</span><p>A voice tutor that teaches at a whiteboard, for ~2,000 learners in 8+ schools.</p></div>
+        </a>
+
+        <a class="card" href="cs-stressie.html">
+          <div class="media" style="background:var(--field-stressie)">
+            <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="../thumbs-manual/posters/stressie-v2.jpg" aria-label="Stressie's check-in: a cursor drags the slider and the app's circles and words change with the answer">
+              <source src="../thumbs-manual/stressie-v2.mp4" type="video/mp4"></video>
+            <span class="pill">Stressie · Built</span>
+            <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <div class="cap"><b>Stressie</b><span class="role">Founding product designer</span><p>A stress check-in that earns coins you spend after work. Designed in Figma, built in SwiftUI.</p></div>
+        </a>
+
+        <a class="card" href="cs-dearly.html">
+          <div class="media" style="background:var(--field-dearly)">
+            <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="../thumbs-manual/posters/dearly.jpg" aria-label="Dearly: a letter writes itself in hand-drawn strokes, a photo and a voice note are added, and the cursor plays the note">
+              <source src="../thumbs-manual/dearly.mp4" type="video/mp4"></video>
+            <span class="pill">Dearly · Built solo</span>
+            <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <div class="cap"><b>Dearly</b><span class="role">Designer and builder</span><p>Letters in my own drawn handwriting, with a voice note and a photo. First version live in 48 hours.</p></div>
+        </a>
+
+        <a class="card" href="cs-evertutor.html#s-sol">
+          <div class="media" style="background:var(--field-studio)">
+            <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-studio.jpg" aria-label="EverTutor Studio: the Draw, Shapes, Text and Underline tools build a Pythagoras slide">
+              <source src="../thumbs-manual/evertutor-studio.mp4" type="video/mp4"></video>
+            <span class="pill">EverTutor Studio · Designed, not built</span>
+            <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <div class="cap"><b>EverTutor Studio</b><span class="role">Sole product designer</span><p>The lesson tool that cut a lesson from 104 hours to about 4.</p></div>
+        </a>
+
+        <a class="card" href="cs-evertutor-analytics.html">
+          <div class="media" style="background:var(--field-analytics)">
+            <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-analytics.jpg" aria-label="EverTutor Analytics: a teacher's dashboard fills in and one lesson step opens to show the 1st attempt in red and the 4th in green">
+              <source src="../thumbs-manual/evertutor-analytics.mp4" type="video/mp4"></video>
+            <span class="pill">EverTutor Analytics · Designed, not built</span>
+            <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <div class="cap"><b>EverTutor Analytics</b><span class="role">Sole product designer</span><p>Who is struggling, on which step, without leaving the page.</p></div>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="fun" id="fun" aria-labelledby="fh">
+      <h2 id="fh">Fun</h2>
+      <p class="intro">Smaller things I made between projects.</p>
+      <ul class="flist">
+        <li><a href="#top" data-talk><span class="fn">Bhanu's orb</span><span class="fd">The voice orb from my site, playing on its own.</span><span class="fy">2026</span></a></li>
+        <li><a href="https://github.com/bhanukowshik-cpu/verified-call-eval-kit"><span class="fn">Verified Call evaluation kit</span><span class="fd">Three of Verified Call's evaluation rules, as open-source code.</span><span class="fy">2026</span></a></li>
+        <li><a href="../../bridge-demo.html"><span class="fn">Golden Gate, 1:1</span><span class="fd">The bridge at one unit per metre, in Three.js.</span><span class="fy">2026</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot" id="about">
+    <div class="frow">
+      <h2>Get in touch</h2>
+      <div class="links">
+        <button type="button" id="copy">Copy email</button>
+        <a href="https://www.linkedin.com/in/bhanukowshik/">LinkedIn</a>
+        <a href="../../Bhanu_Kowshik_Resume.pdf">Résumé (PDF)</a>
+      </div>
+    </div>
+    <div class="frow muted"><p>San Francisco</p><p>Updated 4 Dec 2026</p></div>
+  </footer>
+
+</div></div>
+
+<!-- the call room: one orb, one state pill, one caption, one action -->
+<div class="call" id="call" role="dialog" aria-modal="true" aria-labelledby="callWho" data-s="connecting">
+  <header class="chead">
+    <p class="who" id="callWho">Bhanu <span>· AI, in my voice</span></p>
+    <button type="button" class="x" id="callClose" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </header>
+  <div class="cbody">
+    <div class="corb" id="callOrb" aria-hidden="true"></div>
+    <p class="spill"><i aria-hidden="true"></i><span id="sLabel" aria-live="polite">Connecting</span></p>
+    <p class="ccap" id="sCap" aria-live="polite">Waking up my voice…</p>
+    <form class="sched" id="sched" novalidate>
+      <label for="schedEmail">Your email</label>
+      <div class="row">
+        <input id="schedEmail" type="email" placeholder="you@company.com" autocomplete="email" inputmode="email">
+        <button type="submit" aria-label="Send"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </form>
+    <div class="cctl">
+      <span class="timer" id="timer" data-when="live">0:00</span>
+      <button type="button" class="end" id="endCall" data-when="live" aria-label="End call"><svg viewBox="-3.5 -3.5 31 31" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11z" transform="rotate(135 12 12)"/></svg></button>
+      <span class="timer" aria-hidden="true" data-when="live" style="visibility:hidden">0:00</span>
+      <button type="button" class="btn primary" id="again" data-when="over">Talk again</button>
+      <button type="button" class="btn" id="done" data-when="over">Close</button>
+    </div>
+  </div>
+  <p class="cfoot">Voice cloned with ElevenLabs. It can be wrong; the case studies are the record.</p>
+</div>
+
+<script type="module" src="../../orb/bhanu-orb.js?v=15"></script>
+<script>
+/* ── Talk to me ─────────────────────────────────────────────────────────────
+   Hero: decorative orb (mountVisual, idle). Click: the call room opens, the orb flies from the hero to the
+   centre (mounted unscaled first: the bundle sizes its canvas from the rendered rect), the live orb mounts
+   (BhanuOrb.mount ui:false) and the call starts. States come from the bundle's onState:
+   connecting · listening · user-speaking · thinking · assistant-speaking · mic-denied · error, plus this page's
+   scheduling (agent's open_scheduler tool) and ended. Preview any state without a mic: ?talk=<state>. */
+(function(){
+  var call = document.getElementById('call'), talk = document.getElementById('talk');
+  var heroEl = document.getElementById('heroOrb'), callEl = document.getElementById('callOrb');
+  var sLabel = document.getElementById('sLabel'), sCap = document.getElementById('sCap'), timerEl = document.getElementById('timer');
+  var LABEL = { connecting:'Connecting', listening:'Listening', 'user-speaking':'Hearing you', thinking:'Thinking', 'assistant-speaking':'Talking',
+    scheduling:'Booking a call', scheduled:'Booked', 'mic-denied':'Mic blocked', error:'Line dropped', ended:'Call ended' };
+  var CAP = { connecting:'Waking up my voice…', listening:'Go ahead. Ask me anything about the work.', 'user-speaking':'Keep going. I’ll answer when you pause.',
+    thinking:'One second.', 'assistant-speaking':'Speak anytime to cut in.', scheduling:'Drop your email below and I’ll set it up.',
+    scheduled:'Got it. I’ll email you to lock a time.', 'mic-denied':'Allow the microphone in your browser’s address bar, then try again.',
+    error:'The call dropped. It’s not you.', ended:'Thanks for talking.' };
+  var LIVE = { connecting:1, listening:1, 'user-speaking':1, thinking:1, 'assistant-speaking':1, scheduling:1, scheduled:1 };
+  var heroRoot = null, liveRoot = null, api = null, t0 = 0, iv = null, state = 'idle', demo = new URLSearchParams(location.search).get('talk');
+
+  function whenOrb(fn){ if (window.BhanuOrb && window.BhanuOrb.mount) fn(); else setTimeout(function(){ whenOrb(fn); }, 80); }
+  function heroSize(){ return innerWidth <= 1023 ? 96 : 200; }
+  function mountHero(){ whenOrb(function(){ if (heroRoot || call.classList.contains('open')) return; heroRoot = window.BhanuOrb.mountVisual(heroEl, { palette:'arctic', size: heroSize(), state:'idle' }); }); }
+  function unmount(r){ try { r && r.unmount(); } catch(e){} }
+  function clock(ms){ var s = Math.floor(ms/1000); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
+
+  function setState(s){
+    var wasLive = !!LIVE[state];
+    state = s; call.dataset.s = s;
+    call.classList.toggle('live', !!LIVE[s]);
+    sLabel.textContent = LABEL[s] || '';
+    sCap.textContent = CAP[s] || '';
+    if (LIVE[s] && !wasLive){ t0 = performance.now(); timerEl.textContent = '0:00'; iv = setInterval(function(){ timerEl.textContent = clock(performance.now() - t0); }, 1000); }
+    if (!LIVE[s] && wasLive){ clearInterval(iv); iv = null; if (s === 'ended') sCap.textContent = 'You talked for ' + clock(performance.now() - t0) + '. Thanks for talking.'; }
+  }
+
+  /* the orb flies from the hero to the centre */
+  function fly(){
+    var a = heroEl.getBoundingClientRect(), b = callEl.getBoundingClientRect();
+    var k = a.width / b.width, dx = (a.left + a.width/2) - (b.left + b.width/2), dy = (a.top + a.height/2) - (b.top + b.height/2);
+    /* WAAPI, not a double-rAF transition: the resting state is the element's own (centred), so it can never stick mid-flight */
+    callEl.style.transform = '';
+    if (callEl.animate) callEl.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')' }, { transform: 'none' }],
+      { duration: 750, easing: 'cubic-bezier(.23,1,.32,1)' });
+  }
+
+  function openCall(){
+    if (call.classList.contains('open')) return;
+    call.classList.add('open'); document.documentElement.style.overflow = 'clip';
+    [].forEach.call(document.body.children, function(el){ if (el !== call && el.tagName !== 'SCRIPT') el.inert = true; });
+    unmount(heroRoot); heroRoot = null; heroEl.innerHTML = '';
+    setState('connecting');
+    whenOrb(function(){
+      if (demo){ liveRoot = window.BhanuOrb.mountVisual(callEl, demoOrb(demo)); }
+      else {
+        liveRoot = window.BhanuOrb.mount(callEl, { palette:'arctic', size: callEl.offsetWidth, ui:false,
+          onState: function(s){ if (s === 'idle'){ if (LIVE[state]) setState('ended'); return; } if (state === 'scheduling' || state === 'scheduled'){ if (!LIVE[s]) setState(s); return; } setState(s); },
+          controls: function(a){ var first = !api; api = a; if (first) api.start(); } });
+      }
+      if (!demo) fly();
+      if (demo) setState(demo);
+    });
+    setTimeout(function(){ document.getElementById('callClose').focus(); }, 400);
+  }
+  function closeCall(){
+    if (api){ try { api.end(); } catch(e){} }
+    clearInterval(iv); iv = null; state = 'idle';
+    call.classList.remove('open'); document.documentElement.style.overflow = '';
+    [].forEach.call(document.body.children, function(el){ el.inert = false; });
+    setTimeout(function(){ unmount(liveRoot); liveRoot = null; api = null; callEl.innerHTML = ''; if (!call.classList.contains('open')) mountHero(); }, 460);
+    talk.focus();
+  }
+  function demoOrb(s){
+    var map = { connecting:['connecting',null], listening:['listening',null], 'user-speaking':['listening',null], thinking:['connecting',null],
+      'assistant-speaking':['assistant-speaking','assistant'], scheduling:['listening',null], scheduled:['listening',null], 'mic-denied':['error',null], error:['error',null], ended:['idle',null] };
+    var m = map[s] || ['idle',null]; return { palette:'arctic', size: callEl.offsetWidth, state:m[0], simulate:m[1] };
+  }
+
+  talk.addEventListener('click', openCall);
+  document.querySelectorAll('[data-talk]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); openCall(); }); });
+  document.getElementById('callClose').addEventListener('click', closeCall);
+  document.getElementById('done').addEventListener('click', closeCall);
+  document.getElementById('endCall').addEventListener('click', function(){ if (api){ try { api.end(); } catch(e){} } setState('ended'); });
+  document.getElementById('again').addEventListener('click', function(){ if (api){ setState('connecting'); api.start(); } });
+  addEventListener('keydown', function(e){ if (e.key === 'Escape' && call.classList.contains('open')) closeCall(); });
+
+  /* the agent's open_scheduler client tool calls this (orb/bhanu-orb.js) */
+  var sched = document.getElementById('sched'), em = document.getElementById('schedEmail');
+  window.BhanuTalk = { showScheduler: function(){ if (state !== 'scheduled') { setState('scheduling'); setTimeout(function(){ em.focus(); }, 300); } } };
+  sched.addEventListener('submit', async function(e){
+    e.preventDefault();
+    var v = em.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ em.classList.add('err'); em.focus(); return; }
+    em.classList.remove('err');
+    var ok = false;
+    try { var r = await fetch((location.hostname === 'localhost' ? 'http://localhost:3001' : '') + '/api/schedule', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ email: v, source: 'home-talk' }) }); ok = r.ok; } catch(_){}
+    if (!ok){ em.classList.add('err'); sCap.textContent = 'That didn’t send. Email kowshikbhanu1000@gmail.com instead.'; return; }
+    setState('scheduled');
+    if (api && api.sendContext) api.sendContext('The visitor just submitted their email (' + v + ') to schedule a call with Bhanu.');
+  });
+
+  mountHero();
+  if (demo) openCall();
+})();
+</script>
+<script>
+(function(){
+  /* cards rise in once; each loop plays while it is on screen */
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+    var v = e.target.querySelector('video');
+    if (e.isIntersecting){ e.target.classList.add('in'); if (v){ var p=v.play(); if(p&&p.catch)p.catch(function(){}); } }
+    else if (v) v.pause();
+  }); }, { threshold: 0.15 });
+  document.querySelectorAll('.card').forEach(function(c){ io.observe(c); });
+  var b = document.getElementById('copy');
+  b.addEventListener('click', function(){ try { navigator.clipboard.writeText('kowshikbhanu1000@gmail.com'); } catch(_){} b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy email'; }, 1500); });
+})();
+</script>
+</body>
+</html>

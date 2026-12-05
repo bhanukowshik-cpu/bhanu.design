@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..500&display=swap">
 <style>
-:root{
+:root{--ink-4:#686764;
   --font-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
   --bg:#FEFDFC; --bg-alt:#F6F6F4; --line:#E3E3E1; --line-strong:#BEBEBB;
   --ink:#181715; --ink-2:#3E3D3A; --ink-3:#686764;
@@ -107,7 +107,7 @@ figcaption p{max-width:var(--measure);font-size:16px;color:var(--ink-3)}
 .item.stack{grid-template-columns:minmax(0,1fr)}
 .item.stack .vis .shot{max-width:calc(50% - 8px);max-height:520px}
 
-/* Figure 2: the coin */
+/* Figure 1: the coin */
 .coins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr);gap:16px;align-items:end;margin-top:28px}
 .coins div{display:flex;flex-direction:column;gap:10px}
 .coins .meta{text-align:center}
@@ -170,7 +170,7 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
 </head>
 <body data-eval="case-study">
 <div class="wrap">
-<nav aria-label="Site"><a href="wireframe.html">Bhanu Kowshik</a><a href="wireframe.html#work">All work</a></nav>
+<nav aria-label="Site"><a href="home.html">Bhanu Kowshik</a><a href="home.html#work">All work</a></nav>
 
 <header class="hero" data-eval="hero">
   <article class="card" data-eval="card">
@@ -211,7 +211,7 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
 <section class="block" aria-labelledby="s-role">
   <span class="meta label">My role</span>
   <h2 id="s-role">I designed V4 in Figma and built it in SwiftUI</h2>
-  <p>I was the founding product designer for V1–V2 (June–Sept 2024) and designed V4 in September 2026. Every screen on this page is the SwiftUI build, captured in the simulator. It runs in English, Spanish and Swahili, switched live. There is no backend yet, and no V4 usage data.</p>
+  <p>I was the founding product designer for V1–V2 (June–Sep 2024) and designed V4 in September 2026. Every screen on this page is the SwiftUI build, captured in the simulator. It runs in English, Spanish and Swahili, switched live. There is no backend yet, and no V4 usage data.</p>
 </section>
 
 <section class="block" aria-labelledby="s-tried">
@@ -287,7 +287,7 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
   </ol>
 
   <figure class="wide" data-eval="media" aria-labelledby="f2">
-    <span class="meta">Figure 2</span>
+    <span class="meta">Figure 1</span>
     <h3 id="f2">The coin took four rejected rounds before this one</h3>
     <div class="coins">
       <div><img class="shot" src="../../images/stressie-v4/reject-opal.webp" width="600" height="600" alt="Rejected: an opal gem" loading="lazy"><span class="meta">Opal gem</span></div>
@@ -326,7 +326,7 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
 </section>
 
 <section class="more" aria-labelledby="s-more">
-  <span class="meta" id="s-more">More work</span>
+  <span class="meta" id="s-more" role="heading" aria-level="2">More work</span>
   <div class="cards">
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-vc)">
@@ -334,11 +334,11 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
                aria-label="Verified Call: clicking the badge next to Alex Chen opens five checks that turn Verified one by one">
           <source src="../thumbs-manual/verified-call.mp4" type="video/mp4">
         </video>
-        <span class="pill">Verified Call · Founder, built</span>
+        <span class="pill">Verified Call · Currently building</span>
       </div>
     </article>
       <p class="name"><a class="cardlink" href="cs-verified-call.html">Verified Call</a></p>
-      <p class="line">A check for video interviews: real camera, same face, no hidden AI tool. Its open gaps are published too.</p>
+      <p class="line">A check for video interviews: camera route, face match, hidden windows. Its open gaps are published too.</p>
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-live)">
@@ -349,7 +349,7 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
         <span class="pill">EverTutor Live · Designed, not built</span>
       </div>
     </article>
-      <p class="name"><a class="cardlink" href="cs-evertutor.html">EverTutor Live</a></p>
+      <p class="name"><a class="cardlink" href="cs-evertutor.html#s-sol">EverTutor Live</a></p>
       <p class="line">A voice tutor that teaches at a whiteboard instead of in a chat window.</p>
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
@@ -392,7 +392,7 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
 </section>
 </main>
 
-<footer><span>Bhanu Kowshik</span><span>Stressie case study, proposal draft</span></footer>
+<footer><span>Bhanu Kowshik</span><span>© 2026</span></footer>
 </div>
 <nav class="toc" aria-label="Sections"></nav>
 <script>
