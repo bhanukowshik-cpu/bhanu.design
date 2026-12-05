@@ -32,6 +32,11 @@ const strand = (t: number, amp: number, k: number[], ph: number[], sp: number[])
   return "M" + pts.join(" L");
 };
 
+// colour mix (student voice -> tutor voice)
+const hx = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (a: string, b: string, k: number) => { const A = hx(a), B = hx(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * k)).join(",")})`; };
+const rgba = (a: string, b: string, k: number, o: number) => mix(a, b, k).replace("rgb", "rgba").replace(")", `,${o})`);
+
 // deterministic pseudo-random
 const rnd = (i: number, s: number) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
 
@@ -57,10 +62,10 @@ export const EtLiveVoice = () => {
   const tutor = interpolate(f, [ASK_END, ANS[0] + 6, ANS[1], ANS[1] + 30], [0, 1, 1, 0], { ...c, easing: inOut });
 
   const strands = [
-    { col: "#2EE6A6", w: 5, k: [0.011, 0.019, 0.006], ph: [0, 1.2, 2.1], sp: [3.1, -2.2, 1.4], a: 1.0 },
-    { col: "#7CF7D4", w: 3.5, k: [0.013, 0.008, 0.021], ph: [2.0, 0.4, 1.0], sp: [-2.6, 1.8, 2.9], a: 0.85 },
-    { col: "#1FB58A", w: 4, k: [0.009, 0.016, 0.012], ph: [4.1, 2.6, 0.3], sp: [2.2, 3.3, -1.7], a: 0.7 },
-    { col: tutor > 0.5 ? "#F3FFF9" : "#C9FFEA", w: 2.4, k: [0.012, 0.017, 0.007], ph: [1.1, 3.4, 5.0], sp: [-3.4, 2.4, 1.1], a: 0.6 + 0.3 * tutor },
+    { col: mix("#E9EEF2", "#2EE6A6", tutor), w: 5, k: [0.011, 0.019, 0.006], ph: [0, 1.2, 2.1], sp: [3.1, -2.2, 1.4], a: 1.0 },
+    { col: mix("#B9C4CC", "#7CF7D4", tutor), w: 3.5, k: [0.013, 0.008, 0.021], ph: [2.0, 0.4, 1.0], sp: [-2.6, 1.8, 2.9], a: 0.85 },
+    { col: mix("#8C98A2", "#1FB58A", tutor), w: 4, k: [0.009, 0.016, 0.012], ph: [4.1, 2.6, 0.3], sp: [2.2, 3.3, -1.7], a: 0.7 },
+    { col: mix("#FFFFFF", "#F3FFF9", tutor), w: 2.4, k: [0.012, 0.017, 0.007], ph: [1.1, 3.4, 5.0], sp: [-3.4, 2.4, 1.1], a: 0.6 + 0.3 * tutor },
   ];
 
   // drawing the theorem
@@ -82,13 +87,13 @@ export const EtLiveVoice = () => {
         <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 60% at 50% 58%, #0A3E2F 0%, #05241B 45%, #020c09 100%)" }} />
         {/* horizon light under the wave, swelling with the voice */}
         <div style={{ position: "absolute", left: W / 2 - 900, top: CY - 120, width: 1800, height: 900, borderRadius: "50%",
-          background: `radial-gradient(closest-side, rgba(46,230,166,${0.10 + 0.22 * energy}), rgba(46,230,166,0))`, filter: "blur(20px)" }} />
+          background: `radial-gradient(closest-side, ${rgba("#C8D4DC", "#2EE6A6", tutor, 0.08 + (0.10 + 0.14 * tutor) * energy)}, rgba(0,0,0,0))`, filter: "blur(20px)" }} />
         {/* drifting haze */}
         {[0, 1, 2, 3].map((i) => (
           <div key={i} style={{
             position: "absolute", width: 1100, height: 420, borderRadius: "50%",
             left: 380 + 520 * Math.sin(loop + i * 1.7) - 300 + i * 120, top: 840 + 60 * Math.cos(loop * (i % 2 ? 1 : 2) + i),
-            background: `radial-gradient(closest-side, rgba(${i % 2 ? "124,247,212" : "31,181,138"},${0.10 + 0.06 * energy}), rgba(0,0,0,0))`,
+            background: `radial-gradient(closest-side, ${i % 2 ? rgba("#AEB9C2", "#7CF7D4", tutor, 0.08 + 0.06 * energy) : rgba("#7E8A94", "#1FB58A", tutor, 0.09 + 0.06 * energy)}, rgba(0,0,0,0))`,
             filter: "blur(40px)",
           }} />
         ))}
@@ -135,28 +140,34 @@ export const EtLiveVoice = () => {
           ))}
           <path d={`M ${A[0]} ${A[1] - 34} L ${A[0] + 34} ${A[1] - 34} L ${A[0] + 34} ${A[1]}`} stroke="#7CF7D4" strokeWidth={3} fill="none" opacity={dR} />
         </svg>
-        <div style={{ position: "absolute", inset: 0, opacity: drawOut, fontFamily: "Zalando Sans", color: "#E9FFF6" }}>
-          <div style={{ position: "absolute", left: A[0] - 64, top: (A[1] + C[1]) / 2 - 34, fontSize: 52, fontWeight: 430, fontStyle: "italic", opacity: lab(0), color: "#7CF7D4" }}>a</div>
-          <div style={{ position: "absolute", left: (A[0] + B[0]) / 2 - 14, top: A[1] + 18, fontSize: 52, fontWeight: 430, fontStyle: "italic", opacity: lab(1), color: "#7CF7D4" }}>b</div>
-          <div style={{ position: "absolute", left: (B[0] + C[0]) / 2 + 22, top: (B[1] + C[1]) / 2 - 64, fontSize: 52, fontWeight: 430, fontStyle: "italic", opacity: lab(2) }}>c</div>
-          <div style={{ position: "absolute", left: 980, top: 250, display: "flex", gap: 22, fontSize: 92, fontWeight: 430, letterSpacing: "-0.02em" }}>
-            {EQ.map((e, i) => (
-              <span key={i} style={{ opacity: eq(i), translate: `0px ${14 * (1 - eq(i))}px`, color: e === "c²" ? "#FFFFFF" : i % 2 ? "rgba(233,255,246,0.6)" : "#BFF9E4",
-                textShadow: "0 0 28px rgba(46,230,166,0.55)" }}>{e}</span>
-            ))}
+        <div style={{ position: "absolute", inset: 0, opacity: drawOut, fontFamily: "Zalando Sans", fontWeight: 430, letterSpacing: "-0.035em", color: "#F4F7F6" }}>
+          <div style={{ position: "absolute", left: A[0] - 66, top: (A[1] + C[1]) / 2 - 36, fontSize: 56, opacity: lab(0), color: "#BFF3E1" }}>a</div>
+          <div style={{ position: "absolute", left: (A[0] + B[0]) / 2 - 15, top: A[1] + 16, fontSize: 56, opacity: lab(1), color: "#BFF3E1" }}>b</div>
+          <div style={{ position: "absolute", left: (B[0] + C[0]) / 2 + 24, top: (B[1] + C[1]) / 2 - 70, fontSize: 56, opacity: lab(2) }}>c</div>
+          <div style={{ position: "absolute", left: 990, top: 236, display: "flex", alignItems: "baseline", gap: 26, fontSize: 104, lineHeight: 1 }}>
+            {EQ.map((e, i) => {
+              const sq = e.endsWith("²");
+              return (
+                <span key={i} style={{ opacity: eq(i), translate: `0px ${14 * (1 - eq(i))}px`, display: "inline-flex", alignItems: "flex-start",
+                  color: i % 2 ? "rgba(244,247,246,0.5)" : e.startsWith("c") ? "#FFFFFF" : "#BFF3E1" }}>
+                  {sq ? e[0] : e}
+                  {sq && <span style={{ fontSize: "0.5em", marginLeft: "0.01em", translate: "0px -0.04em" }}>2</span>}
+                </span>
+              );
+            })}
           </div>
         </div>
 
         {/* the question */}
-        <div style={{ position: "absolute", left: 0, right: 0, top: 930, textAlign: "center", fontFamily: "Zalando Sans", fontWeight: 430, fontSize: 60, letterSpacing: "-0.02em", opacity: textOpacity }}>
-          <span style={{ color: "#7CF7D4" }}>“</span>
+        <div style={{ position: "absolute", left: 0, right: 0, top: 930, textAlign: "center", fontFamily: "Zalando Sans", fontWeight: 430, fontSize: 60, letterSpacing: "-0.035em", opacity: textOpacity }}>
+          <span style={{ color: "rgba(255,255,255,0.55)" }}>“</span>
           {WORDS.map((w, i) => {
             const on = interpolate(f, [W0 + i * STEP, W0 + i * STEP + 8], [0, 1], { ...c, easing: out });
             return (
-              <span key={i} style={{ color: i === 0 ? "#7CF7D4" : "#ffffff", opacity: 0.26 + 0.74 * on, display: "inline-block", marginLeft: i === 0 ? 0 : 16, translate: `0px ${6 * (1 - on)}px` }}>{w}</span>
+              <span key={i} style={{ color: "#ffffff", opacity: 0.26 + 0.74 * on, display: "inline-block", marginLeft: i === 0 ? 0 : 16, translate: `0px ${6 * (1 - on)}px` }}>{w}</span>
             );
           })}
-          <span style={{ color: "#7CF7D4", opacity: interpolate(f, [ASK_END - 6, ASK_END], [0, 1], c) }}>”</span>
+          <span style={{ color: "rgba(255,255,255,0.55)", opacity: interpolate(f, [ASK_END - 6, ASK_END], [0, 1], c) }}>”</span>
         </div>
         {/* vignette */}
         <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 75% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.6) 100%)" }} />
