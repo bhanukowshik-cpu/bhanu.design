@@ -1,7 +1,10 @@
-import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, Img, interpolate, spring as rspring, staticFile, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/fonts";
 
 loadFont({ family: "Zalando Sans", url: staticFile("zalando.woff2"), weight: "200 900" });
+// Mulish = EverTutor Studio's own UI face (Appearance Order panel)
+loadFont({ family: "Mulish", weight: "500", url: "https://fonts.gstatic.com/s/mulish/v18/1Ptyg83HX_SGhgqO0yLcmjzUAuWexaFR8aevG547LTd9ww.woff2" });
+loadFont({ family: "Mulish", weight: "700", url: "https://fonts.gstatic.com/s/mulish/v18/1Ptyg83HX_SGhgqO0yLcmjzUAuWexXRW8aevG547LTd9ww.woff2" });
 loadFont({ family: "Shantell Sans", weight: "600",
   url: "https://fonts.gstatic.com/s/shantellsans/v13/FeVhS0pCoLIo-lcdY7kjvNoQg2xkycTqsuA6bi9pTt8YiT-NXidjb_ee-maigL6R8nKVh8BbE1mv4wwMP21l.woff2" });
 
@@ -12,7 +15,7 @@ const lin = Easing.bezier(0.45, 0, 0.55, 1);
 const spring = Easing.spring({ damping: 11 });
 const G = "#0E6B4E";
 const INK = "#2a2a2a";
-export const STUDIO_DUR = 300;
+export const STUDIO_DUR = 486;
 
 const RAIL = { x: 200, y: 200, w: 210, h: 800 };
 const CAN = { x: 470, y: 170, w: 1260, h: 860 };
@@ -57,9 +60,33 @@ const T = {
   shapes: 128, sq: [142, 154],
   text: 168, la: 180, lb: 192, lc: 204, eqClick: 218, eqType: [222, 246],
   under: 258, uline: [266, 280],
-  clear: [284, 298],
+  // beat 2: Appearance Order
+  open: [284, 306], grab: 324, drag: [328, 360], drop: 360,
+  hide: [370, 378], show: 382, step: 9,
+  close: 454, shut: [456, 476],
+  clear: [468, 482],
 };
 const REST: [number, number] = [1560, 1100];
+
+// Appearance Order panel (look matched to ET Studio.mp4 @ 35–42.6 s)
+const AG = "#1E9B71";
+const PAN = { x: 1296, y: 140, w: 540, h: 920 };
+const LIST_Y = PAN.y + 132, PITCH = 108, ROW_H = 74, BOX = 74;
+const BOX_X = PAN.x + 46, PILL_X = BOX_X + BOX + 30, PILL_R = PAN.x + PAN.w - 46, HANDLE = 40;
+const rowY = (slot: number) => LIST_Y + slot * PITCH;
+type Key = "tri" | "sq" | "a" | "b" | "c" | "eq" | "ul";
+const ROWS: { k: Key; name: string }[] = [
+  { k: "tri", name: "Drawing 1" }, { k: "sq", name: "Rectangle 1" },
+  { k: "a", name: "a" }, { k: "b", name: "b" }, { k: "c", name: "c" },
+  { k: "eq", name: EQ }, { k: "ul", name: "Line 01" },
+];
+const DRAG_FROM = 5; // the equation row goes to the top
+const NEW_ORDER: Key[] = ["eq", "tri", "sq", "a", "b", "c", "ul"];
+const GRAB_X = PILL_X + 150;
+const GRAB0: [number, number] = [GRAB_X, rowY(DRAG_FROM) + ROW_H / 2];
+const GRAB1: [number, number] = [GRAB_X + 8, rowY(0) + ROW_H / 2 - 6];
+const CLOSE_P: [number, number] = [PAN.x + PAN.w - 92, PAN.y + 62];
+const dragY = (f: number) => interpolate(f, T.drag, [GRAB0[1], GRAB1[1]], { ...c, easing: inOut });
 type KF = [number, number, number];
 const K: KF[] = [
   [0, ...REST], [12, ...REST], [28, ...TP(1)], [32, ...TP(1)],
@@ -74,9 +101,12 @@ const K: KF[] = [
   [218, EQX, EQY + 20], [250, EQX + 330, EQY + 70],
   [256, ...TP(4)], [262, ...TP(4)],
   [266, EQX, EQY + 74], [280, EQX + 400, EQY + 74],
-  [300, ...REST],
+  [300, EQX + 400, EQY + 74], [322, ...GRAB0], [328, ...GRAB0],
+  [360, ...GRAB1], [368, ...GRAB1], [392, 1700, 1112], [436, 1700, 1112],
+  [450, ...CLOSE_P], [458, ...CLOSE_P],
+  [484, ...REST], [486, ...REST],
 ];
-const CLICKS = [T.draw, 44, T.shapes, 142, T.text, T.la, T.lb, T.lc, T.eqClick, T.under, 266];
+const CLICKS = [T.draw, 44, T.shapes, 142, T.text, T.la, T.lb, T.lc, T.eqClick, T.under, 266, T.close];
 
 const cursorAt = (f: number): [number, number] => {
   if (f >= T.stroke[0] && f <= T.stroke[1]) return along(interpolate(f, T.stroke, [0, 1], { ...c, easing: lin }));
@@ -103,10 +133,82 @@ const Icon = ({ i, size }: { i: number; size: number }) => {
   }
 };
 
-const Label = ({ ch, x, y, at, f, col }: { ch: string; x: number; y: number; at: number; f: number; col: string }) => {
-  const s = interpolate(f, [at, at + 10], [0, 1], { ...c, easing: spring });
+const Label = ({ ch, x, y, at, f, col, v }: { ch: string; x: number; y: number; at: number; f: number; col: string; v: { op: number; p: number } }) => {
+  const s = interpolate(f, [at, at + 10], [0, 1], { ...c, easing: spring }) * spring(v.p);
   return <div style={{ position: "absolute", left: x - CAN.x - 40, top: y - CAN.y - 50, width: 80, height: 100, textAlign: "center",
-    fontFamily: "Shantell Sans", fontWeight: 600, fontSize: 76, lineHeight: "100px", color: col, scale: String(s), opacity: Math.min(1, s * 2) }}>{ch}</div>;
+    fontFamily: "Shantell Sans", fontWeight: 600, fontSize: 76, lineHeight: "100px", color: col, scale: String(s), opacity: Math.min(1, s * 2) * v.op }}>{ch}</div>;
+};
+
+// frame at which the dragged row's slot first reaches each row above it
+const dragSlot = (f: number) => Math.round((dragY(f) - ROW_H / 2 - LIST_Y) / PITCH);
+const CROSS: number[] = ROWS.map((_, i) => {
+  if (i >= DRAG_FROM) return Infinity;
+  for (let fr = T.drag[0]; fr <= T.drag[1]; fr++) if (dragSlot(fr) <= i) return fr;
+  return T.drag[1];
+});
+
+const Handle = () => (
+  <div style={{ position: "absolute", right: 0, top: 0, width: HANDLE, height: ROW_H, background: AG, borderRadius: "0 10px 10px 0",
+    display: "grid", gridTemplateColumns: "repeat(2, 7px)", gridTemplateRows: "repeat(3, 7px)", gap: "5px 6px", alignContent: "center", justifyContent: "center" }}>
+    {Array.from({ length: 6 }).map((_, i) => <div key={i} style={{ width: 7, height: 7, borderRadius: "50%", background: "#fff" }} />)}
+  </div>
+);
+
+const Panel = ({ f, slide }: { f: number; slide: number }) => {
+  const rowTop = (i: number) => {
+    if (i === DRAG_FROM) {
+      if (f < T.drag[0]) return rowY(i);
+      if (f <= T.drop) return dragY(f) - ROW_H / 2;
+      const s = rspring({ frame: f - T.drop, fps: 30, config: { damping: 14, stiffness: 190 } });
+      return GRAB1[1] - ROW_H / 2 + (rowY(0) - (GRAB1[1] - ROW_H / 2)) * s;
+    }
+    const sh = f >= CROSS[i] ? rspring({ frame: f - CROSS[i], fps: 30, config: { damping: 13, stiffness: 170 } }) : 0;
+    return rowY(i) + sh * PITCH;
+  };
+  const lifted = interpolate(f, [T.grab, T.drag[0], T.drop, T.drop + 8], [0, 1, 1, 0], c);
+  // which slot is "appearing" during the preview
+  const lit = (slot: number) => {
+    const s0 = T.show + slot * T.step;
+    return interpolate(f, [s0 - 1, s0 + 1, s0 + T.step - 1, s0 + T.step + 2], [0, 1, 1, 0], c);
+  };
+  const order = [...ROWS.keys()].filter((i) => i !== DRAG_FROM).concat(DRAG_FROM); // dragged row painted last
+  return (
+    <div style={{ position: "absolute", left: PAN.x, top: PAN.y, width: PAN.w, height: PAN.h, background: "#fff", borderRadius: 34,
+      boxShadow: "0 24px 60px rgba(0,0,0,0.22)", transform: `translateX(${(1 - slide) * (PAN.w + 140)}px)`, fontFamily: "Mulish", overflow: "hidden" }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 112, background: "#FAFAFA" }} />
+      <div style={{ position: "absolute", left: 46, top: 42, fontSize: 29, fontWeight: 700, color: "#222", letterSpacing: "0.005em" }}>Appearance Order</div>
+      <div style={{ position: "absolute", right: 46, top: 42, fontSize: 29, fontWeight: 700, color: AG, display: "flex", alignItems: "center", gap: 10 }}>
+        <svg width={18} height={18} viewBox="0 0 18 18"><path d="M3 3 L15 15 M15 3 L3 15" stroke={AG} strokeWidth={2.2} strokeLinecap="round" /></svg>Close
+      </div>
+      {/* static number column + dashed spine */}
+      {ROWS.map((_, s) => {
+        const L = lit(s);
+        const inn = interpolate(f, [T.open[0] + 8 + s * 2, T.open[0] + 20 + s * 2], [0, 1], { ...c, easing: out });
+        return (
+          <div key={"n" + s} style={{ opacity: inn, transform: `translateY(${(1 - inn) * 18}px)` }}>
+            {s < ROWS.length - 1 && <div style={{ position: "absolute", left: BOX_X - PAN.x + BOX / 2 - 1, top: rowY(s) - PAN.y + BOX, height: PITCH - BOX,
+              borderLeft: `2px dashed ${AG}`, opacity: 0.5 }} />}
+            <div style={{ position: "absolute", left: BOX_X - PAN.x, top: rowY(s) - PAN.y, width: BOX, height: BOX, boxSizing: "border-box",
+              border: `2px solid ${AG}`, borderRadius: 11, background: `rgba(30,155,113,${L})`, display: "flex", alignItems: "center", justifyContent: "center",
+              fontSize: 26, fontWeight: 700, color: L > 0.5 ? "#fff" : AG, scale: String(1 + 0.06 * L) }}>{String(s + 1).padStart(2, "0")}</div>
+          </div>
+        );
+      })}
+      {order.map((i) => {
+        const r = ROWS[i];
+        const inn = interpolate(f, [T.open[0] + 10 + i * 2, T.open[0] + 22 + i * 2], [0, 1], { ...c, easing: out });
+        const up = i === DRAG_FROM ? lifted : 0;
+        return (
+          <div key={r.k} style={{ position: "absolute", left: PILL_X - PAN.x, top: rowTop(i) - PAN.y, width: PILL_R - PILL_X, height: ROW_H,
+            background: "#F7F7F7", borderRadius: 10, opacity: inn, transform: `translateY(${(1 - inn) * 18}px) scale(${1 + 0.02 * up})`,
+            boxShadow: `0 ${10 * up}px ${26 * up}px rgba(0,0,0,${0.1 * up})` }}>
+            <div style={{ position: "absolute", left: 26, top: 0, lineHeight: `${ROW_H}px`, fontSize: 26, fontWeight: 500, color: "#363636", whiteSpace: "pre" }}>{r.name}</div>
+            <Handle />
+          </div>
+        );
+      })}
+    </div>
+  );
 };
 
 export const EtStudioTools = () => {
@@ -114,14 +216,27 @@ export const EtStudioTools = () => {
   const [cx, cy] = cursorAt(f);
   const active = f >= T.under ? 4 : f >= T.text ? 0 : f >= T.shapes ? 2 : f >= T.draw ? 1 : -1;
   const clear = interpolate(f, T.clear, [1, 0], { ...c, easing: inOut });
-  const activeOn = f < T.clear[0] ? 1 : clear;
+  const activeOn = interpolate(f, [T.open[0], T.open[0] + 12], [1, 0], c);
+  const slide = f < T.shut[0] ? interpolate(f, T.open, [0, 1], { ...c, easing: out }) : interpolate(f, T.shut, [1, 0], { ...c, easing: inOut });
+  const stageS = 1 - 0.25 * slide, stageX = -100 * slide;
 
-  const dp = interpolate(f, T.stroke, [0, 1], { ...c, easing: lin });
-  const sq = interpolate(f, T.sq, [0, 1], { ...c, easing: spring });
+  // preview: hide everything, then bring each element back by its new number
+  const pv = (k: Key) => {
+    if (f < T.hide[0]) return { op: 1, p: 1 };
+    const s0 = T.show + NEW_ORDER.indexOf(k) * T.step;
+    if (f < s0) return { op: interpolate(f, T.hide, [1, 0], c), p: 1 };
+    return { op: 1, p: interpolate(f, [s0, s0 + (k === "tri" ? 16 : 11)], [0, 1], c) };
+  };
+  const V = { tri: pv("tri"), sq: pv("sq"), a: pv("a"), b: pv("b"), c: pv("c"), eq: pv("eq"), ul: pv("ul") };
+
+  const dp = interpolate(f, T.stroke, [0, 1], { ...c, easing: lin }) * interpolate(V.tri.p, [0, 1], [0, 1], { easing: inOut });
+  const sq = interpolate(f, T.sq, [0, 1], { ...c, easing: spring }) * spring(V.sq.p);
   const n = Math.floor(interpolate(f, T.eqType, [0, EQ.length], c));
   const caret = f >= T.eqClick && f < T.under && Math.floor(f / 8) % 2 === 0;
-  const ul = interpolate(f, T.uline, [0, 1], { ...c, easing: lin });
-  const press = CLICKS.reduce((s, k) => s * (f >= k && f < k + 6 ? interpolate(f, [k, k + 2, k + 6], [1, 0.86, 1], c) : 1), 1);
+  const ul = interpolate(f, T.uline, [0, 1], { ...c, easing: lin }) * interpolate(V.ul.p, [0, 1], [0, 1], { easing: lin });
+  const eqP = out(V.eq.p);
+  const press = CLICKS.reduce((s, k) => s * (f >= k && f < k + 6 ? interpolate(f, [k, k + 2, k + 6], [1, 0.86, 1], c) : 1), 1)
+    * interpolate(f, [T.grab, T.grab + 3, T.drop, T.drop + 4], [1, 0.88, 0.88, 1], c);
   const toCan = (p: [number, number]) => `${p[0] - CAN.x} ${p[1] - CAN.y}`;
 
   return (
@@ -133,6 +248,7 @@ export const EtStudioTools = () => {
         maskImage: "radial-gradient(ellipse 70% 65% at 50% 50%, rgba(0,0,0,0.9), rgba(0,0,0,0.15))",
       }} />
 
+      <div style={{ position: "absolute", inset: 0, transform: `translateX(${stageX}px) scale(${stageS})`, transformOrigin: "200px 600px" }}>
       {/* tool rail */}
       <div style={{ position: "absolute", left: RAIL.x, top: RAIL.y, width: RAIL.w, height: RAIL.h, background: "#fff", borderRadius: 34, boxShadow: "0 24px 60px rgba(0,0,0,0.22)" }}>
         {TOOLS.map((t, i) => {
@@ -153,25 +269,28 @@ export const EtStudioTools = () => {
           <svg width={CAN.w} height={CAN.h} style={{ position: "absolute", inset: 0 }}>
             {/* Draw: one hand stroke around the triangle */}
             <path d={"M " + HAND.map((q) => toCan(q)).join(" L ")} fill="none" stroke={INK} strokeWidth={7.5} strokeLinejoin="round" strokeLinecap="round"
-              pathLength={1} strokeDasharray="1" strokeDashoffset={1 - dp} />
+              pathLength={1} strokeDasharray="1" strokeDashoffset={1 - dp} opacity={V.tri.op} />
             {/* Shapes: right-angle square */}
             <rect x={Ap[0] - CAN.x} y={Ap[1] - CAN.y - 56} width={56} height={56} fill="rgba(47,163,122,0.14)" stroke="#2FA37A" strokeWidth={5} rx={4}
-              style={{ scale: String(sq), transformOrigin: `${Ap[0] - CAN.x}px ${Ap[1] - CAN.y}px` }} opacity={Math.min(1, sq * 2)} />
+              style={{ scale: String(sq), transformOrigin: `${Ap[0] - CAN.x}px ${Ap[1] - CAN.y}px` }} opacity={Math.min(1, sq * 2) * V.sq.op} />
             {/* Underlines */}
             <path d={`M ${EQX - CAN.x} ${EQY - CAN.y + 74} C ${EQX - CAN.x + 120} ${EQY - CAN.y + 66}, ${EQX - CAN.x + 260} ${EQY - CAN.y + 80}, ${EQX - CAN.x + 400} ${EQY - CAN.y + 70}`}
-              fill="none" stroke="#F08A24" strokeWidth={10} strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - ul} />
+              fill="none" stroke="#F08A24" strokeWidth={10} strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - ul} opacity={V.ul.op} />
           </svg>
           {/* Text: side labels */}
-          <Label ch="a" x={Cp[0] - 62} y={(Cp[1] + Ap[1]) / 2} at={T.la} f={f} col="#6A4FC8" />
-          <Label ch="b" x={(Ap[0] + Bp[0]) / 2} y={Ap[1] + 56} at={T.lb} f={f} col="#6A4FC8" />
-          <Label ch="c" x={(Bp[0] + Cp[0]) / 2 + 40} y={(Bp[1] + Cp[1]) / 2 - 30} at={T.lc} f={f} col="#E07A12" />
+          <Label ch="a" x={Cp[0] - 62} y={(Cp[1] + Ap[1]) / 2} at={T.la} f={f} col="#6A4FC8" v={V.a} />
+          <Label ch="b" x={(Ap[0] + Bp[0]) / 2} y={Ap[1] + 56} at={T.lb} f={f} col="#6A4FC8" v={V.b} />
+          <Label ch="c" x={(Bp[0] + Cp[0]) / 2 + 40} y={(Bp[1] + Cp[1]) / 2 - 30} at={T.lc} f={f} col="#E07A12" v={V.c} />
           {/* Text: the equation */}
-          <div style={{ position: "absolute", left: EQX - CAN.x, top: EQY - CAN.y - 10, fontFamily: "Shantell Sans", fontWeight: 600, fontSize: 70, color: INK, whiteSpace: "pre" }}>
+          <div style={{ position: "absolute", left: EQX - CAN.x, top: EQY - CAN.y - 10, fontFamily: "Shantell Sans", fontWeight: 600, fontSize: 70, color: INK, whiteSpace: "pre", opacity: V.eq.op * eqP, transform: `translateY(${(1 - eqP) * 16}px)` }}>
             {EQ.slice(0, n)}
             {caret && <span style={{ display: "inline-block", width: 4, height: 66, background: G, marginLeft: 4, verticalAlign: "-10px" }} />}
           </div>
         </div>
       </div>
+      </div>
+
+      <Panel f={f} slide={slide} />
 
       {CLICKS.map((k) => {
         if (f < k || f > k + 14) return null;
