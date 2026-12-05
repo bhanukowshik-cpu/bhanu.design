@@ -2,6 +2,9 @@ import { AbsoluteFill, Easing, interpolate, staticFile, useCurrentFrame } from "
 import { loadFont } from "@remotion/fonts";
 
 loadFont({ family: "Zalando Sans", url: staticFile("zalando.woff2"), weight: "200 900" });
+// EverTutor's own board face: the real tutor writes in Shantell Sans (same file the Studio loop loads)
+loadFont({ family: "Shantell Sans", weight: "600",
+  url: "https://fonts.gstatic.com/s/shantellsans/v13/FeVhS0pCoLIo-lcdY7kjvNoQg2xkycTqsuA6bi9pTt8YiT-NXidjb_ee-maigL6R8nKVh8BbE1mv4wwMP21l.woff2" });
 
 const W = 1920, H = 1200, CY = 690;
 const c = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -140,7 +143,7 @@ export const EtLiveVoice = () => {
           ))}
           <path d={`M ${A[0]} ${A[1] - 34} L ${A[0] + 34} ${A[1] - 34} L ${A[0] + 34} ${A[1]}`} stroke="#7CF7D4" strokeWidth={3} fill="none" opacity={dR} />
         </svg>
-        <div style={{ position: "absolute", inset: 0, opacity: drawOut, fontFamily: "Zalando Sans", fontWeight: 430, letterSpacing: "-0.035em", color: "#F4F7F6" }}>
+        <div style={{ position: "absolute", inset: 0, opacity: drawOut, fontFamily: "Shantell Sans", fontWeight: 600, letterSpacing: "0em", color: "#F4F7F6" }}>
           <div style={{ position: "absolute", left: A[0] - 66, top: (A[1] + C[1]) / 2 - 36, fontSize: 56, opacity: lab(0), color: "#BFF3E1" }}>a</div>
           <div style={{ position: "absolute", left: (A[0] + B[0]) / 2 - 15, top: A[1] + 16, fontSize: 56, opacity: lab(1), color: "#BFF3E1" }}>b</div>
           <div style={{ position: "absolute", left: (B[0] + C[0]) / 2 + 24, top: (B[1] + C[1]) / 2 - 70, fontSize: 56, opacity: lab(2) }}>c</div>
