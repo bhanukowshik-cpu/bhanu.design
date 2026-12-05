@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..500&display=swap">
 <style>
-:root{--ink-4:#686764;
+:root{--ink-4:#9F9E9C;
   --font-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
   --bg:#FEFDFC; --bg-alt:#F6F6F4; --line:#E3E3E1; --line-strong:#BEBEBB;
   --ink:#181715; --ink-2:#3E3D3A; --ink-3:#686764;
@@ -154,7 +154,7 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
 @media (min-width:1280px){
   .toc{display:block;position:fixed;top:50%;translate:0 -50%;left:max(24px,calc(50vw - 696px));width:148px;z-index:5;
     opacity:0;pointer-events:none;transition:opacity .3s var(--ease-out)}
-  .toc.on{opacity:1;pointer-events:auto}
+  .toc.on,.toc:focus-within{opacity:1;pointer-events:auto}
   .toc a{display:block;min-height:0;padding:6px 0 6px 14px;border-left:1px solid var(--line);font-size:13px;font-weight:500;line-height:1.3;
     color:var(--ink-4);text-decoration:none;transition:color .2s var(--ease-out),border-color .2s var(--ease-out)}
   .toc a:hover{color:var(--ink-2)}
@@ -181,6 +181,19 @@ h1,h2,h3,.cards .name,.vis .ptitle{font-family:var(--font-display)}
 h1{font-weight:430;letter-spacing:-.04em}
 h2,h3{font-weight:450;letter-spacing:-.03em}
 .cards .name,.vis .ptitle{font-weight:500;letter-spacing:-.015em}
+
+/* audit pass */
+@media (min-width:1024px){.cards{grid-template-columns:repeat(6,minmax(0,1fr))}.cards>*{grid-column:span 2}
+  .cards>:nth-child(3n+1):nth-last-child(2),.cards>:nth-child(3n+1):nth-last-child(2)+*{grid-column:span 3}
+  .cards>:nth-child(3n+1):last-child{grid-column:1/-1}}
+@media (min-width:600px) and (max-width:1023px){.cards>:last-child:nth-child(odd){grid-column:1/-1}}
+footer{align-items:center}
+footer .fl{display:flex;flex-wrap:wrap;gap:4px 24px}
+footer a{color:var(--ink-2);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+@media (hover:hover){footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+.flow .hrs,.stats .hrs{font-family:var(--font-display)}
+.toc a{color:var(--ink-3)}
 </style>
 <style>
 :root{--field-dearly:#4F93E6;--field-analytics:#E4ECE6}
@@ -189,6 +202,14 @@ h2,h3{font-weight:450;letter-spacing:-.03em}
 .stats .hrs{font-size:44px;line-height:1;letter-spacing:-.03em;font-weight:450;color:var(--ink);font-variant-numeric:tabular-nums}
 @media (max-width:767px){.stats{grid-template-columns:1fr}}
 </style>
+<link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="../../images/favicon-192.png?v=2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dearly · Bhanu Kowshik">
+<meta property="og:description" content="Case study: Dearly, a letter app where drawn handwriting writes itself, with a voice note and a photo. Designed and built alone by Bhanu Kowshik; first version live in about 48 hours.">
+<meta property="og:image" content="https://bhanu.build/images/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body data-eval="case-study">
 <div class="wrap">
@@ -222,6 +243,7 @@ h2,h3{font-weight:450;letter-spacing:-.03em}
   </div>
 </header>
 
+<nav class="toc" aria-label="Sections"></nav>
 <main>
 <section class="block" aria-labelledby="s-problem">
   <span class="meta label">Problem</span>
@@ -252,7 +274,7 @@ h2,h3{font-weight:450;letter-spacing:-.03em}
     <li class="item">
       <div><span class="meta num">Decision 3</span><h3>It arrives in an envelope</h3>
         <p>The recipient doesn't get a link to a page; they get their name and an envelope to open. The letter then writes itself in front of them, and the voice note plays in the sender's voice.</p></div>
-      <div class="vis" data-eval="media" style="background:var(--field-dearly)"><p class="ptitle" style="color:#fff">What the recipient sees</p><img class="shot" src="cs/de-envelope.webp" width="1600" height="741" alt="Hi Kowshik! An envelope from Bhanu on a blue sky, with a button to open the note" loading="lazy"></div>
+      <div class="vis" data-eval="media" style="background:var(--field-dearly)"><p class="ptitle" >What the recipient sees</p><img class="shot" src="cs/de-envelope.webp" width="1600" height="741" alt="Hi Kowshik! An envelope from Bhanu on a blue sky, with a button to open the note" loading="lazy"></div>
     </li>
   </ol>
 </section>
@@ -302,19 +324,17 @@ h2,h3{font-weight:450;letter-spacing:-.03em}
   <div class="cards">
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-vc)">
-        <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="../thumbs-manual/posters/verified-call.jpg"
-               aria-label="Verified Call: clicking the badge next to Alex Chen opens five checks that turn Verified one by one">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="../thumbs-manual/posters/verified-call.jpg">
           <source src="../thumbs-manual/verified-call.mp4" type="video/mp4">
         </video>
       </div>
     </article>
       <p class="name"><a class="cardlink" href="cs-verified-call.html">Verified Call</a></p>
-      <p class="line">The trust layer for remote hiring: it checks where the camera feed really comes from, matches the face and finds hidden AI copilots, then answers in one badge inside Google Meet. Its open gaps are published too.</p>
+      <p class="line">The trust layer for remote hiring, answered in one badge inside Google Meet.</p>
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-live)">
-        <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-live.jpg"
-               aria-label="EverTutor Live: a student asks for Pythagoras' theorem and the tutor's voice draws the triangle">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-live.jpg">
           <source src="../thumbs-manual/evertutor-live.mp4" type="video/mp4">
         </video>
       </div>
@@ -324,8 +344,7 @@ h2,h3{font-weight:450;letter-spacing:-.03em}
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-stressie)">
-        <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="../thumbs-manual/posters/stressie-v2.jpg"
-               aria-label="Stressie's check-in: a cursor drags the slider and the app's circles and words change with the answer">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="../thumbs-manual/posters/stressie-v2.jpg">
           <source src="../thumbs-manual/stressie-v2.mp4" type="video/mp4">
         </video>
       </div>
@@ -335,8 +354,7 @@ h2,h3{font-weight:450;letter-spacing:-.03em}
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-studio)">
-        <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-studio.jpg"
-               aria-label="EverTutor Studio: the Draw, Shapes, Text and Underline tools build a Pythagoras slide">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-studio.jpg">
           <source src="../thumbs-manual/evertutor-studio.mp4" type="video/mp4">
         </video>
       </div>
@@ -346,8 +364,7 @@ h2,h3{font-weight:450;letter-spacing:-.03em}
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media light" data-eval="media" style="background:var(--field-analytics)">
-        <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-analytics.jpg"
-               aria-label="EverTutor Analytics: a teacher's dashboard fills in, and one lesson step opens to show the 1st attempt in red and the 4th in green">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-analytics.jpg">
           <source src="../thumbs-manual/evertutor-analytics.mp4" type="video/mp4">
         </video>
       </div>
@@ -355,23 +372,41 @@ h2,h3{font-weight:450;letter-spacing:-.03em}
       <p class="name"><a class="cardlink" href="cs-evertutor-analytics.html">EverTutor Analytics</a></p>
       <p class="line">A teacher's dashboard: who is struggling, on which step, without leaving the page.</p>
     </div>
+    <div class="cardwrap"><article class="card" data-eval="card">
+      <div class="media" data-eval="media" style="background:#B7C4CC">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1600" height="1000" poster="../thumbs-manual/posters/golden-gate.jpg">
+          <source src="../thumbs-manual/golden-gate.mp4" type="video/mp4">
+        </video>
+      </div>
+    </article>
+      <p class="name"><a class="cardlink" href="golden-gate.html">Golden Gate, 1:1</a></p>
+      <p class="line">The bridge at true scale in WebGL, built again from the 1933 blast to opening day.</p>
+    </div>
   </div>
 </section>
 </main>
 
-<footer><span>Bhanu Kowshik</span><span>© 2026</span></footer>
+<footer>
+  <span>Bhanu Kowshik</span>
+  <span class="fl"><a href="mailto:kowshikbhanu1000@gmail.com">Email</a><a href="https://www.linkedin.com/in/bhanukowshik/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/bhanukowshik-cpu" target="_blank" rel="noopener">GitHub</a><a href="../../Bhanu_Kowshik_Resume.pdf" target="_blank" rel="noopener">Résumé</a></span>
+</footer>
 </div>
-<nav class="toc" aria-label="Sections"></nav>
 <script>
 /* sticky section index: one link per section label; shows once the hero has scrolled away */
 (()=>{const toc=document.querySelector('.toc'),secs=[...document.querySelectorAll('main section.block')];
  secs.forEach(s=>{const l=s.querySelector('.label'),h=s.querySelector('h2');if(!l||!h)return;
   const a=document.createElement('a');a.href='#'+h.id;a.textContent=l.textContent.trim();toc.appendChild(a);s._a=a;});
  const set=()=>{const y=innerHeight*.35;let cur=null;secs.forEach(s=>{if(s.getBoundingClientRect().top<y)cur=s});
-  secs.forEach(s=>s._a&&s._a.classList.toggle('cur',s===cur));
+  secs.forEach(s=>{if(!s._a)return;s._a.classList.toggle('cur',s===cur);if(s===cur)s._a.setAttribute('aria-current','true');else s._a.removeAttribute('aria-current');});
   const m=document.querySelector('main').getBoundingClientRect(),more=document.querySelector('.more');
   toc.classList.toggle('on',m.top<innerHeight*.5&&(!more||more.getBoundingClientRect().top>innerHeight*.5));};
  addEventListener('scroll',set,{passive:true});addEventListener('resize',set);set();})();
+</script>
+<script>
+/* More work: loops play only while on screen, and load only when first near view */
+(function(){var vs=document.querySelectorAll('video[data-lazy]');if(!('IntersectionObserver' in window)){vs.forEach(function(v){v.preload='auto';v.play();});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});},{rootMargin:'200px 0px'});
+vs.forEach(function(v){io.observe(v);});})();
 </script>
 </body>
 </html>

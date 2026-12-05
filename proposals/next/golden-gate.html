@@ -8,7 +8,12 @@
      May 27, 1937. Art direction: golden-gate-art-direction.md. Sound credits: audio/golden-gate/CREDITS.md.
      Test hooks: ?rafshim (setInterval loop) or ?capture (no loop; drive with window.__bridge.step). -->
 <meta name="description" content="The Golden Gate Bridge at true scale, built in Three.js. Watch it go up, chapter by chapter, from January 1933 to opening day.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌉</text></svg>">
+<link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32.png?v=2">
+<meta property="og:title" content="Golden Gate, 1:1 · Bhanu Kowshik">
+<meta property="og:description" content="The Golden Gate Bridge at true scale in WebGL, built again from the 1933 blast to opening day.">
+<meta property="og:image" content="https://bhanu.build/images/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/zalandosans/zalandosans-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,7 +99,7 @@
   .rail::before { content:''; position:absolute; left:0; right:0; top:8px; height:4px; border-radius:4px; background:rgb(24 23 21 / .12); }
   .fill { position:absolute; left:0; top:8px; height:4px; border-radius:4px; background:var(--orange); width:var(--p, 0%); }
   .years { position:absolute; left:0; right:0; top:32px; height:14px; pointer-events:none; }
-  .years span { position:absolute; font-size:11.5px; color:var(--ink-3); font-variant-numeric:tabular-nums; translate:-1px 0; }
+  .years span { position:absolute; font-size:12px; color:var(--ink-3); font-variant-numeric:tabular-nums; translate:-1px 0; }
   .years span::before { content:''; position:absolute; left:0; top:-13px; width:1px; height:5px; background:rgb(24 23 21 / .22); }
   .dots { position:absolute; left:0; right:0; top:12px; height:20px; }
   .dot { position:absolute; top:0; width:20px; height:20px; margin-left:-10px; border:0; background:none; cursor:pointer; display:grid; place-items:center; border-radius:50%; }
@@ -134,6 +139,15 @@
     .tb { width:36px; height:36px; }
     .tbtns { gap:0; }
   }
+
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  body:has(#btnNight[aria-pressed="true"]) { --panel:rgb(255 255 255 / .9); }
+  @media (pointer:coarse) {
+    .tb { width:44px; height:44px; }
+    .tog { min-height:44px; }
+    .dot { pointer-events:none; }
+    a.back, summary { min-height:44px; display:flex; align-items:center; }
+  }
 </style>
 </head>
 <body>
@@ -166,8 +180,10 @@
   <button class="tog panel" id="btnSound" aria-pressed="true"><i aria-hidden="true"></i>Sound</button>
 </div>
 
+<main>
+<p class="sr" id="cLive" aria-live="polite"></p>
 <section class="dock" aria-label="Construction timeline">
-  <article class="chap panel" id="chap" aria-live="polite">
+  <article class="chap panel" id="chap">
     <div class="body" id="cBody">
       <p class="date" id="cDate">January 5, 1933</p>
       <h2 id="cTitle">Work begins</h2>
@@ -192,6 +208,7 @@
     </div>
   </div>
 </section>
+</main>
 
 <script type="importmap">
 {
@@ -1589,6 +1606,7 @@ function setCard(i, instant) {
   const fill = () => {
     cDate.textContent = c.date;
     cTitle.textContent = c.title;
+    const lv = document.getElementById('cLive'); if (lv) lv.textContent = c.date + ', ' + c.title;
     cStory.textContent = c.story;
     cChip.textContent = c.chip;
     $('cMore').hidden = !c.story && !c.chip;

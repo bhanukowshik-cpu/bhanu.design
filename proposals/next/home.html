@@ -36,7 +36,8 @@ a{color:inherit;text-decoration:none}
 
 /* nav */
 .nav{display:flex;align-items:center;justify-content:space-between;min-height:72px}
-.nav .name{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:17px}
+.nav .name{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:17px;white-space:nowrap;flex-shrink:0}
+@media (max-width:420px){.nav ul{gap:0}.nav li a{padding:0 6px;font-size:15px}}
 .nav ul{display:flex;gap:4px;list-style:none}
 .nav li a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--ink-3);font-size:16px;transition:color .2s var(--ease-out)}
 .nav li a:hover,.nav li a[aria-current="page"]{color:var(--ink)}
@@ -146,6 +147,8 @@ a{color:inherit;text-decoration:none}
 .cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;margin-top:18px}
 .cap b{font-weight:400;font-size:18px;color:var(--ink);letter-spacing:-.012em}
 .cap .role{color:var(--ink-3);font-size:15px;text-align:right}
+.cap b{white-space:nowrap}
+@media (max-width:1199px){.cap{grid-template-columns:1fr}.cap .role{text-align:left}}
 .cap p{grid-column:1 / -1;color:var(--ink-3);font-size:16px;max-width:46ch}
 @media (max-width:767px){.grid{grid-template-columns:1fr;row-gap:48px}.work{margin-top:64px}.pill{left:10px;bottom:10px;min-height:24px;padding:4px 9px;font-size:11px}}
 
@@ -206,7 +209,21 @@ a{color:inherit;text-decoration:none}
 .h1{font-weight:430;letter-spacing:-.045em}
 .whead h2,.fun h2,.films h2,.foot h2{font-weight:450;letter-spacing:-.03em}
 .cap b,.flist .fn{font-weight:500;letter-spacing:-.02em}
+
+/* audit pass */
+.fdlg :focus-visible{outline:2px solid #fff;outline-offset:3px}
+.films .ylink,.cp dd a{display:inline-block;padding-block:12px;margin-block:-12px}
+h1,h2,.h1{text-wrap:balance}
+@media (max-width:767px){.frail.talls .fplay{left:8px;top:8px;height:32px;padding:0 9px;font-size:0;gap:0}.frail.talls .fplay svg{width:12px;height:12px}}
 </style>
+<link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="../../images/favicon-192.png?v=2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bhanu Kowshik · AI product designer who builds">
+<meta property="og:description" content="Bhanu Kowshik designs AI products and builds them too: Verified Call, EverTutor, Stressie and Dearly.">
+<meta property="og:image" content="https://bhanu.build/images/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <a class="sr" href="#work">Skip to work</a>
@@ -242,7 +259,7 @@ a{color:inherit;text-decoration:none}
 
         <a class="card" href="cs-verified-call.html">
           <div class="media" style="background:var(--field-vc)">
-            <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="../thumbs-manual/posters/verified-call.jpg" aria-label="Verified Call: clicking the badge next to Alex Chen opens five checks that turn Verified one by one">
+            <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="../thumbs-manual/posters/verified-call.jpg">
               <source src="../thumbs-manual/verified-call.mp4" type="video/mp4"></video>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
@@ -251,7 +268,7 @@ a{color:inherit;text-decoration:none}
 
         <a class="card" href="cs-evertutor.html">
           <div class="media" style="background:var(--field-live)">
-            <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-live.jpg" aria-label="EverTutor Live: a student asks for Pythagoras' theorem and the tutor's voice draws the triangle">
+            <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-live.jpg">
               <source src="../thumbs-manual/evertutor-live.mp4" type="video/mp4"></video>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
@@ -260,16 +277,16 @@ a{color:inherit;text-decoration:none}
 
         <a class="card" href="cs-stressie.html">
           <div class="media" style="background:var(--field-stressie)">
-            <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="../thumbs-manual/posters/stressie-v2.jpg" aria-label="Stressie's check-in: a cursor drags the slider and the app's circles and words change with the answer">
+            <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="../thumbs-manual/posters/stressie-v2.jpg">
               <source src="../thumbs-manual/stressie-v2.mp4" type="video/mp4"></video>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
-          <div class="cap"><b>Stressie</b><span class="role">Founding designer, then V4 designer and builder</span><p>A stress check-in that earns coins you spend after work. Designed in Figma, built in SwiftUI.</p></div>
+          <div class="cap"><b>Stressie</b><span class="role">Founding product designer</span><p>A stress check-in that earns coins you spend after work. Designed in Figma, built in SwiftUI.</p></div>
         </a>
 
         <a class="card" href="cs-dearly.html">
           <div class="media" style="background:var(--field-dearly)">
-            <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="../thumbs-manual/posters/dearly.jpg" aria-label="Dearly: a letter writes itself in hand-drawn strokes, a photo and a voice note are added, and the cursor plays the note">
+            <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="../thumbs-manual/posters/dearly.jpg">
               <source src="../thumbs-manual/dearly.mp4" type="video/mp4"></video>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
@@ -278,7 +295,7 @@ a{color:inherit;text-decoration:none}
 
         <a class="card" href="cs-evertutor.html#s-sol">
           <div class="media" style="background:var(--field-studio)">
-            <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-studio.jpg" aria-label="EverTutor Studio: the Draw, Shapes, Text and Underline tools build a Pythagoras slide">
+            <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-studio.jpg">
               <source src="../thumbs-manual/evertutor-studio.mp4" type="video/mp4"></video>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
@@ -287,7 +304,7 @@ a{color:inherit;text-decoration:none}
 
         <a class="card" href="cs-evertutor-analytics.html">
           <div class="media" style="background:var(--field-analytics)">
-            <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-analytics.jpg" aria-label="EverTutor Analytics: a teacher's dashboard fills in and one lesson step opens to show the 1st attempt in red and the 4th in green">
+            <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-analytics.jpg">
               <source src="../thumbs-manual/evertutor-analytics.mp4" type="video/mp4"></video>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
@@ -310,29 +327,29 @@ a{color:inherit;text-decoration:none}
       <h2 id="flh">Films</h2>
       <p class="intro">Short films on the psychology behind products people trust. <a class="ylink" href="https://www.youtube.com/@thoughtful_designer/videos" target="_blank" rel="noopener">All films on YouTube</a></p>
       <div class="frail wides">
-        <button type="button" class="film wide" data-yt="OUX96ffNo5o" aria-label="Play film: Verified Call, the film, 1 minute 49 seconds" aria-haspopup="dialog">
+        <button type="button" class="film wide" data-yt="OUX96ffNo5o" aria-label="Watch Verified Call, the film, 1 minute 49 seconds" aria-haspopup="dialog">
           <span class="fm"><img src="films-yt/OUX96ffNo5o.webp" alt="" width="1280" height="720" loading="lazy">
             <span class="fplay"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch</span></span>
           <span class="fcap"><b>Verified Call, the film</b><span>1:49</span></span>
         </button>
-        <button type="button" class="film wide" data-src="../../shorts/labor-illusion.mp4" aria-label="Play film: The Labor Illusion, 2 minutes 25 seconds" aria-haspopup="dialog">
+        <button type="button" class="film wide" data-src="../../shorts/labor-illusion.mp4" aria-label="Watch The Labor Illusion, 2 minutes 25 seconds" aria-haspopup="dialog">
           <span class="fm"><img src="../../shorts/labor-illusion-poster-wide.webp" alt="" width="1280" height="720" loading="lazy"><video muted loop playsinline preload="none" src="../../shorts/labor-illusion-preview-wide.mp4" aria-hidden="true"></video>
             <span class="fplay"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch</span></span>
           <span class="fcap"><b>The Labor Illusion</b><span>2:25</span></span>
         </button>
       </div>
       <div class="frail talls">
-        <button type="button" class="film tall" data-src="../../shorts/endowment-effect.mp4" aria-label="Play film: The Endowment Effect, 1 minute 21 seconds" aria-haspopup="dialog">
+        <button type="button" class="film tall" data-src="../../shorts/endowment-effect.mp4" aria-label="Watch The Endowment Effect, 1 minute 21 seconds" aria-haspopup="dialog">
           <span class="fm"><img src="../../shorts/endowment-effect-poster.webp" alt="" width="720" height="1290" loading="lazy"><video muted loop playsinline preload="none" src="../../shorts/endowment-effect-preview.mp4" aria-hidden="true"></video>
             <span class="fplay"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch</span></span>
           <span class="fcap"><b>The Endowment Effect</b><span>1:21</span></span>
         </button>
-        <button type="button" class="film tall" data-yt="6bdKNCCeeuw" data-v="1" aria-label="Play film: You recommended who?, 1 minute 33 seconds" aria-haspopup="dialog">
+        <button type="button" class="film tall" data-yt="6bdKNCCeeuw" data-v="1" aria-label="Watch You recommended who?, 1 minute 33 seconds" aria-haspopup="dialog">
           <span class="fm"><img src="films-yt/6bdKNCCeeuw.webp" alt="" width="720" height="1280" loading="lazy">
             <span class="fplay"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch</span></span>
           <span class="fcap"><b>You recommended who?</b><span>1:33</span></span>
         </button>
-        <button type="button" class="film tall" data-yt="MmpSpUo5Dyw" data-v="1" aria-label="Play film: The $25M deepfake video call, 1 minute 17 seconds" aria-haspopup="dialog">
+        <button type="button" class="film tall" data-yt="MmpSpUo5Dyw" data-v="1" aria-label="Watch The $25M deepfake video call, 1 minute 17 seconds" aria-haspopup="dialog">
           <span class="fm"><img src="films-yt/MmpSpUo5Dyw.webp" alt="" width="720" height="1280" loading="lazy">
             <span class="fplay"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch</span></span>
           <span class="fcap"><b>The $25M deepfake video call</b><span>1:17</span></span>
@@ -342,7 +359,7 @@ a{color:inherit;text-decoration:none}
     <dialog class="fdlg" id="filmDlg" aria-label="Film">
       <button type="button" class="fx" id="filmX" aria-label="Close film">×</button>
       <video id="filmV" controls playsinline></video>
-      <iframe id="filmY" title="Film" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen hidden></iframe>
+      <iframe id="filmY" title="Film" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" hidden></iframe>
     </dialog>
 
 </main>
@@ -351,11 +368,11 @@ a{color:inherit;text-decoration:none}
     <div class="frow">
       <h2>Get in touch</h2>
       <div class="links">
-        <button type="button" id="copy">Copy email</button>
+        <button type="button" id="copy" aria-live="polite">Copy email</button>
         <a href="https://www.linkedin.com/in/bhanukowshik/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/bhanukowshik-cpu" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.producthunt.com/products/dearly-notes-that-feel-personal" target="_blank" rel="noopener">Product Hunt</a>
-        <a href="../../Bhanu_Kowshik_Resume.pdf">Résumé (PDF)</a>
+        <a href="../../Bhanu_Kowshik_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
       </div>
     </div>
     <div class="frow muted"><p>San Francisco</p><p>Updated 4 Dec 2026</p></div>
@@ -507,7 +524,7 @@ a{color:inherit;text-decoration:none}
   }); }, { threshold: 0.15 });
   document.querySelectorAll('.card').forEach(function(c){ io.observe(c); });
   var b = document.getElementById('copy');
-  b.addEventListener('click', function(){ try { navigator.clipboard.writeText('kowshikbhanu1000@gmail.com'); } catch(_){} b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy email'; }, 1500); });
+  b.addEventListener('click', function(){ var done=function(t){ b.textContent=t; setTimeout(function(){ b.textContent='Copy email'; },1800); }; var fail=function(){ location.href='mailto:kowshikbhanu1000@gmail.com'; }; try { navigator.clipboard.writeText('kowshikbhanu1000@gmail.com').then(function(){ done('Copied'); }, fail); } catch(_){ fail(); } });
 })();
 </script>
 <script>
@@ -517,7 +534,7 @@ a{color:inherit;text-decoration:none}
   var fio=new IntersectionObserver(function(es){es.forEach(function(e){var pv=e.target.querySelector('video'); if(e.isIntersecting){pv.preload='auto'; var p=pv.play(); if(p&&p.catch)p.catch(function(){});} else pv.pause();});},{threshold:.4});
   document.querySelectorAll('.film').forEach(function(b){
     if(b.querySelector('video')) fio.observe(b);
-    b.addEventListener('click',function(){ last=b; if(b.dataset.yt){ v.hidden=true; y.hidden=false; y.classList.toggle('v',!!b.dataset.v); y.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&modestbranding=1'; dlg.showModal(); return; } y.hidden=true; v.hidden=false; v.src=b.dataset.src; dlg.showModal(); v.muted=false; var p=v.play(); if(p&&p.catch)p.catch(function(){}); });
+    b.addEventListener('click',function(){ last=b; var t=b.querySelector('.fcap b').textContent; dlg.setAttribute('aria-label',t); y.title=t; if(b.dataset.yt){ v.hidden=true; y.hidden=false; y.classList.toggle('v',!!b.dataset.v); y.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&modestbranding=1'; dlg.showModal(); return; } y.hidden=true; v.hidden=false; v.src=b.dataset.src; dlg.showModal(); v.muted=false; var p=v.play(); if(p&&p.catch)p.catch(function(){}); });
   });
   function shut(){ v.pause(); v.removeAttribute('src'); v.load(); y.removeAttribute('src'); if(dlg.open) dlg.close(); if(last) setTimeout(function(){ last.focus(); },0); }
   document.getElementById('filmX').addEventListener('click',shut);
