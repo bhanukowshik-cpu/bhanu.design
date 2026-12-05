@@ -11,12 +11,23 @@ const c = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const out = Easing.bezier(0.16, 1, 0.3, 1);
 const inOut = Easing.bezier(0.65, 0, 0.35, 1);
 const lin = Easing.bezier(0.4, 0, 0.6, 1);
-export const LIVE_DUR = 270;
+export const LIVE_DUR = 345;
 
 const WORDS = ["Hey,", "can", "you", "teach", "me", "Pythagoras'", "theorem?"];
-const W0 = 18, STEP = 10;
-const ASK_END = W0 + STEP * WORDS.length + 4;   // ~92
-const ANS = [104, 214];                          // tutor answering + drawing
+const W0 = 10, STEP = 8;
+const ASK_END = W0 + STEP * WORDS.length + 4;   // 70
+const ANS = [78, 312];                           // tutor answering + drawing
+
+// the tutor's reply, one line per drawing beat. start = first word lights, step = frames per word,
+// fin / fout = caption crossfade windows
+type Line = { words: string[]; start: number; step: number; fin: [number, number]; fout: [number, number] };
+const LINES: Line[] = [
+  { words: ["Sure.", "Let's", "look", "at", "a", "right", "triangle."], start: 82, step: 5, fin: [76, 86], fout: [122, 130] },
+  { words: ["These", "two", "sides,", "a", "and", "b,", "meet", "at", "the", "right", "angle."], start: 132, step: 5, fin: [130, 138], fout: [190, 198] },
+  { words: ["The", "long", "side", "across", "from", "it", "is", "c."], start: 200, step: 5, fin: [198, 206], fout: [244, 252] },
+  { words: ["Square", "a,", "add", "b", "squared,", "and", "you", "get", "c", "squared."], start: 254, step: 5, fin: [252, 260], fout: [318, 336] },
+];
+const wordAt = (l: number, i: number) => LINES[l].start + LINES[l].step * i;
 
 // triangle (right angle at A)
 const A = [520, 450], B = [880, 450], C = [520, 160];
@@ -72,15 +83,21 @@ export const EtLiveVoice = () => {
   ];
 
   // drawing the theorem
-  const dA = interpolate(f, [ANS[0] + 6, ANS[0] + 24], [0, 1], { ...c, easing: lin });
-  const dB = interpolate(f, [ANS[0] + 24, ANS[0] + 42], [0, 1], { ...c, easing: lin });
-  const dC = interpolate(f, [ANS[0] + 42, ANS[0] + 64], [0, 1], { ...c, easing: lin });
-  const dR = interpolate(f, [ANS[0] + 64, ANS[0] + 72], [0, 1], { ...c, easing: out });
-  const lab = (k: number) => interpolate(f, [ANS[0] + 20 + k * 18, ANS[0] + 32 + k * 18], [0, 1], { ...c, easing: out });
-  const eq = (k: number) => interpolate(f, [ANS[0] + 74 + k * 6, ANS[0] + 88 + k * 6], [0, 1], { ...c, easing: out });
-  const drawOut = interpolate(f, [ANS[1], ANS[1] + 26], [1, 0], { ...c, easing: inOut });
+  // line 1: the triangle draws; line 2: a, b land on their words; line 3: c lands, hypotenuse brightens; line 4: equation writes word by word
+  const dA = interpolate(f, [82, 96], [0, 1], { ...c, easing: lin });
+  const dB = interpolate(f, [96, 110], [0, 1], { ...c, easing: lin });
+  const dC = interpolate(f, [110, 124], [0, 1], { ...c, easing: lin });
+  const dR = interpolate(f, [124, 130], [0, 1], { ...c, easing: out });
+  const LAB = [wordAt(1, 3), wordAt(1, 5), wordAt(2, 7)];
+  const lab = (k: number) => interpolate(f, [LAB[k], LAB[k] + 12], [0, 1], { ...c, easing: out });
+  const EQ_AT = [wordAt(3, 1), wordAt(3, 2), wordAt(3, 3), wordAt(3, 6), wordAt(3, 8)];
+  const eq = (k: number) => interpolate(f, [EQ_AT[k], EQ_AT[k] + 14], [0, 1], { ...c, easing: out });
+  // legs swell while "these two sides" is said; hypotenuse while "the long side"
+  const legPulse = interpolate(f, [wordAt(1, 0), wordAt(1, 2) + 6, wordAt(1, 10), wordAt(1, 10) + 14], [0, 1, 1, 0], { ...c, easing: inOut });
+  const hypPulse = interpolate(f, [wordAt(2, 1), wordAt(2, 2) + 6, wordAt(2, 7) + 8, wordAt(2, 7) + 22], [0, 1, 1, 0], { ...c, easing: inOut });
+  const drawOut = interpolate(f, [ANS[1] + 4, ANS[1] + 26], [1, 0], { ...c, easing: inOut });
 
-  const textOpacity = interpolate(f, [W0 - 8, W0, ANS[0], ANS[0] + 16, ANS[1], ANS[1] + 22], [0, 1, 1, 0.42, 0.42, 0], { ...c, easing: [out, lin, inOut, lin, inOut] });
+  const textOpacity = interpolate(f, [W0 - 8, W0, 66, 76], [0, 1, 1, 0], { ...c, easing: [out, lin, inOut] });
   const EQ = ["a²", "+", "b²", "=", "c²"];
 
   return (
@@ -135,7 +152,8 @@ export const EtLiveVoice = () => {
           </defs>
           {[[C, A, dA, "#7CF7D4"], [A, B, dB, "#7CF7D4"], [B, C, dC, "#F3FFF9"]].map(([p, q, d, col], i) => (
             <g key={i}>
-              <path d={SEG(p as number[], q as number[])} stroke={col as string} strokeWidth={22} opacity={0.6} fill="none" filter="url(#g2)"
+              <path d={SEG(p as number[], q as number[])} stroke={col as string} strokeWidth={22 + 14 * (i < 2 ? legPulse : hypPulse)}
+                opacity={0.6 + 0.4 * (i < 2 ? legPulse : hypPulse)} fill="none" filter="url(#g2)"
                 pathLength={1} strokeDasharray="1" strokeDashoffset={1 - (d as number)} strokeLinecap="round" />
               <path d={SEG(p as number[], q as number[])} stroke={col as string} strokeWidth={6} fill="none"
                 pathLength={1} strokeDasharray="1" strokeDashoffset={1 - (d as number)} strokeLinecap="round" />
@@ -172,6 +190,26 @@ export const EtLiveVoice = () => {
           })}
           <span style={{ color: "rgba(255,255,255,0.55)", opacity: interpolate(f, [ASK_END - 6, ASK_END], [0, 1], c) }}>”</span>
         </div>
+        {/* the tutor's reply: soft EverTutor-green tint, one line per drawing beat */}
+        {LINES.map((l, li) => {
+          const o = interpolate(f, [l.fin[0], l.fin[1], l.fout[0], l.fout[1]], [0, 1, 1, 0], { ...c, easing: [out, lin, inOut] });
+          if (o <= 0) return null;
+          const lift = 10 * (1 - interpolate(f, [l.fin[0], l.fin[1]], [0, 1], { ...c, easing: out }));
+          const last = l.start + l.step * (l.words.length - 1);
+          return (
+            <div key={li} style={{ position: "absolute", left: 0, right: 0, top: 930, textAlign: "center", fontFamily: "Zalando Sans", fontWeight: 430, fontSize: 60,
+              letterSpacing: "-0.035em", opacity: o, translate: `0px ${lift}px`, whiteSpace: "nowrap" }}>
+              <span style={{ color: "rgba(170,240,214,0.55)" }}>“</span>
+              {l.words.map((w, i) => {
+                const on = interpolate(f, [l.start + i * l.step, l.start + i * l.step + 8], [0, 1], { ...c, easing: out });
+                return (
+                  <span key={i} style={{ color: "#D2F7E9", opacity: 0.26 + 0.74 * on, display: "inline-block", marginLeft: i === 0 ? 0 : 16, translate: `0px ${6 * (1 - on)}px` }}>{w}</span>
+                );
+              })}
+              <span style={{ color: "rgba(170,240,214,0.55)", opacity: interpolate(f, [last, last + 6], [0, 1], c) }}>”</span>
+            </div>
+          );
+        })}
         {/* vignette */}
         <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 75% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.6) 100%)" }} />
       </AbsoluteFill>
