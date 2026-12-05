@@ -206,9 +206,9 @@ export const DearlyLetterV2 = () => {
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 60% at 50% 50%, rgba(255,255,255,0.05), rgba(10,40,100,0.14))" }} />
       <AbsoluteFill style={{ scale: "0.8" }}>
 
-      {/* paper wrapper (drop shadows as PaperCanvas .paperWrap) */}
+      {/* paper wrapper: no shadows */}
       <div style={{ position: "absolute", left: CX - RW / 2, top: CY - RH / 2, width: RW, height: RH, scale: String(K * pS), rotate: `${pR}deg`, translate: pT, opacity: pO,
-        filter: `drop-shadow(0 2px 8px rgba(0,0,0,0.12)) drop-shadow(0 14px 44px rgba(0,0,0,0.20)) drop-shadow(0 36px 88px rgba(0,0,0,0.14))` }}>
+        }}>
         <div style={{ position: "absolute", inset: 0, background: "#FAFAF8", clipPath: DECKLE }}>
           {/* ruler: 1px rule on each body baseline */}
           <div style={{ position: "absolute", inset: 0, backgroundImage: `repeating-linear-gradient(to bottom, rgba(37,37,37,0.09) 0px, rgba(37,37,37,0.09) 1px, transparent 1px, transparent ${BODY.lh}px)`,
@@ -274,7 +274,7 @@ export const DearlyLetterV2 = () => {
             {/* polaroid (MediaFrameRenderer frame_polaroid) */}
             <div style={{ position: "absolute", left: phX - PHOTO.w / 2, top: phY - (PHOTO.w * 0.25 + (PHOTO.w * 0.9) / 1.93) / 2, width: PHOTO.w, opacity: phO,
               rotate: `${phRot}deg`, scale: String(1 + 0.06 * phLift), background: "#F2F2F2", borderRadius: 10, padding: `${PHOTO.w * 0.05}px ${PHOTO.w * 0.05}px ${PHOTO.w * 0.2}px`, boxSizing: "border-box",
-              boxShadow: `0 ${2 + 16 * phLift}px ${6 + 30 * phLift}px rgba(0,0,0,${0.1 + 0.12 * phLift})` }}>
+              boxShadow: "0 0 0 1px rgba(0,0,0,0.08)" }}>
               <div style={{ width: "100%", aspectRatio: "1.93", borderRadius: 10, overflow: "hidden" }}>
                 <Img src={staticFile("dearly-talk.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
               </div>

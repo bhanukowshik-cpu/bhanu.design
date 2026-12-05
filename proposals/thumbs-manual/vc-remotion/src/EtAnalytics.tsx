@@ -81,7 +81,7 @@ export const EtAnalytics = () => {
       <AbsoluteFill style={{ scale: "0.78" }}>
       <AbsoluteFill style={{ transformOrigin: `${SX}px ${SY}px`, scale: String(S) }}>
         <div style={{ position: "absolute", left: CARD.x, top: CARD.y, width: CARD.w, height: CARD.h, background: "#fff", borderRadius: 30,
-          boxShadow: "0 30px 80px rgba(20,60,40,0.16)", overflow: "hidden" }}>
+          overflow: "hidden" }}>
           {/* header */}
           <div style={{ position: "absolute", left: 24, right: 24, top: 24, height: 112, borderRadius: 22, background: GREEN, display: "flex", alignItems: "center", padding: "0 40px", color: "#fff" }}>
             <span style={{ fontWeight: 700, fontSize: 46 }}>Hey&nbsp;</span>
@@ -137,7 +137,7 @@ export const EtAnalytics = () => {
 
           {/* the hover card: one bite's attempts, without leaving the page */}
           <div style={{ position: "absolute", left: TX - 40, top: TY - 300, width: 380, padding: "22px 24px", background: "#fff", borderRadius: 18,
-            border: "1px solid #EEEEEE", boxShadow: "0 24px 60px rgba(0,0,0,0.14)", opacity: tip, scale: String(0.92 + 0.08 * tip), transformOrigin: "40px 100%" }}>
+            border: "1.5px solid #DADDDB", opacity: tip, scale: String(0.92 + 0.08 * tip), transformOrigin: "40px 100%" }}>
             <div style={{ fontWeight: 800, fontSize: 24, color: TITLE }}>1 of 14 Bites</div>
             <div style={{ marginTop: 14, fontWeight: 700, fontSize: 15, color: "#777", display: "flex", alignItems: "center", gap: 6 }}><span style={{ color: "#F5B800", fontSize: 17 }}>★</span>Best Attempt</div>
             {[["4th Attempt", "G"], ["1st Attempt", "R"]].map(([t, k], i) => (
