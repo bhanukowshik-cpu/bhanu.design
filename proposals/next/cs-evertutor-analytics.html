@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EverTutor Analytics · Bhanu Kowshik</title>
+<meta name="description" content="Case study: EverTutor Analytics, a teacher's dashboard that shows who is struggling and on which step, with the detail in place. Bhanu Kowshik was the sole product designer.">
+<!--
+  Case-study page: EverTutor Analytics, on the cs-evertutor.html template.
+  Facts: ~/Desktop/Bhanu AI Knowledge Base/07_EverTutor_Analytics_Overview.md, portfolio-featured-work-updated-copy.md (Real-time, 0 extra navigation, live),
+  team/dates as cs-evertutor.html. Rule (owner): EverTutor is designed, not built by him; no stack line.
+  Stills are frames of his product film (Product Videos/ET Analytics.mp4 at 0.5, 7.5 and 11 s). Hero = the homepage card's loop (thumbs-manual/evertutor-analytics.mp4).
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..500&display=swap">
+<style>
+:root{
+  --font-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --bg:#FEFDFC; --bg-alt:#F6F6F4; --line:#E3E3E1; --line-strong:#BEBEBB;
+  --ink:#181715; --ink-2:#3E3D3A; --ink-3:#686764;
+  --accent:var(--ink);
+  /* project fields: ds/fields.py output, 4 Dec 17:00 (media only, never chrome) */
+  --field-vc:#0E0E10; --field-stressie:#D9CFEE; --field-live:#020705; --field-studio:#01704B;
+  --radius-card:20px; --radius-control:10px; --radius-pill:999px;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --measure:50ch;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink-2);font-family:var(--font-sans);font-optical-sizing:auto;font-size:17px;line-height:1.55;letter-spacing:-.006em;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.meta{font-family:var(--font-sans);font-size:13px;font-weight:500;letter-spacing:0;color:var(--ink-3);line-height:1.35}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--ink);font-size:17px;transition:color .15s var(--ease-out)}
+@media (hover:hover){nav a:hover{color:var(--accent)}}
+
+/* hero = the card */
+.hero{padding-top:16px}
+.card{position:relative;width:min(896px,100%);margin:0 auto}
+.media{position:relative;aspect-ratio:16/10;border-radius:var(--radius-card);overflow:hidden}
+.media video{display:block;width:100%;height:100%;object-fit:cover}
+/* one real UI piece on its field, never shown past its own pixels */
+.media.still{display:grid;place-items:center;padding:6% 6% 10%}
+.media.still img{display:block;width:min(700px,100%);height:auto;border-radius:var(--radius-control)}
+/* a tall crop: sized by height, centred, pill zone kept clear */
+.media.tall img,.media.tall video{position:absolute;inset:4% 0 58px;margin:auto;height:calc(96% - 58px);width:auto;max-width:88%;border-radius:var(--radius-control);outline:1px solid rgb(58 46 34 / .10);outline-offset:-1px}
+/* hero (round 7, gap 1): the full-width card shows his loop through a window on the check-in itself
+   (question, shape, words, slider; source y 220-1220 of 1566). The file is untouched: CSS shows part of it,
+   scaled down only (<= 720 px wide, its own width), so nothing is re-encoded, upscaled, recoloured or redrawn. */
+.media.window{display:flex;justify-content:center;align-items:center;padding:20px 0}
+.media.window .win{position:relative;height:100%;aspect-ratio:720 / 1000;max-width:720px;overflow:hidden;border-radius:var(--radius-control)}
+.media.window .win video{position:absolute;left:0;top:-22%;width:100%;height:auto}
+/* a near-white field on the near-white page gets a 1px hairline edge (HR-15) */
+.media.light{outline:1px solid var(--line);outline-offset:-1px}
+.pill{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;min-height:32px;padding:6px 12px;
+  border-radius:var(--radius-pill);background:rgb(255 255 255 / .74);border:1px solid rgb(255 255 255 / .55);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  font-size:13px;font-weight:500;color:var(--ink);line-height:1}
+.title{width:min(896px,100%);margin:40px auto 0}
+h1{font-size:clamp(32px,2.1rem + 1.2vw,46px);line-height:1.08;letter-spacing:-.03em;font-weight:450;color:var(--ink);max-width:24ch}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.facts dt{margin-bottom:6px}
+.facts dd{margin:0;font-size:16px;line-height:1.45;color:var(--ink-2)}
+.short{margin-top:40px}
+.short ul{list-style:none;padding:0;margin-top:12px;display:grid;gap:10px;max-width:var(--measure)}
+.short li{padding-left:20px;position:relative;color:var(--ink)}
+.short li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:1px;background:var(--ink-3)}
+
+section.block{width:min(896px,100%);margin:128px auto 0}
+h2{font-size:32px;line-height:1.15;letter-spacing:-.025em;font-weight:450;color:var(--ink);max-width:26ch}
+h3{font-size:24px;line-height:1.2;letter-spacing:-.02em;font-weight:450;color:var(--ink);max-width:34ch}
+.block > p{margin-top:16px;max-width:var(--measure)}
+.label{display:block;margin-bottom:12px}
+figure.wide{--w:min(1120px,calc(100vw - 2 * clamp(20px,5vw,48px)));width:var(--w);margin-left:calc((100% - var(--w)) / 2)}
+figure{margin:40px 0 0;background:var(--bg-alt);border-radius:var(--radius-card);padding:40px}
+figure h3{margin-top:4px}
+figcaption{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+figcaption p{max-width:var(--measure);font-size:16px;color:var(--ink-3)}
+.shot{display:block;width:100%;height:auto;border-radius:var(--radius-control)}
+
+/* explorations / decisions / solution */
+.items{list-style:none;padding:0;margin-top:32px;display:grid;gap:56px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:start}
+.item h3{max-width:24ch}
+.item p{margin-top:10px;max-width:44ch}
+.item.textonly{grid-template-columns:minmax(0,1fr)}
+.num{display:block;margin-bottom:8px}
+/* crops of the build on the app's own paper, as big as the column allows, never upscaled */
+.vis{background:#FDF9F0;border-radius:var(--radius-card);padding:28px;display:flex;justify-content:center;align-items:flex-start;gap:16px}
+.vis .shot{min-width:0;flex:none;width:auto;max-width:100%;max-height:560px}
+.vis.dark{background:#3B3833}
+/* every figure panel carries its own title (round 7, gap 3: Rachel Chen's titled panels) */
+.vis{flex-wrap:wrap}
+.vis .ptitle{flex:0 0 100%;margin:0 0 8px;font-size:16px;font-weight:500;line-height:1.35;color:var(--ink)}
+.vis.dark .ptitle{color:#FDF9F0}
+.item.stack{grid-template-columns:minmax(0,1fr)}
+.item.stack .vis .shot{max-width:calc(50% - 8px);max-height:520px}
+
+/* Figure 2: the coin */
+.coins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr);gap:16px;align-items:end;margin-top:28px}
+.coins div{display:flex;flex-direction:column;gap:10px}
+.coins .meta{text-align:center}
+.coins .final .meta{color:var(--ink)}
+
+/* engineering */
+.record{margin-top:24px;padding:16px 0 0 20px;border-left:2px solid var(--line-strong)}
+.record p{margin-top:8px;max-width:var(--measure);color:var(--ink);font-size:16px}
+.eng{display:grid;gap:40px;margin-top:40px}
+.eng p{margin-top:8px;max-width:var(--measure)}
+.refl{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:32px}
+.refl p{margin-top:8px;max-width:var(--measure)}
+
+/* more work */
+.more{margin-top:160px;padding-top:40px;border-top:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:24px}
+.cards .card{width:100%}
+.cardwrap{min-width:0}
+.cards .name{margin-top:14px;font-size:17px;color:var(--ink)}
+.cardlink{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.cardlink::after{content:"";position:absolute;inset:0}
+.cardwrap{position:relative}
+.cards p.line{margin-top:4px;font-size:16px;color:var(--ink-3);max-width:44ch}
+footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;font-size:16px;color:var(--ink-3)}
+
+@media (max-width:1023px){
+  .facts{grid-template-columns:1fr 1fr}
+  .cards{grid-template-columns:1fr 1fr;gap:24px}
+  .item{grid-template-columns:1fr;gap:20px}
+}
+@media (max-width:767px){
+  .media.tall video{inset:4% 0;height:92%} /* the portrait loop uses the full card height; it sits centred, clear of the left pill */
+  .hero .media.window{aspect-ratio:4/5;padding:16px 0 60px} /* portrait card on phones so the check-in is not 80 px wide; pill zone kept clear */
+  section.block{margin-top:96px}
+  figure{padding:24px 16px}
+  .facts{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr;gap:32px}
+  .refl{grid-template-columns:1fr}
+  .vis{padding:20px 12px;gap:10px}
+  .coins{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .coins .final{grid-column:1 / -1}
+  .more{margin-top:112px}
+  footer{flex-direction:column}
+}
+
+/* sticky section index (final review fix 8): wide screens only, built from each section's own label */
+.toc{display:none}
+@media (min-width:1280px){
+  .toc{display:block;position:fixed;top:50%;translate:0 -50%;left:max(24px,calc(50vw - 696px));width:148px;z-index:5;
+    opacity:0;pointer-events:none;transition:opacity .3s var(--ease-out)}
+  .toc.on{opacity:1;pointer-events:auto}
+  .toc a{display:block;min-height:0;padding:6px 0 6px 14px;border-left:1px solid var(--line);font-size:13px;font-weight:500;line-height:1.3;
+    color:var(--ink-4);text-decoration:none;transition:color .2s var(--ease-out),border-color .2s var(--ease-out)}
+  .toc a:hover{color:var(--ink-2)}
+  .toc a.cur{color:var(--ink);border-left-color:var(--ink)}
+}
+.vis video.shot{width:100%;max-height:none}
+.item.stack .vis .shot.full{max-width:100%;max-height:none;width:100%}
+/* Figure: the old three-tool workflow against Studio */
+.flow{display:grid;grid-template-columns:minmax(0,1.4fr) auto minmax(0,1fr);gap:24px;align-items:stretch;margin-top:28px}
+.flow .lane{background:#FDF9F0;border-radius:var(--radius-card);padding:24px 28px;display:flex;flex-direction:column;gap:14px}
+.flow .lane.new{background:#E6F0EA}
+.flow .tools{display:flex;flex-wrap:wrap;gap:8px}
+.flow .tools span{border:1px solid var(--line-strong);border-radius:var(--radius-pill);padding:6px 12px;font-size:14px;color:var(--ink-2)}
+.flow .hrs{font-size:44px;line-height:1;letter-spacing:-.03em;font-weight:450;color:var(--ink);font-variant-numeric:tabular-nums}
+.flow .arrow{align-self:center;font-size:28px;color:var(--ink-4)}
+@media (max-width:767px){.flow{grid-template-columns:1fr}.flow .arrow{justify-self:center;rotate:90deg}}
+/* phones: a smaller pill tucked into the corner, so it never covers the loop's own words */
+@media (max-width:767px){.pill{left:8px;bottom:8px;min-height:22px;padding:3px 8px;font-size:11px}}
+</style>
+<style>
+:root{--field-dearly:#4F93E6;--field-analytics:#E4ECE6}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.stats div{background:#FDF9F0;border-radius:var(--radius-card);padding:24px 28px;display:flex;flex-direction:column;gap:10px}
+.stats .hrs{font-size:44px;line-height:1;letter-spacing:-.03em;font-weight:450;color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:767px){.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-eval="case-study">
+<div class="wrap">
+<nav aria-label="Site"><a href="wireframe.html">Bhanu Kowshik</a><a href="wireframe.html#work">All work</a></nav>
+
+<header class="hero" data-eval="hero">
+  <article class="card" data-eval="card">
+    <div class="media light" data-eval="media" style="background:var(--field-analytics)">
+      <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-analytics.jpg"
+             aria-label="EverTutor Analytics: Lucy's dashboard fills in, the view moves in on one lesson step and a popover shows the 1st attempt in red and the 4th in green">
+        <source src="../thumbs-manual/evertutor-analytics.mp4" type="video/mp4">
+      </video>
+      <span class="pill">EverTutor Analytics · Designed, not built</span>
+    </div>
+  </article>
+  <div class="title">
+    <h1>Who is struggling, on which step, right now</h1>
+    <dl class="facts">
+      <div><dt class="meta">Role</dt><dd>Sole product designer</dd></div>
+      <div><dt class="meta">Team</dt><dd>EverTutor's 2–3 engineers, a founder/PM</dd></div>
+      <div><dt class="meta">Timeline</dt><dd>Mar 2025 – May 2026</dd></div>
+      <div><dt class="meta">Status</dt><dd>Live, real-time</dd></div>
+    </dl>
+    <div class="short">
+      <span class="meta">In short</span>
+      <ul>
+        <li>Teachers had activity data but no answer to the question they actually ask: who needs me, and where?</li>
+        <li>Every lesson became one row of small squares, one per step, coloured by how much help the student needed.</li>
+        <li>The detail opens in place, on the square itself: zero extra navigation.</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="block" aria-labelledby="s-problem">
+  <span class="meta label">Problem</span>
+  <h2 id="s-problem">Plenty of data, no answer</h2>
+  <p>EverTutor Live logs every step a student takes. A teacher with 27 students doesn't need logs; they need to know who is stuck, on which step, and whether the tutor is already helping. The first reports counted activity, not learning.</p>
+</section>
+
+<section class="block" aria-labelledby="s-role">
+  <span class="meta label">My role</span>
+  <h2 id="s-role">I designed the teacher's side of EverTutor</h2>
+  <p>Analytics is the third part of EverTutor: Studio makes the lessons, Live teaches them, and Analytics shows what happened. I was the only product designer, working with the same engineers, the founder and the curriculum team.</p>
+</section>
+
+<section class="block" aria-labelledby="s-dec">
+  <span class="meta label">Decisions</span>
+  <h2 id="s-dec">Three decisions that make the data readable</h2>
+  <ol class="items">
+    <li class="item stack">
+      <div><span class="meta num">Decision 1</span><h3>Five numbers first, then the students</h3>
+        <p>The page opens on the class: students, lessons started and completed, average completion and time, each with its change. The table below is for when a number needs explaining.</p></div>
+      <div class="vis" data-eval="media"><p class="ptitle">The dashboard</p><img class="shot full" src="cs/an-dashboard.webp" width="1600" height="900" alt="Hey Lucy: filters, an overview of 27 students, 23 of 45 lessons started, 12 of 23 completed, 72% average completion and 15 minutes average time, then the Lesson Mastery table" loading="lazy"></div>
+    </li>
+    <li class="item">
+      <div><span class="meta num">Decision 2</span><h3>A lesson is a row of bites</h3>
+        <p>Each square is one step of the lesson, coloured by how much scaffolding the tutor gave: flawless, low, medium, high, still learning or not started. A struggling student shows up as a run of red before you read a single number.</p></div>
+      <div class="vis" data-eval="media"><p class="ptitle">Lesson Mastery, one row per student</p><img class="shot" src="cs/an-popover.webp" width="1600" height="900" alt="Close-up of the Lesson Mastery legend and rows of coloured squares, with a popover on Leo Smith's first bite" loading="lazy"></div>
+    </li>
+    <li class="item">
+      <div><span class="meta num">Decision 3</span><h3>The detail opens where you are looking</h3>
+        <p>Hovering a bite opens its attempts in place: the best attempt starred, the 1st in red and the 4th in green, with dates. A teacher sees how a student got there without leaving the class view.</p></div>
+      <div class="vis" data-eval="media" style="background:var(--field-analytics)"><video class="shot" autoplay muted playsinline loop preload="metadata" width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-analytics.jpg"
+             aria-label="A bite opens to show its attempts, 1st in red and 4th in green"><source src="../thumbs-manual/evertutor-analytics.mp4" type="video/mp4"></video></div>
+    </li>
+  </ol>
+</section>
+
+<section class="block" aria-labelledby="s-sol">
+  <span class="meta label">Usage Control</span>
+  <h2 id="s-sol">Schools buy tutoring time, so they can see it</h2>
+  <p>A district allocates tutoring hours. Usage Control shows hours used against the allocation, with marks at 75% and 90%, and lets an administrator pause or resume a student's access from the same table.</p>
+  <figure class="wide" data-eval="media" aria-labelledby="f1">
+    <span class="meta">Figure 1</span>
+    <h3 id="f1">4,000 hours, and where they went</h3>
+    <img class="shot" src="cs/an-usage.webp" width="1600" height="900" alt="Usage Control: tutoring time allocated 4000h with a progress bar and 75% and 90% markers, then a table of students with classrooms, active tutoring time, lessons completed, service status and suspend or resume" loading="lazy" style="margin-top:24px">
+  </figure>
+</section>
+
+<section class="block" aria-labelledby="s-refl">
+  <span class="meta label">Reflection</span>
+  <h2 id="s-refl">What I would do differently</h2>
+  <p>The bites tell a teacher where a student is stuck, but not yet what to do about it. Next, I would connect a red run straight to the step in Studio, so a struggling lesson can be fixed from the place it was found.</p>
+</section>
+
+<section class="more" aria-labelledby="s-more">
+  <span class="meta" id="s-more">More work</span>
+  <div class="cards">
+    <div class="cardwrap"><article class="card" data-eval="card">
+      <div class="media" data-eval="media" style="background:var(--field-live)">
+        <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-live.jpg"
+               aria-label="EverTutor Live: a student asks for Pythagoras' theorem and the tutor's voice draws the triangle">
+          <source src="../thumbs-manual/evertutor-live.mp4" type="video/mp4">
+        </video>
+        <span class="pill">EverTutor · Designed, not built</span>
+      </div>
+    </article>
+      <p class="name"><a class="cardlink" href="cs-evertutor.html">EverTutor</a></p>
+      <p class="line">A voice tutor that teaches at a whiteboard, and the tool that cut a lesson from 104 hours to about 4.</p>
+    </div>
+    <div class="cardwrap"><article class="card" data-eval="card">
+      <div class="media" data-eval="media" style="background:var(--field-dearly)">
+        <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="../thumbs-manual/posters/dearly.jpg"
+               aria-label="Dearly: a letter writes itself in hand-drawn strokes, a photo and a voice note are added, and the cursor plays the note">
+          <source src="../thumbs-manual/dearly.mp4" type="video/mp4">
+        </video>
+        <span class="pill">Dearly · Built solo</span>
+      </div>
+    </article>
+      <p class="name"><a class="cardlink" href="cs-dearly.html">Dearly</a></p>
+      <p class="line">Letters in my own drawn handwriting, with a voice note and a photo. Built alone; first version live in 48 hours.</p>
+    </div>
+    <div class="cardwrap"><article class="card" data-eval="card">
+      <div class="media" data-eval="media" style="background:var(--field-vc)">
+        <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="../thumbs-manual/posters/verified-call.jpg"
+               aria-label="Verified Call: clicking the badge next to Alex Chen opens five checks that turn Verified one by one">
+          <source src="../thumbs-manual/verified-call.mp4" type="video/mp4">
+        </video>
+        <span class="pill">Verified Call · Founder, built</span>
+      </div>
+    </article>
+      <p class="name"><a class="cardlink" href="cs-verified-call.html">Verified Call</a></p>
+      <p class="line">A check for video interviews: real camera, same face, no hidden AI tool. Its open gaps are published too.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><span>Bhanu Kowshik</span><span>EverTutor Analytics case study, proposal draft</span></footer>
+</div>
+<nav class="toc" aria-label="Sections"></nav>
+<script>
+/* sticky section index: one link per section label; shows once the hero has scrolled away */
+(()=>{const toc=document.querySelector('.toc'),secs=[...document.querySelectorAll('main section.block')];
+ secs.forEach(s=>{const l=s.querySelector('.label'),h=s.querySelector('h2');if(!l||!h)return;
+  const a=document.createElement('a');a.href='#'+h.id;a.textContent=l.textContent.trim();toc.appendChild(a);s._a=a;});
+ const set=()=>{const y=innerHeight*.35;let cur=null;secs.forEach(s=>{if(s.getBoundingClientRect().top<y)cur=s});
+  secs.forEach(s=>s._a&&s._a.classList.toggle('cur',s===cur));
+  const m=document.querySelector('main').getBoundingClientRect(),more=document.querySelector('.more');
+  toc.classList.toggle('on',m.top<innerHeight*.5&&(!more||more.getBoundingClientRect().top>innerHeight*.5));};
+ addEventListener('scroll',set,{passive:true});addEventListener('resize',set);set();})();
+</script>
+</body>
+</html>

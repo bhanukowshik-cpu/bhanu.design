@@ -5,9 +5,11 @@ import { EtStudioTools } from "./EtStudioTools";
 import { VerifiedCallSheet } from "./VerifiedCallSheet";
 import { DearlyLetter } from "./DearlyLetter";
 import { EtAnalytics } from "./EtAnalytics";
+import { DearlyLetterV2 } from "./DearlyLetterV2";
 
 export const RemotionRoot = () => (
   <>
+  <Composition id="DearlyLetterV2" component={DearlyLetterV2} durationInFrames={360} fps={30} width={1920} height={1200} />
   <Composition id="DearlyLetter" component={DearlyLetter} durationInFrames={300} fps={30} width={1920} height={1200} />
   <Composition id="EtAnalytics" component={EtAnalytics} durationInFrames={300} fps={30} width={1920} height={1200} />
   <Composition id="VerifiedCallSheet" component={VerifiedCallSheet} durationInFrames={270} fps={30} width={1920} height={1200} />
