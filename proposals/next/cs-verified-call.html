@@ -17,7 +17,7 @@
   More work: Stressie plays the owner's own 4.3 s check-in loop from the SwiftUI build, untouched (images/stressie-v4/hero-loop-checkin.mp4,
   the file his live stressie-v4.html plays). QA round 3: the hero rows are centred and fill about 78% of the card width (700 of 896 px
   at 1440, about 90% at 390), never upscaled. Fields from ds/fields.py (4 Dec 17:00). Accent = ink (DS C4).
-  Every figure is drawn complete at rest. The only figure motion is input-driven ("Run a call", "Run a swap", "Fill again").
+  Every figure is drawn complete at rest. The only figure motion is input-driven ("Run a call", "Run a mismatched face", "Fill again").
   Motion always plays (HR-27): no reduced-motion block, no pause control, no offscreen pausing.
 -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -319,8 +319,8 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
 <main>
 <section class="block" aria-labelledby="s-problem">
   <span class="meta label">Problem</span>
-  <h2 id="s-problem">A face swap or a hidden helper can sit inside an ordinary video call</h2>
-  <p>A swap can reach the call through camera software, and a hidden overlay can feed answers. A browser can't tell, because it only sees pixels after they're made.</p>
+  <h2 id="s-problem">Altered video or a hidden helper can sit inside an ordinary video call</h2>
+  <p>Altered video can reach the call through camera software, and a hidden overlay can feed answers. A browser can't tell, because it only sees pixels after they're made.</p>
 
   <figure class="wide" data-eval="media" aria-labelledby="f1">
     <span class="meta">Figure 1</span>
@@ -349,7 +349,7 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
     </div>
     <figcaption>
       <p>State of the 19 October build. Solid boxes are on. Dashed boxes are built but switched off until tested, or removed.</p>
-      <div class="btns"><button type="button" id="runCall">Run a call</button><button type="button" id="runSwap">Run a swap</button></div>
+      <div class="btns"><button type="button" id="runCall">Run a call</button><button type="button" id="runSwap">Run a mismatched face</button></div>
     </figcaption>
   </figure>
 </section>
@@ -411,9 +411,9 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
   <ol class="items">
     <li class="item">
       <div><h3>A colour-and-gaze challenge in the browser</h3>
-        <p>A browser only sees pixels after they're made, so a swap upstream looks normal to it. The check moved into a small native probe on the candidate's computer.</p></div>
+        <p>A browser only sees pixels after they're made, so video altered upstream looks normal to it. The check moved into a small native probe on the candidate's computer.</p></div>
       <div class="vis" data-eval="media"><p class="ptitle">Where the check runs</p><div class="cmp">
-        <div class="no"><span class="meta">Dropped</span><br>Browser: sees the call's pixels, after any swap</div>
+        <div class="no"><span class="meta">Dropped</span><br>Browser: sees the call's pixels, after any change upstream</div>
         <div><span class="meta">Kept</span><br>Native probe: asks the operating system what backs each camera</div>
       </div></div>
     </li>
@@ -507,11 +507,11 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
         <tr class="group"><th colspan="2" scope="colgroup"><span class="meta">Camera route · sealed test · 30 Sep 2026</span></th></tr>
         <tr><th scope="row">9 kinds of camera software</th><td>29 of 29 recognised, for each kind<div class="runs" aria-hidden="true" data-n="29"></div></td></tr>
         <tr><th scope="row">7 direct cameras</th><td>29 of 29 left alone, for each camera<div class="runs" aria-hidden="true" data-n="29"></div></td></tr>
-        <tr><th scope="row">Live Google Meet calls, 10 of them face swaps through camera software<small class="meta">one person, one Mac, 2 Oct 2026</small></th><td>20 of 20 read right<div class="runs" aria-hidden="true" data-n="20"></div></td></tr>
+        <tr><th scope="row">Live Google Meet calls, 10 of them routed through camera software<small class="meta">one person, one Mac, 2 Oct 2026</small></th><td>20 of 20 routed correctly<div class="runs" aria-hidden="true" data-n="20"></div></td></tr>
         <tr class="group"><th colspan="2" scope="colgroup"><span class="meta">Face match · sealed public data, 70 people · 1 Oct 2026</span></th></tr>
-        <tr><th scope="row">3,990 face-swap sessions</th><td><span class="zero" aria-hidden="true"></span>0 got through: 2,855 flagged, 1,135 ended "Can't confirm"
+        <tr><th scope="row">3,990 sessions where the call face didn't match the camera</th><td><span class="zero" aria-hidden="true"></span>0 marked Verified: 2,855 Needs a look, 1,135 Can't confirm
           <div class="bar" aria-hidden="true"><i class="f" style="width:71.55%"></i><i class="c" style="width:28.45%"></i></div></td></tr>
-        <tr><th scope="row">970 sessions of the real person</th><td>962 cleared, 8 flagged
+        <tr><th scope="row">970 sessions where the faces matched</th><td>962 cleared, 8 flagged
           <div class="bar" aria-hidden="true"><i class="f" style="width:99.18%"></i><i class="x" style="width:0.82%"></i></div></td></tr>
       </tbody>
     </table></div>
@@ -641,7 +641,7 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
       </div>
     </article>
       <p class="name"><a class="cardlink" href="cs-dearly.html">Dearly</a></p>
-      <p class="line">Letters in my own drawn handwriting, with a voice note and a photo. Built alone; first version live in 48 hours.</p>
+      <p class="line">Letters in my own drawn handwriting, with a voice note and a photo. Built alone; first version live in about 48 hours.</p>
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media light" data-eval="media" style="background:var(--field-analytics)">
@@ -687,10 +687,10 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
      H holds · P partly/advisory/through another check · F does not hold · O measured, switched off · N not measured · D not designed for */
   var COLS=['Camera route','Face match','Hidden windows','Open apps','Recruiter photo','Same person before and during','Call on this computer','Colour and ball','Reading step','Head and hands'];
   var ROWS=[
-    ['Fast live face swap','P N D D N N D F P O'],
-    ['Slow live face swap','P H D D N N D O P O'],
-    ['Face swap through camera software','H H D N N N D P P O'],
-    ['Swap through a capture card or a second machine','N F D D N N N N N D'],
+    ['Fast live face mismatch','P N D D N N D F P O'],
+    ['Slow live face mismatch','P H D D N N D O P O'],
+    ['Mismatched face through camera software','H H D N N N D P P O'],
+    ['Video through a capture card or a second machine','N F D D N N N N N D'],
     ['AI avatar','P N D N N N D O N N'],
     ['Replay of their own face','P F D D N N D O N O'],
     ['Another real person','D D D D O N D D O D'],
