@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work · ten directions</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'Zalando Sans';src:url('fonts/zalandosans/zalandosans-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{--bg:#FEFDFC;--ink:#181715;--ink-3:#686764;--ink-4:#9F9E9C;--line:#E3E3E1;--tile:#F1F0EC;--d:'Zalando Sans',Inter,system-ui,sans-serif;--m:'SF Mono',ui-monospace,Menlo,monospace;--e:cubic-bezier(.2,.9,.25,1)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+video{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,6vw,80px)}
+.top{padding:96px 0 24px}.top h1{font-family:var(--d);font-weight:450;font-size:44px;letter-spacing:-.04em}.top p{color:var(--ink-3)}
+.v{padding:88px 0 112px;border-top:1px solid var(--line)}
+.vh{display:flex;gap:24px;justify-content:space-between;align-items:baseline;margin-bottom:36px}
+.vh h2{font-family:var(--d);font-weight:450;font-size:26px;letter-spacing:-.03em}
+.vh h2 i{font-style:normal;color:var(--ink-4);font-family:var(--m);font-size:13px;margin-right:12px;vertical-align:4px}
+.vh span{color:var(--ink-3);font-size:14.5px;max-width:58ch;text-align:right}
+.film{position:relative;overflow:hidden;border-radius:12px;aspect-ratio:16/10}
+.nm{font-family:var(--d);font-weight:460;letter-spacing:-.02em}
+.mu{color:var(--ink-3)}
+
+/* 01 Gallery — Valdivia, light */
+.g1{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g1 a{position:relative;background:var(--tile);border-radius:16px;padding:7% 7% 64px;display:grid;place-items:center}
+.g1 a.w{grid-column:span 2}
+.g1 .film{width:100%;border-radius:8px;transition:translate .7s var(--e)}
+.g1 .cap{position:absolute;left:22px;right:22px;bottom:20px;display:flex;justify-content:space-between;font-size:15px}
+@media (hover:hover){.g1 a:hover .film{translate:0 -6px}}
+
+/* 02 Mosaic — Metalab / Instrument */
+.g2{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;grid-auto-rows:clamp(180px,20vw,280px)}
+.g2 a{position:relative;overflow:hidden;border-radius:6px}
+.g2 .a{grid-column:span 7;grid-row:span 2}.g2 .b{grid-column:span 5}.g2 .c{grid-column:span 6;grid-row:span 2}
+.g2 .ix{position:absolute;left:14px;top:12px;font:500 12px var(--m);color:#fff;mix-blend-mode:difference}
+.g2 .cv{position:absolute;inset:auto 0 0;padding:18px 20px;color:#fff;background:linear-gradient(to top,rgb(0 0 0/.65),transparent);clip-path:inset(100% 0 0);transition:clip-path .6s var(--e)}
+.g2 .cv b{display:block;font-family:var(--d);font-weight:450;font-size:28px;letter-spacing:-.03em}
+@media (hover:hover){.g2 a:hover .cv{clip-path:inset(0)}}
+
+/* 03 Index — Metalab list + cursor film */
+.g3{list-style:none;padding:0;border-top:1px solid var(--line)}
+.g3 a{display:grid;grid-template-columns:48px 1fr auto 56px;gap:24px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);transition:color .3s}
+.g3 .no{font:500 13px var(--m);color:var(--ink-4)}
+.g3 .nm{font-size:clamp(32px,4.4vw,60px);font-weight:430;letter-spacing:-.045em;line-height:1}
+.g3 .mu{font-size:15px;text-align:right}
+.g3.dim a{color:#CFCECA}.g3.dim a.on{color:var(--ink)}
+.peek{position:absolute;width:400px;border-radius:10px;overflow:hidden;pointer-events:none;opacity:0;scale:.85;transition:opacity .25s,scale .45s var(--e);z-index:5}
+.peek.on{opacity:1;scale:1}
+
+/* 04 Feature rows — Rauno / Lovin: four big, three small */
+.g4 .row{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:center;padding:0 0 72px}
+.g4 .row:nth-child(even){grid-template-columns:5fr 7fr}.g4 .row:nth-child(even) .film{order:2}
+.g4 .no{font:500 13px var(--m);color:var(--ink-4)}
+.g4 .nm{font-size:40px;line-height:1.05;margin:10px 0 14px;letter-spacing:-.035em}
+.g4 .pf{font-size:18px;font-weight:500;margin-bottom:8px}
+.g4 .go{display:inline-block;margin-top:18px;font-size:15px;border-bottom:1px solid currentColor}
+.g4 .more{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px solid var(--line);padding-top:40px}
+.g4 .more .nm{font-size:17px;margin:14px 0 2px}
+
+/* 05 Sticky stack */
+.g5 a{position:sticky;display:grid;grid-template-columns:3fr 2fr;gap:40px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;margin-bottom:28px;box-shadow:0 -1px 0 rgb(0 0 0/.02)}
+.g5 .nm{font-size:36px;letter-spacing:-.035em;line-height:1.05;margin-bottom:12px}
+
+/* 06 Split — sticky names, scrolling films */
+.g6{display:grid;grid-template-columns:5fr 7fr;gap:64px}
+.g6 ol{list-style:none;padding:0;position:sticky;top:96px;align-self:start}
+.g6 li{font-family:var(--d);font-size:36px;letter-spacing:-.04em;line-height:1.25;color:#CFCECA;transition:color .4s}
+.g6 li.on{color:var(--ink)}
+.g6 li small{display:block;font:15px/1.4 Inter,system-ui;letter-spacing:0;color:var(--ink-3);max-height:0;overflow:hidden;transition:max-height .5s var(--e)}
+.g6 li.on small{max-height:40px;margin:2px 0 10px}
+.g6 .fl{display:grid;gap:24px}
+
+/* 07 Accordion — Henri Heymans */
+.g7{display:flex;gap:8px;height:560px}
+.g7 a{position:relative;flex:1;min-width:0;overflow:hidden;border-radius:14px;transition:flex 1s var(--e)}
+.g7 a.on{flex:6}
+.g7 .vt{position:absolute;left:50%;bottom:22px;writing-mode:vertical-rl;rotate:180deg;translate:-50% 0;color:#fff;font:500 15px var(--d);white-space:nowrap;text-shadow:0 1px 8px rgb(0 0 0/.5);transition:opacity .3s}
+.g7 .hz{position:absolute;left:24px;bottom:20px;color:#fff;opacity:0;transition:opacity .4s .3s;text-shadow:0 1px 10px rgb(0 0 0/.45)}
+.g7 .hz .nm{font-size:30px;letter-spacing:-.03em}
+.g7 a.on .vt{opacity:0}.g7 a.on .hz{opacity:1}
+
+/* 08 Bento with proof tiles — Rout / Apple */
+.g8{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(170px,16vw,230px);gap:12px}
+.g8>*{position:relative;overflow:hidden;border-radius:18px}
+.g8 .c2{grid-column:span 2}.g8 .r2{grid-row:span 2}
+.g8 .lb{position:absolute;left:14px;bottom:12px;background:rgb(255 255 255/.9);backdrop-filter:blur(8px);border-radius:99px;padding:5px 12px;font-size:13.5px;font-weight:500}
+.g8 .pf{background:var(--tile);padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.g8 .pf b{font-family:var(--d);font-weight:450;font-size:clamp(30px,3vw,46px);letter-spacing:-.04em;line-height:1}
+.g8 .pf span{font-size:14px;color:var(--ink-3)}
+
+/* 09 Rail — Basement */
+.g9{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none;margin-right:calc(-1 * clamp(20px,6vw,80px))}
+.g9 a{flex:0 0 min(560px,80vw);scroll-snap-align:start}
+.g9 .nm{font-size:18px;margin-top:14px}
+.g9 .mu{font-size:14.5px}
+.rh{display:flex;gap:8px}.rh button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:16px;cursor:pointer}
+
+/* 10 Canvas — Paco / jakub.kr */
+.g10{position:relative;height:880px;border-radius:24px;background:#F5F4F0 radial-gradient(#D9D8D3 1px,transparent 1.2px) 0 0/22px 22px;overflow:hidden}
+.g10 a{position:absolute;background:#fff;padding:10px 10px 12px;border-radius:12px;box-shadow:0 1px 2px rgb(0 0 0/.06),0 10px 30px rgb(0 0 0/.06);cursor:grab;touch-action:none;transition:scale .3s var(--e)}
+.g10 a .film{border-radius:6px}
+.g10 a .nm{font-size:14px;margin:10px 4px 0}
+.g10 a.drag{cursor:grabbing;scale:1.03;z-index:9}
+.g10 .hint{position:absolute;right:20px;bottom:16px;font:13px var(--m);color:var(--ink-4)}
+</style>
+</head>
+<body>
+<header class="wrap top"><h1>Selected work — ten directions</h1><p>Same seven projects and films in every layout. Each borrows from a reference we studied.</p></header>
+<main id="labs"></main>
+<script>
+var P=[
+ {n:'Verified Call',l:'The trust layer for remote hiring',pf:'First build in 3 weeks · 0 of 3,990 mismatched faces passed',r:'Designer and builder',y:'2026',v:'verified-call',f:'#0E0E10',h:'cs-verified-call.html'},
+ {n:'EverTutor Live',l:'A voice tutor at a whiteboard',pf:'~2,000 learners · 8+ schools',r:'Lead product designer',y:'2025',v:'evertutor-live',f:'#020705',h:'cs-evertutor.html'},
+ {n:'Stressie',l:'A stress check-in that earns coins',pf:'17.4% retention after the V2 redesign',r:'Founding product designer',y:'2026',v:'stressie-v2',f:'#D9CFEE',h:'cs-stressie.html'},
+ {n:'Dearly',l:'Letters in my own handwriting',pf:'Live in 48 hours · 140+ letters sent',r:'Designer and builder',y:'2025',v:'dearly',f:'#4F93E6',h:'cs-dearly.html'},
+ {n:'EverTutor Studio',l:'The lesson tool for teachers',pf:'104 hours → about 4 per lesson',r:'Lead product designer',y:'2025',v:'evertutor-studio',f:'#01704B',h:'cs-evertutor.html#s-sol'},
+ {n:'EverTutor Analytics',l:'Who is struggling, on which step',pf:'4,000 tutoring hours, readable at a glance',r:'Product designer',y:'2025',v:'evertutor-analytics',f:'#E4ECE6',h:'cs-evertutor-analytics.html'},
+ {n:'Golden Gate, 1:1',l:'The bridge at true scale, built again',pf:'13 chapters · live water and sound',r:'Designer and builder',y:'2026',v:'golden-gate',f:'#B7C4CC',h:'golden-gate.html'}];
+var M='../thumbs-manual/';
+function vid(p){return '<video muted loop playsinline autoplay preload="metadata" poster="'+M+'posters/'+p.v+'.jpg" src="'+M+p.v+'.mp4"></video>'}
+function film(p,c){return '<div class="film'+(c?' '+c:'')+'" style="background:'+p.f+'">'+vid(p)+'</div>'}
+function nn(i){return (i<9?'0':'')+(i+1)}
+var V=[
+ ['Gallery','Gabriel Valdivia','One warm-grey tile for every project; the film sits inside it like an object. Calm, uniform, the colours stop fighting.',
+  function(){return '<div class="g1">'+P.map(function(p,i){return '<a class="'+(i===0||i===6?'w':'')+'" href="'+p.h+'">'+film(p)+'<div class="cap"><b class="nm">'+p.n+'</b><span class="mu">'+p.y+'</span></div></a>'}).join('')+'</div>'}],
+ ['Mosaic','Metalab · Instrument','Films edge to edge in mixed sizes, index numbers; hover wipes the name up.',
+  function(){var c=['a','b','b','c','c','c','c'];return '<div class="g2">'+P.map(function(p,i){return '<a class="'+c[i]+'" href="'+p.h+'" style="background:'+p.f+'">'+vid(p)+'<span class="ix">'+nn(i)+'</span><div class="cv"><b>'+p.n+'</b>'+p.l+'</div></a>'}).join('')+'</div>'}],
+ ['Index','Metalab work list · Locomotive','Names as big type; the film appears beside the cursor and the other names fade.',
+  function(){return '<div style="position:relative"><ul class="g3">'+P.map(function(p,i){return '<li><a href="'+p.h+'" data-i="'+i+'"><span class="no">'+nn(i)+'</span><span class="nm">'+p.n+'</span><span class="mu">'+p.l+'</span><span class="mu">'+p.y+'</span></a></li>'}).join('')+'</ul><div class="peek film"><video muted loop playsinline autoplay></video></div></div>'}],
+ ['Feature rows','Rauno · Lovin','Four projects told big, one per row with the proof line; the other three sit small underneath.',
+  function(){return '<div class="g4">'+P.slice(0,4).map(function(p,i){return '<a class="row" href="'+p.h+'">'+film(p)+'<div><span class="no">'+nn(i)+' · '+p.y+'</span><div class="nm">'+p.n+'</div><div class="pf">'+p.pf+'</div><div class="mu">'+p.l+'. '+p.r+'.</div><span class="go">Read the case study</span></div></a>'}).join('')+'<div class="more">'+P.slice(4).map(function(p){return '<a href="'+p.h+'">'+film(p)+'<div class="nm">'+p.n+'</div><div class="mu">'+p.l+'</div></a>'}).join('')+'</div></div>'}],
+ ['Sticky stack','Awwwards stacked cards','Each project is a white card that pins while the next slides over it, like a deck.',
+  function(){return '<div class="g5">'+P.map(function(p,i){return '<a href="'+p.h+'" style="top:'+(80+i*14)+'px">'+film(p)+'<div><span class="mu" style="font:500 13px var(--m)">'+nn(i)+'</span><div class="nm">'+p.n+'</div><div style="font-weight:500">'+p.pf+'</div><div class="mu">'+p.l+'</div></div></a>'}).join('')+'</div>'}],
+ ['Split scroll','Instrument · jakub.kr','Names stay pinned on the left; films scroll on the right and the current name lights up.',
+  function(){return '<div class="g6"><ol>'+P.map(function(p,i){return '<li'+(i?'':' class="on"')+'>'+p.n+'<small>'+p.pf+'</small></li>'}).join('')+'</ol><div class="fl">'+P.map(function(p,i){return '<a href="'+p.h+'" data-i="'+i+'">'+film(p)+'</a>'}).join('')+'</div></div>'}],
+ ['Accordion','Henri Heymans','Seven slices side by side; hover opens one wide to play its film with the name.',
+  function(){return '<div class="g7">'+P.map(function(p,i){return '<a href="'+p.h+'" class="'+(i?'':'on')+'" style="background:'+p.f+'">'+vid(p)+'<span class="vt">'+p.n+'</span><div class="hz"><div class="nm">'+p.n+'</div>'+p.l+'</div></a>'}).join('')+'</div>'}],
+ ['Bento with proof','Abhijit Rout · Apple','Films and numbers share one grid; the proof gets its own tiles instead of a caption.',
+  function(){function f(i,c){var p=P[i];return '<a class="'+c+'" href="'+p.h+'" style="background:'+p.f+'">'+vid(p)+'<span class="lb">'+p.n+'</span></a>'}function q(b,s){return '<div class="pf"><span>'+s+'</span><b>'+b+'</b></div>'}
+   return '<div class="g8">'+f(0,'c2 r2')+f(1,'c2')+q('~2,000','learners on EverTutor, 8+ schools')+f(2,'')+f(3,'c2')+q('104 h → 4','to build one lesson in Studio')+f(4,'')+f(5,'c2')+f(6,'c2')+'</div>'}],
+ ['Rail','Basement','One row that scrolls sideways; big films, name and line under each. Drag or use the arrows.',
+  function(){return '<div class="g9">'+P.map(function(p){return '<a href="'+p.h+'">'+film(p)+'<div class="nm">'+p.n+'</div><div class="mu">'+p.l+'</div></a>'}).join('')+'</div>'}],
+ ['Canvas','Paco Mepertant · jakub.kr','Projects pinned to a dotted board at different sizes; you can drag them around.',
+  function(){var L=[[4,6,40],[47,4,29],[79,24,19],[6,58,27],[47,40,25],[37,70,26],[73,62,24]];
+   return '<div class="g10">'+P.map(function(p,i){var s=L[i];var rot=[-2,1.5,-1,2,-1.5,1,-.5][i];return '<a href="'+p.h+'" style="left:'+s[0]+'%;top:'+s[1]+'%;width:'+s[2]+'%;rotate:'+rot+'deg">'+film(p)+'<div class="nm">'+p.n+'</div></a>'}).join('')+'<span class="hint">drag me</span></div>'}]
+];
+document.getElementById('labs').innerHTML=V.map(function(v,i){return '<section class="v" id="v'+(i+1)+'"><div class="wrap"><div class="vh"><h2><i>'+nn(i)+'</i>'+v[0]+' <span style="color:var(--ink-4);font-size:16px">· '+v[1]+'</span></h2>'+(i===8?'<div class="rh"><button aria-label="Back">←</button><button aria-label="Next">→</button></div>':'<span>'+v[2]+'</span>')+'</div>'+v[3]()+'</div></section>'}).join('');
+// 03 index peek
+(function(){var ul=document.querySelector('.g3'),pk=document.querySelector('.peek'),pv=pk.querySelector('video'),box=ul.parentNode;
+ ul.querySelectorAll('a').forEach(function(a){a.addEventListener('mouseenter',function(){var p=P[a.dataset.i];pv.src=M+p.v+'.mp4';pv.play();pk.style.background=p.f;pk.classList.add('on');ul.classList.add('dim');a.classList.add('on')});a.addEventListener('mouseleave',function(){pk.classList.remove('on');ul.classList.remove('dim');a.classList.remove('on')})});
+ box.addEventListener('mousemove',function(e){var r=box.getBoundingClientRect();pk.style.left=(e.clientX-r.left+24)+'px';pk.style.top=(e.clientY-r.top-130)+'px'});})();
+// 06 split
+var io6=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=+e.target.dataset.i;document.querySelectorAll('.g6 li').forEach(function(li,k){li.classList.toggle('on',k===i)})}})},{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('.g6 .fl a').forEach(function(a){io6.observe(a)});
+// 07 accordion
+document.querySelectorAll('.g7 a').forEach(function(a){a.addEventListener('mouseenter',function(){document.querySelectorAll('.g7 a').forEach(function(b){b.classList.toggle('on',b===a)})})});
+// 09 rail arrows
+(function(){var r=document.querySelector('.g9'),b=document.querySelectorAll('.rh button');b[0].onclick=function(){r.scrollBy({left:-580,behavior:'smooth'})};b[1].onclick=function(){r.scrollBy({left:580,behavior:'smooth'})}})();
+// 10 canvas drag
+document.querySelectorAll('.g10 a').forEach(function(a){var sx,sy,ox,oy,moved;a.addEventListener('pointerdown',function(e){a.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=a.offsetLeft;oy=a.offsetTop;moved=false;a.classList.add('drag')});
+ a.addEventListener('pointermove',function(e){if(!a.classList.contains('drag'))return;var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;a.style.left=ox+dx+'px';a.style.top=oy+dy+'px'});
+ a.addEventListener('pointerup',function(){a.classList.remove('drag')});a.addEventListener('click',function(e){if(moved)e.preventDefault()})});
+// screenshot mode: show one hover state per layout
+if(/shot/.test(location.search)){var st=document.createElement('style');st.textContent='.g2 a:first-child .cv{clip-path:inset(0)}.g5 a{position:relative;top:0!important}';document.head.appendChild(st);
+ var a3=document.querySelectorAll('.g3 a')[2];a3.dispatchEvent(new Event('mouseenter'));var pk=document.querySelector('.peek');pk.style.left='56%';pk.style.top='150px';pk.style.transition='none';setTimeout(function(){document.body.setAttribute('data-tops',[].map.call(document.querySelectorAll('.v'),function(s){return s.offsetTop+':'+s.offsetHeight}).join(','))},500)}
+</script>
+</body>
+</html>

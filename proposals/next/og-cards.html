@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Share cards</title>
+<!-- Share cards (1200x630) for the published site. Render one with:
+     chrome --headless=new --mute-audio --hide-scrollbars --window-size=1200,630 --screenshot=out.png "http://localhost:8080/proposals/next/og-cards.html?c=home"
+     then ffmpeg -i out.png -q:v 3 images/og/<c>.jpg -->
+<style>
+@font-face{font-family:'Zalando Sans';src:url('/fonts/zalandosans/zalandosans-normal.woff2') format('woff2');font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;overflow:hidden;background:#FEFDFC;color:#181715;-webkit-font-smoothing:antialiased}
+.c{position:relative;width:1200px;height:630px;display:grid;grid-template-columns:470px 1fr;gap:48px;padding:64px 64px 64px 72px;align-items:stretch}
+.t{display:flex;flex-direction:column;justify-content:space-between}
+.k{font:500 22px/1 'Zalando Sans',Inter,sans-serif;letter-spacing:-.01em}
+.k span{color:#9F9E9C;font-weight:430}
+h1{font:450 52px/1.08 'Zalando Sans',Inter,sans-serif;letter-spacing:-.035em}
+.s{font:400 21px/1.35 Inter,system-ui,sans-serif;color:#686764;letter-spacing:-.005em}
+.u{font:450 19px/1 'Zalando Sans',Inter,sans-serif;color:#686764}
+.m{position:relative;align-self:center;aspect-ratio:16/10;width:100%;border-radius:10px;overflow:hidden;background-size:cover;background-position:center}
+.m::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(0 0 0/.06)}
+.g{align-self:center;display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.g div{aspect-ratio:16/10;border-radius:8px;background-size:cover;background-position:center;position:relative}
+.g div::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(0 0 0/.06)}
+</style>
+</head>
+<body>
+<div class="c" id="c"></div>
+<script>
+var L='/loops/posters/';
+var C={
+ home:{h:'I design AI products, and I build them too.',s:'Verified Call, EverTutor, Stressie and Dearly.',g:['verified-call','evertutor-live','stressie-v2','dearly']},
+ 'cs-verified-call':{h:'A trust layer for remote hiring, inside the call itself',s:'Case study · Verified Call',p:'verified-call'},
+ 'cs-evertutor':{h:'A voice tutor that teaches at a whiteboard',s:'Case study · EverTutor',p:'evertutor-live'},
+ 'cs-stressie':{h:'A stress check-in that pays for your evening',s:'Case study · Stressie',p:'stressie-v2'},
+ 'cs-dearly':{h:'Letters that write themselves in a real hand',s:'Case study · Dearly',p:'dearly'},
+ 'cs-evertutor-analytics':{h:'Who is struggling, on which step, right now',s:'Case study · EverTutor Analytics',p:'evertutor-analytics'},
+ 'golden-gate':{h:'Golden Gate, 1:1',s:'The bridge at true scale in WebGL, built again from the 1933 blast to opening day.',p:'golden-gate'}};
+var k=(location.search.match(/c=([\w-]+)/)||[])[1]||'home',d=C[k];
+var right=d.g?'<div class="g">'+d.g.map(function(v){return '<div style="background-image:url('+L+v+'.jpg)"></div>'}).join('')+'</div>':'<div class="m" style="background-image:url('+L+d.p+'.jpg)"></div>';
+document.getElementById('c').innerHTML='<div class="t"><div class="k">Bhanu Kowshik <span>· AI product designer</span></div><div><h1>'+d.h+'</h1><p class="s" style="margin-top:20px">'+d.s+'</p></div><div class="u">bhanu.build</div></div>'+right;
+</script>
+</body>
+</html>

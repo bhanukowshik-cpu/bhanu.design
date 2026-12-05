@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work grid · rebuilt</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'Zalando Sans';src:url('fonts/zalandosans/zalandosans-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{--bg:#FEFDFC;--ink:#181715;--ink-3:#686764;--ink-4:#9F9E9C;--line:#E3E3E1;--d:'Zalando Sans',Inter,system-ui,sans-serif;--e:cubic-bezier(.2,.9,.25,1);--gap:clamp(12px,1.4vw,20px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,6vw,80px)}
+.v{padding:88px 0 104px}.v+.v{border-top:1px solid var(--line)}
+.vh{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:32px}
+.vh h2{font-family:var(--d);font-weight:450;font-size:26px;letter-spacing:-.03em}
+.vh span{color:var(--ink-3);font-size:14.5px;text-align:right}
+
+/* Rule: a tile is exactly one whole 16:10 film. Rows never mix sizes. */
+.g{display:grid;gap:var(--gap)}
+.g.two{grid-template-columns:repeat(2,1fr)}
+.g.three{grid-template-columns:repeat(3,1fr)}
+.g+.g{margin-top:var(--gap)}
+.t{position:relative;display:block;aspect-ratio:16/10;border-radius:10px;overflow:hidden;isolation:isolate}
+.t video{display:block;width:100%;height:100%;object-fit:contain;transition:scale 1s var(--e)}
+.t::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(0 0 0/.06);pointer-events:none}
+/* name on hover: a glass label that rises from the bottom-left */
+.lb{position:absolute;left:14px;bottom:14px;z-index:2;display:flex;align-items:baseline;gap:10px;max-width:calc(100% - 28px);padding:9px 14px 10px;border-radius:10px;background:rgb(255 255 255/.86);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);color:var(--ink);opacity:0;translate:0 10px;transition:opacity .35s var(--e),translate .55s var(--e)}
+.lb b{font-family:var(--d);font-weight:480;font-size:16px;letter-spacing:-.02em;white-space:nowrap}
+.lb span{font-size:14px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (hover:hover) and (pointer:fine){
+  .t:hover video{scale:1.025}
+  .t:hover .lb,.t:focus-visible .lb{opacity:1;translate:0 0}
+}
+/* touch: names sit quietly under the film instead */
+@media not ((hover:hover) and (pointer:fine)){
+  .t{overflow:visible;aspect-ratio:auto}
+  .t video{aspect-ratio:16/10;border-radius:10px}
+  .t::after{bottom:auto;aspect-ratio:16/10}
+  .lb{position:static;opacity:1;translate:none;background:none;backdrop-filter:none;padding:10px 2px 0;display:block}
+  .lb span{display:block;white-space:normal}
+}
+.t:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+@media (max-width:760px){.g.two,.g.three{grid-template-columns:1fr}}
+@media (min-width:761px) and (max-width:1023px){.g.three{grid-template-columns:repeat(2,1fr)}.g.three>.t:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* R · Rachel Chen pattern: two columns, square-cut films, caption always under: Name / Status Year */
+.rg{display:grid;grid-template-columns:repeat(2,1fr);column-gap:clamp(12px,1.2vw,16px);row-gap:clamp(28px,2.6vw,36px)}
+.rg a{display:block}
+.rg .fm{aspect-ratio:16/10;overflow:hidden;border-radius:2px}
+.rg video{display:block;width:100%;height:100%;object-fit:contain;transition:scale 1.2s var(--e)}
+.rg .cp{margin-top:10px;font-size:14px;letter-spacing:-.005em}
+.rg .cp b{font-weight:500;color:var(--ink)}
+.rg .cp i{font-style:normal;color:var(--ink-4);margin:0 6px}
+.rg .cp span{color:var(--ink-3)}
+@media (hover:hover){.rg a:hover video{scale:1.02}}
+@media (max-width:760px){.rg{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main id="labs"></main>
+<script>
+var P=[
+ {n:'Verified Call',l:'The trust layer for remote hiring',v:'verified-call',f:'#0E0E10',h:'cs-verified-call.html'},
+ {n:'EverTutor Live',l:'A voice tutor at a whiteboard',v:'evertutor-live',f:'#04120D',h:'cs-evertutor.html'},
+ {n:'Stressie',l:'A stress check-in that earns coins',v:'stressie-v2',f:'#D8CCF6',h:'cs-stressie.html'},
+ {n:'Dearly',l:'Letters in my own handwriting',v:'dearly',f:'#4F93E6',h:'cs-dearly.html'},
+ {n:'EverTutor Studio',l:'104 hours → about 4 per lesson',v:'evertutor-studio',f:'#03140D',h:'cs-evertutor.html#s-sol'},
+ {n:'EverTutor Analytics',l:'Who is struggling, on which step',v:'evertutor-analytics',f:'#D6EADF',h:'cs-evertutor-analytics.html'},
+ {n:'Golden Gate, 1:1',l:'The bridge at true scale, built again',v:'golden-gate',f:'#DCE1E6',h:'golden-gate.html'}];
+var M='../thumbs-manual/';var ST=['Building 2026','Shipped 2025','Shipped 2026','Shipped 2025','Shipped 2025','Shipped 2025','Side project 2026'];
+function t(p){return '<a class="t" href="'+p.h+'" style="background:'+p.f+'"><video muted loop playsinline autoplay preload="metadata" poster="'+M+'posters/'+p.v+'.jpg" src="'+M+p.v+'.mp4"></video><span class="lb"><b>'+p.n+'</b><span>'+p.l+'</span></span></a>'}
+function row(cls,ix){return '<div class="g '+cls+'">'+ix.map(function(i){return t(P[i])}).join('')+'</div>'}
+var V=[
+ ['1 · Lead + pairs','One project full width, then films in pairs. 1 + 2 + 2 + 2.',[['one',[0]],['two',[1,2]],['two',[3,4]],['two',[5,6]]]],
+ ['2 · Pairs + closing film','Everything in pairs; Golden Gate closes the set full width. 2 + 2 + 2 + 1.',[['two',[0,1]],['two',[2,3]],['two',[4,5]],['one',[6]]]],
+ ['3 · Lead + threes','One project full width, then two rows of three. 1 + 3 + 3.',[['one',[0]],['three',[1,2,3]],['three',[4,5,6]]]]
+];
+document.getElementById('labs').innerHTML='<section class="v" id="r"><div class="wrap" style="max-width:1180px"><div class="vh"><h2>R · Rachel Chen pattern</h2><span>Two columns, square-cut films, name / status / year always under. Nothing else.</span></div><div class="rg">'+P.map(function(p,i){return '<a href="'+p.h+'"><div class="fm" style="background:'+p.f+'"><video muted loop playsinline autoplay preload="metadata" poster="'+M+'posters/'+p.v+'.jpg" src="'+M+p.v+'.mp4"></video></div><div class="cp"><b>'+p.n+'</b><i>/</i><span>'+ST[i]+'</span></div></a>'}).join('')+'</div></div></section>'+V.map(function(v,i){return '<section class="v" id="v'+(i+1)+'"><div class="wrap"><div class="vh"><h2>'+v[0]+'</h2><span>'+v[1]+'</span></div>'+v[2].map(function(r){return row(r[0],r[1])}).join('')+'</div></section>'}).join('');
+if(/shot/.test(location.search)){var s=document.createElement('style');s.textContent='.g:first-child .t:first-child .lb{opacity:1;translate:0 0}.g:first-child .t:first-child video{scale:1.025}';document.head.appendChild(s)}
+</script>
+</body>
+</html>

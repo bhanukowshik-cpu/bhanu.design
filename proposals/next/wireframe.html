@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homepage · hi-fi layout (round 7) · 04-ux-architecture</title>
+<!-- Round 7 (reference comparison, 08 items 5 and 6): the default fold is now fold B, his own line
+     "I design AI products, and I build them too." (index.html:48) over 2 lines; each card is labelled once, by Liu's on-card
+     pill only (the 2-3 line caption under the card is gone). ?fold=long restores the round-3 sentence for comparison.
+     Hi-fi homepage layout, round 3. Tokens: tokens.css (the DS contract, linked, not copied; reviewer fix 3).
+     Inter only (OFL; pills in the same sans), radii 20/10/999, 2 columns from 768.
+     Loops: 02-motion-thumbnails (thumbs/*.mp4, 16:10). Embeds follow the UX tile gate (ux-gate/tile_gate.py T1/T2/T8/T9 +
+     eyes-on T3-T7; decisions-ux-architecture.md Round 3): Verified Call, EverTutor Live, EverTutor Studio play.
+     Stressie: the owner said the Stressie he was shown is "not ours ... you modified it", so the card shows no screen until
+     he picks (owner-decisions.md Q1). Candidate B renders in place with ?stressie=reward
+     (alternatives/stressie-card-candidates.png). Other in-place variants for the owner: ?theme=dark, ?fold=short, ?fold=orb
+     and ?theme=light (alternatives/fold-options.png, alternatives/blind-fold-test.png). The default page is the proposal.
+     Hero orb: motion's arctic capture (thumbs/orb.mp4, the real bhanu-orb.js, palette 'arctic').
+     Spec: 04-ux-architecture.md. Every number and name on the page: wireframe-claims.md.
+     Inter (rsms, SIL OFL 1.1) from Google Fonts as tokens.css says; production self-hosts InterVariable.woff2 with OFL.txt (HR-07). -->
+<script>(function(){var q=new URLSearchParams(location.search);var t=q.get('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);
+  ['stressie','fold'].forEach(function(k){if(q.get(k))document.documentElement.setAttribute('data-'+k,q.get(k))})})();</script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..500&display=swap">
+<style>
+  /* Layout-only values; every colour, font, radius and the pill come from tokens.css. */
+  :root{--gap:var(--grid-gap-col);--row-gap:var(--grid-gap-row)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:var(--font-sans);font-optical-sizing:auto;font-size:var(--fs-body);line-height:var(--lh-body);letter-spacing:var(--tr-body);font-weight:var(--w-text);color:var(--ink-2);background:var(--bg)}
+  a{color:inherit;text-decoration:none}
+  p,li,dd{max-width:52ch}
+  :focus-visible{outline:var(--focus-ring);outline-offset:4px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* page padding = 10% (>=768) / 5% (<768); container cap 1280 (04 §2.2, CLAUDE.md percentages) */
+  .wrap{padding-inline:10%}
+  .c{max-width:1280px;margin-inline:auto}
+  @media (max-width:767px){.wrap{padding-inline:max(20px,5%)}}
+
+  /* NAV: static, no glass, no toy (round 1: the orb moved to the hero aside) */
+  .nav{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:16px}
+  .nav .name{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:17px}
+  .nav ul{display:flex;gap:4px;list-style:none;align-items:center}
+  .nav li a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 10px;color:var(--ink-3);font-size:16px;transition:color var(--dur-fast) var(--ease-out)}
+  .nav li a:hover{color:var(--accent)}
+  .nav li a[aria-current="page"]{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+
+  /* HERO + ORB ASIDE */
+  .top{display:grid;grid-template-columns:minmax(0,1fr) 208px;gap:64px;align-items:start;padding-top:56px}
+  /* Round 2, challenge 2: the one bold move is scale. Valdivia sets his line at about 100px; 72px is the largest that
+     still leaves the top of the work grid in the 1440x900 fold (HR-24), measured headless. */
+  /* Round 7: fold B is the default (08 item 5; Valdivia 9 words / 2 lines, Rachel 11 / 2). His own 9-word line over 2 lines,
+     broken after "products," at every width where it fits on 2. */
+  .h1{font-size:clamp(36px,1rem + 4.4vw,84px);line-height:1.02;font-weight:400;letter-spacing:-.035em;color:var(--ink);max-width:22ch;text-wrap:balance}
+  .cp{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:48px;row-gap:4px;margin-top:28px;font-size:16px}
+  .cp dt{color:var(--ink-3)}
+  .cp dd{color:var(--ink)}
+  .cp dd a{display:inline-block;padding-block:13px;margin-block:-13px;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px;transition:color var(--dur-fast) var(--ease-out)}
+  .cp dd a:hover{color:var(--accent)}
+  .ask{display:grid;justify-items:center;gap:12px;padding:8px;border:0;background:none;font:inherit;color:var(--ink-3);cursor:pointer;text-align:center}
+  /* Arctic orb (thumbs/orb.mp4) on a flat dark disc. The capture's own field is cropped away: the video is
+     scaled so the orb fills ~85% of the disc and only the flat disc colour shows around it. */
+  .ask .orb{position:relative;display:block;width:176px;height:176px;border-radius:var(--radius-pill);overflow:hidden;background:#0E1520}
+  .ask .orb video{position:absolute;left:50%;top:50%;height:148%;width:auto;transform:translate(-50%,-49.8%);display:block}
+  @media (max-width:1023px){
+    .top{grid-template-columns:1fr;gap:28px}
+    .ask{grid-auto-flow:column;justify-content:start;align-items:center;justify-items:start;padding:0;gap:16px;min-height:72px}
+    .ask .orb{width:72px;height:72px}
+  }
+  @media (max-width:767px){.top{padding-top:24px}.cp{grid-template-columns:1fr;row-gap:0}.cp dd{margin-bottom:12px}}
+
+  /* WORK: 2 columns from 768px (DS contract; 04 D8 r1b), 1 column at <= 767 */
+  .work{margin-top:88px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap);row-gap:var(--row-gap)}
+  @media (max-width:767px){.grid{grid-template-columns:1fr}.work{margin-top:56px}}
+  .card{display:block;color:var(--ink)}
+  .media{position:relative;aspect-ratio:16/10;border-radius:var(--radius-card);overflow:hidden}
+  .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  /* Round 3 (reviewer fix 3): fields come from tokens.css --field-*, generated by DS (ds/fields.py). They show only while a
+     loop loads (the 16:10 video covers the card). If tokens.css lags the loops, that is fixed in tokens.css, not here. */
+  .f-vc{background:var(--field-vc)}.f-el{background:var(--field-live)}.f-es{background:var(--field-studio)}
+  .f-st{background:var(--field-stressie)}
+  /* DS card edge (tokens.css --media-edge, C6): a 1px inset hairline on every media frame; no blur, no spread (HR-15). */
+  .media::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--media-edge);pointer-events:none}
+  /* Stressie candidate B in place, only with ?stressie=reward (owner question 1). Hidden on the default page. Candidate D (his
+     28 s June video) was shot in place for alternatives/stressie-card candidates and then removed: it is outside HR-26's 1-7 s. */
+  .media video.st-cand{display:none}
+  [data-stressie="reward"] .media video.st-reward{display:block}
+  .pill{position:absolute;left:var(--pill-inset);bottom:var(--pill-inset);display:inline-flex;align-items:center;min-height:32px;padding:6px 12px;border-radius:var(--radius-pill);
+    background:var(--pill-bg);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);border:1px solid var(--pill-edge);
+    font:var(--w-pill) var(--fs-pill)/1 var(--font-sans);letter-spacing:0;color:var(--pill-ink);white-space:nowrap}
+  .arrow{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:var(--radius-pill);background:var(--bg);color:var(--ink);display:grid;place-items:center;font-size:17px;opacity:0;transition:opacity var(--dur-fast) var(--ease-out)}
+  @media (hover:hover){.card:hover .arrow,.card:focus-visible .arrow{opacity:1}}
+  /* Round 7 (08 item 6): one label system, Liu's on-card pill. No caption under the card. */
+
+  /* FUN: a quiet index, not a second grid (round 1) */
+  .fun{margin-top:128px}
+  .fun h2,.foot h2{font-size:24px;line-height:1.2;font-weight:400;letter-spacing:-.02em;color:var(--ink)}
+  .fun .intro{margin-top:8px;color:var(--ink-3);font-size:16px}
+  .flist{list-style:none;margin-top:24px;border-top:1px solid var(--line)}
+  .flist li{max-width:none;border-bottom:1px solid var(--line)}
+  .flist a{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2fr) auto;gap:24px;align-items:baseline;min-height:56px;padding:16px 0;transition:color var(--dur-fast) var(--ease-out)}
+  .flist a:hover .fn{color:var(--accent)}
+  .flist .fn{color:var(--ink);font-size:17px}
+  .flist .fd{color:var(--ink-3);font-size:16px}
+  .flist .fy{color:var(--ink-3);font-size:16px}
+  @media (max-width:767px){.flist a{grid-template-columns:1fr auto;gap:4px 16px}.flist .fd{grid-column:1 / -1;grid-row:2}}
+
+  /* FOOTER */
+  .foot{margin-top:128px;border-top:1px solid var(--line);padding:48px 0 64px;display:grid;gap:24px}
+  .frow{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  .links{display:flex;flex-wrap:wrap;gap:8px}
+  .links a,.links button{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--line-strong);border-radius:var(--radius-control);background:transparent;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;transition:color var(--dur-fast) var(--ease-out)}
+  .links a:hover,.links button:hover{color:var(--accent)}
+  .muted{color:var(--ink-3);font-size:16px}
+  @media (max-width:767px){.fun,.foot{margin-top:96px}}
+
+  /* Fold variants for the owner (challenge 2, Round 3), only with ?fold=. The default page is unchanged.
+     short: Valdivia's move, fewer words at his scale: one line in his own words (index.html:48) at 96px, name only in the
+            header, the orb leaves the fold, Verified Call's card runs full width.
+     orb:   abhijitrout.in's move, one object owns the fold: his orb at 448px on its dark disc colour, the sentence under it. */
+  [data-fold="long"] .h1{font-size:clamp(34px,1rem + 3.9vw,72px);max-width:27ch;text-wrap:wrap}
+  [data-fold="short"] .top{grid-template-columns:1fr;padding-top:48px}
+  [data-fold="short"] .h1{font-size:clamp(40px,1rem + 5.6vw,96px);line-height:1;letter-spacing:-.04em;max-width:15ch}
+  [data-fold="short"] .toy{display:none}
+  [data-fold="short"] .work{margin-top:72px}
+  [data-fold="short"] .grid>.card:first-child{grid-column:1 / -1}
+  [data-fold="orb"] .top{grid-template-columns:1fr;gap:40px;padding-top:24px}
+  [data-fold="orb"] .toy{order:-1;background:#0E1520;border-radius:var(--radius-card);display:grid;place-items:center;height:520px}
+  [data-fold="orb"] .ask .orb{width:448px;height:448px}
+  [data-fold="orb"] .h1{font-size:clamp(28px,1rem + 2vw,46px);max-width:32ch}
+  @media (max-width:1023px){[data-fold="orb"] .toy{height:auto;padding:24px 0}[data-fold="orb"] .ask .orb{width:240px;height:240px}}
+
+  /* Wireframe notes: closed by default, 16px, not part of the page */
+  .notes{margin:0 0 64px;border:1px solid var(--line);border-radius:var(--radius-control);background:var(--bg-alt)}
+  .notes summary{min-height:44px;display:flex;align-items:center;padding:0 16px;cursor:pointer;color:var(--ink);font-size:16px}
+  .notes ol{padding:0 16px 16px 40px;font-size:16px;color:var(--ink-2)}
+  .notes li{margin-top:8px;max-width:44ch}
+</style>
+</head>
+<body>
+<a class="sr" href="#work">Skip to work</a>
+<div class="wrap"><div class="c">
+
+  <header class="nav" aria-label="Site">
+    <a class="name" href="#top">Bhanu Kowshik</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#work" aria-current="page">Work</a></li>
+      <li><a href="#fun">Fun</a></li>
+      <li><a href="#about">About</a></li>
+    </ul></nav>
+  </header>
+
+  <main id="top">
+    <section class="top" aria-labelledby="h1">
+      <div class="hero" data-eval="hero">
+        <h1 class="h1" id="h1">I design AI products, and I build them too.</h1>
+        <dl class="cp">
+          <dt>Currently</dt><dd>Founder, <a href="../../verified-call.html">Verified Call</a></dd>
+          <dt>Previously</dt><dd>Founding product designer, <a href="../../stressie-v4.html">Stressie</a> · Sole product designer, <a href="../../evertutor-live.html">EverTutor</a></dd>
+        </dl>
+      </div>
+      <aside class="toy" aria-label="Bhanu's orb">
+        <!-- Launch rule (04 §2.9): G1/G2 are open, so no label, no dialog; the orb links to Fun. -->
+        <a class="ask" href="#fun" aria-label="Bhanu's orb, see Fun">
+          <span class="orb"><video autoplay muted loop playsinline preload="auto" width="1920" height="1200" poster="thumbs/orb-poster.jpg" aria-hidden="true">
+            <source src="thumbs/orb.mp4" type="video/mp4"><source src="thumbs/orb.webm" type="video/webm"></video></span>
+        </a>
+      </aside>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="wh">
+      <h2 class="sr" id="wh">Work</h2>
+      <div class="grid">
+        <a class="card" href="../../verified-call.html" data-eval="card">
+          <div class="media f-vc" data-eval="media">
+            <!-- Round 4 loop: passes T1 (edge spread 0), T2, T8 and eyes-on T3-T7 (no person, no text, one hero). -->
+            <video autoplay muted loop playsinline preload="auto" width="1920" height="1200" poster="thumbs/verified-call-poster.jpg" aria-label="Verified Call: the interviewer's badge turns from Checking to Verified">
+              <source src="thumbs/verified-call.mp4" type="video/mp4"><source src="thumbs/verified-call.webm" type="video/webm">
+            </video>
+            <span class="pill">Verified Call · Founder, built</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </div>
+          <h3 class="sr">Verified Call</h3>
+        </a>
+
+        <a class="card" href="../../stressie-v4.html" data-eval="card">
+          <div class="media f-st" data-eval="media" role="img" aria-label="Stressie: screen pending the owner's pick">
+            <!-- Round 3: no Stressie screen on the default page. The owner, of the Stressie he was shown: "definitely not ours ...
+                 I think you modified it ... not the one that we have designed with [SwiftUI]". Motion's reward loop is registered as
+                 interim (ux-gate/provenance.json) but fails T1, T2 (blank frame, coin below the crop) and T9, and interim tiles get
+                 no finish overrides. Candidates in place (owner-decisions.md Q1), hidden unless ?stressie= is set: -->
+            <video class="st-cand st-reward" autoplay muted loop playsinline preload="none" width="1920" height="1200" aria-hidden="true" data-src="thumbs/stressie.mp4"></video>
+            <span class="pill">Stressie · Built</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </div>
+          <h3 class="sr">Stressie</h3>
+        </a>
+
+        <a class="card" href="../../evertutor-live.html" data-eval="card">
+          <div class="media f-el" data-eval="media">
+            <!-- Round 4 loop: passes T1 on the uncovered left/top edge (spread 0; the board covers the corners by
+                 motion's edge-crop rule), T2, T8, and eyes-on T3-T7 (no band, no equaliser, real board words). -->
+            <video autoplay muted loop playsinline preload="auto" width="1920" height="1200" poster="thumbs/evertutor-live-poster.jpg" aria-label="EverTutor Live: the worked answer to the compound-interest question appears year by year on the board">
+              <source src="thumbs/evertutor-live.mp4" type="video/mp4"><source src="thumbs/evertutor-live.webm" type="video/webm">
+            </video>
+            <span class="pill">EverTutor Live · Designed, not built</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </div>
+          <h3 class="sr">EverTutor Live</h3>
+        </a>
+
+        <a class="card" href="../../evertutor-studio.html" data-eval="card">
+          <div class="media f-es" data-eval="media">
+            <!-- Round 4 loop: passes T1 (edge spread 0), T2, T8, and eyes-on T3-T7 (real row words, one panel). -->
+            <video autoplay muted loop playsinline preload="auto" width="1920" height="1200" poster="thumbs/evertutor-studio-poster.jpg" aria-label="EverTutor Studio: a formula row is dragged up the lesson's appearance order">
+              <source src="thumbs/evertutor-studio.mp4" type="video/mp4"><source src="thumbs/evertutor-studio.webm" type="video/webm">
+            </video>
+            <span class="pill">EverTutor Studio · Designed, not built</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </div>
+          <h3 class="sr">EverTutor Studio</h3>
+        </a>
+      </div>
+    </section>
+
+    <section class="fun" id="fun" aria-labelledby="fh">
+      <h2 id="fh">Fun</h2>
+      <p class="intro">Smaller things I made between projects.</p>
+      <ul class="flist">
+        <li><a href="#top"><span class="fn">Bhanu's orb</span><span class="fd">The voice orb from my site, playing on its own.</span><span class="fy">2026</span></a></li>
+        <li><a href="https://github.com/bhanukowshik-cpu/verified-call-eval-kit"><span class="fn">Verified Call evaluation kit</span><span class="fd">Three of Verified Call's evaluation rules, as open-source code.</span><span class="fy">2026</span></a></li>
+        <li><a href="https://dearly-rho.vercel.app"><span class="fn">Dearly</span><span class="fd">A letter app with handwriting, a voice note and a photo.</span><span class="fy">2026</span></a></li>
+        <li><a href="../../bridge-demo.html"><span class="fn">Golden Gate, 1:1</span><span class="fd">The bridge at one unit per metre, in Three.js.</span><span class="fy">2026</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot" id="about">
+    <div class="frow">
+      <h2>Get in touch</h2>
+      <div class="links">
+        <button type="button" id="copy">Copy email</button>
+        <a href="https://www.linkedin.com/in/bhanukowshik/">LinkedIn</a>
+        <a href="../../Bhanu_Kowshik_Resume.pdf">Résumé (PDF)</a>
+        <a href="#about">About</a>
+      </div>
+    </div>
+    <div class="frow muted">
+      <p>4:12 pm in San Francisco</p>
+      <p>Updated 4 Dec 2026</p>
+    </div>
+  </footer>
+
+  <details class="notes">
+    <summary>Layout notes (wireframe only, not part of the page)</summary>
+    <ol>
+      <li>Tokens are the design-system contract: Inter only (pills too), radii 20, 10 and 999, gaps 32, 24 and 16.</li>
+      <li>Cards are 16:10, the ratio the loops are rendered at, so nothing is cropped. The pill sits bottom-left and is the only label: no caption under the card (Liu's pattern). The one-line descriptions live on the case studies.</li>
+      <li>The top line is your own, from your current site: "I design AI products, and I build them too." Two lines, so the first card starts higher. The longer sentence is still there with ?fold=long.</li>
+      <li>Two columns start at 768px, the design-system breakpoint. In the sans the longest pill fits a 768px card. One column below.</li>
+      <li>Three loops play. Live and Studio fail the new pill check (T9: loop text under the pill at a 295px card) and stay up on a recorded override until motion moves the text. Stressie shows only its app paper and pill: you said the Stressie you were shown was not yours and was modified, so nothing is shown until you pick. The candidates fill the card in alternatives/stressie-card-candidates.png.</li>
+      <li>The orb is his real orb (arctic), recorded from the bundle, playing from load on a flat dark disc. The idle state is the only one recorded so far; listening and speaking still need a capture.</li>
+      <li>The orb plays without a label and opens the Fun page. It becomes a chat button only after the chat brief is rebuilt and the bundle's motion hooks are removed.</li>
+      <li>Every loop autoplays, muted and looping, for every visitor. The poster is only the first frame while the file loads.</li>
+      <li>The clock and the updated date are fixed here; the build fills them in live and from git.</li>
+    </ol>
+  </details>
+
+</div></div>
+<script>
+  /* Autoplay retry (04 §4.4): if a device refused autoplay, start every loop at the first gesture. Only ever starts motion. */
+  (function () {
+    function go() { document.querySelectorAll('video').forEach(function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+      ['pointerdown', 'keydown', 'scroll'].forEach(function (e) { removeEventListener(e, go); }); }
+    ['pointerdown', 'keydown', 'scroll'].forEach(function (e) { addEventListener(e, go, { passive: true }); });
+    /* In-place variants for the owner (never on the default page). */
+    var root = document.documentElement, st = root.getAttribute('data-stressie');
+    if (st) document.querySelectorAll('.st-' + st).forEach(function (v) { v.src = v.getAttribute('data-src'); v.preload = 'auto'; v.autoplay = true; v.play().catch(function () {}); });
+    if (root.getAttribute('data-fold') === 'long') document.getElementById('h1').textContent = 'Bhanu Kowshik designs and builds AI products, most recently Verified Call, a check for video interviews.';
+    var b = document.getElementById('copy');
+    b.addEventListener('click', function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy email'; }, 1500); });
+  })();
+</script>
+</body>
+</html>

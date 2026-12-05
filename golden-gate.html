@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Gate, 1:1 · Bhanu Kowshik</title>
+<meta name="description" content="The Golden Gate Bridge at true scale, built in Three.js. Watch it go up, chapter by chapter, from January 1933 to opening day.">
+<link rel="canonical" href="https://bhanu.build/golden-gate.html">
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png?v=2">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#FEFDFC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bhanu Kowshik">
+<meta property="og:url" content="https://bhanu.build/golden-gate.html">
+<meta property="og:title" content="Golden Gate, 1:1 · Bhanu Kowshik">
+<meta property="og:description" content="The Golden Gate Bridge at true scale in WebGL, built again from the 1933 blast to opening day.">
+<meta property="og:image" content="https://bhanu.build/images/og/golden-gate.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Golden Gate, 1:1 · share card with the project film still">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Golden Gate, 1:1 · Bhanu Kowshik">
+<meta name="twitter:description" content="The Golden Gate Bridge at true scale in WebGL, built again from the 1933 blast to opening day.">
+<meta name="twitter:image" content="https://bhanu.build/images/og/golden-gate.jpg">
+<link rel="preload" href="fonts/zalandosans/zalandosans-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..500&display=swap">
+<style>
+  @font-face{font-family:'Zalando Sans';src:url('fonts/zalandosans/zalandosans-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+  :root {
+    --ink:#181715; --ink-2:#3E3D3A; --ink-3:#686764; --ink-4:#9A9995;
+    --line:rgb(24 23 21 / .10); --orange:#F04A00;
+    --panel:rgb(255 255 255 / .72);
+    --shadow:0 1px 2px rgb(24 23 21 / .06), 0 10px 30px -8px rgb(24 23 21 / .18);
+    --font-display:'Zalando Sans', 'Inter', system-ui, sans-serif;
+    --font-sans:'Inter', system-ui, -apple-system, sans-serif;
+    --ease-out:cubic-bezier(.22,1,.36,1);
+    --gut:clamp(14px, 2.4vw, 32px);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; overflow:hidden; background:#C9D8E0; }
+  body { font-family:var(--font-sans); font-optical-sizing:auto; color:var(--ink-2); font-size:15px; line-height:1.5;
+         letter-spacing:-.006em; -webkit-font-smoothing:antialiased; }
+  button { font:inherit; color:inherit; }
+  :focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+  html.cap *, html.cap *::before, html.cap *::after { transition:none !important; animation:none !important; }
+
+  #gl { position:fixed; inset:0; cursor:grab; touch-action:none; }
+  #gl.dragging { cursor:grabbing; }
+  #gl canvas { display:block; }
+
+  .panel { background:var(--panel); border:1px solid rgb(255 255 255 / .6); box-shadow:var(--shadow);
+           backdrop-filter:blur(18px) saturate(1.2); -webkit-backdrop-filter:blur(18px) saturate(1.2); }
+
+  /* ─── title plate ─── */
+  .plate { position:fixed; z-index:3; top:var(--gut); left:var(--gut); border-radius:16px; padding:14px 18px 14px;
+           width:min(330px, calc(100vw - 2 * var(--gut) - 150px)); }
+  .back { display:inline-flex; align-items:center; gap:6px; min-height:28px; font-size:13px; color:var(--ink-3); text-decoration:none; }
+  .back:hover { color:var(--ink); }
+  .plate h1 { font-family:var(--font-display); font-weight:460; font-size:26px; line-height:1.1; letter-spacing:-.035em; color:var(--ink); margin-top:2px; }
+  .plate .lede { font-size:13.5px; color:var(--ink-3); margin-top:6px; line-height:1.45; }
+  .plate details { margin-top:10px; border-top:1px solid var(--line); padding-top:8px; }
+  .plate summary { cursor:pointer; font-size:13px; color:var(--ink-2); list-style:none; display:flex; align-items:center; gap:6px; min-height:28px; }
+  .plate summary::-webkit-details-marker { display:none; }
+  .plate summary::before { content:''; width:6px; height:6px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(-45deg); transition:transform .2s var(--ease-out); margin-right:2px; }
+  .plate details[open] summary::before { transform:rotate(45deg); }
+  .specs { margin-top:6px; font-size:13px; line-height:1.85; font-variant-numeric:tabular-nums; }
+  .specs .row { display:flex; justify-content:space-between; gap:16px; color:var(--ink-3); }
+  .specs .row b { color:var(--ink); font-weight:500; white-space:nowrap; }
+  .specs .foot { margin-top:6px; padding-top:6px; border-top:1px solid var(--line); font-size:12.5px; color:var(--ink-3); line-height:1.5; }
+
+  /* ─── toggles ─── */
+  .ctrls { position:fixed; z-index:3; top:var(--gut); right:var(--gut); display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; max-width:60vw; }
+  .tog { display:inline-flex; align-items:center; gap:8px; min-height:38px; padding:0 15px; border-radius:999px; cursor:pointer;
+         font-size:13.5px; font-weight:500; color:var(--ink-2); transition:background .2s var(--ease-out), color .2s var(--ease-out); }
+  .tog i { width:7px; height:7px; border-radius:50%; border:1.5px solid var(--ink-4); transition:all .2s var(--ease-out); }
+  .tog:hover { color:var(--ink); }
+  .tog[aria-pressed="true"] { color:var(--ink); }
+  .tog[aria-pressed="true"] i { background:var(--orange); border-color:var(--orange); }
+
+  /* ─── chapter dock ─── */
+  .dock { position:fixed; z-index:3; left:var(--gut); right:var(--gut); bottom:var(--gut); display:flex; flex-direction:column; align-items:flex-start; gap:10px; pointer-events:none; }
+  .dock > * { pointer-events:auto; }
+  .chap { width:min(440px, 100%); border-radius:18px; padding:16px 20px 16px; }
+  .chap .body { transition:opacity .22s var(--ease-out), translate .22s var(--ease-out); }
+  .chap .body.out { opacity:0; translate:0 4px; }
+  .chap .date { font-family:var(--font-display); font-weight:450; font-size:34px; line-height:1.08; letter-spacing:-.038em; color:var(--ink); text-wrap:balance; }
+  .chap h2 { font-size:17px; font-weight:500; color:var(--ink); letter-spacing:-.012em; margin-top:6px; }
+  .chap .story { font-size:15px; color:var(--ink-2); margin-top:4px; max-width:46ch; }
+  .chap .story:empty { display:none !important; }
+  .chap .chip { display:inline-flex; align-items:center; gap:7px; margin-top:10px; padding:5px 11px; border-radius:999px;
+                background:rgb(24 23 21 / .055); font-size:12.5px; color:var(--ink-2); font-variant-numeric:tabular-nums; }
+  .chap .chip::before { content:''; width:5px; height:5px; border-radius:50%; background:var(--orange); }
+  .chap .chip:empty { display:none; }
+  .chap .more { display:none; border:0; background:none; cursor:pointer; font-size:13px; color:var(--ink-2); text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--ink-4); padding:6px 0 0; min-height:32px; }
+
+  .track { width:min(1100px, 100%); border-radius:18px; padding:10px 18px 10px 10px; display:flex; align-items:center; gap:14px; }
+  .tbtns { display:flex; gap:4px; flex:0 0 auto; }
+  .tb { width:40px; height:40px; border-radius:50%; border:0; background:transparent; cursor:pointer; display:grid; place-items:center; color:var(--ink); transition:background .2s var(--ease-out); }
+  .tb:hover { background:rgb(24 23 21 / .06); }
+  .tb.play { background:var(--ink); color:#fff; }
+  .tb.play:hover { background:#000; }
+  .tb svg { width:16px; height:16px; }
+  .rail-wrap { position:relative; flex:1; min-width:0; height:44px; }
+  .rail { position:absolute; left:0; right:0; top:12px; height:20px; cursor:pointer; }
+  .rail::before { content:''; position:absolute; left:0; right:0; top:8px; height:4px; border-radius:4px; background:rgb(24 23 21 / .12); }
+  .fill { position:absolute; left:0; top:8px; height:4px; border-radius:4px; background:var(--orange); width:var(--p, 0%); }
+  .years { position:absolute; left:0; right:0; top:32px; height:14px; pointer-events:none; }
+  .years span { position:absolute; font-size:12px; color:var(--ink-3); font-variant-numeric:tabular-nums; translate:-1px 0; }
+  .years span::before { content:''; position:absolute; left:0; top:-13px; width:1px; height:5px; background:rgb(24 23 21 / .22); }
+  .dots { position:absolute; left:0; right:0; top:12px; height:20px; }
+  .dot { position:absolute; top:0; width:20px; height:20px; margin-left:-10px; border:0; background:none; cursor:pointer; display:grid; place-items:center; border-radius:50%; }
+  .dot i { width:9px; height:9px; border-radius:50%; background:#fff; border:1.5px solid var(--ink-4); transition:all .2s var(--ease-out); }
+  .dot.done i { border-color:var(--ink-2); background:var(--ink-2); }
+  .dot.on i { width:11px; height:11px; border-color:var(--orange); background:#fff; box-shadow:0 0 0 3px rgb(240 74 0 / .18); }
+  .dot::after { content:attr(data-tip); position:absolute; bottom:26px; left:50%; translate:-50% 4px; white-space:nowrap; pointer-events:none;
+                background:var(--ink); color:#fff; font-size:12px; padding:5px 9px; border-radius:8px; opacity:0; transition:opacity .15s, translate .15s; }
+  .dot:hover::after, .dot:focus-visible::after { opacity:1; translate:-50% 0; }
+  .dot:focus-visible { outline-offset:0; }
+  #scrub { position:absolute; left:-9px; right:-9px; width:calc(100% + 18px); top:12px; height:20px; margin:0; background:transparent;
+           -webkit-appearance:none; appearance:none; pointer-events:none; z-index:2; }
+  #scrub::-webkit-slider-runnable-track { height:20px; background:transparent; }
+  #scrub::-moz-range-track { height:20px; background:transparent; }
+  #scrub::-webkit-slider-thumb { -webkit-appearance:none; pointer-events:auto; cursor:grab; width:18px; height:18px; margin-top:1px; border-radius:50%;
+           background:#fff; border:2px solid var(--orange); box-shadow:0 1px 6px rgb(24 23 21 / .3); }
+  #scrub::-moz-range-thumb { pointer-events:auto; cursor:grab; width:14px; height:14px; border-radius:50%; background:#fff; border:2px solid var(--orange); }
+  #scrub:focus-visible { outline:none; }
+  #scrub:focus-visible::-webkit-slider-thumb { outline:2px solid var(--ink); outline-offset:2px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+  @media (max-width: 720px) {
+    .plate { padding:11px 14px; width:auto; max-width:calc(100vw - 2 * var(--gut) - 128px); }
+    .plate h1 { font-size:21px; }
+    .plate .lede { display:none; }
+    .plate details { margin-top:6px; padding-top:4px; }
+    .ctrls { flex-direction:column; align-items:flex-end; gap:6px; }
+    .tog { min-height:34px; padding:0 12px; font-size:13px; }
+    .chap { padding:12px 15px 12px; border-radius:16px; }
+    .chap .date { font-size:25px; }
+    .chap h2 { font-size:15.5px; margin-top:3px; }
+    .chap .story, .chap .chip { display:none; }
+    .chap.open .story { display:block; }
+    .chap.open .chip:not(:empty) { display:inline-flex; }
+    .chap .more:not([hidden]) { display:inline-block; }
+    .track { padding:8px 14px 8px 6px; gap:8px; }
+    .tb { width:36px; height:36px; }
+    .tbtns { gap:0; }
+  }
+
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  body:has(#btnNight[aria-pressed="true"]) { --panel:rgb(255 255 255 / .9); }
+  @media (pointer:coarse) {
+    .tb { width:44px; height:44px; }
+    .tog { min-height:44px; }
+    .dot { pointer-events:none; }
+    a.back, summary { min-height:44px; display:flex; align-items:center; }
+  }
+</style>
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "xt8r81h0gs");
+</script>
+</head>
+<body>
+
+<div id="gl" role="img" aria-label="3D model of the Golden Gate Bridge under construction. Drag to look around, scroll to zoom, click the water."></div>
+
+<header class="plate panel">
+  <a class="back" href="/"><span aria-hidden="true">←</span> Bhanu Kowshik</a>
+  <h1>Golden Gate, 1:1</h1>
+  <p class="lede">Drag to look around, scroll to zoom, click the water.</p>
+  <details>
+    <summary>The real numbers</summary>
+    <div class="specs">
+      <div class="row"><span>Main span</span><b>1,280 m · 4,200 ft</b></div>
+      <div class="row"><span>Side spans</span><b>2 × 343 m</b></div>
+      <div class="row"><span>Towers above water</span><b>227 m · 746 ft</b></div>
+      <div class="row"><span>Cable sag</span><b>144.8 m</b></div>
+      <div class="row"><span>Wires per main cable</span><b>27,572</b></div>
+      <div class="row"><span>Deck width</span><b>27.4 m</b></div>
+      <div class="row"><span>Suspenders in the model</span><b id="suspCount">—</b></div>
+      <p class="foot">Cables follow a true parabola. Figures and history: Golden Gate Bridge, Highway and Transportation District.</p>
+    </div>
+  </details>
+</header>
+
+<div class="ctrls" role="group" aria-label="View options">
+  <button class="tog panel" id="btnDims" aria-pressed="true"><i aria-hidden="true"></i>Measurements</button>
+  <button class="tog panel" id="btnKarl" aria-pressed="false"><i aria-hidden="true"></i>Fog</button>
+  <button class="tog panel" id="btnNight" aria-pressed="false"><i aria-hidden="true"></i>Night</button>
+  <button class="tog panel" id="btnSound" aria-pressed="true"><i aria-hidden="true"></i>Sound</button>
+</div>
+
+<main>
+<p class="sr" id="cLive" aria-live="polite"></p>
+<section class="dock" aria-label="Construction timeline">
+  <article class="chap panel" id="chap">
+    <div class="body" id="cBody">
+      <p class="date" id="cDate">January 5, 1933</p>
+      <h2 id="cTitle">Work begins</h2>
+      <p class="story" id="cStory"></p>
+      <span class="chip" id="cChip"></span>
+    </div>
+    <button class="more" id="cMore" aria-expanded="false" aria-controls="cStory">More</button>
+  </article>
+  <div class="track panel">
+    <div class="tbtns">
+      <button class="tb" id="bPrev" aria-label="Previous chapter"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+      <button class="tb play" id="bPlay" aria-label="Play"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="playIco" d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg></button>
+      <button class="tb" id="bNext" aria-label="Next chapter"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></button>
+    </div>
+    <div class="rail-wrap">
+      <div class="rail" id="rail"><div class="fill" id="fill"></div></div>
+      <div class="dots" id="dots"></div>
+      <input type="range" id="scrub" min="0" max="524" step="1" value="0" aria-label="Construction date" aria-valuetext="January 1933">
+      <div class="years" aria-hidden="true">
+        <span style="left:0%">1933</span><span style="left:22.9%">1934</span><span style="left:45.8%">1935</span><span style="left:68.7%">1936</span><span style="left:91.6%">1937</span>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "/vendor/three/three.module.min.js",
+    "three/addons/": "/vendor/three/addons/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+/* ══════════════════════════ SETUP ══════════════════════════ */
+const RAFSHIM = new URLSearchParams(location.search).has('rafshim');
+const CAPTURE_MODE = new URLSearchParams(location.search).has('capture');
+const W = () => innerWidth  || document.documentElement.clientWidth  || 1280;
+const H = () => innerHeight || document.documentElement.clientHeight || 800;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: CAPTURE_MODE });
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.setSize(W(), H());
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.02;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const glHost = document.getElementById('gl');
+glHost.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xC9D8E0);
+scene.fog = new THREE.Fog(0xC9D8E0, 1400, 7600);
+
+const camera = new THREE.PerspectiveCamera(46, W() / H(), 1, 14000);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(W(), H()), 0.12, 0.55, 0.75);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+/* frame the subject clear of the chapter card: shift the lens right on wide
+   screens (card on the left), up on narrow ones (card at the bottom) */
+function applyOffset() {
+  const w = W(), h = H();
+  if (w >= 900) camera.setViewOffset(w, h, -w * 0.1, 0, w, h);
+  else camera.setViewOffset(w, h, 0, h * 0.14, w, h);
+}
+applyOffset();
+addEventListener('resize', () => {
+  applyOffset();
+  camera.aspect = W() / H();
+  camera.updateProjectionMatrix();
+  renderer.setSize(W(), H());
+  composer.setSize(W(), H());
+});
+
+/* ═══════════ ENVIRONMENT — time of day + Karl ══════════════
+   dayMix 0 → 1 walks DAY → DUSK → NIGHT; every light, fog and
+   water colour is keyframed and lerped, so the transition itself
+   passes through golden hour. */
+const envKey = o => ({
+  zen: new THREE.Color(o.zen), hor: new THREE.Color(o.hor),
+  sun: new THREE.Vector3(...o.sun).normalize(),
+  sunC: new THREE.Color(o.sunC), sunI: o.sunI,
+  hSky: new THREE.Color(o.hSky), hGnd: new THREE.Color(o.hGnd), hI: o.hI,
+  fogC: new THREE.Color(o.fogC), fogN: o.fogN, fogF: o.fogF,
+  deep: new THREE.Color(o.deep), sky: new THREE.Color(o.sky),
+  karlC: new THREE.Color(o.karlC), foam: new THREE.Color(o.foam),
+  bloom: o.bloom, lamp: o.lamp, stars: o.stars, city: o.city, expo: o.expo,
+});
+const ENV_DAY = envKey({
+  zen: 0x5D8DB8, hor: 0xD3E1E8, sun: [-0.62, 0.50, 0.60], sunC: 0xFFE6C7, sunI: 2.6,
+  hSky: 0xC4D8E6, hGnd: 0x6A6656, hI: 0.85, fogC: 0xC9D8E0, fogN: 1400, fogF: 7600,
+  deep: 0x21465A, sky: 0x9DB7C6, karlC: 0xDCE3E6, foam: 0xEEF2F2,
+  bloom: 0.1, lamp: 0, stars: 0, city: 0, expo: 1.0,
+});
+const ENV_DUSK = envKey({
+  zen: 0x28386B, hor: 0xF0975C, sun: [-0.92, 0.10, 0.30], sunC: 0xFF9346, sunI: 1.55,
+  hSky: 0x8A7B8F, hGnd: 0x4A4038, hI: 0.6, fogC: 0xC89E88, fogN: 1300, fogF: 7400,
+  deep: 0x1A2B3D, sky: 0xC08A6E, karlC: 0xB39A8C, foam: 0xE8C9AE,
+  bloom: 0.32, lamp: 0.55, stars: 0.12, city: 0.25, expo: 1.0,
+});
+const ENV_NIGHT = envKey({
+  zen: 0x04070F, hor: 0x0E1B30, sun: [0.35, 0.42, -0.55], sunC: 0xBFD2EE, sunI: 0.5,
+  hSky: 0x1A2740, hGnd: 0x0A0F14, hI: 0.35, fogC: 0x0A1220, fogN: 900, fogF: 6500,
+  deep: 0x04090F, sky: 0x14243A, karlC: 0x1A2230, foam: 0x46536A,
+  bloom: 0.5, lamp: 1, stars: 1, city: 1, expo: 0.95,
+});
+const E = envKey({
+  zen: 0, hor: 0, sun: [0, 1, 0], sunC: 0, sunI: 0, hSky: 0, hGnd: 0, hI: 0,
+  fogC: 0, fogN: 0, fogF: 0, deep: 0, sky: 0, karlC: 0, foam: 0,
+  bloom: 0, lamp: 0, stars: 0, city: 0, expo: 1,
+});
+const ENV_COLORS = ['zen', 'hor', 'sunC', 'hSky', 'hGnd', 'fogC', 'deep', 'sky', 'karlC', 'foam'];
+const ENV_SCALARS = ['sunI', 'hI', 'fogN', 'fogF', 'bloom', 'lamp', 'stars', 'city', 'expo'];
+function envAt(m) {
+  const a = m < 0.5 ? ENV_DAY : ENV_DUSK, b = m < 0.5 ? ENV_DUSK : ENV_NIGHT;
+  const t = m < 0.5 ? m * 2 : (m - 0.5) * 2;
+  for (const k of ENV_COLORS) E[k].lerpColors(a[k], b[k], t);
+  for (const k of ENV_SCALARS) E[k] = THREE.MathUtils.lerp(a[k], b[k], t);
+  E.sun.lerpVectors(a.sun, b.sun, t).normalize();
+  return E;
+}
+let dayMix = 0, dayGoal = 0, uT = 0;
+
+/* sky dome — gradient, sun/moon disc, stars, SF glow on the horizon */
+const skyU = {
+  uZen: { value: new THREE.Color() }, uHor: { value: new THREE.Color() },
+  uSunDir: { value: new THREE.Vector3(0, 1, 0) }, uSunC: { value: new THREE.Color() },
+  uStars: { value: 0 }, uCity: { value: 0 },
+};
+const sky = new THREE.Mesh(new THREE.SphereGeometry(8500, 32, 20), new THREE.ShaderMaterial({
+  uniforms: skyU, side: THREE.BackSide, depthWrite: false, fog: false,
+  vertexShader: `varying vec3 vDir;
+    void main() { vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+  fragmentShader: `
+    uniform vec3 uZen, uHor, uSunC, uSunDir;
+    uniform float uStars, uCity;
+    varying vec3 vDir;
+    float hash(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+    void main() {
+      vec3 d = normalize(vDir);
+      float h = clamp(d.y, 0.0, 1.0);
+      vec3 col = mix(uHor, uZen, pow(h, 0.5));
+      float s = max(dot(d, uSunDir), 0.0);
+      col += uSunC * (pow(s, 1100.0) * 1.6 + pow(s, 14.0) * 0.16);
+      vec3 cell = floor(d * 220.0);
+      float st = step(0.998, hash(cell)) * uStars * smoothstep(0.03, 0.2, d.y);
+      col += vec3(st * (0.5 + 0.5 * hash(cell + 1.0)));
+      float cg = pow(max(dot(normalize(vec2(d.x, d.z)), vec2(-1.0, 0.0)), 0.0), 12.0) * exp(-abs(d.y) * 14.0);
+      col += vec3(1.0, 0.55, 0.28) * cg * uCity * 0.5;
+      gl_FragColor = vec4(col, 1.0);
+    }`,
+}));
+sky.renderOrder = -1;
+scene.add(sky);
+
+/* ══════════════════ THE REAL DIMENSIONS (m) ═════════════════ */
+const MAIN_HALF = 640.1;                 // half of the 1,280.2 m main span
+const SIDE      = 342.9;                 // each side span
+const X_TOWER   = MAIN_HALF;             // tower centrelines
+const X_END     = MAIN_HALF + SIDE;      // 983.0 — pylons / anchorage face
+const TOWER_TOP = 227.4;                 // tower height above water
+const SAG       = 144.8;                 // main-cable sag
+const CABLE_LOW = TOWER_TOP - SAG;       // 82.6 — cable low point above water
+const DECK_W    = 27.4;                  // deck width
+const TRUSS_D   = 7.6;                   // stiffening-truss depth
+const TRUSS_HALF= 11.5;                  // truss web planes
+const CABLE_Z   = 15.5;                  // cable planes / tower-leg centrelines
+const BAY       = 15.24;                 // suspender + truss bay spacing (50 ft)
+const CABLE_R   = 0.46;                  // main cable radius (0.92 m ø)
+const ANCH_Y    = 64;                    // cable elevation entering the anchorage
+const X_APPROACH= 1080;                  // approach deck runs on past the pylons
+
+/* deck top-of-roadway profile — crest at midspan (67.1 m clearance under the truss) */
+const deckY = x => 74.7 - 8 * Math.pow(x / X_END, 2);
+
+/* main cable elevation — true parabola in the main span, sagging chord in the side spans */
+function cableY(x) {
+  const ax = Math.abs(x);
+  if (ax <= X_TOWER) return CABLE_LOW + SAG * Math.pow(x / X_TOWER, 2);
+  const t = Math.min(1, (ax - X_TOWER) / SIDE);
+  const chord = TOWER_TOP + (ANCH_Y - TOWER_TOP) * t;
+  return chord - 24 * t * (1 - t);       // side-span cables sag ~6 m below their chord
+}
+
+/* ══════════════════════ MATERIALS ══════════════════════════ */
+const INTL_ORANGE = 0xF04A00;            // CMYK 0/69/100/6 — the district's own mix
+const matSteel   = new THREE.MeshStandardMaterial({ color: INTL_ORANGE, roughness: 0.58, metalness: 0.22 });
+const matCable   = new THREE.MeshStandardMaterial({ color: 0xE04400,   roughness: 0.5,  metalness: 0.3  });
+const matConcrete= new THREE.MeshStandardMaterial({ color: 0xB7B1A4,   roughness: 0.95, metalness: 0    });
+const matAsphalt = new THREE.MeshStandardMaterial({ color: 0x3B3E43,   roughness: 0.98, metalness: 0    });
+const matWalk    = new THREE.MeshStandardMaterial({ color: 0x8E8A82,   roughness: 0.95, metalness: 0    });
+const matStripe  = new THREE.MeshBasicMaterial({ color: 0xE8E4D8 });
+const matLand    = new THREE.MeshStandardMaterial({ color: 0x5C6B4C,   roughness: 1 });
+const matRock    = new THREE.MeshStandardMaterial({ color: 0x6E6659,   roughness: 1 });
+const matCat     = new THREE.MeshStandardMaterial({ color: 0x3E4247,   roughness: 1 });
+const matLamp    = new THREE.MeshStandardMaterial({ color: 0xD8CBA8,   emissive: 0xFFB25E, emissiveIntensity: 0.05 });
+const matBeacon  = new THREE.MeshStandardMaterial({ color: 0x2A0605,   emissive: 0xFF2418, emissiveIntensity: 0.35 });
+
+/* ── the paint sweep ─────────────────────────────────────────
+   during construction the steel wears its red-lead primer; in the
+   final weeks a plane of International Orange sweeps south → north.
+   uPaintX is the world-x frontier of the painted zone. */
+const paintU = { value: 1400 };
+function paintify(mat) {
+  mat.onBeforeCompile = sh => {
+    sh.uniforms.uPaintX = paintU;
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying float vPX;')
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+        vec4 pwp = vec4(transformed, 1.0);
+        #ifdef USE_INSTANCING
+          pwp = instanceMatrix * pwp;
+        #endif
+        vPX = (modelMatrix * pwp).x;`);
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\nuniform float uPaintX;\nvarying float vPX;')
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        float pMix = 1.0 - smoothstep(uPaintX - 90.0, uPaintX + 90.0, vPX);
+        diffuseColor.rgb = mix(vec3(0.29, 0.07, 0.04), diffuseColor.rgb, pMix);   /* red-lead primer → International Orange */`);
+  };
+}
+paintify(matSteel);
+paintify(matCable);
+/* after dark the real bridge is floodlit — the steel carries its own
+   orange glow at night (ramped in the frame loop, gated by the timeline) */
+matSteel.emissive = new THREE.Color(0xFF5A1E);
+matSteel.emissiveIntensity = 0;
+matCable.emissive = new THREE.Color(0xE84A14);
+matCable.emissiveIntensity = 0;
+
+/* ═══════════════ INSTANCED-MEMBER PLUMBING ═════════════════ */
+/* every straight steel member is one instance of a unit box, posed by a matrix */
+const unitBox = new THREE.BoxGeometry(1, 1, 1);
+const unitCyl = new THREE.CylinderGeometry(1, 1, 1, 8);
+const pierGeo = new THREE.CylinderGeometry(1, 1, 1, 40);
+const lampSphere = new THREE.SphereGeometry(0.5, 8, 6);
+const UP = new THREE.Vector3(0, 1, 0);
+
+function memberMatrix(ax, ay, az, bx, by, bz, sx, sz) {
+  const a = new THREE.Vector3(ax, ay, az), b = new THREE.Vector3(bx, by, bz);
+  const dir = b.clone().sub(a), len = dir.length();
+  const q = new THREE.Quaternion().setFromUnitVectors(UP, dir.normalize());
+  return new THREE.Matrix4().compose(
+    a.add(b.clone().sub(a).multiplyScalar(0)).lerp(b, 0.5),
+    q, new THREE.Vector3(sx, len, sz));
+}
+
+function bakeInstances(geo, mat, matrices) {
+  const m = new THREE.InstancedMesh(geo, mat, matrices.length);
+  matrices.forEach((mx, i) => m.setMatrixAt(i, mx));
+  m.instanceMatrix.needsUpdate = true;
+  scene.add(m);
+  return m;
+}
+
+const steel = [], slabs = [], walks = [], stripes = [], ropes = [], lampPosts = [], lampHeads = [];
+
+/* ═══════════════════ STIFFENING TRUSS + DECK ═══════════════ */
+const X0 = -X_APPROACH, X1 = X_APPROACH;
+const nBays = Math.round((X1 - X0) / BAY);
+let flip = 1;
+for (let i = 0; i < nBays; i++) {
+  const xa = X0 + i * BAY, xb = xa + BAY;
+  const ya = deckY(xa), yb = deckY(xb);
+  for (const s of [-1, 1]) {
+    const z = s * TRUSS_HALF;
+    steel.push(memberMatrix(xa, ya, z, xb, yb, z, 1.1, 1.1));                       // top chord
+    steel.push(memberMatrix(xa, ya - TRUSS_D, z, xb, yb - TRUSS_D, z, 1.1, 1.1));   // bottom chord
+    steel.push(memberMatrix(xb, yb - TRUSS_D, z, xb, yb, z, 0.75, 0.75));           // vertical
+    steel.push(flip > 0                                                              // diagonal
+      ? memberMatrix(xa, ya, z, xb, yb - TRUSS_D, z, 0.65, 0.65)
+      : memberMatrix(xa, ya - TRUSS_D, z, xb, yb, z, 0.65, 0.65));
+  }
+  /* floor beam — cantilevers out to the cable planes to catch the suspenders */
+  steel.push(memberMatrix(xa, ya - 1.2, -CABLE_Z, xa, ya - 1.2, CABLE_Z, 1.4, 2.0));
+  /* bottom lateral bracing, alternating */
+  if (i % 2 === 0) {
+    steel.push(memberMatrix(xa, ya - TRUSS_D + 0.4, -TRUSS_HALF, xb, yb - TRUSS_D + 0.4, TRUSS_HALF, 0.55, 0.55));
+    steel.push(memberMatrix(xa, ya - TRUSS_D + 0.4, TRUSS_HALF, xb, yb - TRUSS_D + 0.4, -TRUSS_HALF, 0.55, 0.55));
+  }
+  /* roadway slab + sidewalks ride the same grade */
+  slabs.push(memberMatrix(xa, ya, 0, xb, yb, 0, 0.55, 20.4));
+  for (const s of [-1, 1])
+    walks.push(memberMatrix(xa, ya + 0.28, s * 11.05, xb, yb + 0.28, s * 11.05, 0.5, 1.9));
+  /* lane striping — 6 lanes */
+  for (const lz of [-6.8, -3.4, 3.4, 6.8])
+    stripes.push(memberMatrix(xa + 3, ya + 0.34, lz, xa + 7.5, yb + 0.34, lz, 0.05, 0.3));
+  stripes.push(memberMatrix(xa, ya + 0.34, 0, xb, yb + 0.34, 0, 0.05, 0.32));       // centre line
+  /* the real bridge lights its walkways every ~46 m */
+  if (i % 3 === 0) {
+    for (const ls of [-1, 1]) {
+      lampPosts.push(memberMatrix(xa, ya + 0.3, ls * 10.9, xa, ya + 6.6, ls * 10.9, 0.32, 0.32));
+      lampHeads.push(new THREE.Matrix4().compose(
+        new THREE.Vector3(xa, ya + 6.9, ls * 10.9), new THREE.Quaternion(), new THREE.Vector3(1.1, 1.1, 1.1)));
+    }
+  }
+  flip = -flip;
+}
+
+/* ═══════════════════════ SUSPENDERS ════════════════════════ */
+let suspCount = 0;
+for (let x = -X_END + BAY; x <= X_END - BAY + 0.01; x += BAY) {
+  if (Math.abs(Math.abs(x) - X_TOWER) < BAY * 0.6) continue;   // towers take that panel
+  const yc = cableY(x), yd = deckY(x);
+  if (yc - yd < 2.2) continue;                                  // cable meets deck near anchorage
+  for (const s of [-1, 1])
+    ropes.push(memberMatrix(x, yd, s * CABLE_Z, x, yc, s * CABLE_Z, 0.18, 0.18));
+  suspCount += 2;
+}
+document.getElementById('suspCount').textContent = suspCount + ' × 15.24 m';
+
+/* ═══════════════════════ MAIN CABLES ═══════════════════════ */
+const cableMeshes = [];
+for (const s of [-1, 1]) {
+  const pts = [];
+  for (let x = -X_END; x <= X_END + 0.01; x += 4)
+    pts.push(new THREE.Vector3(x, cableY(x), s * CABLE_Z));
+  const curve = new THREE.CatmullRomCurve3(pts);
+  const cbl = new THREE.Mesh(new THREE.TubeGeometry(curve, 480, CABLE_R, 10), matCable);
+  cableMeshes.push(cbl);
+  scene.add(cbl);
+}
+/* spinning catwalks — strung autumn 1935, struck once the deck hangs */
+const catwalkMeshes = [];
+for (const s of [-1, 1]) {
+  const pts = [];
+  for (let x = -X_END; x <= X_END + 0.01; x += 6)
+    pts.push(new THREE.Vector3(x, cableY(x) - 3, s * CABLE_Z));
+  const cw = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 320, 0.5, 6), matCat);
+  catwalkMeshes.push(cw);
+  scene.add(cw);
+}
+
+/* ═══════════ CONSTRUCTION REGISTRY (timeline scrub) ════════ */
+/* every non-instanced mesh registers a build window in months since
+   Jan 1933; upright meshes grow from their base, rotated ones from
+   their centre. t = 1 restores the exact original transform. */
+const grown = [];
+function reg(mesh, t0, t1, steps = 0) {
+  const q = mesh.quaternion;
+  grown.push({
+    m: mesh, t0, t1: Math.max(t1, t0 + 0.1), steps,
+    sx: mesh.scale.x, sy: mesh.scale.y, sz: mesh.scale.z,
+    baseY: mesh.position.y - mesh.scale.y / 2,
+    upright: Math.abs(q.x) + Math.abs(q.y) + Math.abs(q.z) < 1e-6,
+  });
+}
+function applyGrow(r, mth) {
+  let p = THREE.MathUtils.clamp((mth - r.t0) / (r.t1 - r.t0), 0, 1);
+  if (r.steps && p < 1) { const q = p * r.steps; p = (Math.floor(q) + THREE.MathUtils.smoothstep(q % 1, 0.6, 1)) / r.steps; }
+  r.m.visible = p > 0.002;
+  if (!r.m.visible) return;
+  if (r.upright) {
+    r.m.scale.set(r.sx, r.sy * p, r.sz);
+    r.m.position.y = r.baseY + r.sy * p / 2;
+  } else {
+    r.m.scale.set(r.sx * p, r.sy * p, r.sz * p);
+  }
+}
+/* a tower's children build in height order inside the tower's window */
+function regTower(g, pier0, pier1, t0, t1) {
+  const dur = t1 - t0;
+  g.children.forEach(ch => {
+    if (ch.material === matConcrete) { reg(ch, pier0, pier1); return; }
+    const a = THREE.MathUtils.clamp(ch.position.y / (TOWER_TOP + 6), 0, 1);
+    reg(ch, t0 + dur * Math.max(0, a - 0.07), Math.min(t1, t0 + dur * (a + 0.07)), ch.scale.y > 20 ? 3 : 0);
+  });
+}
+
+/* ═══════════════════════════ TOWERS ════════════════════════ */
+/* legs taper 10.5→5.8 m longitudinally, 7.6→5.0 m transversally, in 6 stepped lifts */
+function buildTower(xc) {
+  const g = new THREE.Group();
+  const LIFTS = 6, h = TOWER_TOP / LIFTS;
+  for (const s of [-1, 1]) {
+    for (let i = 0; i < LIFTS; i++) {
+      const t0 = i / LIFTS, t1 = (i + 1) / LIFTS, tm = (t0 + t1) / 2;
+      const wx = 10.5 + (5.8 - 10.5) * tm;
+      const wz = 7.6  + (5.0 - 7.6)  * tm;
+      const seg = new THREE.Mesh(unitBox, matSteel);
+      seg.position.set(0, (i + 0.5) * h, s * CABLE_Z);
+      seg.scale.set(wx, h, wz);
+      g.add(seg);
+    }
+    /* cable saddle housing */
+    const saddle = new THREE.Mesh(unitBox, matSteel);
+    saddle.position.set(0, TOWER_TOP + 2.6, s * CABLE_Z);
+    saddle.scale.set(7.4, 5.2, 4.2);
+    g.add(saddle);
+  }
+  /* the four Art Deco portal struts above the roadway — stepped fascia in 3 layers */
+  const dk = deckY(xc);
+  for (const [y, depth, hgt] of [[dk + 22, 5.6, 13], [dk + 62, 5.0, 12], [dk + 99, 4.4, 11], [dk + 133, 3.8, 10]]) {
+    for (const [dScale, hScale] of [[1, 1], [0.62, 1.22], [0.3, 1.42]]) {
+      const strut = new THREE.Mesh(unitBox, matSteel);
+      strut.position.set(0, y, 0);
+      strut.scale.set(depth * dScale, hgt * hScale, CABLE_Z * 2 + 4);
+      g.add(strut);
+    }
+  }
+  /* below deck: one strut + X-bracing down to the pier */
+  const low = new THREE.Mesh(unitBox, matSteel);
+  low.position.set(0, dk - 22, 0); low.scale.set(4.6, 9, CABLE_Z * 2 + 3);
+  g.add(low);
+  const brace = [];
+  brace.push(memberMatrix(xc, 9, -CABLE_Z, xc, dk - 28, CABLE_Z, 1.6, 1.6));
+  brace.push(memberMatrix(xc, 9, CABLE_Z, xc, dk - 28, -CABLE_Z, 1.6, 1.6));
+  brace.forEach(mx => { const m = new THREE.Mesh(unitBox, matSteel); mx.decompose(m.position, m.quaternion, m.scale); m.position.x -= xc; g.add(m); });
+  /* beacon mast — the aircraft light above the top portal strut */
+  const mast = new THREE.Mesh(unitBox, matSteel);
+  mast.position.set(0, dk + 152, 0);
+  mast.scale.set(0.9, 28, 0.9);
+  g.add(mast);
+  const beacon = new THREE.Mesh(new THREE.SphereGeometry(1.4, 10, 8), matBeacon);
+  beacon.position.set(0, dk + 167.5, 0);
+  g.add(beacon);
+  /* pier + fender at the waterline */
+  const pier = new THREE.Mesh(pierGeo, matConcrete);
+  pier.position.set(0, 2.6, 0); pier.scale.set(31, 9, 23);
+  g.add(pier);
+  g.position.x = xc;
+  scene.add(g);
+  return g;
+}
+/* Marin (north, +x) went first: tower steel from Nov 7 1933. The south pier was
+   poured inside its pumped-dry fender (unwatered Nov 27 1934); tower Jan–Jun 1935. */
+regTower(buildTower(-X_TOWER), 22.9, 24.6, 24, 29.5);
+regTower(buildTower(X_TOWER), 3, 10, 10, 16.5);
+
+/* ══════════════ PYLONS + ANCHORAGES (both shores) ══════════ */
+for (const s of [-1, 1]) {
+  const xe = s * X_END, dk = deckY(xe);
+  /* steel portal pylon straddling the deck */
+  for (const z of [-1, 1]) {
+    const leg = new THREE.Mesh(unitBox, matSteel);
+    leg.position.set(xe, (dk + 14) / 2 + 4, z * (TRUSS_HALF + 2.6));
+    leg.scale.set(4.6, dk + 14 - 8, 3.6);
+    scene.add(leg);
+    reg(leg, 36, 40);
+  }
+  const cap = new THREE.Mesh(unitBox, matSteel);
+  cap.position.set(xe, dk + 12.4, 0); cap.scale.set(4.6, 4.4, TRUSS_HALF * 2 + 9);
+  scene.add(cap);
+  reg(cap, 39.5, 40.5);
+  /* stepped concrete anchorage block eating the cable */
+  const a1 = new THREE.Mesh(unitBox, matConcrete);
+  a1.position.set(xe + s * 38, 26, 0); a1.scale.set(58, 52, 46);
+  scene.add(a1);
+  reg(a1, 0, 9);
+  const a2 = new THREE.Mesh(unitBox, matConcrete);
+  a2.position.set(xe + s * 52, 55, 0); a2.scale.set(34, 22, 38);
+  scene.add(a2);
+  reg(a2, 6, 14);
+  /* approach trestle columns under the deck run-off */
+  for (let i = 1; i <= 2; i++) {
+    const xcol = s * (X_END + (X_APPROACH - X_END) * i / 3 + 20);
+    for (const z of [-1, 1]) {
+      const col = new THREE.Mesh(unitBox, matConcrete);
+      const yd = deckY(xcol) - TRUSS_D;
+      col.position.set(xcol, (yd + 8) / 2, z * 8.5);
+      col.scale.set(3.4, yd - 8, 3.4);
+      scene.add(col);
+      reg(col, 2, 6);
+    }
+  }
+}
+
+/* ═══════════════ WATER — the strait as a physical surface ═══════════════
+   fragment-only: analytic swell + a current-advected detail field, then
+   event height-fields (click ripples, the pier blast, the freighter's
+   Kelvin wake) differentiated numerically for normals, plus foam from
+   pier collars, pier wakes, the ship and every impact. */
+const CUR = new THREE.Vector2(0, -1.15);     /* tidal current through the strait (m/s), flowing toward −z */
+const N_RIP = 8;
+const waterU = THREE.UniformsUtils.merge([
+  THREE.UniformsLib.lights, THREE.UniformsLib.fog,
+  { uTime: { value: 0 }, uSunDir: { value: new THREE.Vector3(0, 1, 0) },
+    uSunC: { value: new THREE.Color(0xFFF1DE) }, uDeep: { value: new THREE.Color(0x1E4356) },
+    uSky: { value: new THREE.Color(0x8FB6CB) }, uGlint: { value: 1 },
+    uFoamC: { value: new THREE.Color(0xE8EEF0) },
+    uCur: { value: CUR.clone() },
+    uPierOn: { value: new THREE.Vector2(0, 0) },
+    uPierR: { value: new THREE.Vector4(31, 23, 31, 23) },
+    uShip: { value: new THREE.Vector4(0, 0, 0, -1) }, uShipOn: { value: 1 },
+    uBlast: { value: new THREE.Vector4(-640, 0, -999, 0) },
+    uBlast2: { value: new THREE.Vector4(-640, 0, -999, 0) },
+    uRip: { value: Array.from({ length: N_RIP }, () => new THREE.Vector3(0, 0, -999)) } },
+]);
+const waterMat = new THREE.ShaderMaterial({
+  uniforms: waterU, lights: true, fog: true,
+  vertexShader: `
+    #include <common>
+    #include <fog_pars_vertex>
+    #include <shadowmap_pars_vertex>
+    varying vec3 vW;
+    void main() {
+      #include <beginnormal_vertex>
+      #include <defaultnormal_vertex>
+      vec4 worldPosition = modelMatrix * vec4(position, 1.0);
+      vW = worldPosition.xyz;
+      vec4 mvPosition = viewMatrix * worldPosition;
+      gl_Position = projectionMatrix * mvPosition;
+      #include <shadowmap_vertex>
+      #include <fog_vertex>
+    }`,
+  fragmentShader: `
+    #include <common>
+    #include <packing>
+    #include <fog_pars_fragment>
+    #include <bsdfs>
+    #include <lights_pars_begin>
+    #include <shadowmap_pars_fragment>
+    #include <shadowmask_pars_fragment>
+    #define N_RIP ${N_RIP}
+    uniform float uTime, uGlint, uShipOn;
+    uniform vec3 uSunDir, uSunC, uDeep, uSky, uFoamC;
+    uniform vec2 uCur, uPierOn;
+    uniform vec4 uPierR, uShip, uBlast, uBlast2;
+    uniform vec3 uRip[N_RIP];
+    varying vec3 vW;
+    float wh(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float wvn(vec2 p) {
+      vec2 i = floor(p), f = fract(p);
+      f = f * f * (3.0 - 2.0 * f);
+      return mix(mix(wh(i), wh(i + vec2(1, 0)), f.x), mix(wh(i + vec2(0, 1)), wh(i + vec2(1, 1)), f.x), f.y);
+    }
+    float fbm(vec2 p) { return wvn(p) * 0.5 + wvn(p * 2.03 + 7.1) * 0.3 + wvn(p * 4.07 + 3.7) * 0.2; }
+
+    /* one impact: a fast crisp front + a slower gravity-wave packet behind it */
+    float impactH(vec2 p, vec3 r, float scale) {
+      float age = uTime - r.z;
+      if (age < 0.0 || age > 14.0 * scale) return 0.0;
+      float d = length(p - r.xy);
+      float sp = 11.0 * sqrt(scale);
+      float x = d - age * sp;
+      float w = (4.0 + age * 1.6) * scale;
+      float env = exp(-x * x / (w * w)) * exp(-age * 0.32 / sqrt(scale));
+      float k = 0.42 / scale;
+      float h = env * sin(x * k) * 0.9 * scale;
+      /* trailing ringing inside the front */
+      h += step(x, 0.0) * exp(x / (18.0 * scale)) * exp(-age * 0.5) * sin(d * k * 1.6 - age * 3.0) * 0.18 * scale;
+      return h / (1.0 + d * 0.004);
+    }
+    float impactFoam(vec2 p, vec3 r, float scale) {
+      float age = uTime - r.z;
+      if (age < 0.0 || age > 30.0 * scale) return 0.0;
+      float d = length(p - r.xy);
+      float x = d - age * 11.0 * sqrt(scale);
+      float w = (1.6 + age * 0.5) * scale;
+      float ring = exp(-x * x / (w * w)) * exp(-age * 0.42);
+      float core = exp(-d * d / pow(4.0 * scale + age * 1.5 * scale, 2.0)) * exp(-age * 0.9 / scale);
+      return ring * 0.9 + core * 0.6;
+    }
+    /* the south-pier blast: shock front (fast), swell rings, a long-lived boil */
+    float blastH(vec2 p, vec4 b) {
+      float age = uTime - b.z;
+      if (age < 0.0 || age > 40.0) return 0.0;
+      float d = length(p - b.xy);
+      float xs = d - age * 55.0;                            /* shock ring */
+      float h = exp(-xs * xs / 30.0) * exp(-age * 1.4) * 1.6;
+      float xg = d - age * 11.0;                            /* gravity swell */
+      float w = 14.0 + age * 3.0;
+      h += exp(-xg * xg / (w * w)) * exp(-age * 0.12) * sin(xg * 0.16) * 2.6 / (1.0 + d * 0.006);
+      vec2 q = (p - uCur * age * 2.0) * 0.09;               /* boil above the charge */
+      h += (fbm(q + age * 0.35) - 0.5) * 2.4 * exp(-d * d / 2200.0) * exp(-age * 0.09);
+      return h * b.w;
+    }
+    float blastFoam(vec2 p, vec4 b) {
+      float age = uTime - b.z;
+      if (age < 0.0 || age > 60.0) return 0.0;
+      vec2 drift = uCur * age * 1.6;
+      float d = length(p - b.xy - drift);
+      float r = 22.0 + 40.0 * (1.0 - exp(-age * 0.25));
+      float n = fbm((p - uCur * uTime) * 0.07 + 3.1);
+      float boil = smoothstep(r, r * 0.25, d) * smoothstep(0.22, 0.62, n + 0.25 * exp(-age * 0.2)) * exp(-age / 22.0);
+      float xs = length(p - b.xy) - age * 55.0;
+      float shock = exp(-xs * xs / 60.0) * exp(-age * 1.1);
+      float xg = length(p - b.xy) - age * 11.0;
+      float swell = exp(-xg * xg / 300.0) * exp(-age * 0.25) * 0.45 * smoothstep(0.35, 0.7, n);
+      return (boil * 1.2 + shock * 0.8 + swell) * b.w;
+    }
+    /* freighter Kelvin wake in the ship's frame — arms at 19.47°, transverse
+       waves at the ship's own speed (k = g / v²), and a churned centre line */
+    float wakeH(vec2 p, out float foam) {
+      foam = 0.0;
+      if (uShipOn < 0.5) return 0.0;
+      vec2 f = uShip.zw, rel = p - uShip.xy;
+      float along = dot(rel, f);
+      float q = dot(rel, vec2(-f.y, f.x));
+      float sb = 68.0 - along;                     /* metres behind the bow */
+      if (sb < -12.0 || sb > 2600.0) return 0.0;
+      float aq = abs(q);
+      float dec = exp(-max(sb, 0.0) / 900.0);
+      float arm = aq - 0.3536 * max(sb, 0.0) - 9.0;
+      float aw = 4.0 + sb * 0.035;
+      float armE = exp(-arm * arm / (aw * aw));
+      float h = armE * dec * (0.55 + 0.45 * sin(sb * 0.32 - aq * 0.2)) * 1.6;
+      float inside = smoothstep(0.3536 * sb + 9.0, (0.3536 * sb + 9.0) * 0.55, aq) * step(0.0, sb);
+      h += inside * sin(sb * 0.121) * 0.55 * dec;
+      float stern = sb - 136.0;
+      float cw = 9.0 + max(stern, 0.0) * 0.06;
+      float centre = exp(-q * q / (cw * cw)) * step(0.0, stern) * exp(-stern / 520.0);
+      float n = fbm((p - uCur * uTime) * 0.11 + 9.0);
+      h += centre * (n - 0.5) * 1.4;
+      /* foam: bow cushion, hull skirt, arm crests, the churned centre */
+      float hull = exp(-pow(aq - 10.5, 2.0) / 10.0) * step(-4.0, sb) * step(sb, 136.0) * (0.35 + 0.65 * exp(-sb / 30.0));
+      float bow = exp(-(sb * sb + q * q) / 90.0);
+      foam = hull + bow * 1.2 + armE * dec * smoothstep(0.35, 0.7, n) * 0.9 * exp(-sb / 700.0)
+           + centre * smoothstep(0.3, 0.7, n) * 1.1;
+      return h;
+    }
+    float pierWake(vec2 p, vec2 c, vec2 rr, out float collar) {
+      vec2 rel = p - c;
+      float e = length(rel / rr);
+      float sd = (e - 1.0) * min(rr.x, rr.y);
+      vec2 cd = normalize(uCur);
+      float s = dot(rel, cd), q = dot(rel, vec2(-cd.y, cd.x));
+      float w = rr.y * 0.9 + max(s, 0.0) * 0.14;
+      float wake = exp(-q * q / (w * w)) * smoothstep(-rr.x, rr.x * 0.4, s) * exp(-max(s, 0.0) / 520.0);
+      float n = fbm((p - uCur * uTime * 1.1) * 0.085);
+      collar = exp(-max(sd, 0.0) / 6.0) * step(0.0, sd) * (0.55 + 0.6 * n)
+             + wake * smoothstep(0.5, 0.78, n + 0.08) * 0.9;
+      return wake;
+    }
+    float eventH(vec2 p) {
+      float h = 0.0;
+      for (int i = 0; i < N_RIP; i++) h += impactH(p, uRip[i], 1.0);
+      h += blastH(p, uBlast) + blastH(p, uBlast2);
+      float fo;
+      h += wakeH(p, fo);
+      return h;
+    }
+    void main() {
+      vec2 p = vW.xz;
+      float t = uTime;
+      /* long swell (not advected) + detail carried by the current */
+      float amp = 0.45 + 0.85 * wvn(p * 0.006 + vec2(t * 0.02, 0.0));
+      vec2 pa = p - uCur * t;
+      vec2 gr = vec2(0.0);
+      vec2 dd;
+      /* Pacific swell entering the Gate (from +z), spread over six directions so it never corrugates */
+      dd = normalize(vec2(0.12, -1.0));  gr += cos(dot(p, dd) * 0.036 + t * 0.59 + wvn(p * 0.004) * 2.0) * 0.036 * 1.00 * dd;
+      dd = normalize(vec2(0.55, -0.84)); gr += cos(dot(p, dd) * 0.061 + t * 0.77) * 0.061 * 0.55 * dd;
+      dd = normalize(vec2(-0.48, -0.88)); gr += cos(dot(p, dd) * 0.094 + t * 0.96 + wvn(p * 0.01 + 3.0) * 3.0) * 0.094 * 0.36 * dd;
+      dd = normalize(vec2(0.92, -0.38)); gr += cos(dot(pa, dd) * 0.160 + t * 1.25) * 0.160 * 0.20 * dd;
+      dd = normalize(vec2(-0.86, 0.5)); gr += cos(dot(pa, dd) * 0.240 + t * 1.53) * 0.240 * 0.13 * dd;
+      dd = normalize(vec2(0.3, 0.95));  gr += cos(dot(pa, dd) * 0.370 + t * 1.90) * 0.370 * 0.08 * dd;
+      float camD = length(cameraPosition - vW);
+      float att = 1.0 / (1.0 + camD * 0.002);
+      /* current-advected chop (numerical gradient of fbm) */
+      float e0 = 0.9;
+      float c0 = fbm(pa * 0.11), cx = fbm((pa + vec2(e0, 0.0)) * 0.11), cz = fbm((pa + vec2(0.0, e0)) * 0.11);
+      vec2 chop = vec2(cx - c0, cz - c0) / e0 * 1.6 * smoothstep(2200.0, 200.0, camD);
+      /* event height-fields */
+      float pierW = 0.0, collarS = 0.0, collarN = 0.0;
+      if (uPierOn.x > 0.0) pierW += pierWake(p, vec2(-640.1, 0.0), uPierR.xy, collarS) * uPierOn.x;
+      if (uPierOn.y > 0.0) pierW += pierWake(p, vec2(640.1, 0.0), uPierR.zw, collarN) * uPierOn.y;
+      float ee = 0.7;
+      float h0 = eventH(p);
+      vec2 eg = vec2(eventH(p + vec2(ee, 0.0)) - h0, eventH(p + vec2(0.0, ee)) - h0) / ee;
+      eg += vec2(cx - c0, cz - c0) / e0 * 6.0 * pierW;      /* turbulence in pier wakes */
+      vec3 n = normalize(vec3(-gr.x * 8.0 * amp * att - chop.x - eg.x * 1.6, 1.0, -gr.y * 8.0 * amp * att - chop.y - eg.y * 1.6));
+      vec3 vdir = normalize(cameraPosition - vW);
+      float fres = pow(1.0 - max(dot(vdir, n), 0.0), 5.0);
+      vec3 col = mix(uDeep, uSky, 0.16 + 0.74 * fres);
+      vec3 rdir = reflect(-vdir, n);
+      float rd = max(dot(rdir, uSunDir), 0.0);
+      float sh = getShadowMask();
+      col += uSunC * (pow(rd, 260.0) * 2.2 + pow(rd, 36.0) * 0.25) * uGlint * sh;
+      /* foam */
+      float foam = collarS * uPierOn.x + collarN * uPierOn.y;
+      float wf; wakeH(p, wf); foam += wf;
+      for (int i = 0; i < N_RIP; i++) foam += impactFoam(p, uRip[i], 1.0);
+      foam += blastFoam(p, uBlast) + blastFoam(p, uBlast2);
+      float grain = wvn(p * 0.9 - uCur * t * 0.9) * 0.6 + wvn(p * 2.3 + 4.0) * 0.4;
+      foam = clamp(foam * (0.55 + 0.75 * grain), 0.0, 1.0) * smoothstep(3200.0, 600.0, camD);
+      col = mix(col, uFoamC * (0.78 + 0.22 * sh), foam * 0.92);
+      col *= mix(0.58, 1.0, sh);
+      gl_FragColor = vec4(col, 1.0);
+      #include <fog_fragment>
+    }`,
+});
+const water = new THREE.Mesh(new THREE.PlaneGeometry(16000, 16000), waterMat);
+water.rotation.x = -Math.PI / 2;
+water.receiveShadow = true;
+scene.add(water);
+
+
+/* Karl — the fog bank pours in from the Pacific (+z) and hugs the water:
+   five stacked noise layers, densest at the surface, thinning by deck height,
+   so the towers and the deck rise out of it (as in the Battery Spencer photographs) */
+const karlSlabs = [];
+const slabGeo = new THREE.PlaneGeometry(9000, 7000);
+[[3, 0.0011, 0.7, 0.9], [11, 0.0012, 0.85, 0.85], [22, 0.0014, 1.0, 0.75], [36, 0.0017, 1.2, 0.55], [54, 0.002, 1.45, 0.32]].forEach(([y, sc, sp, op], li) => {
+  const u = {
+    uT: { value: 0 }, uOp: { value: 0 }, uMax: { value: op }, uLayer: { value: li / 4 },
+    uCol: { value: new THREE.Color(0xE6EAEC) }, uSunC: { value: new THREE.Color(0xFFFFFF) }, uScale: { value: sc }, uSpeed: { value: sp },
+  };
+  const m = new THREE.Mesh(slabGeo, new THREE.ShaderMaterial({
+    uniforms: u, transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false,
+    vertexShader: `varying vec2 vP; varying float vD;
+      void main() { vec4 wp = modelMatrix * vec4(position, 1.0); vP = wp.xz; vec4 mv = viewMatrix * wp; vD = -mv.z; gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `
+      uniform float uT, uOp, uScale, uSpeed, uLayer;
+      uniform vec3 uCol, uSunC;
+      varying vec2 vP; varying float vD;
+      float h2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float vn(vec2 p) {
+        vec2 i = floor(p), f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y);
+      }
+      void main() {
+        vec2 flow = vec2(uT * 0.004 * uSpeed, -uT * 0.022 * uSpeed);
+        vec2 q = vP * uScale + flow;
+        q += vec2(vn(q * 0.7 + 3.0), vn(q * 0.7 + 9.0)) * 0.9;
+        float a = vn(q) * 0.5 + vn(q * 2.13) * 0.3 + vn(q * 4.7) * 0.2;
+        /* the bank is thicker on the ocean side and through the Gate */
+        float ocean = smoothstep(-1800.0, 900.0, vP.y) * 0.32;
+        a = smoothstep(0.42 - ocean, 0.74 - ocean * 0.5, a);
+        float edge = smoothstep(4800.0, 2600.0, length(vP * vec2(1.0, 1.25)));
+        float near = smoothstep(6.0, 60.0, vD);
+        vec3 col = mix(uCol, uCol * 0.55 + uSunC * 0.5, (1.0 - uLayer) * 0.0 + uLayer * 0.35);
+        gl_FragColor = vec4(col, a * edge * uOp * near);
+      }`,
+  }));
+  m.rotation.x = -Math.PI / 2;
+  m.position.y = y;
+  m.renderOrder = 5;
+  karlSlabs.push({ mesh: m, u });
+  scene.add(m);
+});
+
+/* noise-displaced headlands — golden Marin ridges north, greener
+   Presidio south, a low corridor carved for the bridge approach */
+const th = (x, z) => { const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return s - Math.floor(s); };
+function tvn(x, z) {
+  const ix = Math.floor(x), iz = Math.floor(z), fx = x - ix, fz = z - iz;
+  const ux = fx * fx * (3 - 2 * fx), uz = fz * fz * (3 - 2 * fz);
+  return th(ix, iz) * (1 - ux) * (1 - uz) + th(ix + 1, iz) * ux * (1 - uz)
+       + th(ix, iz + 1) * (1 - ux) * uz + th(ix + 1, iz + 1) * ux * uz;
+}
+const fbm2 = (x, z) => tvn(x, z) * 0.55 + tvn(x * 2.3, z * 2.3) * 0.28 + tvn(x * 5.1, z * 5.1) * 0.17;
+const sm01 = t => { t = THREE.MathUtils.clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+function headlandH(side, x, z) {
+  const maxH = side > 0 ? 290 : 150;
+  const ax = Math.abs(x);
+  let h = maxH * sm01((ax - 950) / 290) * (0.62 + 0.38 * fbm2(x * 0.004, z * 0.004));
+  h += (side > 0 ? 40 : 18) * fbm2(x * 0.012 + 9, z * 0.012);
+  /* a gentle saddle where the approach road cuts through — no vertical walls */
+  const corridor = sm01((Math.abs(z) - 40) / 520);
+  h = Math.min(h, THREE.MathUtils.lerp(14, 340, corridor));
+  return THREE.MathUtils.lerp(-14, h, sm01((ax - 925) / 95));
+}
+function headland(side) {
+  const Wd = 2200, Dd = 4600;
+  const geo = new THREE.PlaneGeometry(Wd, Dd, 72, 52);
+  geo.rotateX(-Math.PI / 2);
+  const cx = side * (960 + Wd / 2 - 120);
+  const maxH = side > 0 ? 290 : 150;
+  const pos = geo.attributes.position;
+  const col = [];
+  const cHigh = new THREE.Color(side > 0 ? 0x8A7B4E : 0x5C6B4C);
+  const cLow  = new THREE.Color(side > 0 ? 0x6E7A52 : 0x4F6147);
+  const cRock = new THREE.Color(0x6E6659);
+  const cSand = new THREE.Color(0x4E5348);
+  const c = new THREE.Color();
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i) + cx, z = pos.getZ(i);
+    const h = headlandH(side, x, z);
+    pos.setY(i, h);
+    const n = fbm2(x * 0.02 + 3, z * 0.02);
+    c.copy(cLow).lerp(cHigh, THREE.MathUtils.clamp(h / (maxH * 0.68) + n * 0.3 - 0.15, 0, 1));
+    if (h > maxH * 0.74) c.lerp(cRock, THREE.MathUtils.clamp((h - maxH * 0.74) / 60, 0, 0.7));
+    if (h < 4) c.copy(cSand);
+    col.push(c.r, c.g, c.b);
+  }
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }));
+  m.position.x = cx;
+  m.receiveShadow = true;
+  scene.add(m);
+}
+headland(1);
+headland(-1);
+
+/* city lights — SF glitter to the south, a Sausalito sprinkle north;
+   they fade in with dusk and glow through the bloom pass */
+const CITY_N = 560;
+const cityMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0 });
+const cityMesh = new THREE.InstancedMesh(unitBox, cityMat, CITY_N);
+{
+  const m4 = new THREE.Matrix4(), cq = new THREE.Quaternion(), cs = new THREE.Vector3(), cp = new THREE.Vector3();
+  const cc = new THREE.Color();
+  let placed = 0, tries = 0;
+  while (placed < CITY_N && tries < CITY_N * 8) {
+    tries++;
+    const r1 = th(tries * 7.31, 3.7), r2 = th(tries * 3.97, 11.2), r3 = th(tries * 5.53, 6.1);
+    const south = placed < CITY_N - 80;
+    const x = south ? -(1150 + r1 * 1550) : (1080 + r1 * 620);
+    const z = south ? (r2 * 2 - 1) * 2000 : (500 + r2 * 1300);
+    const y = headlandH(south ? -1 : 1, x, z);
+    if (y < 5) continue;
+    m4.compose(cp.set(x, y + 1.6, z), cq, cs.set(2.4, 1.4, 2.4));
+    cityMesh.setMatrixAt(placed, m4);
+    cc.setHex(r3 < 0.6 ? 0xFFD9A0 : r3 < 0.85 ? 0xFFB25E : 0xCFE0FF);
+    cityMesh.setColorAt(placed, cc);
+    placed++;
+  }
+  cityMesh.count = placed;
+}
+cityMesh.visible = false;
+scene.add(cityMesh);
+/* Fort Point, tucked under the south approach */
+const fort = new THREE.Mesh(unitBox, new THREE.MeshStandardMaterial({ color: 0x7A5548, roughness: 0.9 }));
+fort.position.set(-1015, 8, -34); fort.scale.set(48, 16, 32);
+scene.add(fort);
+
+/* ══════════════════ BAKE THE INSTANCED STEEL ═══════════════ */
+/* each instance also gets a build month, derived from where it sits:
+   deck steel hangs outward from whichever tower is nearer (Jun–Nov '36,
+   midspan closing last), paving sweeps south → north in early '37. */
+const bayMonth  = x => 41 + 5.5 * Math.pow(Math.min(Math.abs(x - X_TOWER), Math.abs(x + X_TOWER)) / MAIN_HALF, 0.9);
+const paveMonth = x => 47 + 2.6 * (x + X_APPROACH) / (2 * X_APPROACH);
+const mX = m => m.elements[12];
+const built = [
+  { mesh: bakeInstances(unitBox, matSteel, steel),    mats: steel,   times: steel.map(m => bayMonth(mX(m))) },
+  { mesh: bakeInstances(unitBox, matAsphalt, slabs),  mats: slabs,   times: slabs.map(m => paveMonth(mX(m))) },
+  { mesh: bakeInstances(unitBox, matWalk, walks),     mats: walks,   times: walks.map(m => paveMonth(mX(m)) + 0.15) },
+  { mesh: bakeInstances(unitBox, matStripe, stripes), mats: stripes, times: stripes.map(m => paveMonth(mX(m)) + 0.3) },
+  { mesh: bakeInstances(unitCyl, matCable, ropes),    mats: ropes,   times: ropes.map(m => Math.max(41, bayMonth(mX(m)) - 0.6)) },
+  { mesh: bakeInstances(unitCyl, matSteel, lampPosts),  mats: lampPosts, times: lampPosts.map(m => paveMonth(mX(m)) + 0.4) },
+  { mesh: bakeInstances(lampSphere, matLamp, lampHeads), mats: lampHeads, times: lampHeads.map(m => paveMonth(mX(m)) + 0.4) },
+];
+
+/* ═══════════════════════ LIGHTING ══════════════════════════ */
+const hemi = new THREE.HemisphereLight(0xBFD9EC, 0x5E6357, 0.95);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xFFF1DE, 2.3);
+sun.position.set(-1400, 1500, 900);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -1600; sun.shadow.camera.right = 1600;
+sun.shadow.camera.top = 1600;   sun.shadow.camera.bottom = -1600;
+sun.shadow.camera.near = 100;   sun.shadow.camera.far = 6500;
+sun.shadow.bias = -0.0002;
+sun.shadow.normalBias = 3;
+scene.add(sun);
+scene.add(sun.target);
+const bounce = new THREE.DirectionalLight(0xAFC6D8, 0.5);
+bounce.position.set(900, 300, -1100);
+scene.add(bounce);
+
+/* the steel casts, the ground planes catch */
+scene.traverse(o => {
+  if (!o.isMesh) return;
+  if (o.material === matSteel || o.material === matCable || o.material === matConcrete || o.material === matAsphalt)
+    o.castShadow = true;
+  if (o.material === matAsphalt || o.material === matLand || o.material === matRock || o.material === matWalk)
+    o.receiveShadow = true;
+});
+
+/* ═══════════════ DIMENSION CALLOUTS (the flex) ═════════════ */
+const dims = new THREE.Group();
+scene.add(dims);
+const DIM_INK = 0x181715;
+const dimLineMat = new THREE.LineBasicMaterial({ color: DIM_INK, transparent: true, opacity: 0.85 });
+
+function dimLine(pts) {
+  const g = new THREE.BufferGeometry().setFromPoints(pts.map(p => new THREE.Vector3(...p)));
+  dims.add(new THREE.Line(g, dimLineMat));
+}
+function label(text, x, y, z, scale = 1) {
+  const cv = document.createElement('canvas');
+  cv.width = 1024; cv.height = 160;
+  const cx = cv.getContext('2d');
+  const draw = () => {
+    cx.clearRect(0, 0, 1024, 160);
+    cx.font = '500 64px "Inter", system-ui, sans-serif';
+    cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    cx.shadowColor = 'rgba(255,255,255,0.95)'; cx.shadowBlur = 22;
+    cx.fillStyle = '#181715';
+    cx.fillText(text, 512, 84);
+    cx.shadowBlur = 8;
+    cx.fillStyle = '#181715';
+    cx.fillText(text, 512, 84);
+    tex.needsUpdate = true;
+  };
+  const tex = new THREE.CanvasTexture(cv);
+  const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+  spr.position.set(x, y, z);
+  spr.scale.set(150 * scale, 23.4 * scale, 1);
+  dims.add(spr);
+  draw();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+}
+const DZ = 30;   /* dims float on the near side of the deck */
+/* main span, measured tower-to-tower under the deck */
+dimLine([[-X_TOWER, 34, DZ], [X_TOWER, 34, DZ]]);
+dimLine([[-X_TOWER, 28, DZ], [-X_TOWER, 40, DZ]]);
+dimLine([[X_TOWER, 28, DZ], [X_TOWER, 40, DZ]]);
+label('Main span 1,280 m', 0, 45, DZ, 1.35);
+/* tower height, beside the south tower */
+dimLine([[-X_TOWER - 46, 0, DZ], [-X_TOWER - 46, TOWER_TOP, DZ]]);
+dimLine([[-X_TOWER - 52, TOWER_TOP, DZ], [-X_TOWER - 22, TOWER_TOP, DZ]]);
+dimLine([[-X_TOWER - 52, 0.5, DZ], [-X_TOWER - 22, 0.5, DZ]]);
+label('227 m above water', -X_TOWER - 118, TOWER_TOP / 2, DZ, 0.85);
+/* cable sag at midspan */
+dimLine([[0, CABLE_LOW, DZ], [0, TOWER_TOP, DZ]]);
+dimLine([[-16, TOWER_TOP, DZ], [16, TOWER_TOP, DZ]]);
+label('Sag 144.8 m', 66, (CABLE_LOW + TOWER_TOP) / 2 + 16, DZ, 0.85);
+/* clearance under midspan */
+dimLine([[110, 0.5, DZ], [110, deckY(110) - TRUSS_D, DZ]]);
+label('67 m clearance', 178, 32, DZ, 0.8);
+
+/* ═══════════════════════ TRAFFIC ═══════════════════════════
+   traffic starts the day the bridge opens; lights come on at dusk */
+const CAR_N = 26;
+const carsData = [];
+const carPalette = [0xC8CDD4, 0x2E3947, 0x8A2F2A, 0x39536B, 0xB8B29A, 0x4A4E55];
+for (let i = 0; i < CAR_N; i++) {
+  const dirn = i % 2 ? 1 : -1;
+  carsData.push({
+    dir: dirn,
+    lane: dirn * (i % 4 < 2 ? 2.0 : 5.4),
+    x: -1040 + (i * 379.7) % 2080,
+    v: 23 + (i * 7.3) % 9,
+  });
+}
+const carMesh = new THREE.InstancedMesh(unitBox, new THREE.MeshStandardMaterial({ roughness: 0.5, metalness: 0.4 }), CAR_N);
+const carLights = new THREE.InstancedMesh(unitBox, new THREE.MeshBasicMaterial(), CAR_N * 2);
+carsData.forEach((c, i) => {
+  carMesh.setColorAt(i, new THREE.Color(carPalette[i % carPalette.length]));
+  carLights.setColorAt(i * 2, new THREE.Color(0xFFF6D8));
+  carLights.setColorAt(i * 2 + 1, new THREE.Color(0xFF3826));
+});
+carMesh.castShadow = true;
+carMesh.visible = carLights.visible = false;
+scene.add(carMesh);
+scene.add(carLights);
+const carM4 = new THREE.Matrix4(), carQ = new THREE.Quaternion(), carS = new THREE.Vector3(), carP = new THREE.Vector3();
+function updateCars(dt, night, open) {
+  carMesh.visible = open;
+  carLights.visible = open && night > 0.35;
+  if (!open) return;
+  for (let i = 0; i < CAR_N; i++) {
+    const c = carsData[i];
+    c.x += c.dir * c.v * dt;
+    if (c.x > 1050) c.x = -1050;
+    if (c.x < -1050) c.x = 1050;
+    const y = deckY(c.x) + 1.05;
+    carM4.compose(carP.set(c.x, y, c.lane), carQ, carS.set(4.6, 1.5, 2.1));
+    carMesh.setMatrixAt(i, carM4);
+    carM4.compose(carP.set(c.x + c.dir * 2.5, y, c.lane), carQ, carS.set(0.25, 0.5, 1.7));
+    carLights.setMatrixAt(i * 2, carM4);
+    carM4.compose(carP.set(c.x - c.dir * 2.5, y + 0.1, c.lane), carQ, carS.set(0.2, 0.4, 1.6));
+    carLights.setMatrixAt(i * 2 + 1, carM4);
+  }
+  carMesh.instanceMatrix.needsUpdate = true;
+  carLights.instanceMatrix.needsUpdate = true;
+}
+
+/* ══════════════════ WORK-SITE PROPS (the build as events) ═════════════ */
+const M_END = 52.4;
+const matRaw  = new THREE.MeshStandardMaterial({ color: 0x3A3D42, roughness: 0.8, metalness: 0.3 });
+const matWood = new THREE.MeshStandardMaterial({ color: 0x6B5A48, roughness: 1 });
+const matDry  = new THREE.MeshStandardMaterial({ color: 0x55534C, roughness: 1 });
+
+/* the access trestle — 1,100 ft out from the San Francisco shore to the south pier */
+const trestle = new THREE.Group();
+{
+  const deck = new THREE.Mesh(unitBox, matWood);
+  deck.position.set(-820, 7, -52); deck.scale.set(270, 1.2, 7);
+  trestle.add(deck);
+  const piles = [];
+  for (let x = -950; x <= -690; x += 13)
+    for (const z of [-55, -49]) piles.push(memberMatrix(x, -3, z, x, 7, z, 0.7, 0.7));
+  const pm = new THREE.InstancedMesh(unitBox, matWood, piles.length);
+  piles.forEach((m, i) => pm.setMatrixAt(i, m));
+  trestle.add(pm);
+  trestle.traverse(o => { if (o.isMesh) o.castShadow = true; });
+}
+scene.add(trestle);
+
+/* the concrete fender ring around the south pier, poured segment by segment */
+const FENDER_R = [47, 37];
+const fenderSegs = [];
+{
+  const N = 30;
+  for (let i = 0; i < N; i++) {
+    const a0 = i / N * Math.PI * 2, a1 = (i + 1) / N * Math.PI * 2;
+    const p0 = [Math.cos(a0) * FENDER_R[0], Math.sin(a0) * FENDER_R[1]];
+    const p1 = [Math.cos(a1) * FENDER_R[0], Math.sin(a1) * FENDER_R[1]];
+    const seg = new THREE.Mesh(unitBox, matConcrete);
+    const len = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) + 0.6;
+    seg.position.set(-X_TOWER + (p0[0] + p1[0]) / 2, 3.2, (p0[1] + p1[1]) / 2);
+    seg.scale.set(len, 10.5, 3.2);
+    seg.rotation.y = -Math.atan2(p1[1] - p0[1], p1[0] - p0[0]);
+    seg.castShadow = true;
+    scene.add(seg);
+    fenderSegs.push({ m: seg, t: 14 + 7.6 * i / N });
+  }
+}
+const dryFloor = new THREE.Mesh(new THREE.CircleGeometry(1, 48), matDry);
+dryFloor.rotation.x = -Math.PI / 2;
+dryFloor.scale.set(FENDER_R[0] - 1.6, FENDER_R[1] - 1.6, 1);
+dryFloor.position.set(-X_TOWER, 0.35, 0);
+dryFloor.receiveShadow = true;
+scene.add(dryFloor);
+
+/* creeper derricks riding the top of each rising tower leg */
+function makeDerrick() {
+  const g = new THREE.Group();
+  const mast = new THREE.Mesh(unitBox, matRaw); mast.scale.set(0.9, 16, 0.9); mast.position.y = 8; g.add(mast);
+  const arm = new THREE.Group(); arm.position.y = 2; g.add(arm);
+  const boom = new THREE.Mesh(unitBox, matRaw); boom.scale.set(0.7, 26, 0.7);
+  boom.rotation.z = -1.0; boom.position.set(Math.sin(1.0) * 13, Math.cos(1.0) * 13, 0); arm.add(boom);
+  const tipX = Math.sin(1.0) * 26, tipY = Math.cos(1.0) * 26;
+  const line = new THREE.Mesh(unitBox, matCat); line.scale.set(0.2, 9, 0.2); line.position.set(tipX, tipY - 4.5, 0); arm.add(line);
+  g.userData.arm = arm;
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  scene.add(g);
+  return g;
+}
+const derricks = [];
+for (const [xc, t0, t1] of [[X_TOWER, 10, 16.5], [-X_TOWER, 24, 29.5]])
+  for (const s of [-1, 1]) derricks.push({ g: makeDerrick(), xc, z: s * CABLE_Z, t0, t1, ph: s * 1.3 + xc * 0.01 });
+
+/* spinning wheels — shuttle tower to tower laying wire, Oct '35 – May '36 */
+const wheelGeo = new THREE.TorusGeometry(3.6, 0.6, 8, 22);
+const matWheel = new THREE.MeshStandardMaterial({ color: 0xE8ECEE, roughness: 0.35, metalness: 0.5, emissive: 0x9AA4AA, emissiveIntensity: 0.35 });
+const wheels = [];
+for (const s of [-1, 1]) for (let k = 0; k < 3; k++) {
+  const w = new THREE.Mesh(wheelGeo, matWheel);
+  scene.add(w);
+  wheels.push({ m: w, z: s * CABLE_Z, ph: k / 3 + (s > 0 ? 0.17 : 0) });
+}
+/* cable thickness as spinning proceeds: a thin band of wire, a fatter one, then the full cable */
+const cableStages = [];
+for (const r of [0.16, 0.3]) for (const s of [-1, 1]) {
+  const pts = [];
+  for (let x = -X_END; x <= X_END + 0.01; x += 6) pts.push(new THREE.Vector3(x, cableY(x), s * CABLE_Z));
+  const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 320, r, 6), matCable);
+  m.castShadow = true;
+  m.userData.r = r;
+  scene.add(m);
+  cableStages.push(m);
+}
+
+/* the safety net — slung under the work, catenary sag between floor beams, breathing in the wind */
+const netU = { uT: { value: 0 }, uM: { value: 0 }, uCol: { value: new THREE.Color(0x2E2A26) }, uOp: { value: 0 } };
+const netGeo = new THREE.PlaneGeometry(2 * X_END, 46, 640, 8);
+netGeo.rotateX(-Math.PI / 2);
+const net = new THREE.Mesh(netGeo, new THREE.ShaderMaterial({
+  uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, netU]), fog: true,
+  transparent: true, depthWrite: false, side: THREE.DoubleSide,
+  vertexShader: `
+    #include <fog_pars_vertex>
+    uniform float uT;
+    varying vec2 vP;
+    float deckY(float x) { return 74.7 - 8.0 * pow(x / 983.0, 2.0); }
+    void main() {
+      vec3 p = position;
+      vP = p.xz;
+      float bay = fract((p.x + 1080.0) / 15.24);
+      float sagX = sin(3.14159 * bay) * 1.4;
+      float zz = p.z / 23.0;
+      float sagZ = (1.0 - zz * zz) * 3.2;
+      p.y = deckY(p.x) - 7.6 - 4.5 - sagX - sagZ + sin(uT * 1.1 + p.x * 0.021) * 0.35 * (1.0 - zz * zz);
+      vec4 mvPosition = modelViewMatrix * vec4(p, 1.0);
+      gl_Position = projectionMatrix * mvPosition;
+      #include <fog_vertex>
+    }`,
+  fragmentShader: `
+    #include <fog_pars_fragment>
+    uniform float uM, uOp;
+    uniform vec3 uCol;
+    varying vec2 vP;
+    float bayMonth(float x) { return 41.0 + 5.5 * pow(min(abs(x - 640.1), abs(x + 640.1)) / 640.1, 0.9); }
+    void main() {
+      float x = vP.x;
+      float ax = abs(x);
+      /* net follows the steel out from each tower (main span) and the side spans */
+      float built = ax > 640.1 ? 1.0 : step(bayMonth(x) - 0.7, uM);
+      if (built < 0.5) discard;
+      vec2 g = vP / 1.6;
+      vec2 fw = fwidth(g);
+      vec2 gl = abs(fract(g - 0.5) - 0.5) / max(fw, 1e-4);
+      float line = 1.0 - min(min(gl.x, gl.y), 1.0);
+      float cover = clamp(1.0 - length(fw) * 2.2, 0.0, 1.0);
+      float a = mix(0.34, line * 0.9, cover);
+      float edge = smoothstep(23.0, 21.0, abs(vP.y));
+      gl_FragColor = vec4(uCol, a * edge * uOp);
+      #include <fog_fragment>
+    }`,
+}));
+Object.assign(net.material.uniforms, netU);   /* share the live uniform objects */
+net.frustumCulled = false;
+net.renderOrder = 3;
+scene.add(net);
+
+/* opening day — Pedestrian Day crowd on the deck */
+const PED_N = 2600;
+const peds = new THREE.InstancedMesh(unitBox, new THREE.MeshStandardMaterial({ roughness: 0.9 }), PED_N);
+const pedData = [];
+{
+  const pal = [0x2B2A2E, 0x3D3A36, 0x4C4A52, 0x6B5D4F, 0x1F2430, 0x7A6E61, 0x8A3B2E, 0x2F3B4A, 0xA69A86];
+  const c = new THREE.Color();
+  for (let i = 0; i < PED_N; i++) {
+    const r1 = th(i * 1.91, 2.3), r2 = th(i * 7.13, 5.9), r3 = th(i * 3.3, 8.8);
+    pedData.push({ x: -1040 + r1 * 2080, z: (r2 * 2 - 1) * 12.2, v: (r3 > 0.5 ? 1 : -1) * (0.9 + r3 * 0.7), h: 1.55 + r2 * 0.3 });
+    peds.setColorAt(i, c.setHex(pal[i % pal.length]));
+  }
+}
+peds.visible = false;
+scene.add(peds);
+const pedM4 = new THREE.Matrix4(), pedP = new THREE.Vector3(), pedS = new THREE.Vector3(), pedQ = new THREE.Quaternion();
+function updatePeds(dt) {
+  for (let i = 0; i < PED_N; i++) {
+    const p = pedData[i];
+    p.x += p.v * dt;
+    if (p.x > 1040) p.x = -1040; if (p.x < -1040) p.x = 1040;
+    pedM4.compose(pedP.set(p.x, deckY(p.x) + 0.3 + p.h / 2, p.z), pedQ, pedS.set(0.55, p.h, 0.45));
+    peds.setMatrixAt(i, pedM4);
+  }
+  peds.instanceMatrix.needsUpdate = true;
+}
+
+/* ═══════════════════════ THE FREIGHTER ══════════════════════════ */
+const ship = new THREE.Group();
+const matHull = new THREE.MeshStandardMaterial({ color: 0x22262A, roughness: 0.7, metalness: 0.2 });
+const matHouse = new THREE.MeshStandardMaterial({ color: 0xE7E2D6, roughness: 0.8 });
+const matBoot = new THREE.MeshStandardMaterial({ color: 0x7A2A22, roughness: 0.8 });
+const matShipDeck = new THREE.MeshStandardMaterial({ color: 0x6B5E50, roughness: 0.9 });
+const matHatch = new THREE.MeshStandardMaterial({ color: 0x3D4A3F, roughness: 0.9 });
+const shipLampW = new THREE.MeshBasicMaterial({ color: 0xFFF4DC });
+const shipLampR = new THREE.MeshBasicMaterial({ color: 0xFF3020 });
+const shipLampG = new THREE.MeshBasicMaterial({ color: 0x30FF70 });
+{
+  const sh = new THREE.Shape();
+  sh.moveTo(-70, -6); sh.quadraticCurveTo(-71, -9.5, -64, -9.5); sh.lineTo(42, -9.5);
+  sh.quadraticCurveTo(62, -8, 71, 0); sh.quadraticCurveTo(62, 8, 42, 9.5); sh.lineTo(-64, 9.5);
+  sh.quadraticCurveTo(-71, 9.5, -70, 6); sh.lineTo(-70, -6);
+  const hg = new THREE.ExtrudeGeometry(sh, { depth: 11, bevelEnabled: false, curveSegments: 6 });
+  hg.rotateX(-Math.PI / 2); hg.translate(0, -3, 0);
+  const hull = new THREE.Mesh(hg, matHull); ship.add(hull);
+  const add = (mat, x, y, z, sx, sy, sz, geo = unitBox) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); ship.add(m); return m; };
+  add(matBoot, -2, 0.1, 0, 139, 1.0, 19.3);
+  add(matShipDeck, -6, 8.1, 0, 124, 0.4, 18.2);
+  for (const u of [44, 22, 0, -22]) add(matHatch, u, 9.2, 0, 13, 1.8, 9.5);
+  add(matHouse, -50, 13, 0, 18, 9, 15);
+  add(matHouse, -48, 19.2, 0, 11, 3.6, 13.4);
+  const fun = add(matHull, -57, 25, 0, 2.6, 10, 2.6, new THREE.CylinderGeometry(1, 1.1, 1, 14));
+  add(matBoot, -57, 28.4, 0, 2.7, 1.6, 2.7, new THREE.CylinderGeometry(1, 1, 1, 14));
+  for (const u of [33, -12]) { add(matRaw, u, 19, 0, 0.7, 22, 0.7); add(matRaw, u - 6, 15, 0, 0.4, 14, 0.4).rotation.z = 0.9; }
+  const lamp = new THREE.SphereGeometry(0.7, 8, 6);
+  add(shipLampW, 33, 30.5, 0, 1, 1, 1, lamp);
+  add(shipLampW, -12, 30.5, 0, 1, 1, 1, lamp);
+  add(shipLampR, -44, 20, -7.4, 1, 1, 1, lamp);   /* port (left of +x heading) is −z */
+  add(shipLampG, -44, 20, 7.4, 1, 1, 1, lamp);
+  ship.traverse(o => { if (o.isMesh && o.material !== shipLampW && o.material !== shipLampR && o.material !== shipLampG) o.castShadow = true; });
+}
+ship.rotation.y = Math.PI / 2;      /* hull +x → world −z: inbound, against the current */
+scene.add(ship);
+const SHIP_X = 190, SHIP_V = 8.5, SHIP_SPAN = 6400;
+let shipOffset = 2300;               /* metres of travel already done when uT = 0 */
+function shipZ(t) {
+  const s = ((shipOffset + t * SHIP_V) % SHIP_SPAN + SHIP_SPAN) % SHIP_SPAN;
+  return 3200 - s;
+}
+
+/* ═══════════════════════ THE BLAST ═════════════════════════════
+   dynamite on the seafloor inside the south-pier site: a dome, a column
+   and crown of spray falling under gravity with drag, a mist that lingers
+   and drifts with the wind. Positions are analytic in age (deterministic). */
+const BLAST_N = 4200;
+function makeBlast() {
+  const g = new THREE.BufferGeometry();
+  const pos = new Float32Array(BLAST_N * 3), vel = new Float32Array(BLAST_N * 3), seed = new Float32Array(BLAST_N * 4);
+  for (let i = 0; i < BLAST_N; i++) {
+    const r = k => th(i * 1.37 + k * 9.1, k * 3.7 + 0.5);
+    const kind = i < 1500 ? 0 : i < 3500 ? 1 : 2;      /* column, crown, mist */
+    const a = r(1) * Math.PI * 2;
+    let h, vy, size, delay, life, drag;
+    if (kind === 0) { h = r(2) * 7; vy = 34 + r(3) * 30; size = 2.2 + r(4) * 3.2; delay = r(5) * 0.35; life = 8; drag = 0.25; }
+    else if (kind === 1) { h = 7 + r(2) * 20; vy = 12 + r(3) * 22; size = 1.0 + r(4) * 2.2; delay = 0.08 + r(5) * 0.3; life = 7; drag = 0.45; }
+    else { h = 2 + r(2) * 7; vy = 2.5 + r(3) * 6; size = 14 + r(4) * 18; delay = 0.4 + r(5) * 1.4; life = 11 + r(6) * 7; drag = 0.6; }
+    vel.set([Math.cos(a) * h, vy, Math.sin(a) * h], i * 3);
+    seed.set([size, delay, life, kind === 2 ? 1 : 0], i * 4);
+    pos.set([0, 0, 0], i * 3);
+  }
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('aVel', new THREE.BufferAttribute(vel, 3));
+  g.setAttribute('aSeed', new THREE.BufferAttribute(seed, 4));
+  const u = { uAge: { value: 99 }, uOrigin: { value: new THREE.Vector3() }, uScale: { value: 800 },
+              uCol: { value: new THREE.Color(0xF2F5F6) }, uShade: { value: new THREE.Color(0x9AA6AE) }, uWind: { value: new THREE.Vector2(0, -2.2) } };
+  const mat = new THREE.ShaderMaterial({
+    uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, u]), fog: true,
+    transparent: true, depthWrite: false,
+    vertexShader: `
+      #include <fog_pars_vertex>
+      attribute vec3 aVel; attribute vec4 aSeed;
+      uniform float uAge, uScale; uniform vec3 uOrigin; uniform vec2 uWind;
+      varying float vA; varying float vMist; varying float vH;
+      void main() {
+        float t = uAge - aSeed.y;
+        vMist = aSeed.w;
+        float k = vMist > 0.5 ? 0.9 : (aSeed.x > 2.2 ? 0.22 : 0.5);
+        float e = (1.0 - exp(-k * max(t, 0.0))) / k;
+        float g = vMist > 0.5 ? 0.15 : 9.81;
+        vec3 p = uOrigin + vec3(aVel.x * e, 0.0, aVel.z * e);
+        p.y += (aVel.y + g / k) * e - g * max(t, 0.0) / k;
+        p.xz += uWind * max(t, 0.0) * (vMist > 0.5 ? 1.0 : 0.25);
+        if (vMist > 0.5) p.y = max(p.y, 2.0 + t * 1.2);
+        float life = aSeed.z;
+        vA = step(0.0, t) * step(t, life) * smoothstep(0.0, 0.12, t) * (1.0 - smoothstep(life * 0.55, life, t));
+        vA *= vMist > 0.5 ? 0.34 : smoothstep(-0.5, 1.5, p.y);
+        vH = clamp(p.y / 60.0, 0.0, 1.0);
+        vec4 mvPosition = modelViewMatrix * vec4(p, 1.0);
+        gl_Position = projectionMatrix * mvPosition;
+        float grow = vMist > 0.5 ? (0.5 + t * 0.12) : 1.0;
+        gl_PointSize = vA > 0.0 ? aSeed.x * grow * uScale / max(1.0, -mvPosition.z) : 0.0;
+        #include <fog_vertex>
+      }`,
+    fragmentShader: `
+      #include <fog_pars_fragment>
+      uniform vec3 uCol, uShade;
+      varying float vA; varying float vMist; varying float vH;
+      void main() {
+        vec2 c = gl_PointCoord - 0.5;
+        float d = length(c);
+        float a = vMist > 0.5 ? smoothstep(0.5, 0.0, d) * 0.8 : smoothstep(0.5, 0.05, d) * 0.85;
+        if (a * vA < 0.01) discard;
+        vec3 col = mix(uShade, uCol, 0.45 + 0.55 * vH + c.y * -0.4);
+        gl_FragColor = vec4(col, a * vA);
+        #include <fog_fragment>
+      }`,
+  });
+  const pts = new THREE.Points(g, mat);
+  pts.frustumCulled = false;
+  pts.renderOrder = 6;
+  pts.visible = false;
+  scene.add(pts);
+  /* the first instant: a white dome heaving up out of the water */
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2),
+    new THREE.MeshStandardMaterial({ color: 0xEEF2F4, roughness: 0.55, transparent: true, opacity: 0 }));
+  dome.visible = false;
+  scene.add(dome);
+  return { pts, u: mat.uniforms, dome, t0: -999 };
+}
+const blasts = [makeBlast(), makeBlast()];
+let blastFlip = 0;
+const BLAST_SITE = new THREE.Vector2(-X_TOWER, 0);
+function fireBlast(x = BLAST_SITE.x + 8, z = 4, when = null) {
+  const b = blasts[blastFlip];
+  b.t0 = when === null ? uT : when;
+  b.u.uOrigin.value.set(x, 0, z);
+  const wu = blastFlip ? waterU.uBlast2 : waterU.uBlast;
+  wu.value.set(x, z, b.t0, 1);
+  blastFlip ^= 1;
+  audioBlast(x, z);
+}
+function clearBlasts() {
+  for (const b of blasts) b.t0 = -999;
+  waterU.uBlast.value.z = waterU.uBlast2.value.z = -999;
+}
+function updateBlasts() {
+  for (const b of blasts) {
+    const age = uT - b.t0;
+    b.u.uAge.value = age;
+    b.u.uScale.value = renderer.domElement.height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+    b.pts.visible = age >= 0 && age < 20;
+    const da = THREE.MathUtils.clamp(age / 0.55, 0, 1);
+    b.dome.visible = age >= 0 && age < 0.45;
+    if (b.dome.visible) {
+      const r = 6 + 24 * Math.sqrt(da);
+      b.dome.position.copy(b.u.uOrigin.value);
+      b.dome.scale.set(r, r * (0.35 + 0.9 * da) * (1 - Math.max(0, age - 0.4) * 2.2), r);
+      b.dome.material.opacity = 0.6 * (1 - Math.max(0, (age - 0.12) / 0.33));
+    }
+  }
+}
+
+/* ══════════════ CONSTRUCTION TIMELINE ENGINE ═══════════════ */
+/* T ∈ [0,1] ↔ Jan 1933 → late May 1937 (52.4 months) */
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const monthLabel = m => { const mm = Math.min(52, Math.floor(m)); return MONTHS[mm % 12] + ' ' + (1933 + Math.floor(mm / 12)); };
+let T = 0, Tapplied = -1, dimsUserOn = true, crowdMode = false;
+const ZERO_M = new THREE.Matrix4().makeScale(0, 0, 0);
+
+function applyConstruction(t) {
+  Tapplied = t;
+  const mth = t * M_END;
+  for (const r of grown) applyGrow(r, mth);
+  for (const b of built) {
+    for (let i = 0; i < b.mats.length; i++)
+      b.mesh.setMatrixAt(i, mth >= b.times[i] ? b.mats[i] : ZERO_M);
+    b.mesh.instanceMatrix.needsUpdate = true;
+  }
+  /* cables thicken as wire is laid, Oct '35 – May '36 */
+  const sp = (mth - 33.8) / 6.7;
+  for (const c of cableStages) c.visible = sp > 0 && (c.userData.r < 0.2 ? sp < 0.42 : sp >= 0.42 && sp < 0.8);
+  for (const c of cableMeshes) { c.visible = sp >= 0.8; c.geometry.setDrawRange(0, Infinity); }
+  const wp = THREE.MathUtils.clamp((mth - 30) / 2.5, 0, 1);
+  for (const c of catwalkMeshes) {
+    c.visible = wp > 0.001 && mth < 45;
+    c.geometry.setDrawRange(0, Math.max(3, Math.floor(c.geometry.index.count * wp / 3) * 3));
+  }
+  /* work-site props */
+  trestle.visible = mth >= 2 && mth < 30;
+  for (const f of fenderSegs) f.m.visible = mth >= f.t;
+  dryFloor.visible = mth >= 22.9;
+  netU.uM.value = mth;
+  net.visible = mth >= 40.4 && mth < 49.9;
+  /* the orange frontier sweeps south → north in the last months */
+  paintU.value = mth < 49.8 ? -1400
+    : THREE.MathUtils.lerp(-1400, 1400, THREE.MathUtils.clamp((mth - 49.8) / 2.4, 0, 1));
+  /* water: pier collars appear once the concrete breaks the surface */
+  waterU.uPierOn.value.set(
+    mth >= 14.5 ? 1 : 0,
+    THREE.MathUtils.clamp((mth - 4.5) / 1.5, 0, 1));
+  waterU.uPierR.value.set(mth >= 14.5 ? FENDER_R[0] : 31, mth >= 14.5 ? FENDER_R[1] : 23, 31, 23);
+  updateTrack(mth);
+}
+
+/* ═══════════════════════ CHAPTERS ══════════════════════════
+   m = build month shown; shot = where the camera stands (azimuth from +z,
+   elevation, distance, look-at). +x is Marin (north), −x San Francisco,
+   +z the Pacific side, −z the bay. */
+const CH = [
+  { m: 0.2, date: 'January 5, 1933', title: 'Work begins',
+    story: 'Joseph Strauss is chief engineer; Charles Ellis and Leon Moisseiff do much of the structural design.',
+    chip: 'Contracts: $23.8 million',
+    shot: { azim: 0.5, elev: 0.25, dist: 2700, target: [-120, 20, 0] } },
+  { m: 7.5, date: '1933', title: 'Anchorages and the Marin pier',
+    story: 'Concrete blocks dug into both shores will take the pull of the cables.',
+    chip: '',
+    shot: { azim: 2.6, elev: 0.12, dist: 620, target: [860, 24, 0] } },
+  { m: 13.4, date: 'November 1933 – 1934', title: 'The Marin tower climbs',
+    story: 'Derricks ride up the tower as it grows, lifting steel cells into place to be riveted.',
+    chip: '227 m above the water',
+    shot: { azim: 2.2, elev: 0.16, dist: 640, target: [640, 110, 0] } },
+  { m: 14.6, date: '1933 – 1934', title: 'Blasting for the south pier',
+    story: 'About 1,100 ft offshore, divers set dynamite on the seafloor and cleared loose rock down to bedrock. A freighter hit the access trestle in fog in August 1933; a gale wrecked it that December.',
+    chip: 'Divers worked down to 110 ft', event: 'blast', dwell: 7,
+    shot: { azim: -0.5, elev: 0.06, dist: 300, target: [-640, 24, 0] } },
+  { m: 23.2, date: 'November 27, 1934', title: 'The fender is pumped dry',
+    story: 'Crews poured the pier inside a concrete fender ring, below the level of the sea around them.',
+    chip: '',
+    shot: { azim: -0.35, elev: 0.55, dist: 300, target: [-640, 0, 0] } },
+  { m: 27.3, date: 'January – June 1935', title: 'The south tower climbs',
+    story: 'Hard hats were required on the job.',
+    chip: '',
+    shot: { azim: -1.9, elev: -0.1, dist: 410, target: [-640, 112, 0] } },
+  { m: 32, date: 'August – September 1935', title: 'Catwalks across the strait',
+    story: 'Each hangs just below where a main cable will lie, so crews can work in the air.',
+    chip: '',
+    shot: { azim: -1.38, elev: 0.06, dist: 760, target: [-80, 175, 10] } },
+  { m: 37.2, date: 'October 1935 – May 1936', title: 'Spinning the cables',
+    story: 'The two main cables hold about 80,000 miles of wire.',
+    chip: '27,572 wires per cable',
+    shot: { azim: -0.62, elev: 0.12, dist: 360, target: [-260, 125, 15] } },
+  { m: 43.6, date: 'Summer – autumn 1936', title: 'The deck hangs out from both towers',
+    story: 'The men the safety net caught called themselves the Halfway to Hell Club.',
+    chip: '19 men caught by the net',
+    shot: { azim: -1.34, elev: -0.14, dist: 280, target: [-300, 66, 0] } },
+  { m: 46.6, date: 'November 18, 1936', title: 'Midspan closes',
+    story: '',
+    chip: '',
+    shot: { azim: 2.45, elev: 0.2, dist: 1350, target: [60, 80, 0] } },
+  { m: 49.6, date: 'February 17, 1937', title: 'Ten men lost',
+    story: 'A scaffold fell through the safety net. Eleven men died building the bridge.',
+    chip: '', dwell: 7,
+    shot: { azim: -0.62, elev: 0.03, dist: 1900, target: [0, 60, 0] } },
+  { m: 51.4, date: 'Spring 1937', title: 'International Orange',
+    story: 'Architect Irving Morrow chose the colour, taking his cue from the red primer on the steel.',
+    chip: '',
+    shot: { azim: 0.55, elev: 0.1, dist: 460, target: [480, 100, 0] } },
+  { m: M_END, date: 'May 27, 1937', title: 'Opening day',
+    story: 'Pedestrian Day. Cars crossed the next day.',
+    chip: 'About 200,000 people on foot', event: 'crowd',
+    shot: { azim: -1.3, elev: 0.05, dist: 300, target: [-180, 82, 0] } },
+];
+const chapterAt = m => { let i = 0; CH.forEach((c, k) => { if (m >= c.m - 0.05) i = k; }); return i; };
+
+/* ═════════════════════════ UI ══════════════════════════════ */
+const $ = id => document.getElementById(id);
+const scrub = $('scrub'), dotsEl = $('dots'), fillEl = $('fill'), rail = $('rail');
+const cDate = $('cDate'), cTitle = $('cTitle'), cStory = $('cStory'), cChip = $('cChip'), cBody = $('cBody');
+const bPlay = $('bPlay'), bPrev = $('bPrev'), bNext = $('bNext'), playIco = $('playIco');
+const dotEls = CH.map((c, i) => {
+  const b = document.createElement('button');
+  b.className = 'dot';
+  b.style.left = (c.m / M_END * 100) + '%';
+  b.dataset.tip = c.date;
+  b.setAttribute('aria-label', `Chapter ${i + 1}: ${c.date}, ${c.title}`);
+  b.innerHTML = '<i></i>';
+  b.addEventListener('click', () => { stopPlay(); goChapter(i); });
+  dotsEl.appendChild(b);
+  return b;
+});
+let chapter = -1, cardShown = -1;
+const CAPTURE = new URLSearchParams(location.search).has('capture');
+function setCard(i, instant) {
+  if (i === cardShown) return;
+  cardShown = i;
+  const c = CH[i];
+  const fill = () => {
+    cDate.textContent = c.date;
+    cTitle.textContent = c.title;
+    const lv = document.getElementById('cLive'); if (lv) lv.textContent = c.date + ', ' + c.title;
+    cStory.textContent = c.story;
+    cChip.textContent = c.chip;
+    $('cMore').hidden = !c.story && !c.chip;
+  };
+  dotEls.forEach((d, k) => { d.classList.toggle('on', k === i); d.classList.toggle('done', k < i); d.setAttribute('aria-current', k === i ? 'step' : 'false'); });
+  if (instant || CAPTURE) { fill(); cBody.classList.remove('out'); return; }
+  cBody.classList.add('out');
+  clearTimeout(setCard.tm);
+  setCard.tm = setTimeout(() => { fill(); cBody.classList.remove('out'); }, 200);
+}
+function updateTrack(mth) {
+  fillEl.style.setProperty('--p', (mth / M_END * 100).toFixed(2) + '%');
+  if (!scrubbing) scrub.value = Math.round(mth * 10);
+  scrub.setAttribute('aria-valuetext', monthLabel(mth));
+}
+$('cMore').addEventListener('click', e => {
+  const open = $('chap').classList.toggle('open');
+  e.currentTarget.setAttribute('aria-expanded', open);
+  e.currentTarget.textContent = open ? 'Less' : 'More';
+});
+
+/* ═══════════════ CAMERA — orbit state + chapter flights ═══════════════ */
+const target = new THREE.Vector3(0, 80, 0);
+const ASPECT = () => W() / H();
+const distScale = () => ASPECT() >= 1.3 ? 1 : ASPECT() >= 0.9 ? 1.3 : 1.75;
+let azim = 0.78, elev = 0.15, dist = 2350, distGoal = dist;
+let azimV = 0, elevV = 0;
+let lastPointer = -1e9;
+let fly = null, buildTw = null;
+const ease = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+function shotOf(i) {
+  const s = CH[i].shot;
+  return { azim: s.azim, elev: s.elev, dist: s.dist * distScale(), target: new THREE.Vector3(...s.target) };
+}
+function flyTo(shot, dur = 1.6) {
+  let da = shot.azim - azim;
+  da = Math.atan2(Math.sin(da), Math.cos(da));
+  fly = { a0: azim, a1: azim + da, e0: elev, e1: shot.elev, d0: dist, d1: shot.dist, t0: target.clone(), t1: shot.target.clone(), start: uT, dur };
+}
+function snapTo(shot) { fly = null; azim = shot.azim; elev = shot.elev; dist = distGoal = shot.dist; target.copy(shot.target); azimV = elevV = 0; }
+
+let simNow = 0;     /* seconds; drives tweens, play timing and events */
+let nextAt = Infinity, playing = false, eventsFired = new Set();
+function goChapter(i, opts = {}) {
+  i = THREE.MathUtils.clamp(i, 0, CH.length - 1);
+  chapter = i;
+  setCard(i, opts.instant);
+  const c = CH[i];
+  const t1 = c.m / M_END;
+  if (opts.instant) { buildTw = null; T = t1; applyConstruction(T); snapTo(shotOf(i)); }
+  else {
+    const dm = Math.abs(t1 - T) * M_END;
+    buildTw = { from: T, to: t1, start: simNow, dur: 1.4 + Math.min(1.6, dm * 0.09) };
+    flyTo(shotOf(i), 1.6);
+  }
+  crowdMode = c.event === 'crowd';
+  blastQueue = [];
+  if (c.event !== 'blast') clearBlasts();
+  if (c.event === 'blast') scheduleBlasts();
+  if (playing) nextAt = simNow + 1.6 + (c.dwell || 4.6);
+}
+function scheduleBlasts() {
+  /* a sequence of charges inside the site while the chapter holds */
+  blastQueue = [1.7, 4.3, 6.6].map((d, k) => ({ at: simNow + d, x: -X_TOWER + [6, -10, 12][k], z: [3, -6, 9][k] }));
+}
+let blastQueue = [];
+function setPlayIcon() {
+  playIco.setAttribute('d', playing ? 'M4.5 3h2.6v10H4.5zM8.9 3h2.6v10H8.9z' : 'M5 3.2v9.6L12.6 8z');
+  bPlay.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+}
+function startPlay() {
+  playing = true; setPlayIcon();
+  if (chapter >= CH.length - 1 || chapter < 0) goChapter(0);
+  else nextAt = simNow + 2.2;
+}
+function stopPlay() { playing = false; nextAt = Infinity; setPlayIcon(); }
+bPlay.addEventListener('click', () => playing ? stopPlay() : startPlay());
+bPrev.addEventListener('click', () => { stopPlay(); goChapter(chapter - 1); });
+bNext.addEventListener('click', () => { stopPlay(); goChapter(chapter + 1); });
+
+/* scrub: live build + card, then fly to the chapter's vantage on release */
+let scrubbing = false, scrubVel = 0, lastScrubM = 0;
+scrub.addEventListener('input', () => {
+  stopPlay(); scrubbing = true; buildTw = null;
+  const m = scrub.value / 10;
+  scrubVel += Math.abs(m - lastScrubM); lastScrubM = m;
+  T = m / M_END; applyConstruction(T);
+  const i = chapterAt(m);
+  chapter = i; setCard(i); crowdMode = false;
+  if (CH[i].event === 'blast' && !eventsFired.has('blast-' + Math.floor(simNow / 6))) { eventsFired.add('blast-' + Math.floor(simNow / 6)); fireBlast(); }
+});
+scrub.addEventListener('change', () => { scrubbing = false; flyTo(shotOf(chapter), 1.6); crowdMode = CH[chapter].event === 'crowd' && T > 0.999; });
+rail.addEventListener('click', e => {
+  const r = rail.getBoundingClientRect();
+  const m = THREE.MathUtils.clamp((e.clientX - r.left) / r.width, 0, 1) * M_END;
+  stopPlay();
+  goChapter(chapterAt(m));
+});
+
+addEventListener('keydown', e => {
+  if (e.target === scrub || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); stopPlay(); goChapter(chapter + 1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); stopPlay(); goChapter(chapter - 1); }
+  else if (e.key === ' ' && !(e.target instanceof HTMLButtonElement) && !(e.target instanceof HTMLAnchorElement) && e.target.tagName !== 'SUMMARY') {
+    e.preventDefault(); playing ? stopPlay() : startPlay();
+  }
+});
+
+/* ═══════════════════ POINTER — orbit, pinch, water clicks ═══════════════ */
+const pointers = new Map();
+let pinchD0 = 0, pinchDist0 = 0, downAt = null;
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), waterPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit = new THREE.Vector3();
+let ripIdx = 0;
+function dropRipple(x, z) {
+  waterU.uRip.value[ripIdx].set(x, z, uT);
+  ripIdx = (ripIdx + 1) % N_RIP;
+  audioSplash(x, z);
+}
+glHost.addEventListener('pointerdown', e => {
+  glHost.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  downAt = pointers.size === 1 ? { x: e.clientX, y: e.clientY, moved: 0 } : null;
+  glHost.classList.add('dragging');
+  if (pointers.size === 2) {
+    const [a, b] = [...pointers.values()];
+    pinchD0 = Math.hypot(a.x - b.x, a.y - b.y);
+    pinchDist0 = distGoal;
+  }
+});
+glHost.addEventListener('pointermove', e => {
+  const p = pointers.get(e.pointerId);
+  if (!p) return;
+  if (downAt) downAt.moved = Math.max(downAt.moved, Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y));
+  if (downAt && downAt.moved < 5 && pointers.size === 1) { p.x = e.clientX; p.y = e.clientY; return; }
+  lastPointer = performance.now();
+  if (fly) { fly = null; distGoal = dist; }
+  if (pointers.size === 1) {
+    azimV += (e.clientX - p.x) * -0.00006;
+    elevV += (e.clientY - p.y) * 0.00006;
+  }
+  p.x = e.clientX; p.y = e.clientY;
+  if (pointers.size === 2) {
+    const [a, b] = [...pointers.values()];
+    const d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (pinchD0 > 0) distGoal = THREE.MathUtils.clamp(pinchDist0 * pinchD0 / Math.max(40, d), 120, 4200);
+  }
+});
+const endPointer = e => {
+  if (downAt && downAt.moved < 5 && pointers.size === 1 && e.type === 'pointerup') {
+    const r = glHost.getBoundingClientRect();
+    ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    if (ray.ray.intersectPlane(waterPlane, hit) && Math.abs(hit.x) < 960 && hit.distanceTo(camera.position) < 5000) dropRipple(hit.x, hit.z);
+  }
+  pointers.delete(e.pointerId);
+  downAt = null;
+  if (!pointers.size) glHost.classList.remove('dragging');
+};
+glHost.addEventListener('pointerup', endPointer);
+glHost.addEventListener('pointercancel', endPointer);
+glHost.addEventListener('wheel', e => {
+  e.preventDefault();
+  lastPointer = performance.now();
+  if (fly) { fly = null; }
+  distGoal = THREE.MathUtils.clamp((fly ? dist : distGoal) * Math.exp(e.deltaY * 0.0011), 120, 4200);
+}, { passive: false });
+
+/* ═════════════════════════ TOGGLES ═════════════════════════ */
+const btnDims = $('btnDims'), btnKarl = $('btnKarl'), btnNight = $('btnNight'), btnSound = $('btnSound');
+let karl = false, karlMix = 0;
+const press = (b, v) => b.setAttribute('aria-pressed', v ? 'true' : 'false');
+btnNight.addEventListener('click', () => { dayGoal = dayGoal > 0.5 ? 0 : 1; press(btnNight, dayGoal > 0.5); });
+btnDims.addEventListener('click', () => { dimsUserOn = !dimsUserOn; press(btnDims, dimsUserOn); });
+btnKarl.addEventListener('click', () => { karl = !karl; press(btnKarl, karl); if (karl) hornAt = simNow + 2.5; });
+btnSound.addEventListener('click', () => { soundOn = !soundOn; press(btnSound, soundOn); if (soundOn) audioInit(); });
+
+/* ═══════════════════════════ AUDIO ═════════════════════════
+   Epidemic Sound layers (audio/golden-gate/CREDITS.md), mixed in Web Audio
+   by what is being built right now and how close the camera is to it. */
+const AUD = 'audio/golden-gate/';
+const LOOPS = { bay: 0.55, wind: 0.4, hammer: 0, crane: 0, spin: 0, crowd: 0 };
+let actx = null, master = null, soundOn = true, audioReady = false;
+const buffers = {}, layer = {};
+let hornAt = Infinity;
+async function audioInit() {
+  if (actx) { if (actx.state === 'suspended') actx.resume(); return; }
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  actx = new AC();
+  master = actx.createGain(); master.gain.value = 0;
+  const comp = actx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 3;
+  master.connect(comp).connect(actx.destination);
+  const names = [...Object.keys(LOOPS), 'blast', 'foghorn'];
+  await Promise.all(names.map(async n => {
+    try { const r = await fetch(AUD + n + '.mp3'); buffers[n] = await actx.decodeAudioData(await r.arrayBuffer()); } catch (err) { /* sound is optional */ }
+  }));
+  for (const n of Object.keys(LOOPS)) {
+    if (!buffers[n]) continue;
+    const src = actx.createBufferSource();
+    src.buffer = buffers[n]; src.loop = true;
+    src.loopStart = 0.05; src.loopEnd = buffers[n].duration - 0.05;
+    const g = actx.createGain(); g.gain.value = 0;
+    const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 18000;
+    src.connect(lp).connect(g).connect(master);
+    src.start(0, (n.length * 3.7) % 10);
+    layer[n] = { g, lp };
+  }
+  audioReady = true;
+}
+function oneShot(name, gain, delay = 0, lpHz = 20000) {
+  if (!audioReady || !buffers[name] || !soundOn) return;
+  const src = actx.createBufferSource(); src.buffer = buffers[name];
+  const g = actx.createGain(); g.gain.value = gain;
+  const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = lpHz;
+  src.connect(lp).connect(g).connect(master);
+  src.start(actx.currentTime + delay);
+}
+const near = (x, y, z, ref = 300) => Math.min(1, ref / Math.max(ref * 0.35, camera.position.distanceTo(tmpV.set(x, y, z))));
+const tmpV = new THREE.Vector3();
+function audioBlast(x, z) {
+  const d = camera.position.distanceTo(tmpV.set(x, 0, z));
+  oneShot('blast', Math.min(1, 520 / Math.max(160, d)), Math.min(1.2, d / 343), 1200 + 60000 / Math.max(60, d));
+}
+function audioSplash(x, z) {
+  const d = camera.position.distanceTo(tmpV.set(x, 0, z));
+  oneShot('blast', 0.12 * Math.min(1, 300 / Math.max(80, d)), Math.min(0.8, d / 343), 900);
+}
+/* where the work is, and how busy it is, at build month m */
+function workSite(m) {
+  const tw = (t0, t1, x) => (m >= t0 && m < t1) ? { x, y: TOWER_TOP * (m - t0) / (t1 - t0), z: 0, steel: 1, crane: 1 } : null;
+  return tw(10, 16.5, X_TOWER) || tw(24, 29.5, -X_TOWER)
+    || (m >= 33.8 && m < 40.5 ? { x: 0, y: CABLE_LOW, z: CABLE_Z, spin: 1 } : null)
+    || (m >= 41 && m < 46.6 ? { x: X_TOWER * (1 - (m - 41) / 5.6) * (cameraSideX()), y: 70, z: 0, steel: 1, crane: 0.7 } : null)
+    || (m >= 46.6 && m < 49.6 ? { x: 0, y: 72, z: 0, steel: 0.5 } : null)
+    || ((m >= 2 && m < 10) || (m >= 14 && m < 24) ? { x: m < 10 ? X_TOWER : -X_TOWER, y: 4, z: 0, steel: 0.6, crane: 0.5 } : null);
+}
+const cameraSideX = () => (camera.position.x >= 0 ? 1 : -1);
+let wheelPos = new THREE.Vector3();
+function updateAudio(dt) {
+  if (!audioReady) return;
+  const t = actx.currentTime;
+  master.gain.setTargetAtTime(soundOn ? 0.9 : 0, t, 0.25);
+  const camY = camera.position.y;
+  const mth = Tapplied * M_END;
+  const site = workSite(mth) || {};
+  const busy = buildTw || scrubbing ? 1 : 0.75;
+  scrubVel *= Math.pow(0.02, dt);
+  const sv = Math.min(1, scrubVel * 0.15);
+  const siteNear = site.x !== undefined ? near(site.x, site.y, site.z, 420) : 0;
+  const want = {
+    bay: 0.5 * (0.45 + 0.55 * THREE.MathUtils.clamp(1 - camY / 500, 0, 1)) * (1 - karlMix * 0.25),
+    wind: 0.16 + 0.5 * THREE.MathUtils.clamp(camY / 400, 0, 1) + karlMix * 0.1,
+    hammer: (site.steel || 0) * siteNear * busy * 0.95 + sv * 0.25,
+    crane: (site.crane || 0) * siteNear * busy * 0.55,
+    spin: (site.spin ? near(wheelPos.x, wheelPos.y, wheelPos.z, 260) * 0.9 + 0.12 : 0),
+    crowd: crowdMode && Tapplied > 0.999 ? near(camera.position.x, deckY(camera.position.x), 0, 160) * 0.8 : 0,
+  };
+  for (const n in layer) {
+    layer[n].g.gain.setTargetAtTime(want[n] || 0, t, 0.35);
+  }
+  if (layer.bay) layer.bay.lp.frequency.setTargetAtTime(karl ? 2400 : 16000, t, 0.5);
+  if (karlMix > 0.5 && simNow >= hornAt) { oneShot('foghorn', 0.55, 0, 1600); hornAt = simNow + 26; }
+}
+const firstGesture = () => {
+  removeEventListener('pointerdown', firstGesture, true);
+  removeEventListener('keydown', firstGesture, true);
+  if (soundOn) audioInit();
+};
+if (!CAPTURE) {
+  addEventListener('pointerdown', firstGesture, true);
+  addEventListener('keydown', firstGesture, true);
+}
+
+/* ═══════════════════════════ LOOP ══════════════════════════ */
+let tPrev = 0;
+const camPos = new THREE.Vector3();
+function frame(dtFixed) {
+  const now = performance.now() / 1000;
+  const dt = dtFixed !== undefined ? dtFixed : Math.min(0.05, now - tPrev || 0.016);
+  tPrev = now;
+  simNow += dt;
+  uT += dt;
+
+  /* autoplay timeline */
+  if (playing && simNow >= nextAt) {
+    if (chapter < CH.length - 1) goChapter(chapter + 1);
+    else stopPlay();
+  }
+  /* build tween */
+  if (buildTw) {
+    const k = THREE.MathUtils.clamp((simNow - buildTw.start) / buildTw.dur, 0, 1);
+    T = THREE.MathUtils.lerp(buildTw.from, buildTw.to, ease(k));
+    if (k >= 1) buildTw = null;
+  }
+  if (Math.abs(T - Tapplied) > 0.00005) applyConstruction(T);
+  while (blastQueue.length && simNow >= blastQueue[0].at) { const b = blastQueue.shift(); fireBlast(b.x, b.z); }
+
+  /* camera: chapter flight, or free orbit with a slow breathing drift */
+  if (fly) {
+    const k = THREE.MathUtils.clamp((uT - fly.start) / fly.dur, 0, 1), e = ease(k);
+    azim = THREE.MathUtils.lerp(fly.a0, fly.a1, e);
+    elev = THREE.MathUtils.lerp(fly.e0, fly.e1, e);
+    dist = distGoal = Math.exp(THREE.MathUtils.lerp(Math.log(fly.d0), Math.log(fly.d1), e));
+    target.lerpVectors(fly.t0, fly.t1, e);
+    if (k >= 1) fly = null;
+  } else {
+    if (performance.now() - lastPointer > 4000 && pointers.size === 0 && !CAPTURE) azimV += 0.0000016;
+    azim += azimV; elev += elevV;
+    azimV *= 0.92; elevV *= 0.92;
+    elev = THREE.MathUtils.clamp(elev, -0.4, 1.3);
+    dist += (distGoal - dist) * Math.min(1, dt * 6);
+  }
+  camPos.set(
+    target.x + dist * Math.cos(elev) * Math.sin(azim),
+    target.y + dist * Math.sin(elev),
+    target.z + dist * Math.cos(elev) * Math.cos(azim));
+  if (camPos.y < 3) camPos.y = 3;
+  camera.position.copy(camPos);
+  camera.lookAt(target);
+
+  /* environment — time of day walks its keyframes, Karl blends on top */
+  karlMix += ((karl ? 1 : 0) - karlMix) * Math.min(1, dt * 1.6);
+  dayMix += THREE.MathUtils.clamp(dayGoal - dayMix, -dt / 4.5, dt / 4.5);
+  const e = envAt(dayMix);
+  scene.fog.color.copy(e.fogC).lerp(e.karlC, karlMix * 0.8);
+  scene.fog.near = THREE.MathUtils.lerp(e.fogN, 700, karlMix);
+  scene.fog.far  = THREE.MathUtils.lerp(e.fogF, 5200, karlMix);
+  scene.background.copy(scene.fog.color);
+  sun.position.copy(e.sun).multiplyScalar(2600);
+  sun.color.copy(e.sunC);
+  sun.intensity = e.sunI * (1 - karlMix * 0.35);
+  hemi.color.copy(e.hSky);
+  hemi.groundColor.copy(e.hGnd);
+  hemi.intensity = e.hI;
+  bounce.intensity = 0.5 * (1 - dayMix * 0.7);
+  skyU.uZen.value.copy(e.zen).lerp(e.karlC, karlMix * 0.4);
+  skyU.uHor.value.copy(e.hor).lerp(e.karlC, karlMix * 0.75);
+  skyU.uSunDir.value.copy(e.sun);
+  skyU.uSunC.value.copy(e.sunC);
+  skyU.uStars.value = e.stars * (1 - karlMix * 0.8);
+  skyU.uCity.value = e.city * (1 - karlMix * 0.7);
+  waterU.uTime.value = uT;
+  waterU.uSunDir.value.copy(e.sun);
+  waterU.uSunC.value.copy(e.sunC);
+  waterU.uDeep.value.copy(e.deep).lerp(e.karlC, karlMix * 0.3);
+  waterU.uSky.value.copy(e.sky).lerp(e.karlC, karlMix * 0.6);
+  waterU.uFoamC.value.copy(e.foam).lerp(e.karlC, karlMix * 0.3);
+  waterU.uGlint.value = 1 - karlMix * 0.7;
+  for (const s of karlSlabs) {
+    s.u.uT.value = uT;
+    s.u.uOp.value = karlMix * s.u.uMax.value;
+    s.u.uCol.value.copy(e.karlC);
+    s.u.uSunC.value.copy(e.sunC);
+  }
+  bloom.strength = THREE.MathUtils.lerp(e.bloom, e.bloom * 0.6, karlMix);
+  renderer.toneMappingExposure = e.expo;
+  const flood = e.lamp * (Tapplied >= 0.99 ? 1 : 0.15) * (1 - karlMix * 0.4);
+  matSteel.emissiveIntensity = flood * 0.38;
+  matCable.emissiveIntensity = flood * 0.2;
+  cityMat.opacity = e.city * (1 - karlMix * 0.8);
+  cityMesh.visible = cityMat.opacity > 0.02;
+  dims.visible = dimsUserOn && Tapplied >= 0.993 && dayMix < 0.5 && !crowdMode;
+  matLamp.emissiveIntensity = 0.05 + e.lamp * 2.6;
+  matBeacon.emissiveIntensity = 0.25 + (Math.sin(uT * 2.2) > 0.15 ? 1 : 0.05) * (0.5 + 2.6 * e.lamp);
+  const sdim = 1 - dayMix * 0.62;
+  matStripe.color.setRGB(0.91 * sdim + 0.06, 0.89 * sdim + 0.06, 0.85 * sdim + 0.08);
+  const lampOn = e.lamp > 0.3 ? 1 : 0;
+  shipLampW.color.setScalar(0.25 + 0.75 * lampOn); shipLampR.visible = shipLampG.visible = lampOn > 0;
+  for (const b of blasts) { b.u.uCol.value.copy(e.foam); b.u.uShade.value.copy(e.foam).multiplyScalar(0.62).lerp(e.deep, 0.2); }
+  netU.uT.value = uT;
+  netU.uOp.value = 1;
+
+  /* traffic, or Pedestrian Day */
+  const mth = Tapplied * M_END;
+  const open = Tapplied > 0.999;
+  peds.visible = open && crowdMode;
+  updateCars(dt, dayMix, open && !crowdMode);
+  if (peds.visible) updatePeds(dt);
+
+  /* derricks ride the tower tops while they climb */
+  for (const d of derricks) {
+    const p = (mth - d.t0) / (d.t1 - d.t0);
+    d.g.visible = p > 0.01 && p < 0.995;
+    if (!d.g.visible) continue;
+    const q = p * 6, hq = (Math.floor(q) + sm01((q % 1 - 0.55) / 0.45)) / 6;
+    d.g.position.set(d.xc, Math.max(8, TOWER_TOP * hq), d.z);
+    d.g.userData.arm.rotation.y = Math.sin(uT * 0.22 + d.ph) * 1.4 + d.ph;
+  }
+  /* spinning wheels shuttle tower to tower */
+  const spinning = mth >= 33.8 && mth < 40.5;
+  for (const w of wheels) {
+    w.m.visible = spinning;
+    if (!spinning) continue;
+    const s = (uT * 0.025 + w.ph) % 1, tri = s < 0.5 ? s * 2 : 2 - s * 2;
+    const x = -X_END + 2 * X_END * tri;
+    w.m.position.set(x, cableY(x) + 2.2, w.z);
+    w.m.rotation.set(0, 0, uT * 6);
+    w.m.scale.setScalar(THREE.MathUtils.clamp(camera.position.distanceTo(w.m.position) / 220, 1, 4));
+    if (w === wheels[0]) wheelPos.copy(w.m.position);
+  }
+  /* the freighter */
+  const sz = shipZ(uT);
+  ship.position.set(SHIP_X, Math.sin(uT * 0.55) * 0.25, sz);
+  ship.rotation.z = Math.sin(uT * 0.4) * 0.012;
+  waterU.uShip.value.set(SHIP_X, sz, 0, -1);
+  updateBlasts();
+  updateAudio(dt);
+
+  composer.render();
+}
+
+/* ═══════════════════════ START ═════════════════════════════ */
+const RAF_LOOP = !RAFSHIM && !CAPTURE;
+if (CAPTURE) document.documentElement.classList.add('cap');
+goChapter(0, { instant: true });
+if (RAFSHIM || CAPTURE) {
+  window.__bridge = {
+    camera, target, CH,
+    set: (a, e, d, tx, ty, tz) => { fly = null; azim = a; elev = e; dist = distGoal = d; if (tx !== undefined) target.set(tx, ty, tz); },
+    chapter: (n, instant = true) => { stopPlay(); goChapter(n - 1, { instant }); },
+    month: m => { buildTw = null; T = THREE.MathUtils.clamp(m / M_END, 0, 1); applyConstruction(T); },
+    card: n => setCard(n - 1, true),
+    build: t => { buildTw = null; T = t; applyConstruction(t); },
+    karl: v => { karl = v; karlMix = v ? 1 : 0; press(btnKarl, v); },
+    night: v => { dayGoal = dayMix = v ? 1 : 0; press(btnNight, v); },
+    dusk: () => { dayGoal = dayMix = 0.5; },
+    dims: v => { dimsUserOn = v; press(btnDims, v); },
+    ripple: (x, z) => dropRipple(x, z),
+    blast: (x, z) => fireBlast(x, z),
+    ship: off => { shipOffset = off; },
+    shipAt: z => { shipOffset = ((3200 - z) - uT * SHIP_V); },
+    time: t => { uT = t; },
+    crowd: v => { crowdMode = v; },
+    play: () => startPlay(),
+    noQueue: () => { blastQueue = []; },
+    clearBlasts: () => clearBlasts(),
+    audio: async () => { await audioInit(); return Object.keys(buffers); },
+    step: (n = 1, dt = 1 / 60) => { for (let i = 0; i < n; i++) frame(dt); },
+    state: () => ({ chapter: chapter + 1, month: +(Tapplied * M_END).toFixed(2), azim, elev, dist, target: target.toArray(), uT, fly: !!fly, playing,
+                    gains: Object.fromEntries(Object.entries(layer).map(([k, v]) => [k, +v.g.gain.value.toFixed(3)])) }),
+  };
+  if (RAFSHIM) setInterval(() => frame(1 / 60), 16);
+} else {
+  renderer.setAnimationLoop(() => frame());
+  setTimeout(() => startPlay(), 1400);
+}
+</script>
+</body>
+</html>

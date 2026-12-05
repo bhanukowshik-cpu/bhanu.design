@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stressie · Bhanu Kowshik</title>
+<meta name="description" content="Case study: Stressie V4, an iOS stress check-in that earns coins you spend after work. Designed in Figma and built in SwiftUI by Bhanu Kowshik. A working prototype with no backend and no usage data yet.">
+<link rel="canonical" href="https://bhanu.build/cs-stressie.html">
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png?v=2">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#FEFDFC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bhanu Kowshik">
+<meta property="og:url" content="https://bhanu.build/cs-stressie.html">
+<meta property="og:title" content="Stressie · Bhanu Kowshik">
+<meta property="og:description" content="Case study: Stressie V4, an iOS stress check-in that earns coins you spend after work. Designed in Figma and built in SwiftUI by Bhanu Kowshik. A working prototype with no backend and no usage data yet.">
+<meta property="og:image" content="https://bhanu.build/images/og/cs-stressie.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stressie · share card with the project film still">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stressie · Bhanu Kowshik">
+<meta name="twitter:description" content="Case study: Stressie V4, an iOS stress check-in that earns coins you spend after work. Designed in Figma and built in SwiftUI by Bhanu Kowshik. A working prototype with no backend and no usage data yet.">
+<meta name="twitter:image" content="https://bhanu.build/images/og/cs-stressie.jpg">
+<link rel="preload" href="fonts/zalandosans/zalandosans-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..500&display=swap">
+<style>
+:root{--field-dearly:#4F93E6;--field-analytics:#E4ECE6;--ink-4:#9F9E9C;
+  --font-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --bg:#FEFDFC; --bg-alt:#F6F6F4; --line:#E3E3E1; --line-strong:#BEBEBB;
+  --ink:#181715; --ink-2:#3E3D3A; --ink-3:#686764;
+  --accent:var(--ink);
+  /* project fields: ds/fields.py output, 4 Dec 17:00 (media only, never chrome) */
+  --field-vc:#0E0E10; --field-stressie:#D9CFEE; --field-live:#020705; --field-studio:#01704B;
+  --radius-card:20px; --radius-control:10px; --radius-pill:999px;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --measure:50ch;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink-2);font-family:var(--font-sans);font-optical-sizing:auto;font-size:17px;line-height:1.55;letter-spacing:-.006em;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.meta{font-family:var(--font-sans);font-size:13px;font-weight:500;letter-spacing:0;color:var(--ink-3);line-height:1.35}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+nav .nr{display:flex;gap:28px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--ink);font-size:17px;transition:color .15s var(--ease-out)}
+@media (hover:hover){nav a:hover{color:var(--accent)}}
+
+/* hero = the card */
+.hero{padding-top:16px}
+.card{position:relative;width:min(896px,100%);margin:0 auto}
+.media{position:relative;aspect-ratio:16/10;border-radius:var(--radius-card);overflow:hidden}
+.media video{display:block;width:100%;height:100%;object-fit:cover}
+/* one real UI piece on its field, never shown past its own pixels */
+.media.still{display:grid;place-items:center;padding:6% 6% 10%}
+.media.still img{display:block;width:min(700px,100%);height:auto;border-radius:var(--radius-control)}
+/* a tall crop: sized by height, centred, pill zone kept clear */
+.media.tall img,.media.tall video{position:absolute;inset:4% 0 58px;margin:auto;height:calc(96% - 58px);width:auto;max-width:88%;border-radius:var(--radius-control);outline:1px solid rgb(58 46 34 / .10);outline-offset:-1px}
+/* hero (round 7, gap 1): the full-width card shows his loop through a window on the check-in itself
+   (question, shape, words, slider; source y 220-1220 of 1566). The file is untouched: CSS shows part of it,
+   scaled down only (<= 720 px wide, its own width), so nothing is re-encoded, upscaled, recoloured or redrawn. */
+.media.window{display:flex;justify-content:center;align-items:center;padding:20px 0}
+.media.window .win{position:relative;height:100%;aspect-ratio:720 / 1000;max-width:720px;overflow:hidden;border-radius:var(--radius-control)}
+.media.window .win video{position:absolute;left:0;top:-22%;width:100%;height:auto}
+/* a near-white field on the near-white page gets a 1px hairline edge (HR-15) */
+.media.light{outline:1px solid var(--line);outline-offset:-1px}
+.pill{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;min-height:32px;padding:6px 12px;
+  border-radius:var(--radius-pill);background:rgb(255 255 255 / .74);border:1px solid rgb(255 255 255 / .55);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  font-size:13px;font-weight:500;color:var(--ink);line-height:1}
+.title{width:min(896px,100%);margin:40px auto 0}
+h1{font-size:clamp(32px,2.1rem + 1.2vw,46px);line-height:1.08;letter-spacing:-.03em;font-weight:450;color:var(--ink);max-width:24ch}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.facts dt{margin-bottom:6px}
+.facts dd{margin:0;font-size:16px;line-height:1.45;color:var(--ink-2)}
+.short{margin-top:40px}
+.short ul{list-style:none;padding:0;margin-top:12px;display:grid;gap:10px;max-width:var(--measure)}
+.short li{padding-left:20px;position:relative;color:var(--ink)}
+.short li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:1px;background:var(--ink-3)}
+
+section.block{width:min(896px,100%);margin:128px auto 0}
+h2{font-size:32px;line-height:1.15;letter-spacing:-.025em;font-weight:450;color:var(--ink);max-width:26ch}
+h3{font-size:24px;line-height:1.2;letter-spacing:-.02em;font-weight:450;color:var(--ink);max-width:34ch}
+.block > p{margin-top:16px;max-width:var(--measure)}
+.label{display:block;margin-bottom:12px}
+figure.wide{--w:min(1120px,calc(100vw - 2 * clamp(20px,5vw,48px)));width:var(--w);margin-left:calc((100% - var(--w)) / 2)}
+figure{margin:40px 0 0;background:var(--bg-alt);border-radius:var(--radius-card);padding:40px}
+figure h3{margin-top:4px}
+figcaption{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+figcaption p{max-width:var(--measure);font-size:16px;color:var(--ink-3)}
+.shot{display:block;width:100%;height:auto;border-radius:var(--radius-control)}
+
+/* explorations / decisions / solution */
+.items{list-style:none;padding:0;margin-top:32px;display:grid;gap:56px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:start}
+.item h3{max-width:24ch}
+.item p{margin-top:10px;max-width:44ch}
+.item.textonly{grid-template-columns:minmax(0,1fr)}
+.num{display:block;margin-bottom:8px}
+/* crops of the build on the app's own paper, as big as the column allows, never upscaled */
+.vis{background:#FDF9F0;border-radius:var(--radius-card);padding:28px;display:flex;justify-content:center;align-items:flex-start;gap:16px}
+.vis .shot{min-width:0;flex:none;width:auto;max-width:100%;max-height:560px}
+.vis.dark{background:#3B3833}
+/* every figure panel carries its own title (round 7, gap 3: Rachel Chen's titled panels) */
+.vis{flex-wrap:wrap}
+.vis .ptitle{flex:0 0 100%;margin:0 0 8px;font-size:16px;font-weight:500;line-height:1.35;color:var(--ink)}
+.vis.dark .ptitle{color:#FDF9F0}
+.item.stack{grid-template-columns:minmax(0,1fr)}
+.item.stack .vis .shot{max-width:calc(50% - 8px);max-height:520px}
+
+/* Figure 1: the coin */
+.coins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr);gap:16px;align-items:end;margin-top:28px}
+.coins div{display:flex;flex-direction:column;gap:10px}
+.coins .meta{text-align:center}
+.coins .final .meta{color:var(--ink)}
+
+/* engineering */
+.record{margin-top:24px;padding:16px 0 0 20px;border-left:2px solid var(--line-strong)}
+.record p{margin-top:8px;max-width:var(--measure);color:var(--ink);font-size:16px}
+.eng{display:grid;gap:40px;margin-top:40px}
+.eng p{margin-top:8px;max-width:var(--measure)}
+.refl{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:32px}
+.refl p{margin-top:8px;max-width:var(--measure)}
+
+/* more work */
+.more{margin-top:160px;padding-top:40px;border-top:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:24px}
+.cards .card{width:100%}
+.cardwrap{min-width:0}
+.cards .name{margin-top:14px;font-size:17px;color:var(--ink)}
+.cardlink{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.cardlink::after{content:"";position:absolute;inset:0}
+.cardwrap{position:relative}
+.cards p.line{margin-top:4px;font-size:16px;color:var(--ink-3);max-width:44ch}
+footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;font-size:16px;color:var(--ink-3)}
+
+@media (max-width:1023px){
+  .facts{grid-template-columns:1fr 1fr}
+  .cards{grid-template-columns:1fr 1fr;gap:24px}
+  .item{grid-template-columns:1fr;gap:20px}
+}
+@media (max-width:767px){
+  .media.tall video{inset:4% 0;height:92%} /* the portrait loop uses the full card height; it sits centred, clear of the left pill */
+  .hero .media.window{aspect-ratio:4/5;padding:16px 0 60px} /* portrait card on phones so the check-in is not 80 px wide; pill zone kept clear */
+  section.block{margin-top:96px}
+  figure{padding:24px 16px}
+  .facts{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr;gap:32px}
+  .refl{grid-template-columns:1fr}
+  .vis{padding:20px 12px;gap:10px}
+  .coins{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .coins .final{grid-column:1 / -1}
+  .more{margin-top:112px}
+  footer{flex-direction:column}
+}
+
+/* sticky section index (final review fix 8): wide screens only, built from each section's own label */
+.toc{display:none}
+@media (min-width:1280px){
+  .toc{display:block;position:fixed;top:50%;translate:0 -50%;left:max(24px,calc(50vw - 696px));width:148px;z-index:5;
+    opacity:0;pointer-events:none;transition:opacity .3s var(--ease-out)}
+  .toc.on,.toc:focus-within{opacity:1;pointer-events:auto}
+  .toc a{display:block;min-height:0;padding:6px 0 6px 14px;border-left:1px solid var(--line);font-size:13px;font-weight:500;line-height:1.3;
+    color:var(--ink-4);text-decoration:none;transition:color .2s var(--ease-out),border-color .2s var(--ease-out)}
+  .toc a:hover{color:var(--ink-2)}
+  .toc a.cur{color:var(--ink);border-left-color:var(--ink)}
+}
+/* phones: a smaller pill tucked into the corner, so it never covers the loop's own words */
+@media (max-width:767px){.pill{left:8px;bottom:8px;min-height:22px;padding:3px 8px;font-size:11px}}
+
+/* Headings in Zalando Sans, our own type system (same face as the loops); body stays Inter */
+@font-face{font-family:'Zalando Sans';src:url('fonts/zalandosans/zalandosans-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+:root{--field-dearly:#4F93E6;--field-analytics:#E4ECE6;--font-display:'Zalando Sans','Inter',system-ui,sans-serif}
+h1,h2,h3,.cards .name,.vis .ptitle{font-family:var(--font-display)}
+h1{font-weight:430;letter-spacing:-.04em}
+h2,h3{font-weight:450;letter-spacing:-.03em}
+.cards .name,.vis .ptitle{font-weight:500;letter-spacing:-.015em}
+
+/* audit pass */
+@media (min-width:1024px){.cards{grid-template-columns:repeat(6,minmax(0,1fr))}.cards>*{grid-column:span 2}
+  .cards>:nth-child(3n+1):nth-last-child(2),.cards>:nth-child(3n+1):nth-last-child(2)+*{grid-column:span 3}
+  .cards>:nth-child(3n+1):last-child{grid-column:1/-1}}
+@media (min-width:600px) and (max-width:1023px){.cards>:last-child:nth-child(odd){grid-column:1/-1}}
+footer{align-items:center}
+footer .fl{display:flex;flex-wrap:wrap;gap:4px 24px}
+footer a{color:var(--ink-2);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+@media (hover:hover){footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+.flow .hrs,.stats .hrs{font-family:var(--font-display)}
+.toc a{color:var(--ink-3)}
+</style>
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "xt8r81h0gs");
+</script>
+</head>
+<body data-eval="case-study">
+<div class="wrap">
+<nav aria-label="Site"><a href="/">Bhanu Kowshik</a><span class="nr"><a href="/#work">All work</a><a href="/Bhanu-Kowshik-AI-Native-Designer.pdf" target="_blank" rel="noopener">Résumé</a></span></nav>
+
+<header class="hero" data-eval="hero">
+  <article class="card" data-eval="card">
+    <div class="media" data-eval="media" style="background:var(--field-stressie)">
+        <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="/loops/posters/stressie-v2.jpg"
+               aria-label="Stressie's check-in: a cursor drags the slider and the app's circles and words change with the answer">
+          <source src="/loops/stressie-v2.mp4" type="video/mp4">
+        </video>
+    </div>
+  </article>
+  <div class="title">
+    <h1>A stress check-in that pays for your evening</h1>
+    <dl class="facts">
+      <div><dt class="meta">Role</dt><dd>Founding designer (V1–V2); V4 design and build</dd></div>
+      <div><dt class="meta">Stack</dt><dd>SwiftUI, RealityKit</dd></div>
+      <div><dt class="meta">Platform</dt><dd>iOS 17</dd></div>
+      <div><dt class="meta">Status</dt><dd>Working prototype</dd></div>
+    </dl>
+    <div class="short">
+      <span class="meta">In short</span>
+      <ul>
+        <li>V2 got people to check in: retention reached 17.4% after the redesign.</li>
+        <li>V4 gives the check-in somewhere to go: coins you earn at work and spend after it.</li>
+        <li>V4 has no usage data yet. V2's 17.4% is the bar it has to clear.</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections"></nav>
+<main>
+<section class="block" aria-labelledby="s-problem">
+  <span class="meta label">Problem</span>
+  <h2 id="s-problem">V2 got people to check in, then gave them nothing to do</h2>
+  <p>Pilots with Amazon's hardware team and InKind said the app asked for trust too early, the points had no value, and it went quiet after work.</p>
+</section>
+
+<section class="block" aria-labelledby="s-role">
+  <span class="meta label">My role</span>
+  <h2 id="s-role">I designed V4 in Figma and built it in SwiftUI</h2>
+  <p>I was the founding product designer for V1–V2 (June–Sep 2024) and designed V4 in September 2026. Every screen on this page is the SwiftUI build, captured in the simulator. It runs in English, Spanish and Swahili, switched live. There is no backend yet.</p>
+</section>
+
+<section class="block" aria-labelledby="s-tried">
+  <span class="meta label">Explorations</span>
+  <h2 id="s-tried">Three things I cut, and why</h2>
+  <ol class="items">
+    <li class="item">
+      <div><h3>A 0 to 10 stress score</h3>
+        <p>A number grades the feeling. The check-in became a slider that names the feeling without grading it.</p></div>
+      <div class="vis" data-eval="media"><p class="ptitle">What replaced it: the V4 check-in</p><img class="shot" src="cs/st-checkin-slider.webp" width="720" height="1120" alt="The V4 check-in: How are you feeling in this moment, the shape, and a slider from very stressed to not stressed" loading="lazy"></div>
+    </li>
+    <li class="item">
+      <div><h3>Questions and permissions on day one</h3>
+        <p>V2 opened with 27 questions, and the pilots said it asked for trust before it had done anything for them.</p></div>
+      <div class="vis" data-eval="media" style="background:#FCE8C8"><p class="ptitle">The cut option: V2's first screen</p><img class="shot" src="cs/st-v2-first-screen.webp" width="484" height="990" alt="Stressie V2's first screen, asking for a few questions before the app does anything, with Start Now and I'll do it later" loading="lazy"></div>
+    </li>
+    <li class="item textonly">
+      <div><h3>Free seats at events</h3>
+        <p>A seat paid for with a week of check-ins gets used. A free one is easy to skip.</p></div>
+    </li>
+  </ol>
+</section>
+
+<section class="block" aria-labelledby="s-dec">
+  <span class="meta label">Decisions</span>
+  <h2 id="s-dec">Three decisions about when to ask</h2>
+  <ol class="items">
+    <li class="item">
+      <div><span class="meta num">Decision 1</span><h3>Releasing the slider is the submit</h3>
+        <p>There is no Continue button. The panel with two short films, two quick resets and a way to talk opens on the same drag.</p></div>
+      <div class="vis" data-eval="media"><p class="ptitle">The panel that opens on release</p><img class="shot" src="cs/st-panel-resets.webp" width="676" height="885" alt="The panel that opens when the slider is released: two short films and two quick resets, each with its length" loading="lazy"></div>
+    </li>
+    <li class="item">
+      <div><span class="meta num">Decision 2</span><h3>Nothing asks permission before it is needed</h3>
+        <p>The first check-in comes before the account, and only the map asks for location.</p></div>
+      <div class="vis" data-eval="media"><p class="ptitle">Coins before the account</p><img class="shot" src="cs/st-welcome.webp" width="672" height="1110" alt="Welcome to Stressie, plus 200 coins to start with, shown after the first check-in and before sign-up" loading="lazy"></div>
+    </li>
+    <li class="item">
+      <div><span class="meta num">Decision 3</span><h3>In-person events wait for a person to approve the address</h3>
+        <p>The founders wanted every event live at once. I held the line, because a stranger's address needs a human check before Stressie's name goes beside it. It costs every host a day.</p></div>
+      <div class="vis dark" data-eval="media"><p class="ptitle">Sent for review</p><img class="shot" src="cs/st-published.webp" width="660" height="1095" alt="Your event is sent for review: the host's event card while it is looked over" loading="lazy"></div>
+    </li>
+  </ol>
+</section>
+
+<section class="block" aria-labelledby="s-sol">
+  <span class="meta label">Solution</span>
+  <h2 id="s-sol">Check in at work, spend the coins after it</h2>
+  <ol class="items">
+    <li class="item">
+      <div><span class="meta num">01</span><h3>At Work: check in, take a reset, earn coins</h3>
+        <p>Finishing a reset earns coins on the spot, and the same screen shows how far they go toward a partner's offer.</p></div>
+      <div class="vis" data-eval="media"><p class="ptitle">Coins toward a partner's offer</p><img class="shot" src="cs/st-reward-partner.webp" width="720" height="470" alt="After a reset: a partner card, 20% off a first session at Fog and Cedar for 80 coins, 70 coins to go" loading="lazy"></div>
+    </li>
+    <li class="item stack">
+      <div><span class="meta num">02</span><h3>Off Work: Home becomes a map</h3>
+        <p>Every place shows a real offer priced in coins, and a redeemed offer becomes a code for the front desk.</p></div>
+      <div class="vis" data-eval="media"><p class="ptitle">The map, then the code for the front desk</p>
+        <img class="shot" src="cs/st-map.webp" width="720" height="780" alt="Off Work: a map of places near you, with filters and pins" loading="lazy">
+        <img class="shot" src="cs/st-redeem.webp" width="600" height="930" alt="A redeemed offer as a code to show at the front desk" loading="lazy">
+      </div>
+    </li>
+    <li class="item">
+      <div><span class="meta num">03</span><h3>Community: reserve with coins, or host with one form</h3>
+        <p>Name, description, time, capacity, in person or online, free or paid, then a preview of exactly what guests will see.</p></div>
+      <div class="vis dark" data-eval="media"><p class="ptitle">Create an event</p><img class="shot" src="cs/st-create.webp" width="680" height="1150" alt="Create an event: name, description, date, time and capacity" loading="lazy"></div>
+    </li>
+    <li class="item">
+      <div><span class="meta num">04</span><h3>One coin you earn, top up and spend</h3>
+        <p>Five coins per check-in, up to three a day, more for a finished reset, and 200 for a friend who checks in. Coins leave only through a button that names the price.</p></div>
+      <div class="vis" data-eval="media"><p class="ptitle">Rewards: balance and top up</p><img class="shot" src="cs/st-rewards.webp" width="720" height="920" alt="Rewards: the coin balance with a Top up button, and the next reset with the coins still to go" loading="lazy"></div>
+    </li>
+  </ol>
+
+  <figure class="wide" data-eval="media" aria-labelledby="f2">
+    <span class="meta">Figure 1</span>
+    <h3 id="f2">The coin took four rejected rounds before this one</h3>
+    <div class="coins">
+      <div><img class="shot" src="/images/stressie-v4/reject-opal.webp" width="600" height="600" alt="Rejected: an opal gem" loading="lazy"><span class="meta">Opal gem</span></div>
+      <div><img class="shot" src="/images/stressie-v4/reject-agate.webp" width="600" height="600" alt="Rejected: an agate coin" loading="lazy"><span class="meta">Agate coin</span></div>
+      <div><img class="shot" src="/images/stressie-v4/reject-wreath.webp" width="600" height="600" alt="Rejected: a wreath" loading="lazy"><span class="meta">Wreath</span></div>
+      <div><img class="shot" src="/images/stressie-v4/reject-honey.webp" width="600" height="600" alt="Rejected: a honey centre" loading="lazy"><span class="meta">Honey centre</span></div>
+      <div class="final"><img class="shot" src="/images/stressie-v4/coin-final.webp" width="900" height="900" alt="The final coin: gold, three raised petals" loading="lazy"><span class="meta">Final</span></div>
+    </div>
+    <figcaption><p>The final coin is gold with three raised petals, rendered once from one scene.</p></figcaption>
+  </figure>
+</section>
+
+<section class="block" aria-labelledby="s-eng">
+  <span class="meta label">Engineering × design</span>
+  <h2 id="s-eng">13 of 13 Figma frames have a matching build state</h2>
+  <p>The event page's Figma render and the simulator build were overlaid pixel for pixel. The design system lives in code, and a lint fails the build if a screen names its own values.</p>
+  <div class="record" role="note">
+    <span class="meta">From the lint script's header</span>
+    <p>Screens may not name raw design values. Every colour, type size, icon size and corner radius has to come from the design system, so that changing one is a change in one place.</p>
+  </div>
+  <div class="eng">
+    <div><h3>Building it changed the design</h3>
+      <p>The reward haptic fires from the coin's completion handler, on the visual landing. In Figma it was a note. In code it became the timing.</p></div>
+    <div><h3>171 Swift files, three languages</h3>
+      <p>Onboarding, At Work, Off Work, Community, Talk, Rewards and a manager-only Insights tab, in English, Spanish and Swahili. Talk has no model behind it yet.</p></div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="s-refl">
+  <span class="meta label">Reflection</span>
+  <h2 id="s-refl">What I would do differently</h2>
+  <div class="refl">
+    <div><h3>Put a person behind the approval queue first</h3><p>Right now the queue is a state, not a reviewer. The first in-person host will find that out.</p></div>
+    <div><h3>Build the sink with the coin</h3><p>I built earning before redemptions. An economy with no exit is just points again.</p></div>
+  </div>
+</section>
+
+<section class="more" aria-labelledby="s-more">
+  <span class="meta" id="s-more" role="heading" aria-level="2">More work</span>
+  <div class="cards">
+    <div class="cardwrap"><article class="card" data-eval="card">
+      <div class="media" data-eval="media" style="background:var(--field-vc)">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="/loops/posters/verified-call.jpg">
+          <source src="/loops/verified-call.mp4" type="video/mp4">
+        </video>
+      </div>
+    </article>
+      <p class="name"><a class="cardlink" href="cs-verified-call.html">Verified Call</a></p>
+      <p class="line">The trust layer for remote hiring, answered in one badge inside Google Meet.</p>
+    </div>
+    <div class="cardwrap"><article class="card" data-eval="card">
+      <div class="media" data-eval="media" style="background:var(--field-live)">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="/loops/posters/evertutor-live.jpg">
+          <source src="/loops/evertutor-live.mp4" type="video/mp4">
+        </video>
+      </div>
+    </article>
+      <p class="name"><a class="cardlink" href="cs-evertutor.html">EverTutor Live</a></p>
+      <p class="line">A voice tutor that teaches at a whiteboard instead of in a chat window.</p>
+    </div>
+    <div class="cardwrap"><article class="card" data-eval="card">
+      <div class="media" data-eval="media" style="background:var(--field-dearly)">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="/loops/posters/dearly.jpg">
+          <source src="/loops/dearly.mp4" type="video/mp4">
+        </video>
+      </div>
+    </article>
+      <p class="name"><a class="cardlink" href="cs-dearly.html">Dearly</a></p>
+      <p class="line">Letters in my own drawn handwriting, with a voice note and a photo. Built alone; first version live in about 48 hours.</p>
+    </div>
+    <div class="cardwrap"><article class="card" data-eval="card">
+      <div class="media" data-eval="media" style="background:var(--field-studio)">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="/loops/posters/evertutor-studio.jpg">
+          <source src="/loops/evertutor-studio.mp4" type="video/mp4">
+        </video>
+      </div>
+    </article>
+      <p class="name"><a class="cardlink" href="cs-evertutor.html#s-sol">EverTutor Studio</a></p>
+      <p class="line">The lesson tool that cut a lesson from 104 hours to about 4.</p>
+    </div>
+    <div class="cardwrap"><article class="card" data-eval="card">
+      <div class="media light" data-eval="media" style="background:var(--field-analytics)">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="/loops/posters/evertutor-analytics.jpg">
+          <source src="/loops/evertutor-analytics.mp4" type="video/mp4">
+        </video>
+      </div>
+    </article>
+      <p class="name"><a class="cardlink" href="cs-evertutor-analytics.html">EverTutor Analytics</a></p>
+      <p class="line">A teacher's dashboard: who is struggling, on which step, without leaving the page.</p>
+    </div>
+    <div class="cardwrap"><article class="card" data-eval="card">
+      <div class="media" data-eval="media" style="background:#B7C4CC">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1600" height="1000" poster="/loops/posters/golden-gate.jpg">
+          <source src="/loops/golden-gate.mp4" type="video/mp4">
+        </video>
+      </div>
+    </article>
+      <p class="name"><a class="cardlink" href="golden-gate.html">Golden Gate, 1:1</a></p>
+      <p class="line">The bridge at true scale in WebGL, built again from the 1933 blast to opening day.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>Bhanu Kowshik</span>
+  <span class="fl"><a href="mailto:kowshikbhanu1000@gmail.com">Email</a><a href="https://www.linkedin.com/in/bhanukowshik/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/bhanukowshik-cpu" target="_blank" rel="noopener">GitHub</a><a href="/Bhanu-Kowshik-AI-Native-Designer.pdf" target="_blank" rel="noopener">Résumé</a></span>
+</footer>
+</div>
+<script>
+/* sticky section index: one link per section label; shows once the hero has scrolled away */
+(()=>{const toc=document.querySelector('.toc'),secs=[...document.querySelectorAll('main section.block')];
+ secs.forEach(s=>{const l=s.querySelector('.label'),h=s.querySelector('h2');if(!l||!h)return;
+  const a=document.createElement('a');a.href='#'+h.id;a.textContent=l.textContent.trim();toc.appendChild(a);s._a=a;});
+ const set=()=>{const y=innerHeight*.35;let cur=null;secs.forEach(s=>{if(s.getBoundingClientRect().top<y)cur=s});
+  secs.forEach(s=>{if(!s._a)return;s._a.classList.toggle('cur',s===cur);if(s===cur)s._a.setAttribute('aria-current','true');else s._a.removeAttribute('aria-current');});
+  const m=document.querySelector('main').getBoundingClientRect(),more=document.querySelector('.more');
+  toc.classList.toggle('on',m.top<innerHeight*.5&&(!more||more.getBoundingClientRect().top>innerHeight*.5));};
+ addEventListener('scroll',set,{passive:true});addEventListener('resize',set);set();})();
+</script>
+<script>
+/* More work: loops play only while on screen, and load only when first near view */
+(function(){var vs=document.querySelectorAll('video[data-lazy]');if(!('IntersectionObserver' in window)){vs.forEach(function(v){v.preload='auto';v.play();});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});},{rootMargin:'200px 0px'});
+vs.forEach(function(v){io.observe(v);});})();
+</script>
+</body>
+</html>

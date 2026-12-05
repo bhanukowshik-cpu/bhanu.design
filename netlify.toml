@@ -48,3 +48,30 @@
   to = "/graphon.html"
   status = 301
   force = true
+
+# 5 Dec 2026: the new site (index.html + cs-*.html) replaced the v6 pages; old case-study links land on their new versions.
+[[redirects]]
+  from = "/evertutor-live.html"
+  to = "/cs-evertutor.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/evertutor-studio.html"
+  to = "/cs-evertutor.html#s-sol"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/stressie-studio.html"
+  to = "/cs-stressie.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/stressie-v4.html"
+  to = "/cs-stressie.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/verified-call.html"
+  to = "/cs-verified-call.html"
+  status = 301
+  force = true
