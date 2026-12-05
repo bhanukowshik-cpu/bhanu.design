@@ -11,6 +11,7 @@
   Every card opens its case study. Loops play only while on screen (performance), always on otherwise.
   Orb = his real arctic orb capture (thumbs/orb.mp4) on its dark disc.
 -->
+<link rel="preload" href="fonts/zalandosans/zalandosans-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..500&display=swap">
 <style>
@@ -159,6 +160,14 @@ a{color:inherit;text-decoration:none}
 .links a:hover,.links button:hover{border-color:var(--ink)}
 .muted{color:var(--ink-3);font-size:16px}
 @media (max-width:767px){.foot{margin-top:96px}}
+
+/* Headings in Zalando Sans, our own type system (same face as the loops); body stays Inter */
+@font-face{font-family:'Zalando Sans';src:url('fonts/zalandosans/zalandosans-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+:root{--font-display:'Zalando Sans','Inter',system-ui,sans-serif}
+.h1,.whead h2,.fun h2,.foot h2,.cap b,.flist .fn,.chead b,.ccap{font-family:var(--font-display)}
+.h1{font-weight:430;letter-spacing:-.045em}
+.whead h2,.fun h2,.foot h2{font-weight:450;letter-spacing:-.03em}
+.cap b,.flist .fn{font-weight:500;letter-spacing:-.02em}
 </style>
 </head>
 <body>

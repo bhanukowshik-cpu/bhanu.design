@@ -12,6 +12,7 @@
   Stills are frames of his product film (Product Videos/Dearly.mp4 at 3, 30, 38, 44, 64 s). Hero = the homepage card's loop (thumbs-manual/dearly.mp4),
   rendered with Dearly's own glyphs, paper, highlight, sticker, polaroid and voice pill (vc-remotion/src/DearlyLetterV2.tsx).
 -->
+<link rel="preload" href="fonts/zalandosans/zalandosans-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..500&display=swap">
 <style>
@@ -171,6 +172,14 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
 @media (max-width:767px){.flow{grid-template-columns:1fr}.flow .arrow{justify-self:center;rotate:90deg}}
 /* phones: a smaller pill tucked into the corner, so it never covers the loop's own words */
 @media (max-width:767px){.pill{left:8px;bottom:8px;min-height:22px;padding:3px 8px;font-size:11px}}
+
+/* Headings in Zalando Sans, our own type system (same face as the loops); body stays Inter */
+@font-face{font-family:'Zalando Sans';src:url('fonts/zalandosans/zalandosans-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+:root{--font-display:'Zalando Sans','Inter',system-ui,sans-serif}
+h1,h2,h3,.cards .name,.vis .ptitle{font-family:var(--font-display)}
+h1{font-weight:430;letter-spacing:-.04em}
+h2,h3{font-weight:450;letter-spacing:-.03em}
+.cards .name,.vis .ptitle{font-weight:500;letter-spacing:-.015em}
 </style>
 <style>
 :root{--field-dearly:#4F93E6;--field-analytics:#E4ECE6}
