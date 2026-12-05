@@ -96,7 +96,7 @@ const T = {
   sticker: WRITE_END - 30,
   grab: [WRITE_END - 8, WRITE_END + 22], settle: WRITE_END + 22,  // cursor carries the polaroid in
   pill: WRITE_END + 40, click: WRITE_END + 74, play: [WRITE_END + 77, WRITE_END + 140],
-  lift: [306, 332], back: [332, 359],
+  lift: [310, 330], back: [328, 359],
 };
 
 // photo + sticker + pill placement (reference px)
@@ -155,10 +155,11 @@ export const DearlyLetterV2 = () => {
   const lift = interpolate(f, T.lift, [0, 1], { ...c, easing: Easing.bezier(0.5, 0, 0.75, 0) });
   const back = interpolate(f, T.back, [0, 1], { ...c, easing: out });
   const fresh = f >= T.back[0];
-  const pO = fresh ? back : 1 - lift;
-  const pT = fresh ? `0px ${26 * (1 - back)}px` : `0px ${-300 * lift}px`;
-  const pS = fresh ? 0.985 + 0.015 * back : 1 - 0.3 * lift;
-  const pR = fresh ? ROT : ROT + 6 * lift;
+  // no fade, no blur: the sent letter is whisked up and out of frame, a fresh sheet slides up from below and settles
+  const pO = 1;
+  const pT = fresh ? `0px ${1300 * (1 - back)}px` : `0px ${-1400 * lift}px`;
+  const pS = 1;
+  const pR = fresh ? ROT + 2.5 * (1 - back) : ROT + 5 * lift;
 
   // signature line (last body line) → pill sits to its right
   const sig = ITEMS[N - 1];
@@ -185,12 +186,12 @@ export const DearlyLetterV2 = () => {
   const [phFx, phFy] = toFrame(phX + 20, phY + 10);
   const [plFx, plFy] = toFrame(pillCx - PILL.w / 2 + PILL.w * 0.06 + 11, pillCy);
   const cur = (() => {
-    if (f < T.grab[0] - 14) return [2040, 760];
-    if (f < T.grab[0]) { const e = interpolate(f, [T.grab[0] - 14, T.grab[0]], [0, 1], { ...c, easing: out }); const [sx, sy] = toFrame(PHOTO.cx + 440, PHOTO.cy + 80); return [2040 + (sx - 2040) * e, 760 + (sy - 760) * e]; }
+    if (f < T.grab[0] - 14) return [2400, 760];
+    if (f < T.grab[0]) { const e = interpolate(f, [T.grab[0] - 14, T.grab[0]], [0, 1], { ...c, easing: out }); const [sx, sy] = toFrame(PHOTO.cx + 440, PHOTO.cy + 80); return [2400 + (sx - 2400) * e, 760 + (sy - 760) * e]; }
     if (f <= T.settle + 4) return [phFx, phFy];
     if (f <= T.click) { const e = interpolate(f, [T.settle + 10, T.click - 4], [0, 1], { ...c, easing: inOut }); return [phFx + (plFx - phFx) * e, phFy + (plFy - phFy) * e]; }
     const e = interpolate(f, [T.click + 26, T.click + 60], [0, 1], { ...c, easing: Easing.bezier(0.5, 0, 0.75, 0) });
-    return [plFx + (2060 - plFx) * e, plFy + (1300 - plFy) * e];
+    return [plFx + (2400 - plFx) * e, plFy + (1700 - plFy) * e];
   })();
   const press = (k: number) => (f >= k && f < k + 7 ? interpolate(f, [k, k + 2, k + 7], [1, 0.86, 1], c) : 1);
   const held = f >= T.grab[0] && f <= T.settle + 2;
@@ -203,10 +204,11 @@ export const DearlyLetterV2 = () => {
       <Img src={staticFile("dearly-sky.jpg")} style={{ position: "absolute", left: -120, top: -80, width: 2160, height: 1360, objectFit: "cover",
         translate: `${40 * Math.sin(loop)}px ${14 * Math.cos(loop)}px`, scale: String(1.04 + 0.02 * Math.sin(loop + 1)) }} />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 60% at 50% 50%, rgba(255,255,255,0.05), rgba(10,40,100,0.14))" }} />
+      <AbsoluteFill style={{ scale: "0.8" }}>
 
       {/* paper wrapper (drop shadows as PaperCanvas .paperWrap) */}
       <div style={{ position: "absolute", left: CX - RW / 2, top: CY - RH / 2, width: RW, height: RH, scale: String(K * pS), rotate: `${pR}deg`, translate: pT, opacity: pO,
-        filter: `drop-shadow(0 2px 8px rgba(0,0,0,0.12)) drop-shadow(0 14px 44px rgba(0,0,0,0.20)) drop-shadow(0 36px 88px rgba(0,0,0,0.14))${!fresh && lift > 0 ? ` blur(${(5 * lift).toFixed(2)}px)` : ""}` }}>
+        filter: `drop-shadow(0 2px 8px rgba(0,0,0,0.12)) drop-shadow(0 14px 44px rgba(0,0,0,0.20)) drop-shadow(0 36px 88px rgba(0,0,0,0.14))` }}>
         <div style={{ position: "absolute", inset: 0, background: "#FAFAF8", clipPath: DECKLE }}>
           {/* ruler: 1px rule on each body baseline */}
           <div style={{ position: "absolute", inset: 0, backgroundImage: `repeating-linear-gradient(to bottom, rgba(37,37,37,0.09) 0px, rgba(37,37,37,0.09) 1px, transparent 1px, transparent ${BODY.lh}px)`,
@@ -288,6 +290,7 @@ export const DearlyLetterV2 = () => {
         return <div style={{ position: "absolute", left: plFx - 36 * r, top: plFy - 36 * r, width: 72 * r, height: 72 * r, borderRadius: "50%", border: "3px solid rgba(255,255,255,0.95)", opacity: 1 - r }} />;
       })()}
       <Img src={staticFile("cursor.png")} style={{ position: "absolute", width: 96, height: 96, left: cur[0] - 19, top: cur[1] - 10, scale: String(curS), transformOrigin: "20% 10%" }} />
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };

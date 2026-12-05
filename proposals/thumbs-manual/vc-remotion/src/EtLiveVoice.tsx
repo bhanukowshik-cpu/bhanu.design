@@ -1,3 +1,4 @@
+import { PAL, Smoke } from "./Smoke";
 import { AbsoluteFill, Easing, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/fonts";
 
@@ -33,6 +34,17 @@ const wordAt = (l: number, i: number) => LINES[l].start + LINES[l].step * i;
 const A = [520, 450], B = [880, 450], C = [520, 160];
 const SEG = (p: number[], q: number[]) => `M ${p[0]} ${p[1]} L ${q[0]} ${q[1]}`;
 
+// ribbon: flat at rest, one S-shaped pulse near the centre; strands nearly in phase so they read as one thick bundle
+const ribbon = (loop: number, amp: number, s: number) => {
+  const pts: string[] = [];
+  const cx = W / 2 + 70 * Math.sin(loop), sig = W * (0.03 + 0.0025 * s);
+  for (let i = 0; i <= 320; i++) {
+    const x = 130 + (i / 320) * (W - 260), d = (x - cx) / sig, e = Math.exp(-d * d / 2);
+    const y = CY - amp * (1 - 0.07 * s) * d * e * 1.65 * Math.cos(loop * 4 + s * 0.35) + 7 * Math.sin((x / W) * 22 + loop * 3 + s * 2.1) * (1 - e);
+    pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+  }
+  return "M" + pts.join(" L");
+};
 const strand = (t: number, amp: number, k: number[], ph: number[], sp: number[]) => {
   const pts: string[] = [];
   for (let i = 0; i <= 240; i++) {
@@ -72,7 +84,7 @@ export const EtLiveVoice = () => {
     [0.06, 0.08, 1, 0.9, 0.25, 0.62, 0.55, 0.07, 0.06], { ...c, easing: [lin, out, lin, inOut, out, lin, inOut, lin] });
   const talking = (f > W0 && f < ASK_END) || (f > ANS[0] && f < ANS[1]);
   const flutter = talking ? 0.72 + 0.28 * Math.sin(t * 17) * Math.sin(t * 5.3) : 1;
-  const Amp = 190 * energy * flutter + 5;
+  const Amp = 150 * energy * flutter + 4;
   const tutor = interpolate(f, [ASK_END, ANS[0] + 6, ANS[1], ANS[1] + 30], [0, 1, 1, 0], { ...c, easing: inOut });
 
   const strands = [
@@ -103,47 +115,35 @@ export const EtLiveVoice = () => {
   return (
     <AbsoluteFill style={{ background: "#020c09", overflow: "hidden" }}>
       <AbsoluteFill style={{ scale: String(1.02 + 0.015 * Math.sin(loop)) }}>
-        {/* deep field */}
-        <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 60% at 50% 58%, #0A3E2F 0%, #05241B 45%, #020c09 100%)" }} />
-        {/* horizon light under the wave, swelling with the voice */}
-        <div style={{ position: "absolute", left: W / 2 - 900, top: CY - 120, width: 1800, height: 900, borderRadius: "50%",
-          background: `radial-gradient(closest-side, ${rgba("#C8D4DC", "#2EE6A6", tutor, 0.08 + (0.10 + 0.14 * tutor) * energy)}, rgba(0,0,0,0))`, filter: "blur(20px)" }} />
-        {/* drifting haze */}
-        {[0, 1, 2, 3].map((i) => (
-          <div key={i} style={{
-            position: "absolute", width: 1100, height: 420, borderRadius: "50%",
-            left: 380 + 520 * Math.sin(loop + i * 1.7) - 300 + i * 120, top: 840 + 60 * Math.cos(loop * (i % 2 ? 1 : 2) + i),
-            background: `radial-gradient(closest-side, ${i % 2 ? rgba("#AEB9C2", "#7CF7D4", tutor, 0.08 + 0.06 * energy) : rgba("#7E8A94", "#1FB58A", tutor, 0.09 + 0.06 * energy)}, rgba(0,0,0,0))`,
-            filter: "blur(40px)",
-          }} />
-        ))}
-        {/* rising motes (loop-safe: each travels whole screens per loop) */}
-        <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
-          {Array.from({ length: 70 }).map((_, i) => {
-            const x = rnd(i, 1) * W + 30 * Math.sin(loop * 2 + i);
-            const y = ((rnd(i, 2) * H - (f / LIVE_DUR) * H * (1 + (i % 2))) % H + H) % H;
-            const r = 1 + rnd(i, 3) * 2.4;
-            const tw = 0.25 + 0.5 * (0.5 + 0.5 * Math.sin(loop * 3 + i));
-            return <circle key={i} cx={x} cy={y} r={r} fill="#9CFBDD" opacity={tw * (0.35 + 0.4 * (y / H))} />;
-          })}
-        </svg>
-
+        <Smoke pal={PAL.live} />
         <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
           <defs>
             <filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14" /></filter>
-            <filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3" /></filter>
+            <filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7" /></filter>
             <linearGradient id="fade" x1="0" x2="1">
               <stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset="0.18" stopColor="#fff" stopOpacity="1" />
               <stop offset="0.82" stopColor="#fff" stopOpacity="1" /><stop offset="1" stopColor="#fff" stopOpacity="0" />
             </linearGradient>
             <mask id="m"><rect width={W} height={H} fill="url(#fade)" /></mask>
           </defs>
-          {/* the wave */}
-          <g mask="url(#m)">
-            {strands.map((s, i) => (
-              <Glow key={i} d={strand(t, Amp * s.a, s.k, s.ph, s.sp)} col={s.col} w={s.w} o={0.95} />
-            ))}
-          </g>
+          {/* the wave: one ribbon, brightest at the pulse, fading to both ends */}
+          {[2, 1, 0].map((k) => {
+            const pc = (W / 2 + 70 * Math.sin(loop)) / W;
+            const edge = rgba("#8FA0AC", "#1FB58A", tutor, 0.8), mid = rgba("#C9D3DA", "#36D39A", tutor, 0.95), hot = k === 0 ? mix("#FFFFFF", "#A6FFD8", tutor) : mix("#E3E9ED", "#5FEAB4", tutor);
+            return (
+              <g key={k}>
+                <defs>
+                  <linearGradient id={"rb" + k} gradientUnits="userSpaceOnUse" x1={130} x2={W - 130} y1={0} y2={0}>
+                    <stop offset={0} stopColor={edge} stopOpacity={0} /><stop offset={0.16} stopColor={edge} />
+                    <stop offset={Math.max(0.2, pc - 0.12)} stopColor={mid} /><stop offset={pc} stopColor={hot} />
+                    <stop offset={Math.min(0.8, pc + 0.12)} stopColor={mid} /><stop offset={0.84} stopColor={edge} /><stop offset={1} stopColor={edge} stopOpacity={0} />
+                  </linearGradient>
+                </defs>
+                <path d={ribbon(loop, Amp, k)} stroke={`url(#rb${k})`} strokeWidth={k === 0 ? 12 : 8} fill="none" strokeLinecap="round" strokeLinejoin="round" filter="url(#soft)" opacity={0.5} />
+                <path d={ribbon(loop, Amp, k)} stroke={`url(#rb${k})`} strokeWidth={k === 0 ? 12 : 8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+              </g>
+            );
+          })}
         </svg>
         {/* separate svg so dash reveal applies to each glow layer cleanly */}
         <svg width={W} height={H} style={{ position: "absolute", inset: 0, opacity: drawOut }}>

@@ -1,3 +1,4 @@
+import { PAL, Smoke } from "./Smoke";
 import { AbsoluteFill, Easing, Img, interpolate, spring as rspring, staticFile, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/fonts";
 
@@ -174,7 +175,7 @@ const Panel = ({ f, slide }: { f: number; slide: number }) => {
   const order = [...ROWS.keys()].filter((i) => i !== DRAG_FROM).concat(DRAG_FROM); // dragged row painted last
   return (
     <div style={{ position: "absolute", left: PAN.x, top: PAN.y, width: PAN.w, height: PAN.h, background: "#fff", borderRadius: 34,
-      boxShadow: "0 24px 60px rgba(0,0,0,0.22)", transform: `translateX(${(1 - slide) * (PAN.w + 140)}px)`, fontFamily: "Mulish", overflow: "hidden" }}>
+      boxShadow: "0 24px 60px rgba(0,0,0,0.22)", transform: `translateX(${(1 - slide) * (PAN.w + 700)}px)`, fontFamily: "Mulish", overflow: "hidden" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 112, background: "#FAFAFA" }} />
       <div style={{ position: "absolute", left: 46, top: 42, fontSize: 29, fontWeight: 700, color: "#222", letterSpacing: "0.005em" }}>Appearance Order</div>
       <div style={{ position: "absolute", right: 46, top: 42, fontSize: 29, fontWeight: 700, color: AG, display: "flex", alignItems: "center", gap: 10 }}>
@@ -241,12 +242,8 @@ export const EtStudioTools = () => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#01603F", fontFamily: "Zalando Sans" }}>
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 70% at 30% 20%, #0B8A5F 0%, #01704A 45%, #01543A 100%)" }} />
-      <AbsoluteFill style={{
-        backgroundImage: "radial-gradient(rgba(255,255,255,0.16) 1.6px, transparent 1.8px)", backgroundSize: "36px 36px",
-        backgroundPosition: `${(f * 0.24) % 36}px ${(f * 0.12) % 36}px`,
-        maskImage: "radial-gradient(ellipse 70% 65% at 50% 50%, rgba(0,0,0,0.9), rgba(0,0,0,0.15))",
-      }} />
+      <Smoke pal={PAL.studio} />
+      <AbsoluteFill style={{ scale: "0.84" }}>
 
       <div style={{ position: "absolute", inset: 0, transform: `translateX(${stageX}px) scale(${stageS})`, transformOrigin: "200px 600px" }}>
       {/* tool rail */}
@@ -299,6 +296,7 @@ export const EtStudioTools = () => {
         return <div key={k} style={{ position: "absolute", left: px - 34 * r, top: py - 34 * r, width: 68 * r, height: 68 * r, borderRadius: "50%", border: "3px solid rgba(255,255,255,0.9)", opacity: 1 - r, boxShadow: "0 0 0 1px rgba(14,107,78,0.4)" }} />;
       })}
       <Img src={staticFile("cursor.png")} style={{ position: "absolute", width: 96, height: 96, left: cx - 19, top: cy - 10, scale: String(press), transformOrigin: "20% 10%" }} />
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };

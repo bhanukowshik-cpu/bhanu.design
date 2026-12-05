@@ -1,3 +1,4 @@
+import { PAL, Smoke } from "./Smoke";
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/fonts";
 
@@ -69,23 +70,15 @@ export const EtAnalytics = () => {
 
   const cur = (() => {
     if (f <= T.curIn[0] || f >= T.curOut[1]) return null;
-    if (f <= T.curIn[1]) { const e = interpolate(f, T.curIn, [0, 1], { ...c, easing: inOut }); return [1980 + (SX + 6 - 1980) * e, 1290 + (SY + 4 - 1290) * e]; }
+    if (f <= T.curIn[1]) { const e = interpolate(f, T.curIn, [0, 1], { ...c, easing: inOut }); return [2400 + (SX + 6 - 2400) * e, 1700 + (SY + 4 - 1700) * e]; }
     if (f < T.curOut[0]) return [SX + 6, SY + 4];
-    const e = interpolate(f, T.curOut, [0, 1], { ...c, easing: inOut }); return [SX + 6 + (2000 - SX) * e, SY + 4 + (1300 - SY) * e];
+    const e = interpolate(f, T.curOut, [0, 1], { ...c, easing: inOut }); return [SX + 6 + (2400 - SX) * e, SY + 4 + (1700 - SY) * e];
   })();
 
   return (
     <AbsoluteFill style={{ background: "#E4ECE6", overflow: "hidden", fontFamily: "Nunito" }}>
-      {/* field: the data itself, defocused and drifting */}
-      {Array.from({ length: 22 }).map((_, i) => {
-        const k = "BGYRBGYR"[i % 8];
-        const x = ((i * 397) % 2100) - 90 + 60 * Math.sin(loop + i);
-        const y = ((i * 263) % 1350) - 75 + 40 * Math.cos(loop + i * 0.7);
-        const s = 90 + (i * 37) % 120;
-        return <div key={i} style={{ position: "absolute", left: x, top: y, width: s, height: s * 0.9, borderRadius: s * 0.22, background: COL[k], opacity: 0.22, filter: "blur(26px)" }} />;
-      })}
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 70% at 50% 50%, rgba(228,236,230,0.2), rgba(214,226,218,0.85))" }} />
-
+      <Smoke pal={PAL.analytics} />
+      <AbsoluteFill style={{ scale: "0.78" }}>
       <AbsoluteFill style={{ transformOrigin: `${SX}px ${SY}px`, scale: String(S) }}>
         <div style={{ position: "absolute", left: CARD.x, top: CARD.y, width: CARD.w, height: CARD.h, background: "#fff", borderRadius: 30,
           boxShadow: "0 30px 80px rgba(20,60,40,0.16)", overflow: "hidden" }}>
@@ -161,6 +154,7 @@ export const EtAnalytics = () => {
       </AbsoluteFill>
 
       {cur && <Img src={staticFile("cursor.png")} style={{ position: "absolute", width: 96, height: 96, left: cur[0] - 19, top: cur[1] - 10 }} />}
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };
