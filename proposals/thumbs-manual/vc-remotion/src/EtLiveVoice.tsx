@@ -1,0 +1,166 @@
+import { AbsoluteFill, Easing, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { loadFont } from "@remotion/fonts";
+
+loadFont({ family: "Zalando Sans", url: staticFile("zalando.woff2"), weight: "200 900" });
+
+const W = 1920, H = 1200, CY = 690;
+const c = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+const out = Easing.bezier(0.16, 1, 0.3, 1);
+const inOut = Easing.bezier(0.65, 0, 0.35, 1);
+const lin = Easing.bezier(0.4, 0, 0.6, 1);
+export const LIVE_DUR = 270;
+
+const WORDS = ["Hey,", "can", "you", "teach", "me", "Pythagoras'", "theorem?"];
+const W0 = 18, STEP = 10;
+const ASK_END = W0 + STEP * WORDS.length + 4;   // ~92
+const ANS = [104, 214];                          // tutor answering + drawing
+
+// triangle (right angle at A)
+const A = [520, 450], B = [880, 450], C = [520, 160];
+const SEG = (p: number[], q: number[]) => `M ${p[0]} ${p[1]} L ${q[0]} ${q[1]}`;
+
+const strand = (t: number, amp: number, k: number[], ph: number[], sp: number[]) => {
+  const pts: string[] = [];
+  for (let i = 0; i <= 240; i++) {
+    const x = 120 + (i / 240) * (W - 240);
+    const u = (x - W / 2) / 540;
+    const env = Math.exp(-u * u * 1.5);
+    let y = 0;
+    for (let j = 0; j < k.length; j++) y += Math.sin(x * k[j] + t * sp[j] + ph[j]) / k.length;
+    pts.push(`${x.toFixed(1)},${(CY + y * amp * env).toFixed(1)}`);
+  }
+  return "M" + pts.join(" L");
+};
+
+// deterministic pseudo-random
+const rnd = (i: number, s: number) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
+
+const Glow = ({ d, col, w, o = 1 }: { d: string; col: string; w: number; o?: number }) => (
+  <g opacity={o}>
+    <path d={d} stroke={col} strokeWidth={w * 5} fill="none" opacity={0.3} filter="url(#glow)" strokeLinecap="round" />
+    <path d={d} stroke={col} strokeWidth={w * 1.8} fill="none" opacity={0.55} filter="url(#soft)" strokeLinecap="round" />
+    <path d={d} stroke={col} strokeWidth={w} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+  </g>
+);
+
+export const EtLiveVoice = () => {
+  const f = useCurrentFrame();
+  const t = f / 30;
+  const loop = (f / LIVE_DUR) * Math.PI * 2;
+
+  // voice energy: student asks, short pause, tutor answers, settle
+  const energy = interpolate(f, [0, W0 - 4, W0 + 8, ASK_END - 6, ASK_END + 6, ANS[0] + 8, ANS[1] - 16, ANS[1] + 24, LIVE_DUR],
+    [0.06, 0.08, 1, 0.9, 0.25, 0.62, 0.55, 0.07, 0.06], { ...c, easing: [lin, out, lin, inOut, out, lin, inOut, lin] });
+  const talking = (f > W0 && f < ASK_END) || (f > ANS[0] && f < ANS[1]);
+  const flutter = talking ? 0.72 + 0.28 * Math.sin(t * 17) * Math.sin(t * 5.3) : 1;
+  const Amp = 190 * energy * flutter + 5;
+  const tutor = interpolate(f, [ASK_END, ANS[0] + 6, ANS[1], ANS[1] + 30], [0, 1, 1, 0], { ...c, easing: inOut });
+
+  const strands = [
+    { col: "#2EE6A6", w: 5, k: [0.011, 0.019, 0.006], ph: [0, 1.2, 2.1], sp: [3.1, -2.2, 1.4], a: 1.0 },
+    { col: "#7CF7D4", w: 3.5, k: [0.013, 0.008, 0.021], ph: [2.0, 0.4, 1.0], sp: [-2.6, 1.8, 2.9], a: 0.85 },
+    { col: "#1FB58A", w: 4, k: [0.009, 0.016, 0.012], ph: [4.1, 2.6, 0.3], sp: [2.2, 3.3, -1.7], a: 0.7 },
+    { col: tutor > 0.5 ? "#F3FFF9" : "#C9FFEA", w: 2.4, k: [0.012, 0.017, 0.007], ph: [1.1, 3.4, 5.0], sp: [-3.4, 2.4, 1.1], a: 0.6 + 0.3 * tutor },
+  ];
+
+  // drawing the theorem
+  const dA = interpolate(f, [ANS[0] + 6, ANS[0] + 24], [0, 1], { ...c, easing: lin });
+  const dB = interpolate(f, [ANS[0] + 24, ANS[0] + 42], [0, 1], { ...c, easing: lin });
+  const dC = interpolate(f, [ANS[0] + 42, ANS[0] + 64], [0, 1], { ...c, easing: lin });
+  const dR = interpolate(f, [ANS[0] + 64, ANS[0] + 72], [0, 1], { ...c, easing: out });
+  const lab = (k: number) => interpolate(f, [ANS[0] + 20 + k * 18, ANS[0] + 32 + k * 18], [0, 1], { ...c, easing: out });
+  const eq = (k: number) => interpolate(f, [ANS[0] + 74 + k * 6, ANS[0] + 88 + k * 6], [0, 1], { ...c, easing: out });
+  const drawOut = interpolate(f, [ANS[1], ANS[1] + 26], [1, 0], { ...c, easing: inOut });
+
+  const textOpacity = interpolate(f, [W0 - 8, W0, ANS[0], ANS[0] + 16, ANS[1], ANS[1] + 22], [0, 1, 1, 0.42, 0.42, 0], { ...c, easing: [out, lin, inOut, lin, inOut] });
+  const EQ = ["a²", "+", "b²", "=", "c²"];
+
+  return (
+    <AbsoluteFill style={{ background: "#020c09", overflow: "hidden" }}>
+      <AbsoluteFill style={{ scale: String(1.02 + 0.015 * Math.sin(loop)) }}>
+        {/* deep field */}
+        <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 60% at 50% 58%, #0A3E2F 0%, #05241B 45%, #020c09 100%)" }} />
+        {/* horizon light under the wave, swelling with the voice */}
+        <div style={{ position: "absolute", left: W / 2 - 900, top: CY - 120, width: 1800, height: 900, borderRadius: "50%",
+          background: `radial-gradient(closest-side, rgba(46,230,166,${0.10 + 0.22 * energy}), rgba(46,230,166,0))`, filter: "blur(20px)" }} />
+        {/* drifting haze */}
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} style={{
+            position: "absolute", width: 1100, height: 420, borderRadius: "50%",
+            left: 380 + 520 * Math.sin(loop + i * 1.7) - 300 + i * 120, top: 840 + 60 * Math.cos(loop * (i % 2 ? 1 : 2) + i),
+            background: `radial-gradient(closest-side, rgba(${i % 2 ? "124,247,212" : "31,181,138"},${0.10 + 0.06 * energy}), rgba(0,0,0,0))`,
+            filter: "blur(40px)",
+          }} />
+        ))}
+        {/* rising motes (loop-safe: each travels whole screens per loop) */}
+        <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+          {Array.from({ length: 70 }).map((_, i) => {
+            const x = rnd(i, 1) * W + 30 * Math.sin(loop * 2 + i);
+            const y = ((rnd(i, 2) * H - (f / LIVE_DUR) * H * (1 + (i % 2))) % H + H) % H;
+            const r = 1 + rnd(i, 3) * 2.4;
+            const tw = 0.25 + 0.5 * (0.5 + 0.5 * Math.sin(loop * 3 + i));
+            return <circle key={i} cx={x} cy={y} r={r} fill="#9CFBDD" opacity={tw * (0.35 + 0.4 * (y / H))} />;
+          })}
+        </svg>
+
+        <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+          <defs>
+            <filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14" /></filter>
+            <filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3" /></filter>
+            <linearGradient id="fade" x1="0" x2="1">
+              <stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset="0.18" stopColor="#fff" stopOpacity="1" />
+              <stop offset="0.82" stopColor="#fff" stopOpacity="1" /><stop offset="1" stopColor="#fff" stopOpacity="0" />
+            </linearGradient>
+            <mask id="m"><rect width={W} height={H} fill="url(#fade)" /></mask>
+          </defs>
+          {/* the wave */}
+          <g mask="url(#m)">
+            {strands.map((s, i) => (
+              <Glow key={i} d={strand(t, Amp * s.a, s.k, s.ph, s.sp)} col={s.col} w={s.w} o={0.95} />
+            ))}
+          </g>
+        </svg>
+        {/* separate svg so dash reveal applies to each glow layer cleanly */}
+        <svg width={W} height={H} style={{ position: "absolute", inset: 0, opacity: drawOut }}>
+          <defs>
+            <filter id="g2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10" /></filter>
+          </defs>
+          {[[C, A, dA, "#7CF7D4"], [A, B, dB, "#7CF7D4"], [B, C, dC, "#F3FFF9"]].map(([p, q, d, col], i) => (
+            <g key={i}>
+              <path d={SEG(p as number[], q as number[])} stroke={col as string} strokeWidth={22} opacity={0.6} fill="none" filter="url(#g2)"
+                pathLength={1} strokeDasharray="1" strokeDashoffset={1 - (d as number)} strokeLinecap="round" />
+              <path d={SEG(p as number[], q as number[])} stroke={col as string} strokeWidth={6} fill="none"
+                pathLength={1} strokeDasharray="1" strokeDashoffset={1 - (d as number)} strokeLinecap="round" />
+            </g>
+          ))}
+          <path d={`M ${A[0]} ${A[1] - 34} L ${A[0] + 34} ${A[1] - 34} L ${A[0] + 34} ${A[1]}`} stroke="#7CF7D4" strokeWidth={3} fill="none" opacity={dR} />
+        </svg>
+        <div style={{ position: "absolute", inset: 0, opacity: drawOut, fontFamily: "Zalando Sans", color: "#E9FFF6" }}>
+          <div style={{ position: "absolute", left: A[0] - 64, top: (A[1] + C[1]) / 2 - 34, fontSize: 52, fontWeight: 430, fontStyle: "italic", opacity: lab(0), color: "#7CF7D4" }}>a</div>
+          <div style={{ position: "absolute", left: (A[0] + B[0]) / 2 - 14, top: A[1] + 18, fontSize: 52, fontWeight: 430, fontStyle: "italic", opacity: lab(1), color: "#7CF7D4" }}>b</div>
+          <div style={{ position: "absolute", left: (B[0] + C[0]) / 2 + 22, top: (B[1] + C[1]) / 2 - 64, fontSize: 52, fontWeight: 430, fontStyle: "italic", opacity: lab(2) }}>c</div>
+          <div style={{ position: "absolute", left: 980, top: 250, display: "flex", gap: 22, fontSize: 92, fontWeight: 430, letterSpacing: "-0.02em" }}>
+            {EQ.map((e, i) => (
+              <span key={i} style={{ opacity: eq(i), translate: `0px ${14 * (1 - eq(i))}px`, color: e === "c²" ? "#FFFFFF" : i % 2 ? "rgba(233,255,246,0.6)" : "#BFF9E4",
+                textShadow: "0 0 28px rgba(46,230,166,0.55)" }}>{e}</span>
+            ))}
+          </div>
+        </div>
+
+        {/* the question */}
+        <div style={{ position: "absolute", left: 0, right: 0, top: 930, textAlign: "center", fontFamily: "Zalando Sans", fontWeight: 430, fontSize: 60, letterSpacing: "-0.02em", opacity: textOpacity }}>
+          <span style={{ color: "#7CF7D4" }}>“</span>
+          {WORDS.map((w, i) => {
+            const on = interpolate(f, [W0 + i * STEP, W0 + i * STEP + 8], [0, 1], { ...c, easing: out });
+            return (
+              <span key={i} style={{ color: i === 0 ? "#7CF7D4" : "#ffffff", opacity: 0.26 + 0.74 * on, display: "inline-block", marginLeft: i === 0 ? 0 : 16, translate: `0px ${6 * (1 - on)}px` }}>{w}</span>
+            );
+          })}
+          <span style={{ color: "#7CF7D4", opacity: interpolate(f, [ASK_END - 6, ASK_END], [0, 1], c) }}>”</span>
+        </div>
+        {/* vignette */}
+        <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 75% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.6) 100%)" }} />
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
