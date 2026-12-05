@@ -5,21 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verified Call · Bhanu Kowshik</title>
 <meta name="description" content="Case study: Verified Call, a trust layer for remote hiring. It checks where the camera feed really comes from, matches the face and finds hidden AI copilots, and shows the interviewer one badge in Google Meet. Currently building: closed beta, no live interviews yet.">
-<!--
-  Case-study page, built from 03-case-studies-v3.md (Verified Call). Owner: case-studies workstream, round 2.
-  Claims ledger (HR-01): cs-verified-call-claims.md. Type: Inter (SIL OFL 1.1), the DS working default; no mono is loaded (QA round 2, fix 6).
-  Round 1 (QA): the hero slot is HELD. The webcam loop (thumbs/verified-call.mp4) is out: the owner rejected his own face in it
-  (owner gap 4). Until a face-free badge loop lands, the hero is a still crop of the real Meet panel: QA round 2 cut it to the two rows
-  that are on in the 19 Oct build, Real camera and Face match (cs/vc-hero-camera-face.webp, from verified-call/screens/a2/hero-verified.webp
-  via vc-hero-panel-verified.webp; no portrait, no name, no voice row, no Open apps row, which Figure 1 marks switched off).
-  Field #3C4043 = the Meet grey the motion loop renders, so the homepage card and this hero sit on the same field.
-  This page is the single source for the VC figures; vc-figures.html / vc-complexity*.html are duplicates to archive.
-  More work: Stressie plays the owner's own 4.3 s check-in loop from the SwiftUI build, untouched (images/stressie-v4/hero-loop-checkin.mp4,
-  the file his live stressie-v4.html plays). QA round 3: the hero rows are centred and fill about 78% of the card width (700 of 896 px
-  at 1440, about 90% at 390), never upscaled. Fields from ds/fields.py (4 Dec 17:00). Accent = ink (DS C4).
-  Every figure is drawn complete at rest. The only figure motion is input-driven ("Run a call", "Run a mismatched face", "Fill again").
-  Motion always plays (HR-27): no reduced-motion block, no pause control, no offscreen pausing.
--->
+<link rel="canonical" href="https://bhanu.build/cs-verified-call.html">
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png?v=2">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#FEFDFC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bhanu Kowshik">
+<meta property="og:url" content="https://bhanu.build/cs-verified-call.html">
+<meta property="og:title" content="Verified Call · Bhanu Kowshik">
+<meta property="og:description" content="Case study: Verified Call, a trust layer for remote hiring. It checks where the camera feed really comes from, matches the face and finds hidden AI copilots, and shows the interviewer one badge in Google Meet. Currently building: closed beta, no live interviews yet.">
+<meta property="og:image" content="https://bhanu.build/images/og/cs-verified-call.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Verified Call · share card with the project film still">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Verified Call · Bhanu Kowshik">
+<meta name="twitter:description" content="Case study: Verified Call, a trust layer for remote hiring. It checks where the camera feed really comes from, matches the face and finds hidden AI copilots, and shows the interviewer one badge in Google Meet. Currently building: closed beta, no live interviews yet.">
+<meta name="twitter:image" content="https://bhanu.build/images/og/cs-verified-call.jpg">
 <link rel="preload" href="fonts/zalandosans/zalandosans-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..500&display=swap">
@@ -306,26 +310,24 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .scroll{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
 @media (max-width:767px){.bscroll{overflow-x:auto}.bscroll .shot{width:640px;max-width:none}}
 </style>
-<link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=2">
-<link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32.png?v=2">
-<link rel="icon" type="image/png" sizes="192x192" href="../../images/favicon-192.png?v=2">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Verified Call · Bhanu Kowshik">
-<meta property="og:description" content="Case study: Verified Call, a trust layer for remote hiring. It checks where the camera feed really comes from, matches the face and finds hidden AI copilots, and shows the interviewer one badge in Google Meet. Currently building: closed beta, no live interviews yet.">
-<meta property="og:image" content="https://bhanu.build/images/og-image.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "xt8r81h0gs");
+</script>
 </head>
 <body data-eval="case-study">
 <div class="wrap">
-<nav aria-label="Site"><a href="home.html">Bhanu Kowshik</a><span class="nr"><a href="home.html#work">All work</a><a href="../../Bhanu_Kowshik_Resume.pdf" target="_blank" rel="noopener">Résumé</a></span></nav>
+<nav aria-label="Site"><a href="/">Bhanu Kowshik</a><span class="nr"><a href="/#work">All work</a><a href="/Bhanu-Kowshik-AI-Native-Designer.pdf" target="_blank" rel="noopener">Résumé</a></span></nav>
 
 <header class="hero" data-eval="hero">
   <article class="card" data-eval="card">
-    <!-- round 7, gap 1: the hero is the homepage card's own loop (thumbs/verified-call.mp4), full column width; the check-rows still is deleted -->
     <div class="media" data-eval="media">
-      <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="../thumbs-manual/posters/verified-call.jpg"
+      <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="/loops/posters/verified-call.jpg"
              aria-label="Verified Call: clicking the badge next to Alex Chen opens five checks that turn Verified one by one">
-        <source src="../thumbs-manual/verified-call.mp4" type="video/mp4">
+        <source src="/loops/verified-call.mp4" type="video/mp4">
       </video>
     </div>
   </article>
@@ -377,7 +379,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
       </div>
       <div class="verdict" aria-live="polite">
         <span class="meta">The interviewer, in Google Meet</span>
-        <div class="badge" id="badge"><img src="../../verified-call/img/verified-badge.svg" alt="" width="22" height="22"><span id="badgeText">Verified</span></div>
+        <div class="badge" id="badge"><img src="/verified-call/img/verified-badge.svg" alt="" width="22" height="22"><span id="badgeText">Verified</span></div>
         <ul class="states"><li>Verified</li><li>Needs a look</li><li>Can't confirm</li></ul>
       </div>
     </div>
@@ -487,8 +489,8 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
       <div><span class="meta num">01</span><h3>The candidate's app</h3>
         <p>A setup check of about 30 seconds, then a countdown and one Join button.</p></div>
       <div class="vis" data-eval="media"><p class="ptitle">Setup check, then the countdown</p><div class="pair">
-        <img class="shot" src="../../verified-call/screens/a2/desk-checking.webp" width="1800" height="1178" alt="Checking your setup, about 30 seconds" loading="lazy">
-        <img class="shot" src="../../verified-call/screens/a2/desk-done.webp" width="1800" height="1178" alt="Thanks for verifying, with a countdown and Join the meeting" loading="lazy">
+        <img class="shot" src="/verified-call/screens/a2/desk-checking.webp" width="1800" height="1178" alt="Checking your setup, about 30 seconds" loading="lazy">
+        <img class="shot" src="/verified-call/screens/a2/desk-done.webp" width="1800" height="1178" alt="Thanks for verifying, with a countdown and Join the meeting" loading="lazy">
       </div></div>
     </li>
     <li class="item">
@@ -518,7 +520,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
       <div class="dcol">
         <span class="meta">In Meet</span>
         <ul class="tri">
-          <li><img src="../../verified-call/img/verified-badge.svg" alt="" width="22" height="22"><b class="v">Verified</b><span>every check that is on has passed</span></li>
+          <li><img src="/verified-call/img/verified-badge.svg" alt="" width="22" height="22"><b class="v">Verified</b><span>every check that is on has passed</span></li>
           <li><i class="dot look" aria-hidden="true"></i><b class="l">Needs a look</b><span>the panel says what it saw and when, with one next step</span></li>
           <li><i class="dot wait" aria-hidden="true"></i><b>Can't confirm</b><span>a check couldn't run: not done, not failed</span></li>
         </ul>
@@ -631,8 +633,8 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
   <div class="cards">
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-live)">
-        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-live.jpg">
-          <source src="../thumbs-manual/evertutor-live.mp4" type="video/mp4">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="/loops/posters/evertutor-live.jpg">
+          <source src="/loops/evertutor-live.mp4" type="video/mp4">
         </video>
       </div>
     </article>
@@ -641,8 +643,8 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-stressie)">
-        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="../thumbs-manual/posters/stressie-v2.jpg">
-          <source src="../thumbs-manual/stressie-v2.mp4" type="video/mp4">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="/loops/posters/stressie-v2.jpg">
+          <source src="/loops/stressie-v2.mp4" type="video/mp4">
         </video>
       </div>
     </article>
@@ -651,8 +653,8 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-dearly)">
-        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="../thumbs-manual/posters/dearly.jpg">
-          <source src="../thumbs-manual/dearly.mp4" type="video/mp4">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="/loops/posters/dearly.jpg">
+          <source src="/loops/dearly.mp4" type="video/mp4">
         </video>
       </div>
     </article>
@@ -661,8 +663,8 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-studio)">
-        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-studio.jpg">
-          <source src="../thumbs-manual/evertutor-studio.mp4" type="video/mp4">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="/loops/posters/evertutor-studio.jpg">
+          <source src="/loops/evertutor-studio.mp4" type="video/mp4">
         </video>
       </div>
     </article>
@@ -671,8 +673,8 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media light" data-eval="media" style="background:var(--field-analytics)">
-        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-analytics.jpg">
-          <source src="../thumbs-manual/evertutor-analytics.mp4" type="video/mp4">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="/loops/posters/evertutor-analytics.jpg">
+          <source src="/loops/evertutor-analytics.mp4" type="video/mp4">
         </video>
       </div>
     </article>
@@ -681,8 +683,8 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:#B7C4CC">
-        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1600" height="1000" poster="../thumbs-manual/posters/golden-gate.jpg">
-          <source src="../thumbs-manual/golden-gate.mp4" type="video/mp4">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1600" height="1000" poster="/loops/posters/golden-gate.jpg">
+          <source src="/loops/golden-gate.mp4" type="video/mp4">
         </video>
       </div>
     </article>
@@ -695,7 +697,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 
 <footer>
   <span>Bhanu Kowshik</span>
-  <span class="fl"><a href="mailto:kowshikbhanu1000@gmail.com">Email</a><a href="https://www.linkedin.com/in/bhanukowshik/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/bhanukowshik-cpu" target="_blank" rel="noopener">GitHub</a><a href="../../Bhanu_Kowshik_Resume.pdf" target="_blank" rel="noopener">Résumé</a></span>
+  <span class="fl"><a href="mailto:kowshikbhanu1000@gmail.com">Email</a><a href="https://www.linkedin.com/in/bhanukowshik/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/bhanukowshik-cpu" target="_blank" rel="noopener">GitHub</a><a href="/Bhanu-Kowshik-AI-Native-Designer.pdf" target="_blank" rel="noopener">Résumé</a></span>
 </footer>
 </div>
 

@@ -3,26 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stressie · Bhanu Kowshik</title>
-<meta name="description" content="Case study: Stressie V4, an iOS stress check-in that earns coins you spend after work. Designed in Figma and built in SwiftUI by Bhanu Kowshik. A working prototype with no backend and no usage data yet.">
-<!--
-  Case-study page #2 on the cs-verified-call.html template (reviewer fix 6: prove the template generalises).
-  Owner: case-studies workstream, QA round 2. Spec: 03-case-studies-v4.md (live rules only) plus decisions-case-studies.md (Round 2).
-  Claims ledger (HR-01): cs-stressie-claims.md. Type: Inter (rsms, SIL OFL 1.1), the DS working default, one family, no mono.
-  Owner, 4 Dec: the Stressie we showed "is not the one we designed with SwiftUI … I think you modified it."
-  QA round 3 answer: show his SwiftUI design as he showed it. The hero is his own 4.3 s check-in loop, the file his live
-  stressie-v4.html plays (images/stressie-v4/hero-loop-checkin.mp4, owner cut, 12 Nov), served untouched: no re-encode, crop,
-  scale, recolour or dissolve. Every other Stressie picture is a straight crop of a simulator capture of the SwiftUI build
-  (images/stressie-v4/, 22 Sep build) at its own pixels. No upscale, stretch, recolour, redraw or device frame.
-  No third-party credit line and no authorship rewrite: authorship uses his own words (stressie-v4.html:10, :717).
-  Fields: --field-* from ds/fields.py run at 17:00 (tokens.css still lists the old dark-green Studio value). Accent = ink (DS C4).
-  Motion always plays (HR-27): no reduced-motion block, no pause control, no offscreen pausing.
--->
+<title>EverTutor Analytics · Bhanu Kowshik</title>
+<meta name="description" content="Case study: EverTutor Analytics, a teacher's dashboard that shows who is struggling and on which step, with the detail in place. Bhanu Kowshik was the sole product designer.">
+<link rel="canonical" href="https://bhanu.build/cs-evertutor-analytics.html">
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png?v=2">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#FEFDFC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bhanu Kowshik">
+<meta property="og:url" content="https://bhanu.build/cs-evertutor-analytics.html">
+<meta property="og:title" content="EverTutor Analytics · Bhanu Kowshik">
+<meta property="og:description" content="Case study: EverTutor Analytics, a teacher's dashboard that shows who is struggling and on which step, with the detail in place. Bhanu Kowshik was the sole product designer.">
+<meta property="og:image" content="https://bhanu.build/images/og/cs-evertutor-analytics.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EverTutor Analytics · share card with the project film still">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EverTutor Analytics · Bhanu Kowshik">
+<meta name="twitter:description" content="Case study: EverTutor Analytics, a teacher's dashboard that shows who is struggling and on which step, with the detail in place. Bhanu Kowshik was the sole product designer.">
+<meta name="twitter:image" content="https://bhanu.build/images/og/cs-evertutor-analytics.jpg">
 <link rel="preload" href="fonts/zalandosans/zalandosans-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..500&display=swap">
 <style>
-:root{--field-dearly:#4F93E6;--field-analytics:#E4ECE6;--ink-4:#9F9E9C;
+:root{--ink-4:#9F9E9C;
   --font-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
   --bg:#FEFDFC; --bg-alt:#F6F6F4; --line:#E3E3E1; --line-strong:#BEBEBB;
   --ink:#181715; --ink-2:#3E3D3A; --ink-3:#686764;
@@ -109,7 +115,7 @@ figcaption p{max-width:var(--measure);font-size:16px;color:var(--ink-3)}
 .item.stack{grid-template-columns:minmax(0,1fr)}
 .item.stack .vis .shot{max-width:calc(50% - 8px);max-height:520px}
 
-/* Figure 1: the coin */
+/* Figure 2: the coin */
 .coins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr);gap:16px;align-items:end;margin-top:28px}
 .coins div{display:flex;flex-direction:column;gap:10px}
 .coins .meta{text-align:center}
@@ -166,12 +172,23 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
   .toc a:hover{color:var(--ink-2)}
   .toc a.cur{color:var(--ink);border-left-color:var(--ink)}
 }
+.vis video.shot{width:100%;max-height:none}
+.item.stack .vis .shot.full{max-width:100%;max-height:none;width:100%}
+/* Figure: the old three-tool workflow against Studio */
+.flow{display:grid;grid-template-columns:minmax(0,1.4fr) auto minmax(0,1fr);gap:24px;align-items:stretch;margin-top:28px}
+.flow .lane{background:#FDF9F0;border-radius:var(--radius-card);padding:24px 28px;display:flex;flex-direction:column;gap:14px}
+.flow .lane.new{background:#E6F0EA}
+.flow .tools{display:flex;flex-wrap:wrap;gap:8px}
+.flow .tools span{border:1px solid var(--line-strong);border-radius:var(--radius-pill);padding:6px 12px;font-size:14px;color:var(--ink-2)}
+.flow .hrs{font-size:44px;line-height:1;letter-spacing:-.03em;font-weight:450;color:var(--ink);font-variant-numeric:tabular-nums}
+.flow .arrow{align-self:center;font-size:28px;color:var(--ink-4)}
+@media (max-width:767px){.flow{grid-template-columns:1fr}.flow .arrow{justify-self:center;rotate:90deg}}
 /* phones: a smaller pill tucked into the corner, so it never covers the loop's own words */
 @media (max-width:767px){.pill{left:8px;bottom:8px;min-height:22px;padding:3px 8px;font-size:11px}}
 
 /* Headings in Zalando Sans, our own type system (same face as the loops); body stays Inter */
 @font-face{font-family:'Zalando Sans';src:url('fonts/zalandosans/zalandosans-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
-:root{--field-dearly:#4F93E6;--field-analytics:#E4ECE6;--font-display:'Zalando Sans','Inter',system-ui,sans-serif}
+:root{--font-display:'Zalando Sans','Inter',system-ui,sans-serif}
 h1,h2,h3,.cards .name,.vis .ptitle{font-family:var(--font-display)}
 h1{font-weight:430;letter-spacing:-.04em}
 h2,h3{font-weight:450;letter-spacing:-.03em}
@@ -190,42 +207,48 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .flow .hrs,.stats .hrs{font-family:var(--font-display)}
 .toc a{color:var(--ink-3)}
 </style>
-<link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=2">
-<link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32.png?v=2">
-<link rel="icon" type="image/png" sizes="192x192" href="../../images/favicon-192.png?v=2">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Stressie · Bhanu Kowshik">
-<meta property="og:description" content="Case study: Stressie V4, an iOS stress check-in that earns coins you spend after work. Designed in Figma and built in SwiftUI by Bhanu Kowshik. A working prototype with no backend and no usage data yet.">
-<meta property="og:image" content="https://bhanu.build/images/og-image.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--field-dearly:#4F93E6;--field-analytics:#E4ECE6}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.stats div{background:#FDF9F0;border-radius:var(--radius-card);padding:24px 28px;display:flex;flex-direction:column;gap:10px}
+.stats .hrs{font-size:44px;line-height:1;letter-spacing:-.03em;font-weight:450;color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:767px){.stats{grid-template-columns:1fr}}
+</style>
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "xt8r81h0gs");
+</script>
 </head>
 <body data-eval="case-study">
 <div class="wrap">
-<nav aria-label="Site"><a href="home.html">Bhanu Kowshik</a><span class="nr"><a href="home.html#work">All work</a><a href="../../Bhanu_Kowshik_Resume.pdf" target="_blank" rel="noopener">Résumé</a></span></nav>
+<nav aria-label="Site"><a href="/">Bhanu Kowshik</a><span class="nr"><a href="/#work">All work</a><a href="/Bhanu-Kowshik-AI-Native-Designer.pdf" target="_blank" rel="noopener">Résumé</a></span></nav>
 
 <header class="hero" data-eval="hero">
   <article class="card" data-eval="card">
-    <div class="media" data-eval="media" style="background:var(--field-stressie)">
-        <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="../thumbs-manual/posters/stressie-v2.jpg"
-               aria-label="Stressie's check-in: a cursor drags the slider and the app's circles and words change with the answer">
-          <source src="../thumbs-manual/stressie-v2.mp4" type="video/mp4">
-        </video>
+    <div class="media light" data-eval="media" style="background:var(--field-analytics)">
+      <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="/loops/posters/evertutor-analytics.jpg"
+             aria-label="EverTutor Analytics: Lucy's dashboard fills in, the view moves in on one lesson step and a popover shows the 1st attempt in red and the 4th in green">
+        <source src="/loops/evertutor-analytics.mp4" type="video/mp4">
+      </video>
     </div>
   </article>
   <div class="title">
-    <h1>A stress check-in that pays for your evening</h1>
+    <h1>Who is struggling, on which step, right now</h1>
     <dl class="facts">
-      <div><dt class="meta">Role</dt><dd>Founding designer (V1–V2); V4 design and build</dd></div>
-      <div><dt class="meta">Stack</dt><dd>SwiftUI, RealityKit</dd></div>
-      <div><dt class="meta">Platform</dt><dd>iOS 17</dd></div>
-      <div><dt class="meta">Status</dt><dd>Working prototype</dd></div>
+      <div><dt class="meta">Role</dt><dd>Sole product designer</dd></div>
+      <div><dt class="meta">Team</dt><dd>EverTutor's 2–3 engineers, a founder/PM</dd></div>
+      <div><dt class="meta">Timeline</dt><dd>Mar 2025 – May 2026</dd></div>
+      <div><dt class="meta">Status</dt><dd>Designed; the team built it</dd></div>
     </dl>
     <div class="short">
       <span class="meta">In short</span>
       <ul>
-        <li>V2 got people to check in: retention reached 17.4% after the redesign.</li>
-        <li>V4 gives the check-in somewhere to go: coins you earn at work and spend after it.</li>
-        <li>V4 has no usage data yet. V2's 17.4% is the bar it has to clear.</li>
+        <li>Teachers had activity data but no answer to the question they actually ask: who needs me, and where?</li>
+        <li>Every lesson became one row of small squares, one per step, coloured by how much help the student needed.</li>
+        <li>The detail opens in place, on the square itself: without leaving the page.</li>
       </ul>
     </div>
   </div>
@@ -235,125 +258,54 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 <main>
 <section class="block" aria-labelledby="s-problem">
   <span class="meta label">Problem</span>
-  <h2 id="s-problem">V2 got people to check in, then gave them nothing to do</h2>
-  <p>Pilots with Amazon's hardware team and InKind said the app asked for trust too early, the points had no value, and it went quiet after work.</p>
+  <h2 id="s-problem">Plenty of data, no answer</h2>
+  <p>EverTutor Live logs every step a student takes. A teacher with 27 students doesn't need logs; they need to know who is stuck, on which step, and whether the tutor is already helping. The first reports counted activity, not learning.</p>
 </section>
 
 <section class="block" aria-labelledby="s-role">
   <span class="meta label">My role</span>
-  <h2 id="s-role">I designed V4 in Figma and built it in SwiftUI</h2>
-  <p>I was the founding product designer for V1–V2 (June–Sep 2024) and designed V4 in September 2026. Every screen on this page is the SwiftUI build, captured in the simulator. It runs in English, Spanish and Swahili, switched live. There is no backend yet.</p>
-</section>
-
-<section class="block" aria-labelledby="s-tried">
-  <span class="meta label">Explorations</span>
-  <h2 id="s-tried">Three things I cut, and why</h2>
-  <ol class="items">
-    <li class="item">
-      <div><h3>A 0 to 10 stress score</h3>
-        <p>A number grades the feeling. The check-in became a slider that names the feeling without grading it.</p></div>
-      <div class="vis" data-eval="media"><p class="ptitle">What replaced it: the V4 check-in</p><img class="shot" src="cs/st-checkin-slider.webp" width="720" height="1120" alt="The V4 check-in: How are you feeling in this moment, the shape, and a slider from very stressed to not stressed" loading="lazy"></div>
-    </li>
-    <li class="item">
-      <div><h3>Questions and permissions on day one</h3>
-        <p>V2 opened with 27 questions, and the pilots said it asked for trust before it had done anything for them.</p></div>
-      <div class="vis" data-eval="media" style="background:#FCE8C8"><p class="ptitle">The cut option: V2's first screen</p><img class="shot" src="cs/st-v2-first-screen.webp" width="484" height="990" alt="Stressie V2's first screen, asking for a few questions before the app does anything, with Start Now and I'll do it later" loading="lazy"></div>
-    </li>
-    <li class="item textonly">
-      <div><h3>Free seats at events</h3>
-        <p>A seat paid for with a week of check-ins gets used. A free one is easy to skip.</p></div>
-    </li>
-  </ol>
+  <h2 id="s-role">I designed the teacher's side of EverTutor</h2>
+  <p>Analytics is the third part of EverTutor: Studio makes the lessons, Live teaches them, and Analytics shows what happened. I was the only product designer, working with the same engineers, the founder and the curriculum team.</p>
 </section>
 
 <section class="block" aria-labelledby="s-dec">
   <span class="meta label">Decisions</span>
-  <h2 id="s-dec">Three decisions about when to ask</h2>
+  <h2 id="s-dec">Three decisions that make the data readable</h2>
   <ol class="items">
-    <li class="item">
-      <div><span class="meta num">Decision 1</span><h3>Releasing the slider is the submit</h3>
-        <p>There is no Continue button. The panel with two short films, two quick resets and a way to talk opens on the same drag.</p></div>
-      <div class="vis" data-eval="media"><p class="ptitle">The panel that opens on release</p><img class="shot" src="cs/st-panel-resets.webp" width="676" height="885" alt="The panel that opens when the slider is released: two short films and two quick resets, each with its length" loading="lazy"></div>
+    <li class="item stack">
+      <div><span class="meta num">Decision 1</span><h3>Five numbers first, then the students</h3>
+        <p>The page opens on the class: students, lessons started and completed, average completion and time, each with its change. The table below is for when a number needs explaining.</p></div>
+      <div class="vis" data-eval="media"><p class="ptitle">The dashboard</p><img class="shot full" src="cs/an-dashboard.webp" width="1600" height="900" alt="Hey Lucy: filters, an overview of 27 students, 23 of 45 lessons started, 12 of 23 completed, 72% average completion and 15 minutes average time, then the Lesson Mastery table" loading="lazy"></div>
     </li>
     <li class="item">
-      <div><span class="meta num">Decision 2</span><h3>Nothing asks permission before it is needed</h3>
-        <p>The first check-in comes before the account, and only the map asks for location.</p></div>
-      <div class="vis" data-eval="media"><p class="ptitle">Coins before the account</p><img class="shot" src="cs/st-welcome.webp" width="672" height="1110" alt="Welcome to Stressie, plus 200 coins to start with, shown after the first check-in and before sign-up" loading="lazy"></div>
+      <div><span class="meta num">Decision 2</span><h3>A lesson is a row of bites</h3>
+        <p>Each square is one step of the lesson, coloured by how much scaffolding the tutor gave: flawless, low, medium, high, still learning or not started. A struggling student shows up as a run of red before you read a single number.</p></div>
+      <div class="vis" data-eval="media"><p class="ptitle">Lesson Mastery, one row per student</p><img class="shot" src="cs/an-popover.webp" width="1600" height="900" alt="Close-up of the Lesson Mastery legend and rows of coloured squares, with a popover on Leo Smith's first bite" loading="lazy"></div>
     </li>
     <li class="item">
-      <div><span class="meta num">Decision 3</span><h3>In-person events wait for a person to approve the address</h3>
-        <p>The founders wanted every event live at once. I held the line, because a stranger's address needs a human check before Stressie's name goes beside it. It costs every host a day.</p></div>
-      <div class="vis dark" data-eval="media"><p class="ptitle">Sent for review</p><img class="shot" src="cs/st-published.webp" width="660" height="1095" alt="Your event is sent for review: the host's event card while it is looked over" loading="lazy"></div>
+      <div><span class="meta num">Decision 3</span><h3>The detail opens where you are looking</h3>
+        <p>Hovering a bite opens its attempts in place: the best attempt starred, the 1st in red and the 4th in green, with dates. A teacher sees how a student got there without leaving the class view.</p></div>
+      <div class="vis" data-eval="media" style="background:var(--field-analytics)"><video class="shot" autoplay muted playsinline loop preload="metadata" width="1920" height="1200" poster="/loops/posters/evertutor-analytics.jpg"
+             aria-label="A bite opens to show its attempts, 1st in red and 4th in green"><source src="/loops/evertutor-analytics.mp4" type="video/mp4"></video></div>
     </li>
   </ol>
 </section>
 
 <section class="block" aria-labelledby="s-sol">
-  <span class="meta label">Solution</span>
-  <h2 id="s-sol">Check in at work, spend the coins after it</h2>
-  <ol class="items">
-    <li class="item">
-      <div><span class="meta num">01</span><h3>At Work: check in, take a reset, earn coins</h3>
-        <p>Finishing a reset earns coins on the spot, and the same screen shows how far they go toward a partner's offer.</p></div>
-      <div class="vis" data-eval="media"><p class="ptitle">Coins toward a partner's offer</p><img class="shot" src="cs/st-reward-partner.webp" width="720" height="470" alt="After a reset: a partner card, 20% off a first session at Fog and Cedar for 80 coins, 70 coins to go" loading="lazy"></div>
-    </li>
-    <li class="item stack">
-      <div><span class="meta num">02</span><h3>Off Work: Home becomes a map</h3>
-        <p>Every place shows a real offer priced in coins, and a redeemed offer becomes a code for the front desk.</p></div>
-      <div class="vis" data-eval="media"><p class="ptitle">The map, then the code for the front desk</p>
-        <img class="shot" src="cs/st-map.webp" width="720" height="780" alt="Off Work: a map of places near you, with filters and pins" loading="lazy">
-        <img class="shot" src="cs/st-redeem.webp" width="600" height="930" alt="A redeemed offer as a code to show at the front desk" loading="lazy">
-      </div>
-    </li>
-    <li class="item">
-      <div><span class="meta num">03</span><h3>Community: reserve with coins, or host with one form</h3>
-        <p>Name, description, time, capacity, in person or online, free or paid, then a preview of exactly what guests will see.</p></div>
-      <div class="vis dark" data-eval="media"><p class="ptitle">Create an event</p><img class="shot" src="cs/st-create.webp" width="680" height="1150" alt="Create an event: name, description, date, time and capacity" loading="lazy"></div>
-    </li>
-    <li class="item">
-      <div><span class="meta num">04</span><h3>One coin you earn, top up and spend</h3>
-        <p>Five coins per check-in, up to three a day, more for a finished reset, and 200 for a friend who checks in. Coins leave only through a button that names the price.</p></div>
-      <div class="vis" data-eval="media"><p class="ptitle">Rewards: balance and top up</p><img class="shot" src="cs/st-rewards.webp" width="720" height="920" alt="Rewards: the coin balance with a Top up button, and the next reset with the coins still to go" loading="lazy"></div>
-    </li>
-  </ol>
-
-  <figure class="wide" data-eval="media" aria-labelledby="f2">
+  <span class="meta label">Usage Control</span>
+  <h2 id="s-sol">Schools buy tutoring time, so they can see it</h2>
+  <p>A district allocates tutoring hours. Usage Control shows hours used against the allocation, with marks at 75% and 90%, and lets an administrator pause or resume a student's access from the same table.</p>
+  <figure class="wide" data-eval="media" aria-labelledby="f1">
     <span class="meta">Figure 1</span>
-    <h3 id="f2">The coin took four rejected rounds before this one</h3>
-    <div class="coins">
-      <div><img class="shot" src="../../images/stressie-v4/reject-opal.webp" width="600" height="600" alt="Rejected: an opal gem" loading="lazy"><span class="meta">Opal gem</span></div>
-      <div><img class="shot" src="../../images/stressie-v4/reject-agate.webp" width="600" height="600" alt="Rejected: an agate coin" loading="lazy"><span class="meta">Agate coin</span></div>
-      <div><img class="shot" src="../../images/stressie-v4/reject-wreath.webp" width="600" height="600" alt="Rejected: a wreath" loading="lazy"><span class="meta">Wreath</span></div>
-      <div><img class="shot" src="../../images/stressie-v4/reject-honey.webp" width="600" height="600" alt="Rejected: a honey centre" loading="lazy"><span class="meta">Honey centre</span></div>
-      <div class="final"><img class="shot" src="../../images/stressie-v4/coin-final.webp" width="900" height="900" alt="The final coin: gold, three raised petals" loading="lazy"><span class="meta">Final</span></div>
-    </div>
-    <figcaption><p>The final coin is gold with three raised petals, rendered once from one scene.</p></figcaption>
+    <h3 id="f1">4,000 hours, and where they went</h3>
+    <img class="shot" src="cs/an-usage.webp" width="1600" height="900" alt="Usage Control: tutoring time allocated 4000h with a progress bar and 75% and 90% markers, then a table of students with classrooms, active tutoring time, lessons completed, service status and suspend or resume" loading="lazy" style="margin-top:24px">
   </figure>
-</section>
-
-<section class="block" aria-labelledby="s-eng">
-  <span class="meta label">Engineering × design</span>
-  <h2 id="s-eng">13 of 13 Figma frames have a matching build state</h2>
-  <p>The event page's Figma render and the simulator build were overlaid pixel for pixel. The design system lives in code, and a lint fails the build if a screen names its own values.</p>
-  <div class="record" role="note">
-    <span class="meta">From the lint script's header</span>
-    <p>Screens may not name raw design values. Every colour, type size, icon size and corner radius has to come from the design system, so that changing one is a change in one place.</p>
-  </div>
-  <div class="eng">
-    <div><h3>Building it changed the design</h3>
-      <p>The reward haptic fires from the coin's completion handler, on the visual landing. In Figma it was a note. In code it became the timing.</p></div>
-    <div><h3>171 Swift files, three languages</h3>
-      <p>Onboarding, At Work, Off Work, Community, Talk, Rewards and a manager-only Insights tab, in English, Spanish and Swahili. Talk has no model behind it yet.</p></div>
-  </div>
 </section>
 
 <section class="block" aria-labelledby="s-refl">
   <span class="meta label">Reflection</span>
   <h2 id="s-refl">What I would do differently</h2>
-  <div class="refl">
-    <div><h3>Put a person behind the approval queue first</h3><p>Right now the queue is a state, not a reviewer. The first in-person host will find that out.</p></div>
-    <div><h3>Build the sink with the coin</h3><p>I built earning before redemptions. An economy with no exit is just points again.</p></div>
-  </div>
+  <p>The bites tell a teacher where a student is stuck, but not yet what to do about it. Next, I would connect a red run straight to the step in Studio, so a struggling lesson can be fixed from the place it was found.</p>
 </section>
 
 <section class="more" aria-labelledby="s-more">
@@ -361,8 +313,8 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
   <div class="cards">
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-vc)">
-        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="../thumbs-manual/posters/verified-call.jpg">
-          <source src="../thumbs-manual/verified-call.mp4" type="video/mp4">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="/loops/posters/verified-call.jpg">
+          <source src="/loops/verified-call.mp4" type="video/mp4">
         </video>
       </div>
     </article>
@@ -371,8 +323,8 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-live)">
-        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-live.jpg">
-          <source src="../thumbs-manual/evertutor-live.mp4" type="video/mp4">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="/loops/posters/evertutor-live.jpg">
+          <source src="/loops/evertutor-live.mp4" type="video/mp4">
         </video>
       </div>
     </article>
@@ -380,9 +332,19 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
       <p class="line">A voice tutor that teaches at a whiteboard instead of in a chat window.</p>
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
+      <div class="media" data-eval="media" style="background:var(--field-stressie)">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="/loops/posters/stressie-v2.jpg">
+          <source src="/loops/stressie-v2.mp4" type="video/mp4">
+        </video>
+      </div>
+    </article>
+      <p class="name"><a class="cardlink" href="cs-stressie.html">Stressie</a></p>
+      <p class="line">A stress check-in that earns coins you spend after work. Designed in Figma and built in SwiftUI.</p>
+    </div>
+    <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-dearly)">
-        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="../thumbs-manual/posters/dearly.jpg">
-          <source src="../thumbs-manual/dearly.mp4" type="video/mp4">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="/loops/posters/dearly.jpg">
+          <source src="/loops/dearly.mp4" type="video/mp4">
         </video>
       </div>
     </article>
@@ -391,8 +353,8 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-studio)">
-        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-studio.jpg">
-          <source src="../thumbs-manual/evertutor-studio.mp4" type="video/mp4">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="/loops/posters/evertutor-studio.jpg">
+          <source src="/loops/evertutor-studio.mp4" type="video/mp4">
         </video>
       </div>
     </article>
@@ -400,19 +362,9 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
       <p class="line">The lesson tool that cut a lesson from 104 hours to about 4.</p>
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
-      <div class="media light" data-eval="media" style="background:var(--field-analytics)">
-        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="../thumbs-manual/posters/evertutor-analytics.jpg">
-          <source src="../thumbs-manual/evertutor-analytics.mp4" type="video/mp4">
-        </video>
-      </div>
-    </article>
-      <p class="name"><a class="cardlink" href="cs-evertutor-analytics.html">EverTutor Analytics</a></p>
-      <p class="line">A teacher's dashboard: who is struggling, on which step, without leaving the page.</p>
-    </div>
-    <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:#B7C4CC">
-        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1600" height="1000" poster="../thumbs-manual/posters/golden-gate.jpg">
-          <source src="../thumbs-manual/golden-gate.mp4" type="video/mp4">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1600" height="1000" poster="/loops/posters/golden-gate.jpg">
+          <source src="/loops/golden-gate.mp4" type="video/mp4">
         </video>
       </div>
     </article>
@@ -425,7 +377,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 
 <footer>
   <span>Bhanu Kowshik</span>
-  <span class="fl"><a href="mailto:kowshikbhanu1000@gmail.com">Email</a><a href="https://www.linkedin.com/in/bhanukowshik/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/bhanukowshik-cpu" target="_blank" rel="noopener">GitHub</a><a href="../../Bhanu_Kowshik_Resume.pdf" target="_blank" rel="noopener">Résumé</a></span>
+  <span class="fl"><a href="mailto:kowshikbhanu1000@gmail.com">Email</a><a href="https://www.linkedin.com/in/bhanukowshik/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/bhanukowshik-cpu" target="_blank" rel="noopener">GitHub</a><a href="/Bhanu-Kowshik-AI-Native-Designer.pdf" target="_blank" rel="noopener">Résumé</a></span>
 </footer>
 </div>
 <script>
