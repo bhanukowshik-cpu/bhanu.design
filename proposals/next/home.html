@@ -215,6 +215,30 @@ a{color:inherit;text-decoration:none}
 .films .ylink,.cp dd a{display:inline-block;padding-block:12px;margin-block:-12px}
 h1,h2,.h1{text-wrap:balance}
 @media (max-width:767px){.frail.talls .fplay{left:8px;top:8px;height:32px;padding:0 9px;font-size:0;gap:0}.frail.talls .fplay svg{width:12px;height:12px}}
+
+/* proof, about, close */
+.cap .proof{grid-column:1 / -1;color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums;letter-spacing:-.005em}
+.me{margin-top:144px}
+.mgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;margin-top:32px;align-items:start}
+.mphoto{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:var(--radius-card,20px);display:block}
+.mtext{max-width:56ch}
+.mtext p{color:var(--ink-2);font-size:17px;line-height:1.55;margin-top:16px}
+.mtext .mlead{margin-top:0;font-family:var(--font-display);font-size:clamp(24px,2.4vw,32px);line-height:1.2;letter-spacing:-.025em;color:var(--ink);font-weight:430}
+.how{list-style:none;padding:0;margin-top:32px;border-top:1px solid var(--line);counter-reset:h}
+.how li{counter-increment:h;position:relative;padding:16px 0 16px 44px;border-bottom:1px solid var(--line);color:var(--ink-3);font-size:16px;line-height:1.5}
+.how li::before{content:"0" counter(h);position:absolute;left:0;top:17px;color:var(--ink-4);font-variant-numeric:tabular-nums;font-size:15px}
+.how li b{display:block;font-weight:500;color:var(--ink)}
+.mtext .mlife{color:var(--ink-3);font-size:16px;margin-top:24px}
+.foot .close{font-family:var(--font-display);font-size:clamp(36px,5.6vw,72px);line-height:1.04;letter-spacing:-.04em;font-weight:430;color:var(--ink);max-width:14ch}
+.foot .avail{color:var(--ink-3);font-size:17px;margin-top:-8px}
+.foot .mail{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:8px}
+.foot .addr{font-family:var(--font-display);font-size:clamp(20px,2.2vw,28px);letter-spacing:-.02em;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:6px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+.foot .addr:hover{text-decoration-color:var(--ink)}
+.foot .frow.muted a{color:inherit;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
+.foot .frow.muted{margin-top:40px}
+@media (max-width:900px){.mgrid{grid-template-columns:1fr;gap:32px}.mphoto{max-width:360px}}
+@media (max-width:767px){.me{margin-top:96px}}
+@media (max-width:420px){.nav-about{display:none}}
 </style>
 <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32.png?v=2">
@@ -234,7 +258,8 @@ h1,h2,.h1{text-wrap:balance}
     <nav aria-label="Main"><ul>
       <li><a href="#work">Work</a></li>
       <li><a href="#films">Films</a></li>
-      <li><a href="#about">Contact</a></li>
+      <li class="nav-about"><a href="#me">About</a></li>
+      <li><a href="#contact">Contact</a></li>
       <li><a href="../../Bhanu_Kowshik_Resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
     </ul></nav>
   </header>
@@ -263,7 +288,7 @@ h1,h2,.h1{text-wrap:balance}
               <source src="../thumbs-manual/verified-call.mp4" type="video/mp4"></video>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
-          <div class="cap"><b>Verified Call</b><span class="role">Designer and builder</span><p>The trust layer for remote hiring: it checks where the camera feed really comes from, matches the face and finds hidden AI copilots, then answers in one badge inside Google Meet.</p></div>
+          <div class="cap"><b>Verified Call</b><span class="role">Designer and builder</span><span class="proof">First build in 3 weeks · 0 of 3,990 mismatched faces passed</span><p>The trust layer for remote hiring: it checks where the camera feed really comes from, matches the face and finds hidden AI copilots, then answers in one badge inside Google Meet.</p></div>
         </a>
 
         <a class="card" href="cs-evertutor.html">
@@ -272,7 +297,7 @@ h1,h2,.h1{text-wrap:balance}
               <source src="../thumbs-manual/evertutor-live.mp4" type="video/mp4"></video>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
-          <div class="cap"><b>EverTutor Live</b><span class="role">Sole product designer</span><p>A voice tutor that teaches at a whiteboard, for ~2,000 learners in 8+ schools.</p></div>
+          <div class="cap"><b>EverTutor Live</b><span class="role">Sole product designer</span><span class="proof">~2,000 learners · 8+ schools</span><p>A voice tutor that teaches at a whiteboard instead of in a chat window.</p></div>
         </a>
 
         <a class="card" href="cs-stressie.html">
@@ -281,7 +306,7 @@ h1,h2,.h1{text-wrap:balance}
               <source src="../thumbs-manual/stressie-v2.mp4" type="video/mp4"></video>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
-          <div class="cap"><b>Stressie</b><span class="role">Founding product designer</span><p>A stress check-in that earns coins you spend after work. Designed in Figma, built in SwiftUI.</p></div>
+          <div class="cap"><b>Stressie</b><span class="role">Founding product designer</span><span class="proof">17.4% retention after the V2 redesign</span><p>A stress check-in that earns coins you spend after work. Designed in Figma, built in SwiftUI.</p></div>
         </a>
 
         <a class="card" href="cs-dearly.html">
@@ -290,7 +315,7 @@ h1,h2,.h1{text-wrap:balance}
               <source src="../thumbs-manual/dearly.mp4" type="video/mp4"></video>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
-          <div class="cap"><b>Dearly</b><span class="role">Designer and builder</span><p>Letters in my own drawn handwriting, with a voice note and a photo. First version live in about 48 hours.</p></div>
+          <div class="cap"><b>Dearly</b><span class="role">Designer and builder</span><span class="proof">Live in 48 hours · 140+ letters sent</span><p>Letters in my own drawn handwriting, with a voice note and a photo.</p></div>
         </a>
 
         <a class="card" href="cs-evertutor.html#s-sol">
@@ -299,7 +324,7 @@ h1,h2,.h1{text-wrap:balance}
               <source src="../thumbs-manual/evertutor-studio.mp4" type="video/mp4"></video>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
-          <div class="cap"><b>EverTutor Studio</b><span class="role">Sole product designer</span><p>The lesson tool that cut a lesson from 104 hours to about 4.</p></div>
+          <div class="cap"><b>EverTutor Studio</b><span class="role">Sole product designer</span><span class="proof">104 hours → about 4 per lesson</span><p>The lesson tool that cut a lesson from 104 hours to about 4.</p></div>
         </a>
 
         <a class="card" href="cs-evertutor-analytics.html">
@@ -308,7 +333,7 @@ h1,h2,.h1{text-wrap:balance}
               <source src="../thumbs-manual/evertutor-analytics.mp4" type="video/mp4"></video>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
-          <div class="cap"><b>EverTutor Analytics</b><span class="role">Sole product designer</span><p>Who is struggling, on which step, without leaving the page.</p></div>
+          <div class="cap"><b>EverTutor Analytics</b><span class="role">Sole product designer</span><span class="proof">One district’s 4,000 tutoring hours, readable at a glance</span><p>Who is struggling, on which step, without leaving the page.</p></div>
         </a>
 
         <a class="card wide" href="golden-gate.html">
@@ -317,9 +342,27 @@ h1,h2,.h1{text-wrap:balance}
               <source src="../thumbs-manual/golden-gate.mp4" type="video/mp4"></video>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
-          <div class="cap"><b>Golden Gate, 1:1</b><span class="role">Designer and builder</span><p>The bridge at true scale in WebGL, built again from the first blast in 1933 to opening day, with live water and sound.</p></div>
+          <div class="cap"><b>Golden Gate, 1:1</b><span class="role">Designer and builder</span><span class="proof">13 chapters · true scale · live water and sound</span><p>The bridge at true scale in WebGL, built again from the first blast in 1933 to opening day, with live water and sound.</p></div>
         </a>
 
+      </div>
+    </section>
+
+      <section class="me" id="me" aria-labelledby="meh">
+      <div class="whead"><h2 id="meh">About</h2></div>
+      <div class="mgrid">
+        <img class="mphoto" src="about/portrait.webp" width="647" height="862" alt="Bhanu Kowshik in front of the University of Texas tower" loading="lazy">
+        <div class="mtext">
+          <p class="mlead">I’m Bhanu, a product designer in San Francisco. I design AI products, and I build them.</p>
+          <p>I was the sole product designer at EverTutor, an AI tutor used by about 2,000 learners in 8+ schools, and the founding designer at Stressie. Now I’m designing and building Verified Call with AI coding agents: I write the spec and make every design call, and a separate agent checks the work before I accept it.</p>
+          <ol class="how">
+            <li><b>Kill ideas early.</b> I’d rather kill an idea in a 20-minute interview than defend it for six months in production.</li>
+            <li><b>Systems, not screens.</b> One component should answer ten questions nobody has asked yet.</li>
+            <li><b>AI is a material.</b> I prototype with it and design with it, not bolt it on.</li>
+            <li><b>Numbers that moved.</b> If I can’t tie it to a result, it was decoration.</li>
+          </ol>
+          <p class="mlife">Off the laptop: kayaking, chess rematches I probably won’t win, hunting for the best espresso, and every cat in the room.</p>
+        </div>
       </div>
     </section>
 
@@ -364,18 +407,17 @@ h1,h2,.h1{text-wrap:balance}
 
 </main>
 
-  <footer class="foot" id="about">
-    <div class="frow">
-      <h2>Get in touch</h2>
+  <footer class="foot" id="contact">
+    <h2 class="close">Building an AI product? Let’s talk.</h2>
+    <p class="avail">Open to product designer and design engineer roles.</p>
+    <div class="mail">
+      <a class="addr" href="mailto:kowshikbhanu1000@gmail.com">kowshikbhanu1000@gmail.com</a>
       <div class="links">
         <button type="button" id="copy" aria-live="polite">Copy email</button>
-        <a href="https://www.linkedin.com/in/bhanukowshik/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/bhanukowshik-cpu" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.producthunt.com/products/dearly-notes-that-feel-personal" target="_blank" rel="noopener">Product Hunt</a>
         <a href="../../Bhanu_Kowshik_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
       </div>
     </div>
-    <div class="frow muted"><p>San Francisco</p><p>Updated 4 Dec 2026</p></div>
+    <div class="frow muted"><p>San Francisco · <a href="https://www.linkedin.com/in/bhanukowshik/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/bhanukowshik-cpu" target="_blank" rel="noopener">GitHub</a></p><p>Updated 5 Dec 2026</p></div>
   </footer>
 
 </div></div>
