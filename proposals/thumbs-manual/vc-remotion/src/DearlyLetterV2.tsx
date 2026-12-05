@@ -204,7 +204,7 @@ export const DearlyLetterV2 = () => {
       <Img src={staticFile("dearly-sky.jpg")} style={{ position: "absolute", left: -120, top: -80, width: 2160, height: 1360, objectFit: "cover",
         translate: `${40 * Math.sin(loop)}px ${14 * Math.cos(loop)}px`, scale: String(1.04 + 0.02 * Math.sin(loop + 1)) }} />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 60% at 50% 50%, rgba(255,255,255,0.05), rgba(10,40,100,0.14))" }} />
-      <AbsoluteFill style={{ scale: "0.8" }}>
+      <AbsoluteFill style={{ scale: "0.9" }}>
 
       {/* paper wrapper: no shadows */}
       <div style={{ position: "absolute", left: CX - RW / 2, top: CY - RH / 2, width: RW, height: RH, scale: String(K * pS), rotate: `${pR}deg`, translate: pT, opacity: pO,
