@@ -1,6 +1,6 @@
 var $C = Object.defineProperty;
 var e1 = (i, e, t) => e in i ? $C(i, e, { enumerable: !0, configurable: !0, writable: !0, value: t }) : i[e] = t;
-var ue = (i, e, t) => e1(i, typeof e != "symbol" ? e + "" : e, t);
+var de = (i, e, t) => e1(i, typeof e != "symbol" ? e + "" : e, t);
 var xd = { exports: {} }, wr = {};
 /**
  * @license React
@@ -37,7 +37,7 @@ var gv;
 function n1() {
   return gv || (gv = 1, xd.exports = t1()), xd.exports;
 }
-var he = n1(), Md = { exports: {} }, ke = {};
+var he = n1(), Md = { exports: {} }, Ee = {};
 /**
  * @license React
  * react.production.js
@@ -49,7 +49,7 @@ var he = n1(), Md = { exports: {} }, ke = {};
  */
 var vv;
 function i1() {
-  if (vv) return ke;
+  if (vv) return Ee;
   vv = 1;
   var i = Symbol.for("react.transitional.element"), e = Symbol.for("react.portal"), t = Symbol.for("react.fragment"), a = Symbol.for("react.strict_mode"), r = Symbol.for("react.profiler"), l = Symbol.for("react.consumer"), u = Symbol.for("react.context"), d = Symbol.for("react.forward_ref"), h = Symbol.for("react.suspense"), f = Symbol.for("react.memo"), g = Symbol.for("react.lazy"), v = Symbol.for("react.activity"), b = Symbol.iterator;
   function S(M) {
@@ -65,9 +65,9 @@ function i1() {
     },
     enqueueSetState: function() {
     }
-  }, C = Object.assign, R = {};
-  function E(M, V, ne) {
-    this.props = M, this.context = V, this.refs = R, this.updater = ne || k;
+  }, C = Object.assign, A = {};
+  function E(M, V, ae) {
+    this.props = M, this.context = V, this.refs = A, this.updater = ae || k;
   }
   E.prototype.isReactComponent = {}, E.prototype.setState = function(M, V) {
     if (typeof M != "object" && typeof M != "function" && M != null)
@@ -78,45 +78,45 @@ function i1() {
   }, E.prototype.forceUpdate = function(M) {
     this.updater.enqueueForceUpdate(this, M, "forceUpdate");
   };
-  function B() {
+  function I() {
   }
-  B.prototype = E.prototype;
-  function O(M, V, ne) {
-    this.props = M, this.context = V, this.refs = R, this.updater = ne || k;
+  I.prototype = E.prototype;
+  function O(M, V, ae) {
+    this.props = M, this.context = V, this.refs = A, this.updater = ae || k;
   }
-  var _ = O.prototype = new B();
+  var _ = O.prototype = new I();
   _.constructor = O, C(_, E.prototype), _.isPureReactComponent = !0;
   var x = Array.isArray;
   function N() {
   }
-  var F = { H: null, A: null, T: null, S: null }, Q = Object.prototype.hasOwnProperty;
-  function Y(M, V, ne) {
-    var se = ne.ref;
+  var z = { H: null, A: null, T: null, S: null }, Q = Object.prototype.hasOwnProperty;
+  function K(M, V, ae) {
+    var se = ae.ref;
     return {
       $$typeof: i,
       type: M,
       key: V,
       ref: se !== void 0 ? se : null,
-      props: ne
+      props: ae
     };
   }
-  function H(M, V) {
-    return Y(M.type, V, M.props);
+  function G(M, V) {
+    return K(M.type, V, M.props);
   }
   function J(M) {
     return typeof M == "object" && M !== null && M.$$typeof === i;
   }
-  function ie(M) {
+  function ee(M) {
     var V = { "=": "=0", ":": "=2" };
-    return "$" + M.replace(/[=:]/g, function(ne) {
-      return V[ne];
+    return "$" + M.replace(/[=:]/g, function(ae) {
+      return V[ae];
     });
   }
-  var Z = /\/+/g;
-  function oe(M, V) {
-    return typeof M == "object" && M !== null && M.key != null ? ie("" + M.key) : V.toString(36);
+  var te = /\/+/g;
+  function ue(M, V) {
+    return typeof M == "object" && M !== null && M.key != null ? ee("" + M.key) : V.toString(36);
   }
-  function Ae(M) {
+  function Ce(M) {
     switch (M.status) {
       case "fulfilled":
         return M.value;
@@ -139,102 +139,102 @@ function i1() {
     }
     throw M;
   }
-  function q(M, V, ne, se, de) {
-    var ye = typeof M;
-    (ye === "undefined" || ye === "boolean") && (M = null);
-    var ve = !1;
-    if (M === null) ve = !0;
+  function q(M, V, ae, se, oe) {
+    var fe = typeof M;
+    (fe === "undefined" || fe === "boolean") && (M = null);
+    var ge = !1;
+    if (M === null) ge = !0;
     else
-      switch (ye) {
+      switch (fe) {
         case "bigint":
         case "string":
         case "number":
-          ve = !0;
+          ge = !0;
           break;
         case "object":
           switch (M.$$typeof) {
             case i:
             case e:
-              ve = !0;
+              ge = !0;
               break;
             case g:
-              return ve = M._init, q(
-                ve(M._payload),
+              return ge = M._init, q(
+                ge(M._payload),
                 V,
-                ne,
+                ae,
                 se,
-                de
+                oe
               );
           }
       }
-    if (ve)
-      return de = de(M), ve = se === "" ? "." + oe(M, 0) : se, x(de) ? (ne = "", ve != null && (ne = ve.replace(Z, "$&/") + "/"), q(de, V, ne, "", function(lt) {
+    if (ge)
+      return oe = oe(M), ge = se === "" ? "." + ue(M, 0) : se, x(oe) ? (ae = "", ge != null && (ae = ge.replace(te, "$&/") + "/"), q(oe, V, ae, "", function(lt) {
         return lt;
-      })) : de != null && (J(de) && (de = H(
-        de,
-        ne + (de.key == null || M && M.key === de.key ? "" : ("" + de.key).replace(
-          Z,
+      })) : oe != null && (J(oe) && (oe = G(
+        oe,
+        ae + (oe.key == null || M && M.key === oe.key ? "" : ("" + oe.key).replace(
+          te,
           "$&/"
-        ) + "/") + ve
-      )), V.push(de)), 1;
-    ve = 0;
-    var we = se === "" ? "." : se + ":";
+        ) + "/") + ge
+      )), V.push(oe)), 1;
+    ge = 0;
+    var xe = se === "" ? "." : se + ":";
     if (x(M))
-      for (var Pe = 0; Pe < M.length; Pe++)
-        se = M[Pe], ye = we + oe(se, Pe), ve += q(
+      for (var Re = 0; Re < M.length; Re++)
+        se = M[Re], fe = xe + ue(se, Re), ge += q(
           se,
           V,
-          ne,
-          ye,
-          de
+          ae,
+          fe,
+          oe
         );
-    else if (Pe = S(M), typeof Pe == "function")
-      for (M = Pe.call(M), Pe = 0; !(se = M.next()).done; )
-        se = se.value, ye = we + oe(se, Pe++), ve += q(
+    else if (Re = S(M), typeof Re == "function")
+      for (M = Re.call(M), Re = 0; !(se = M.next()).done; )
+        se = se.value, fe = xe + ue(se, Re++), ge += q(
           se,
           V,
-          ne,
-          ye,
-          de
+          ae,
+          fe,
+          oe
         );
-    else if (ye === "object") {
+    else if (fe === "object") {
       if (typeof M.then == "function")
         return q(
-          Ae(M),
+          Ce(M),
           V,
-          ne,
+          ae,
           se,
-          de
+          oe
         );
       throw V = String(M), Error(
         "Objects are not valid as a React child (found: " + (V === "[object Object]" ? "object with keys {" + Object.keys(M).join(", ") + "}" : V) + "). If you meant to render a collection of children, use an array instead."
       );
     }
-    return ve;
+    return ge;
   }
-  function ee(M, V, ne) {
+  function $(M, V, ae) {
     if (M == null) return M;
-    var se = [], de = 0;
-    return q(M, se, "", "", function(ye) {
-      return V.call(ne, ye, de++);
+    var se = [], oe = 0;
+    return q(M, se, "", "", function(fe) {
+      return V.call(ae, fe, oe++);
     }), se;
   }
   function me(M) {
     if (M._status === -1) {
       var V = M._result;
       V = V(), V.then(
-        function(ne) {
-          (M._status === 0 || M._status === -1) && (M._status = 1, M._result = ne);
+        function(ae) {
+          (M._status === 0 || M._status === -1) && (M._status = 1, M._result = ae);
         },
-        function(ne) {
-          (M._status === 0 || M._status === -1) && (M._status = 2, M._result = ne);
+        function(ae) {
+          (M._status === 0 || M._status === -1) && (M._status = 2, M._result = ae);
         }
       ), M._status === -1 && (M._status = 0, M._result = V);
     }
     if (M._status === 1) return M._result.default;
     throw M._result;
   }
-  var ge = typeof reportError == "function" ? reportError : function(M) {
+  var ye = typeof reportError == "function" ? reportError : function(M) {
     if (typeof window == "object" && typeof window.ErrorEvent == "function") {
       var V = new window.ErrorEvent("error", {
         bubbles: !0,
@@ -248,25 +248,25 @@ function i1() {
       return;
     }
     console.error(M);
-  }, Ce = {
-    map: ee,
-    forEach: function(M, V, ne) {
-      ee(
+  }, ke = {
+    map: $,
+    forEach: function(M, V, ae) {
+      $(
         M,
         function() {
           V.apply(this, arguments);
         },
-        ne
+        ae
       );
     },
     count: function(M) {
       var V = 0;
-      return ee(M, function() {
+      return $(M, function() {
         V++;
       }), V;
     },
     toArray: function(M) {
-      return ee(M, function(V) {
+      return $(M, function(V) {
         return V;
       }) || [];
     },
@@ -278,35 +278,35 @@ function i1() {
       return M;
     }
   };
-  return ke.Activity = v, ke.Children = Ce, ke.Component = E, ke.Fragment = t, ke.Profiler = r, ke.PureComponent = O, ke.StrictMode = a, ke.Suspense = h, ke.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE = F, ke.__COMPILER_RUNTIME = {
+  return Ee.Activity = v, Ee.Children = ke, Ee.Component = E, Ee.Fragment = t, Ee.Profiler = r, Ee.PureComponent = O, Ee.StrictMode = a, Ee.Suspense = h, Ee.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE = z, Ee.__COMPILER_RUNTIME = {
     __proto__: null,
     c: function(M) {
-      return F.H.useMemoCache(M);
+      return z.H.useMemoCache(M);
     }
-  }, ke.cache = function(M) {
+  }, Ee.cache = function(M) {
     return function() {
       return M.apply(null, arguments);
     };
-  }, ke.cacheSignal = function() {
+  }, Ee.cacheSignal = function() {
     return null;
-  }, ke.cloneElement = function(M, V, ne) {
+  }, Ee.cloneElement = function(M, V, ae) {
     if (M == null)
       throw Error(
         "The argument must be a React element, but you passed " + M + "."
       );
-    var se = C({}, M.props), de = M.key;
+    var se = C({}, M.props), oe = M.key;
     if (V != null)
-      for (ye in V.key !== void 0 && (de = "" + V.key), V)
-        !Q.call(V, ye) || ye === "key" || ye === "__self" || ye === "__source" || ye === "ref" && V.ref === void 0 || (se[ye] = V[ye]);
-    var ye = arguments.length - 2;
-    if (ye === 1) se.children = ne;
-    else if (1 < ye) {
-      for (var ve = Array(ye), we = 0; we < ye; we++)
-        ve[we] = arguments[we + 2];
-      se.children = ve;
+      for (fe in V.key !== void 0 && (oe = "" + V.key), V)
+        !Q.call(V, fe) || fe === "key" || fe === "__self" || fe === "__source" || fe === "ref" && V.ref === void 0 || (se[fe] = V[fe]);
+    var fe = arguments.length - 2;
+    if (fe === 1) se.children = ae;
+    else if (1 < fe) {
+      for (var ge = Array(fe), xe = 0; xe < fe; xe++)
+        ge[xe] = arguments[xe + 2];
+      se.children = ge;
     }
-    return Y(M.type, de, se);
-  }, ke.createContext = function(M) {
+    return K(M.type, oe, se);
+  }, Ee.createContext = function(M) {
     return M = {
       $$typeof: u,
       _currentValue: M,
@@ -318,99 +318,99 @@ function i1() {
       $$typeof: l,
       _context: M
     }, M;
-  }, ke.createElement = function(M, V, ne) {
-    var se, de = {}, ye = null;
+  }, Ee.createElement = function(M, V, ae) {
+    var se, oe = {}, fe = null;
     if (V != null)
-      for (se in V.key !== void 0 && (ye = "" + V.key), V)
-        Q.call(V, se) && se !== "key" && se !== "__self" && se !== "__source" && (de[se] = V[se]);
-    var ve = arguments.length - 2;
-    if (ve === 1) de.children = ne;
-    else if (1 < ve) {
-      for (var we = Array(ve), Pe = 0; Pe < ve; Pe++)
-        we[Pe] = arguments[Pe + 2];
-      de.children = we;
+      for (se in V.key !== void 0 && (fe = "" + V.key), V)
+        Q.call(V, se) && se !== "key" && se !== "__self" && se !== "__source" && (oe[se] = V[se]);
+    var ge = arguments.length - 2;
+    if (ge === 1) oe.children = ae;
+    else if (1 < ge) {
+      for (var xe = Array(ge), Re = 0; Re < ge; Re++)
+        xe[Re] = arguments[Re + 2];
+      oe.children = xe;
     }
     if (M && M.defaultProps)
-      for (se in ve = M.defaultProps, ve)
-        de[se] === void 0 && (de[se] = ve[se]);
-    return Y(M, ye, de);
-  }, ke.createRef = function() {
+      for (se in ge = M.defaultProps, ge)
+        oe[se] === void 0 && (oe[se] = ge[se]);
+    return K(M, fe, oe);
+  }, Ee.createRef = function() {
     return { current: null };
-  }, ke.forwardRef = function(M) {
+  }, Ee.forwardRef = function(M) {
     return { $$typeof: d, render: M };
-  }, ke.isValidElement = J, ke.lazy = function(M) {
+  }, Ee.isValidElement = J, Ee.lazy = function(M) {
     return {
       $$typeof: g,
       _payload: { _status: -1, _result: M },
       _init: me
     };
-  }, ke.memo = function(M, V) {
+  }, Ee.memo = function(M, V) {
     return {
       $$typeof: f,
       type: M,
       compare: V === void 0 ? null : V
     };
-  }, ke.startTransition = function(M) {
-    var V = F.T, ne = {};
-    F.T = ne;
+  }, Ee.startTransition = function(M) {
+    var V = z.T, ae = {};
+    z.T = ae;
     try {
-      var se = M(), de = F.S;
-      de !== null && de(ne, se), typeof se == "object" && se !== null && typeof se.then == "function" && se.then(N, ge);
-    } catch (ye) {
-      ge(ye);
+      var se = M(), oe = z.S;
+      oe !== null && oe(ae, se), typeof se == "object" && se !== null && typeof se.then == "function" && se.then(N, ye);
+    } catch (fe) {
+      ye(fe);
     } finally {
-      V !== null && ne.types !== null && (V.types = ne.types), F.T = V;
+      V !== null && ae.types !== null && (V.types = ae.types), z.T = V;
     }
-  }, ke.unstable_useCacheRefresh = function() {
-    return F.H.useCacheRefresh();
-  }, ke.use = function(M) {
-    return F.H.use(M);
-  }, ke.useActionState = function(M, V, ne) {
-    return F.H.useActionState(M, V, ne);
-  }, ke.useCallback = function(M, V) {
-    return F.H.useCallback(M, V);
-  }, ke.useContext = function(M) {
-    return F.H.useContext(M);
-  }, ke.useDebugValue = function() {
-  }, ke.useDeferredValue = function(M, V) {
-    return F.H.useDeferredValue(M, V);
-  }, ke.useEffect = function(M, V) {
-    return F.H.useEffect(M, V);
-  }, ke.useEffectEvent = function(M) {
-    return F.H.useEffectEvent(M);
-  }, ke.useId = function() {
-    return F.H.useId();
-  }, ke.useImperativeHandle = function(M, V, ne) {
-    return F.H.useImperativeHandle(M, V, ne);
-  }, ke.useInsertionEffect = function(M, V) {
-    return F.H.useInsertionEffect(M, V);
-  }, ke.useLayoutEffect = function(M, V) {
-    return F.H.useLayoutEffect(M, V);
-  }, ke.useMemo = function(M, V) {
-    return F.H.useMemo(M, V);
-  }, ke.useOptimistic = function(M, V) {
-    return F.H.useOptimistic(M, V);
-  }, ke.useReducer = function(M, V, ne) {
-    return F.H.useReducer(M, V, ne);
-  }, ke.useRef = function(M) {
-    return F.H.useRef(M);
-  }, ke.useState = function(M) {
-    return F.H.useState(M);
-  }, ke.useSyncExternalStore = function(M, V, ne) {
-    return F.H.useSyncExternalStore(
+  }, Ee.unstable_useCacheRefresh = function() {
+    return z.H.useCacheRefresh();
+  }, Ee.use = function(M) {
+    return z.H.use(M);
+  }, Ee.useActionState = function(M, V, ae) {
+    return z.H.useActionState(M, V, ae);
+  }, Ee.useCallback = function(M, V) {
+    return z.H.useCallback(M, V);
+  }, Ee.useContext = function(M) {
+    return z.H.useContext(M);
+  }, Ee.useDebugValue = function() {
+  }, Ee.useDeferredValue = function(M, V) {
+    return z.H.useDeferredValue(M, V);
+  }, Ee.useEffect = function(M, V) {
+    return z.H.useEffect(M, V);
+  }, Ee.useEffectEvent = function(M) {
+    return z.H.useEffectEvent(M);
+  }, Ee.useId = function() {
+    return z.H.useId();
+  }, Ee.useImperativeHandle = function(M, V, ae) {
+    return z.H.useImperativeHandle(M, V, ae);
+  }, Ee.useInsertionEffect = function(M, V) {
+    return z.H.useInsertionEffect(M, V);
+  }, Ee.useLayoutEffect = function(M, V) {
+    return z.H.useLayoutEffect(M, V);
+  }, Ee.useMemo = function(M, V) {
+    return z.H.useMemo(M, V);
+  }, Ee.useOptimistic = function(M, V) {
+    return z.H.useOptimistic(M, V);
+  }, Ee.useReducer = function(M, V, ae) {
+    return z.H.useReducer(M, V, ae);
+  }, Ee.useRef = function(M) {
+    return z.H.useRef(M);
+  }, Ee.useState = function(M) {
+    return z.H.useState(M);
+  }, Ee.useSyncExternalStore = function(M, V, ae) {
+    return z.H.useSyncExternalStore(
       M,
       V,
-      ne
+      ae
     );
-  }, ke.useTransition = function() {
-    return F.H.useTransition();
-  }, ke.version = "19.2.8", ke;
+  }, Ee.useTransition = function() {
+    return z.H.useTransition();
+  }, Ee.version = "19.2.8", Ee;
 }
 var yv;
 function Fh() {
   return yv || (yv = 1, Md.exports = i1()), Md.exports;
 }
-var G = Fh(), Dd = { exports: {} }, xr = {}, Od = { exports: {} }, Nd = {};
+var H = Fh(), Dd = { exports: {} }, xr = {}, Od = { exports: {} }, Nd = {};
 /**
  * @license React
  * scheduler.production.js
@@ -423,13 +423,13 @@ var G = Fh(), Dd = { exports: {} }, xr = {}, Od = { exports: {} }, Nd = {};
 var bv;
 function a1() {
   return bv || (bv = 1, (function(i) {
-    function e(q, ee) {
+    function e(q, $) {
       var me = q.length;
-      q.push(ee);
+      q.push($);
       e: for (; 0 < me; ) {
-        var ge = me - 1 >>> 1, Ce = q[ge];
-        if (0 < r(Ce, ee))
-          q[ge] = ee, q[me] = Ce, me = ge;
+        var ye = me - 1 >>> 1, ke = q[ye];
+        if (0 < r(ke, $))
+          q[ye] = $, q[me] = ke, me = ye;
         else break e;
       }
     }
@@ -438,23 +438,23 @@ function a1() {
     }
     function a(q) {
       if (q.length === 0) return null;
-      var ee = q[0], me = q.pop();
-      if (me !== ee) {
+      var $ = q[0], me = q.pop();
+      if (me !== $) {
         q[0] = me;
-        e: for (var ge = 0, Ce = q.length, M = Ce >>> 1; ge < M; ) {
-          var V = 2 * (ge + 1) - 1, ne = q[V], se = V + 1, de = q[se];
-          if (0 > r(ne, me))
-            se < Ce && 0 > r(de, ne) ? (q[ge] = de, q[se] = me, ge = se) : (q[ge] = ne, q[V] = me, ge = V);
-          else if (se < Ce && 0 > r(de, me))
-            q[ge] = de, q[se] = me, ge = se;
+        e: for (var ye = 0, ke = q.length, M = ke >>> 1; ye < M; ) {
+          var V = 2 * (ye + 1) - 1, ae = q[V], se = V + 1, oe = q[se];
+          if (0 > r(ae, me))
+            se < ke && 0 > r(oe, ae) ? (q[ye] = oe, q[se] = me, ye = se) : (q[ye] = ae, q[V] = me, ye = V);
+          else if (se < ke && 0 > r(oe, me))
+            q[ye] = oe, q[se] = me, ye = se;
           else break e;
         }
       }
-      return ee;
+      return $;
     }
-    function r(q, ee) {
-      var me = q.sortIndex - ee.sortIndex;
-      return me !== 0 ? me : q.id - ee.id;
+    function r(q, $) {
+      var me = q.sortIndex - $.sortIndex;
+      return me !== 0 ? me : q.id - $.id;
     }
     if (i.unstable_now = void 0, typeof performance == "object" && typeof performance.now == "function") {
       var l = performance;
@@ -467,93 +467,93 @@ function a1() {
         return u.now() - d;
       };
     }
-    var h = [], f = [], g = 1, v = null, b = 3, S = !1, k = !1, C = !1, R = !1, E = typeof setTimeout == "function" ? setTimeout : null, B = typeof clearTimeout == "function" ? clearTimeout : null, O = typeof setImmediate < "u" ? setImmediate : null;
+    var h = [], f = [], g = 1, v = null, b = 3, S = !1, k = !1, C = !1, A = !1, E = typeof setTimeout == "function" ? setTimeout : null, I = typeof clearTimeout == "function" ? clearTimeout : null, O = typeof setImmediate < "u" ? setImmediate : null;
     function _(q) {
-      for (var ee = t(f); ee !== null; ) {
-        if (ee.callback === null) a(f);
-        else if (ee.startTime <= q)
-          a(f), ee.sortIndex = ee.expirationTime, e(h, ee);
+      for (var $ = t(f); $ !== null; ) {
+        if ($.callback === null) a(f);
+        else if ($.startTime <= q)
+          a(f), $.sortIndex = $.expirationTime, e(h, $);
         else break;
-        ee = t(f);
+        $ = t(f);
       }
     }
     function x(q) {
       if (C = !1, _(q), !k)
         if (t(h) !== null)
-          k = !0, N || (N = !0, ie());
+          k = !0, N || (N = !0, ee());
         else {
-          var ee = t(f);
-          ee !== null && Ae(x, ee.startTime - q);
+          var $ = t(f);
+          $ !== null && Ce(x, $.startTime - q);
         }
     }
-    var N = !1, F = -1, Q = 5, Y = -1;
-    function H() {
-      return R ? !0 : !(i.unstable_now() - Y < Q);
+    var N = !1, z = -1, Q = 5, K = -1;
+    function G() {
+      return A ? !0 : !(i.unstable_now() - K < Q);
     }
     function J() {
-      if (R = !1, N) {
+      if (A = !1, N) {
         var q = i.unstable_now();
-        Y = q;
-        var ee = !0;
+        K = q;
+        var $ = !0;
         try {
           e: {
-            k = !1, C && (C = !1, B(F), F = -1), S = !0;
+            k = !1, C && (C = !1, I(z), z = -1), S = !0;
             var me = b;
             try {
               t: {
-                for (_(q), v = t(h); v !== null && !(v.expirationTime > q && H()); ) {
-                  var ge = v.callback;
-                  if (typeof ge == "function") {
+                for (_(q), v = t(h); v !== null && !(v.expirationTime > q && G()); ) {
+                  var ye = v.callback;
+                  if (typeof ye == "function") {
                     v.callback = null, b = v.priorityLevel;
-                    var Ce = ge(
+                    var ke = ye(
                       v.expirationTime <= q
                     );
-                    if (q = i.unstable_now(), typeof Ce == "function") {
-                      v.callback = Ce, _(q), ee = !0;
+                    if (q = i.unstable_now(), typeof ke == "function") {
+                      v.callback = ke, _(q), $ = !0;
                       break t;
                     }
                     v === t(h) && a(h), _(q);
                   } else a(h);
                   v = t(h);
                 }
-                if (v !== null) ee = !0;
+                if (v !== null) $ = !0;
                 else {
                   var M = t(f);
-                  M !== null && Ae(
+                  M !== null && Ce(
                     x,
                     M.startTime - q
-                  ), ee = !1;
+                  ), $ = !1;
                 }
               }
               break e;
             } finally {
               v = null, b = me, S = !1;
             }
-            ee = void 0;
+            $ = void 0;
           }
         } finally {
-          ee ? ie() : N = !1;
+          $ ? ee() : N = !1;
         }
       }
     }
-    var ie;
+    var ee;
     if (typeof O == "function")
-      ie = function() {
+      ee = function() {
         O(J);
       };
     else if (typeof MessageChannel < "u") {
-      var Z = new MessageChannel(), oe = Z.port2;
-      Z.port1.onmessage = J, ie = function() {
-        oe.postMessage(null);
+      var te = new MessageChannel(), ue = te.port2;
+      te.port1.onmessage = J, ee = function() {
+        ue.postMessage(null);
       };
     } else
-      ie = function() {
+      ee = function() {
         E(J, 0);
       };
-    function Ae(q, ee) {
-      F = E(function() {
+    function Ce(q, $) {
+      z = E(function() {
         q(i.unstable_now());
-      }, ee);
+      }, $);
     }
     i.unstable_IdlePriority = 5, i.unstable_ImmediatePriority = 1, i.unstable_LowPriority = 4, i.unstable_NormalPriority = 3, i.unstable_Profiling = null, i.unstable_UserBlockingPriority = 2, i.unstable_cancelCallback = function(q) {
       q.callback = null;
@@ -568,21 +568,21 @@ function a1() {
         case 1:
         case 2:
         case 3:
-          var ee = 3;
+          var $ = 3;
           break;
         default:
-          ee = b;
+          $ = b;
       }
       var me = b;
-      b = ee;
+      b = $;
       try {
         return q();
       } finally {
         b = me;
       }
     }, i.unstable_requestPaint = function() {
-      R = !0;
-    }, i.unstable_runWithPriority = function(q, ee) {
+      A = !0;
+    }, i.unstable_runWithPriority = function(q, $) {
       switch (q) {
         case 1:
         case 2:
@@ -596,41 +596,41 @@ function a1() {
       var me = b;
       b = q;
       try {
-        return ee();
+        return $();
       } finally {
         b = me;
       }
-    }, i.unstable_scheduleCallback = function(q, ee, me) {
-      var ge = i.unstable_now();
-      switch (typeof me == "object" && me !== null ? (me = me.delay, me = typeof me == "number" && 0 < me ? ge + me : ge) : me = ge, q) {
+    }, i.unstable_scheduleCallback = function(q, $, me) {
+      var ye = i.unstable_now();
+      switch (typeof me == "object" && me !== null ? (me = me.delay, me = typeof me == "number" && 0 < me ? ye + me : ye) : me = ye, q) {
         case 1:
-          var Ce = -1;
+          var ke = -1;
           break;
         case 2:
-          Ce = 250;
+          ke = 250;
           break;
         case 5:
-          Ce = 1073741823;
+          ke = 1073741823;
           break;
         case 4:
-          Ce = 1e4;
+          ke = 1e4;
           break;
         default:
-          Ce = 5e3;
+          ke = 5e3;
       }
-      return Ce = me + Ce, q = {
+      return ke = me + ke, q = {
         id: g++,
-        callback: ee,
+        callback: $,
         priorityLevel: q,
         startTime: me,
-        expirationTime: Ce,
+        expirationTime: ke,
         sortIndex: -1
-      }, me > ge ? (q.sortIndex = me, e(f, q), t(h) === null && q === t(f) && (C ? (B(F), F = -1) : C = !0, Ae(x, me - ge))) : (q.sortIndex = Ce, e(h, q), k || S || (k = !0, N || (N = !0, ie()))), q;
-    }, i.unstable_shouldYield = H, i.unstable_wrapCallback = function(q) {
-      var ee = b;
+      }, me > ye ? (q.sortIndex = me, e(f, q), t(h) === null && q === t(f) && (C ? (I(z), z = -1) : C = !0, Ce(x, me - ye))) : (q.sortIndex = ke, e(h, q), k || S || (k = !0, N || (N = !0, ee()))), q;
+    }, i.unstable_shouldYield = G, i.unstable_wrapCallback = function(q) {
+      var $ = b;
       return function() {
         var me = b;
-        b = ee;
+        b = $;
         try {
           return q.apply(this, arguments);
         } finally {
@@ -644,7 +644,7 @@ var Sv;
 function s1() {
   return Sv || (Sv = 1, Od.exports = a1()), Od.exports;
 }
-var Pd = { exports: {} }, It = {};
+var Pd = { exports: {} }, Ut = {};
 /**
  * @license React
  * react-dom.production.js
@@ -656,7 +656,7 @@ var Pd = { exports: {} }, It = {};
  */
 var Tv;
 function r1() {
-  if (Tv) return It;
+  if (Tv) return Ut;
   Tv = 1;
   var i = Fh();
   function e(h) {
@@ -703,23 +703,23 @@ function r1() {
     if (typeof f == "string")
       return f === "use-credentials" ? f : "";
   }
-  return It.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE = a, It.createPortal = function(h, f) {
+  return Ut.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE = a, Ut.createPortal = function(h, f) {
     var g = 2 < arguments.length && arguments[2] !== void 0 ? arguments[2] : null;
     if (!f || f.nodeType !== 1 && f.nodeType !== 9 && f.nodeType !== 11)
       throw Error(e(299));
     return l(h, f, null, g);
-  }, It.flushSync = function(h) {
+  }, Ut.flushSync = function(h) {
     var f = u.T, g = a.p;
     try {
       if (u.T = null, a.p = 2, h) return h();
     } finally {
       u.T = f, a.p = g, a.d.f();
     }
-  }, It.preconnect = function(h, f) {
+  }, Ut.preconnect = function(h, f) {
     typeof h == "string" && (f ? (f = f.crossOrigin, f = typeof f == "string" ? f === "use-credentials" ? f : "" : void 0) : f = null, a.d.C(h, f));
-  }, It.prefetchDNS = function(h) {
+  }, Ut.prefetchDNS = function(h) {
     typeof h == "string" && a.d.D(h);
-  }, It.preinit = function(h, f) {
+  }, Ut.preinit = function(h, f) {
     if (typeof h == "string" && f && typeof f.as == "string") {
       var g = f.as, v = d(g, f.crossOrigin), b = typeof f.integrity == "string" ? f.integrity : void 0, S = typeof f.fetchPriority == "string" ? f.fetchPriority : void 0;
       g === "style" ? a.d.S(
@@ -737,7 +737,7 @@ function r1() {
         nonce: typeof f.nonce == "string" ? f.nonce : void 0
       });
     }
-  }, It.preinitModule = function(h, f) {
+  }, Ut.preinitModule = function(h, f) {
     if (typeof h == "string")
       if (typeof f == "object" && f !== null) {
         if (f.as == null || f.as === "script") {
@@ -752,7 +752,7 @@ function r1() {
           });
         }
       } else f == null && a.d.M(h);
-  }, It.preload = function(h, f) {
+  }, Ut.preload = function(h, f) {
     if (typeof h == "string" && typeof f == "object" && f !== null && typeof f.as == "string") {
       var g = f.as, v = d(g, f.crossOrigin);
       a.d.L(h, g, {
@@ -767,7 +767,7 @@ function r1() {
         media: typeof f.media == "string" ? f.media : void 0
       });
     }
-  }, It.preloadModule = function(h, f) {
+  }, Ut.preloadModule = function(h, f) {
     if (typeof h == "string")
       if (f) {
         var g = d(f.as, f.crossOrigin);
@@ -777,15 +777,15 @@ function r1() {
           integrity: typeof f.integrity == "string" ? f.integrity : void 0
         });
       } else a.d.m(h);
-  }, It.requestFormReset = function(h) {
+  }, Ut.requestFormReset = function(h) {
     a.d.r(h);
-  }, It.unstable_batchedUpdates = function(h, f) {
+  }, Ut.unstable_batchedUpdates = function(h, f) {
     return h(f);
-  }, It.useFormState = function(h, f, g) {
+  }, Ut.useFormState = function(h, f, g) {
     return u.H.useFormState(h, f, g);
-  }, It.useFormStatus = function() {
+  }, Ut.useFormStatus = function() {
     return u.H.useHostTransitionStatus();
-  }, It.version = "19.2.8", It;
+  }, Ut.version = "19.2.8", Ut;
 }
 var Cv;
 function uy() {
@@ -923,28 +923,28 @@ function o1() {
     }
     return null;
   }
-  var v = Object.assign, b = Symbol.for("react.element"), S = Symbol.for("react.transitional.element"), k = Symbol.for("react.portal"), C = Symbol.for("react.fragment"), R = Symbol.for("react.strict_mode"), E = Symbol.for("react.profiler"), B = Symbol.for("react.consumer"), O = Symbol.for("react.context"), _ = Symbol.for("react.forward_ref"), x = Symbol.for("react.suspense"), N = Symbol.for("react.suspense_list"), F = Symbol.for("react.memo"), Q = Symbol.for("react.lazy"), Y = Symbol.for("react.activity"), H = Symbol.for("react.memo_cache_sentinel"), J = Symbol.iterator;
-  function ie(n) {
+  var v = Object.assign, b = Symbol.for("react.element"), S = Symbol.for("react.transitional.element"), k = Symbol.for("react.portal"), C = Symbol.for("react.fragment"), A = Symbol.for("react.strict_mode"), E = Symbol.for("react.profiler"), I = Symbol.for("react.consumer"), O = Symbol.for("react.context"), _ = Symbol.for("react.forward_ref"), x = Symbol.for("react.suspense"), N = Symbol.for("react.suspense_list"), z = Symbol.for("react.memo"), Q = Symbol.for("react.lazy"), K = Symbol.for("react.activity"), G = Symbol.for("react.memo_cache_sentinel"), J = Symbol.iterator;
+  function ee(n) {
     return n === null || typeof n != "object" ? null : (n = J && n[J] || n["@@iterator"], typeof n == "function" ? n : null);
   }
-  var Z = Symbol.for("react.client.reference");
-  function oe(n) {
+  var te = Symbol.for("react.client.reference");
+  function ue(n) {
     if (n == null) return null;
     if (typeof n == "function")
-      return n.$$typeof === Z ? null : n.displayName || n.name || null;
+      return n.$$typeof === te ? null : n.displayName || n.name || null;
     if (typeof n == "string") return n;
     switch (n) {
       case C:
         return "Fragment";
       case E:
         return "Profiler";
-      case R:
+      case A:
         return "StrictMode";
       case x:
         return "Suspense";
       case N:
         return "SuspenseList";
-      case Y:
+      case K:
         return "Activity";
     }
     if (typeof n == "object")
@@ -953,40 +953,40 @@ function o1() {
           return "Portal";
         case O:
           return n.displayName || "Context";
-        case B:
+        case I:
           return (n._context.displayName || "Context") + ".Consumer";
         case _:
           var s = n.render;
           return n = n.displayName, n || (n = s.displayName || s.name || "", n = n !== "" ? "ForwardRef(" + n + ")" : "ForwardRef"), n;
-        case F:
-          return s = n.displayName || null, s !== null ? s : oe(n.type) || "Memo";
+        case z:
+          return s = n.displayName || null, s !== null ? s : ue(n.type) || "Memo";
         case Q:
           s = n._payload, n = n._init;
           try {
-            return oe(n(s));
+            return ue(n(s));
           } catch {
           }
       }
     return null;
   }
-  var Ae = Array.isArray, q = e.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ee = t.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, me = {
+  var Ce = Array.isArray, q = e.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, $ = t.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, me = {
     pending: !1,
     data: null,
     method: null,
     action: null
-  }, ge = [], Ce = -1;
+  }, ye = [], ke = -1;
   function M(n) {
     return { current: n };
   }
   function V(n) {
-    0 > Ce || (n.current = ge[Ce], ge[Ce] = null, Ce--);
+    0 > ke || (n.current = ye[ke], ye[ke] = null, ke--);
   }
-  function ne(n, s) {
-    Ce++, ge[Ce] = n.current, n.current = s;
+  function ae(n, s) {
+    ke++, ye[ke] = n.current, n.current = s;
   }
-  var se = M(null), de = M(null), ye = M(null), ve = M(null);
-  function we(n, s) {
-    switch (ne(ye, s), ne(de, n), ne(se, null), s.nodeType) {
+  var se = M(null), oe = M(null), fe = M(null), ge = M(null);
+  function xe(n, s) {
+    switch (ae(fe, s), ae(oe, n), ae(se, null), s.nodeType) {
       case 9:
       case 11:
         n = (n = s.documentElement) && (n = n.namespaceURI) ? Bg(n) : 0;
@@ -1006,34 +1006,34 @@ function o1() {
               n = 0;
           }
     }
-    V(se), ne(se, n);
+    V(se), ae(se, n);
   }
-  function Pe() {
-    V(se), V(de), V(ye);
+  function Re() {
+    V(se), V(oe), V(fe);
   }
   function lt(n) {
-    n.memoizedState !== null && ne(ve, n);
+    n.memoizedState !== null && ae(ge, n);
     var s = se.current, o = Fg(s, n.type);
-    s !== o && (ne(de, n), ne(se, o));
+    s !== o && (ae(oe, n), ae(se, o));
   }
-  function _t(n) {
-    de.current === n && (V(se), V(de)), ve.current === n && (V(ve), Er._currentValue = me);
+  function ht(n) {
+    oe.current === n && (V(se), V(oe)), ge.current === n && (V(ge), Er._currentValue = me);
   }
-  var Wt, jt;
-  function Nt(n) {
-    if (Wt === void 0)
+  var yt, qt;
+  function Pt(n) {
+    if (yt === void 0)
       try {
         throw Error();
       } catch (o) {
         var s = o.stack.trim().match(/\n( *(at )?)/);
-        Wt = s && s[1] || "", jt = -1 < o.stack.indexOf(`
+        yt = s && s[1] || "", qt = -1 < o.stack.indexOf(`
     at`) ? " (<anonymous>)" : -1 < o.stack.indexOf("@") ? "@unknown:0:0" : "";
       }
     return `
-` + Wt + n + jt;
+` + yt + n + qt;
   }
   var Qe = !1;
-  function St(n, s) {
+  function Ct(n, s) {
     if (!n || Qe) return "";
     Qe = !0;
     var o = Error.prepareStackTrace;
@@ -1043,40 +1043,40 @@ function o1() {
         DetermineComponentFrameRoot: function() {
           try {
             if (s) {
-              var W = function() {
+              var Z = function() {
                 throw Error();
               };
-              if (Object.defineProperty(W.prototype, "props", {
+              if (Object.defineProperty(Z.prototype, "props", {
                 set: function() {
                   throw Error();
                 }
               }), typeof Reflect == "object" && Reflect.construct) {
                 try {
-                  Reflect.construct(W, []);
+                  Reflect.construct(Z, []);
                 } catch (j) {
-                  var z = j;
+                  var F = j;
                 }
-                Reflect.construct(n, [], W);
+                Reflect.construct(n, [], Z);
               } else {
                 try {
-                  W.call();
+                  Z.call();
                 } catch (j) {
-                  z = j;
+                  F = j;
                 }
-                n.call(W.prototype);
+                n.call(Z.prototype);
               }
             } else {
               try {
                 throw Error();
               } catch (j) {
-                z = j;
+                F = j;
               }
-              (W = n()) && typeof W.catch == "function" && W.catch(function() {
+              (Z = n()) && typeof Z.catch == "function" && Z.catch(function() {
               });
             }
           } catch (j) {
-            if (j && z && typeof j.stack == "string")
-              return [j.stack, z.stack];
+            if (j && F && typeof j.stack == "string")
+              return [j.stack, F.stack];
           }
           return [null, null];
         }
@@ -1094,25 +1094,25 @@ function o1() {
       var p = c.DetermineComponentFrameRoot(), y = p[0], T = p[1];
       if (y && T) {
         var w = y.split(`
-`), U = T.split(`
+`), L = T.split(`
 `);
         for (m = c = 0; c < w.length && !w[c].includes("DetermineComponentFrameRoot"); )
           c++;
-        for (; m < U.length && !U[m].includes(
+        for (; m < L.length && !L[m].includes(
           "DetermineComponentFrameRoot"
         ); )
           m++;
-        if (c === w.length || m === U.length)
-          for (c = w.length - 1, m = U.length - 1; 1 <= c && 0 <= m && w[c] !== U[m]; )
+        if (c === w.length || m === L.length)
+          for (c = w.length - 1, m = L.length - 1; 1 <= c && 0 <= m && w[c] !== L[m]; )
             m--;
         for (; 1 <= c && 0 <= m; c--, m--)
-          if (w[c] !== U[m]) {
+          if (w[c] !== L[m]) {
             if (c !== 1 || m !== 1)
               do
-                if (c--, m--, 0 > m || w[c] !== U[m]) {
-                  var K = `
+                if (c--, m--, 0 > m || w[c] !== L[m]) {
+                  var Y = `
 ` + w[c].replace(" at new ", " at ");
-                  return n.displayName && K.includes("<anonymous>") && (K = K.replace("<anonymous>", n.displayName)), K;
+                  return n.displayName && Y.includes("<anonymous>") && (Y = Y.replace("<anonymous>", n.displayName)), Y;
                 }
               while (1 <= c && 0 <= m);
             break;
@@ -1121,29 +1121,29 @@ function o1() {
     } finally {
       Qe = !1, Error.prepareStackTrace = o;
     }
-    return (o = n ? n.displayName || n.name : "") ? Nt(o) : "";
+    return (o = n ? n.displayName || n.name : "") ? Pt(o) : "";
   }
   function na(n, s) {
     switch (n.tag) {
       case 26:
       case 27:
       case 5:
-        return Nt(n.type);
+        return Pt(n.type);
       case 16:
-        return Nt("Lazy");
+        return Pt("Lazy");
       case 13:
-        return n.child !== s && s !== null ? Nt("Suspense Fallback") : Nt("Suspense");
+        return n.child !== s && s !== null ? Pt("Suspense Fallback") : Pt("Suspense");
       case 19:
-        return Nt("SuspenseList");
+        return Pt("SuspenseList");
       case 0:
       case 15:
-        return St(n.type, !1);
+        return Ct(n.type, !1);
       case 11:
-        return St(n.type.render, !1);
+        return Ct(n.type.render, !1);
       case 1:
-        return St(n.type, !0);
+        return Ct(n.type, !0);
       case 31:
-        return Nt("Activity");
+        return Pt("Activity");
       default:
         return "";
     }
@@ -1161,7 +1161,7 @@ Error generating stack: ` + c.message + `
 ` + c.stack;
     }
   }
-  var gi = Object.prototype.hasOwnProperty, Da = i.unstable_scheduleCallback, ia = i.unstable_cancelCallback, gc = i.unstable_shouldYield, aa = i.unstable_requestPaint, Pt = i.unstable_now, vi = i.unstable_getCurrentPriorityLevel, io = i.unstable_ImmediatePriority, vf = i.unstable_UserBlockingPriority, ao = i.unstable_NormalPriority, PS = i.unstable_LowPriority, yf = i.unstable_IdlePriority, IS = i.log, US = i.unstable_setDisableYieldValue, Us = null, $t = null;
+  var gi = Object.prototype.hasOwnProperty, Da = i.unstable_scheduleCallback, ia = i.unstable_cancelCallback, gc = i.unstable_shouldYield, aa = i.unstable_requestPaint, It = i.unstable_now, vi = i.unstable_getCurrentPriorityLevel, io = i.unstable_ImmediatePriority, vf = i.unstable_UserBlockingPriority, ao = i.unstable_NormalPriority, PS = i.unstable_LowPriority, yf = i.unstable_IdlePriority, IS = i.log, US = i.unstable_setDisableYieldValue, Us = null, $t = null;
   function yi(n) {
     if (typeof IS == "function" && US(n), $t && typeof $t.setStrictMode == "function")
       try {
@@ -1295,17 +1295,17 @@ Error generating stack: ` + c.message + `
   function jS(n, s, o, c, m, p) {
     var y = n.pendingLanes;
     n.pendingLanes = o, n.suspendedLanes = 0, n.pingedLanes = 0, n.warmLanes = 0, n.expiredLanes &= o, n.entangledLanes &= o, n.errorRecoveryDisabledLanes &= o, n.shellSuspendCounter = 0;
-    var T = n.entanglements, w = n.expirationTimes, U = n.hiddenUpdates;
+    var T = n.entanglements, w = n.expirationTimes, L = n.hiddenUpdates;
     for (o = y & ~o; 0 < o; ) {
-      var K = 31 - en(o), W = 1 << K;
-      T[K] = 0, w[K] = -1;
-      var z = U[K];
-      if (z !== null)
-        for (U[K] = null, K = 0; K < z.length; K++) {
-          var j = z[K];
+      var Y = 31 - en(o), Z = 1 << Y;
+      T[Y] = 0, w[Y] = -1;
+      var F = L[Y];
+      if (F !== null)
+        for (L[Y] = null, Y = 0; Y < F.length; Y++) {
+          var j = F[Y];
           j !== null && (j.lane &= -536870913);
         }
-      o &= ~W;
+      o &= ~Z;
     }
     c !== 0 && Sf(n, c, 0), p !== 0 && m === 0 && n.tag !== 0 && (n.suspendedLanes |= p & ~(y & ~s));
   }
@@ -1368,29 +1368,29 @@ Error generating stack: ` + c.message + `
     return n &= -n, 2 < n ? 8 < n ? (n & 134217727) !== 0 ? 32 : 268435456 : 8 : 2;
   }
   function kf() {
-    var n = ee.p;
+    var n = $.p;
     return n !== 0 ? n : (n = window.event, n === void 0 ? 32 : lv(n.type));
   }
   function Ef(n, s) {
-    var o = ee.p;
+    var o = $.p;
     try {
-      return ee.p = n, s();
+      return $.p = n, s();
     } finally {
-      ee.p = o;
+      $.p = o;
     }
   }
-  var bi = Math.random().toString(36).slice(2), Rt = "__reactFiber$" + bi, qt = "__reactProps$" + bi, Oa = "__reactContainer$" + bi, Sc = "__reactEvents$" + bi, qS = "__reactListeners$" + bi, VS = "__reactHandles$" + bi, _f = "__reactResources$" + bi, Fs = "__reactMarker$" + bi;
+  var bi = Math.random().toString(36).slice(2), At = "__reactFiber$" + bi, Vt = "__reactProps$" + bi, Oa = "__reactContainer$" + bi, Sc = "__reactEvents$" + bi, qS = "__reactListeners$" + bi, VS = "__reactHandles$" + bi, _f = "__reactResources$" + bi, Fs = "__reactMarker$" + bi;
   function Tc(n) {
-    delete n[Rt], delete n[qt], delete n[Sc], delete n[qS], delete n[VS];
+    delete n[At], delete n[Vt], delete n[Sc], delete n[qS], delete n[VS];
   }
   function Na(n) {
-    var s = n[Rt];
+    var s = n[At];
     if (s) return s;
     for (var o = n.parentNode; o; ) {
-      if (s = o[Oa] || o[Rt]) {
+      if (s = o[Oa] || o[At]) {
         if (o = s.alternate, s.child !== null || o !== null && o.child !== null)
           for (n = Yg(n); n !== null; ) {
-            if (o = n[Rt]) return o;
+            if (o = n[At]) return o;
             n = Yg(n);
           }
         return s;
@@ -1400,7 +1400,7 @@ Error generating stack: ` + c.message + `
     return null;
   }
   function Pa(n) {
-    if (n = n[Rt] || n[Oa]) {
+    if (n = n[At] || n[Oa]) {
       var s = n.tag;
       if (s === 5 || s === 6 || s === 13 || s === 31 || s === 26 || s === 27 || s === 3)
         return n;
@@ -1416,7 +1416,7 @@ Error generating stack: ` + c.message + `
     var s = n[_f];
     return s || (s = n[_f] = { hoistableStyles: /* @__PURE__ */ new Map(), hoistableScripts: /* @__PURE__ */ new Map() }), s;
   }
-  function Tt(n) {
+  function kt(n) {
     n[Fs] = !0;
   }
   var Rf = /* @__PURE__ */ new Set(), Af = {};
@@ -1608,7 +1608,7 @@ Error generating stack: ` + c.message + `
     if (s == null) {
       if (c != null) {
         if (o != null) throw Error(a(92));
-        if (Ae(c)) {
+        if (Ce(c)) {
           if (1 < c.length) throw Error(a(93));
           c = c[0];
         }
@@ -1758,7 +1758,7 @@ Error generating stack: ` + c.message + `
   function Lf(n) {
     var s = Pa(n);
     if (s && (n = s.stateNode)) {
-      var o = n[qt] || null;
+      var o = n[Vt] || null;
       e: switch (n = s.stateNode, s.type) {
         case "input":
           if (kc(
@@ -1779,7 +1779,7 @@ Error generating stack: ` + c.message + `
             ), s = 0; s < o.length; s++) {
               var c = o[s];
               if (c !== n && c.form === n.form) {
-                var m = c[qt] || null;
+                var m = c[Vt] || null;
                 if (!m) throw Error(a(90));
                 kc(
                   c,
@@ -1820,7 +1820,7 @@ Error generating stack: ` + c.message + `
   function js(n, s) {
     var o = n.stateNode;
     if (o === null) return null;
-    var c = o[qt] || null;
+    var c = o[Vt] || null;
     if (c === null) return null;
     o = c[s];
     e: switch (s) {
@@ -1878,7 +1878,7 @@ Error generating stack: ` + c.message + `
   function zf() {
     return !1;
   }
-  function Vt(n) {
+  function Ht(n) {
     function s(o, c, m, p, y) {
       this._reactName = o, this._targetInst = m, this.type = c, this.nativeEvent = p, this.target = y, this.currentTarget = null;
       for (var T in n)
@@ -1909,7 +1909,7 @@ Error generating stack: ` + c.message + `
     },
     defaultPrevented: 0,
     isTrusted: 0
-  }, vo = Vt(oa), Vs = v({}, oa, { view: 0, detail: 0 }), ZS = Vt(Vs), Dc, Oc, Hs, yo = v({}, Vs, {
+  }, vo = Ht(oa), Vs = v({}, oa, { view: 0, detail: 0 }), ZS = Ht(Vs), Dc, Oc, Hs, yo = v({}, Vs, {
     screenX: 0,
     screenY: 0,
     clientX: 0,
@@ -1932,15 +1932,15 @@ Error generating stack: ` + c.message + `
     movementY: function(n) {
       return "movementY" in n ? n.movementY : Oc;
     }
-  }), jf = Vt(yo), WS = v({}, yo, { dataTransfer: 0 }), $S = Vt(WS), eT = v({}, Vs, { relatedTarget: 0 }), Nc = Vt(eT), tT = v({}, oa, {
+  }), jf = Ht(yo), WS = v({}, yo, { dataTransfer: 0 }), $S = Ht(WS), eT = v({}, Vs, { relatedTarget: 0 }), Nc = Ht(eT), tT = v({}, oa, {
     animationName: 0,
     elapsedTime: 0,
     pseudoElement: 0
-  }), nT = Vt(tT), iT = v({}, oa, {
+  }), nT = Ht(tT), iT = v({}, oa, {
     clipboardData: function(n) {
       return "clipboardData" in n ? n.clipboardData : window.clipboardData;
     }
-  }), aT = Vt(iT), sT = v({}, oa, { data: 0 }), qf = Vt(sT), rT = {
+  }), aT = Ht(iT), sT = v({}, oa, { data: 0 }), qf = Ht(sT), rT = {
     Esc: "Escape",
     Spacebar: " ",
     Left: "ArrowLeft",
@@ -2029,7 +2029,7 @@ Error generating stack: ` + c.message + `
     which: function(n) {
       return n.type === "keypress" ? po(n) : n.type === "keydown" || n.type === "keyup" ? n.keyCode : 0;
     }
-  }), dT = Vt(uT), hT = v({}, yo, {
+  }), dT = Ht(uT), hT = v({}, yo, {
     pointerId: 0,
     width: 0,
     height: 0,
@@ -2040,7 +2040,7 @@ Error generating stack: ` + c.message + `
     twist: 0,
     pointerType: 0,
     isPrimary: 0
-  }), Vf = Vt(hT), fT = v({}, Vs, {
+  }), Vf = Ht(hT), fT = v({}, Vs, {
     touches: 0,
     targetTouches: 0,
     changedTouches: 0,
@@ -2049,11 +2049,11 @@ Error generating stack: ` + c.message + `
     ctrlKey: 0,
     shiftKey: 0,
     getModifierState: Pc
-  }), mT = Vt(fT), pT = v({}, oa, {
+  }), mT = Ht(fT), pT = v({}, oa, {
     propertyName: 0,
     elapsedTime: 0,
     pseudoElement: 0
-  }), gT = Vt(pT), vT = v({}, yo, {
+  }), gT = Ht(pT), vT = v({}, yo, {
     deltaX: function(n) {
       return "deltaX" in n ? n.deltaX : "wheelDeltaX" in n ? -n.wheelDeltaX : 0;
     },
@@ -2062,10 +2062,10 @@ Error generating stack: ` + c.message + `
     },
     deltaZ: 0,
     deltaMode: 0
-  }), yT = Vt(vT), bT = v({}, oa, {
+  }), yT = Ht(vT), bT = v({}, oa, {
     newState: 0,
     oldState: 0
-  }), ST = Vt(bT), TT = [9, 13, 27, 32], Ic = Kn && "CompositionEvent" in window, Gs = null;
+  }), ST = Ht(bT), TT = [9, 13, 27, 32], Ic = Kn && "CompositionEvent" in window, Gs = null;
   Kn && "documentMode" in document && (Gs = document.documentMode);
   var CT = Kn && "TextEvent" in window && !Gs, Hf = Kn && (!Ic || Gs && 8 < Gs && 11 >= Gs), Gf = " ", Yf = !1;
   function Kf(n, s) {
@@ -2402,11 +2402,11 @@ Error generating stack: ` + c.message + `
       ) ? 26 : n === "html" || n === "head" || n === "body" ? 27 : 5;
     else
       e: switch (n) {
-        case Y:
-          return n = nn(31, o, s, m), n.elementType = Y, n.lanes = p, n;
+        case K:
+          return n = nn(31, o, s, m), n.elementType = K, n.lanes = p, n;
         case C:
           return da(o.children, m, p, s);
-        case R:
+        case A:
           y = 8, m |= 24;
           break;
         case E:
@@ -2421,13 +2421,13 @@ Error generating stack: ` + c.message + `
               case O:
                 y = 10;
                 break e;
-              case B:
+              case I:
                 y = 9;
                 break e;
               case _:
                 y = 11;
                 break e;
-              case F:
+              case z:
                 y = 14;
                 break e;
               case Q:
@@ -2507,7 +2507,7 @@ Error generating stack: ` + c.message + `
   function ym(n, s) {
     mn[pn++] = Pn, mn[pn++] = In, mn[pn++] = Ti, Pn = s.id, In = s.overflow, Ti = n;
   }
-  var At = null, We = null, Le = !1, Ci = null, gn = !1, Jc = Error(a(519));
+  var wt = null, We = null, Le = !1, Ci = null, gn = !1, Jc = Error(a(519));
   function ki(n) {
     var s = Error(
       a(
@@ -2520,33 +2520,33 @@ Error generating stack: ` + c.message + `
   }
   function bm(n) {
     var s = n.stateNode, o = n.type, c = n.memoizedProps;
-    switch (s[Rt] = n, s[qt] = c, o) {
+    switch (s[At] = n, s[Vt] = c, o) {
       case "dialog":
-        De("cancel", s), De("close", s);
+        Oe("cancel", s), Oe("close", s);
         break;
       case "iframe":
       case "object":
       case "embed":
-        De("load", s);
+        Oe("load", s);
         break;
       case "video":
       case "audio":
         for (o = 0; o < br.length; o++)
-          De(br[o], s);
+          Oe(br[o], s);
         break;
       case "source":
-        De("error", s);
+        Oe("error", s);
         break;
       case "img":
       case "image":
       case "link":
-        De("error", s), De("load", s);
+        Oe("error", s), Oe("load", s);
         break;
       case "details":
-        De("toggle", s);
+        Oe("toggle", s);
         break;
       case "input":
-        De("invalid", s), Of(
+        Oe("invalid", s), Of(
           s,
           c.value,
           c.defaultValue,
@@ -2558,16 +2558,16 @@ Error generating stack: ` + c.message + `
         );
         break;
       case "select":
-        De("invalid", s);
+        Oe("invalid", s);
         break;
       case "textarea":
-        De("invalid", s), Pf(s, c.value, c.defaultValue, c.children);
+        Oe("invalid", s), Pf(s, c.value, c.defaultValue, c.children);
     }
-    o = c.children, typeof o != "string" && typeof o != "number" && typeof o != "bigint" || s.textContent === "" + o || c.suppressHydrationWarning === !0 || Ug(s.textContent, o) ? (c.popover != null && (De("beforetoggle", s), De("toggle", s)), c.onScroll != null && De("scroll", s), c.onScrollEnd != null && De("scrollend", s), c.onClick != null && (s.onclick = Yn), s = !0) : s = !1, s || ki(n, !0);
+    o = c.children, typeof o != "string" && typeof o != "number" && typeof o != "bigint" || s.textContent === "" + o || c.suppressHydrationWarning === !0 || Ug(s.textContent, o) ? (c.popover != null && (Oe("beforetoggle", s), Oe("toggle", s)), c.onScroll != null && Oe("scroll", s), c.onScrollEnd != null && Oe("scrollend", s), c.onClick != null && (s.onclick = Yn), s = !0) : s = !1, s || ki(n, !0);
   }
   function Sm(n) {
-    for (At = n.return; At; )
-      switch (At.tag) {
+    for (wt = n.return; wt; )
+      switch (wt.tag) {
         case 5:
         case 31:
         case 13:
@@ -2578,11 +2578,11 @@ Error generating stack: ` + c.message + `
           gn = !0;
           return;
         default:
-          At = At.return;
+          wt = wt.return;
       }
   }
   function Xa(n) {
-    if (n !== At) return !1;
+    if (n !== wt) return !1;
     if (!Le) return Sm(n), Le = !0, !1;
     var s = n.tag, o;
     if ((o = s !== 3 && s !== 27) && ((o = s === 5) && (o = n.type, o = !(o !== "form" && o !== "button") || md(n.type, n.memoizedProps)), o = !o), o && We && ki(n), Sm(n), s === 13) {
@@ -2592,16 +2592,16 @@ Error generating stack: ` + c.message + `
       if (n = n.memoizedState, n = n !== null ? n.dehydrated : null, !n) throw Error(a(317));
       We = Gg(n);
     } else
-      s === 27 ? (s = We, Li(n.type) ? (n = bd, bd = null, We = n) : We = s) : We = At ? yn(n.stateNode.nextSibling) : null;
+      s === 27 ? (s = We, Li(n.type) ? (n = bd, bd = null, We = n) : We = s) : We = wt ? yn(n.stateNode.nextSibling) : null;
     return !0;
   }
   function ha() {
-    We = At = null, Le = !1;
+    We = wt = null, Le = !1;
   }
   function Zc() {
     var n = Ci;
-    return n !== null && (Kt === null ? Kt = n : Kt.push.apply(
-      Kt,
+    return n !== null && (Xt === null ? Xt = n : Xt.push.apply(
+      Xt,
       n
     ), Ci = null), n;
   }
@@ -2610,7 +2610,7 @@ Error generating stack: ` + c.message + `
   }
   var Wc = M(null), fa = null, Jn = null;
   function Ei(n, s, o) {
-    ne(Wc, s._currentValue), s._currentValue = o;
+    ae(Wc, s._currentValue), s._currentValue = o;
   }
   function Zn(n) {
     n._currentValue = Wc.current, V(Wc);
@@ -2677,7 +2677,7 @@ Error generating stack: ` + c.message + `
           var T = m.type;
           tn(m.pendingProps.value, y.value) || (n !== null ? n.push(T) : n = [T]);
         }
-      } else if (m === ve.current) {
+      } else if (m === ge.current) {
         if (y = m.alternate, y === null) throw Error(a(387));
         y.memoizedState.memoizedState !== m.memoizedState.memoizedState && (n !== null ? n.push(Er) : n = [Er]);
       }
@@ -2704,7 +2704,7 @@ Error generating stack: ` + c.message + `
   function ma(n) {
     fa = n, Jn = null, n = n.dependencies, n !== null && (n.firstContext = null);
   }
-  function wt(n) {
+  function xt(n) {
     return Tm(fa, n);
   }
   function Ao(n, s) {
@@ -2730,7 +2730,7 @@ Error generating stack: ` + c.message + `
         return o();
       });
     };
-  }, BT = i.unstable_scheduleCallback, FT = i.unstable_NormalPriority, ht = {
+  }, BT = i.unstable_scheduleCallback, FT = i.unstable_NormalPriority, ft = {
     $$typeof: O,
     Consumer: null,
     Provider: null,
@@ -2794,7 +2794,7 @@ Error generating stack: ` + c.message + `
   }
   var km = q.S;
   q.S = function(n, s) {
-    rg = Pt(), typeof s == "object" && s !== null && typeof s.then == "function" && zT(n, s), km !== null && km(n, s);
+    rg = It(), typeof s == "object" && s !== null && typeof s.then == "function" && zT(n, s), km !== null && km(n, s);
   };
   var pa = M(null);
   function iu() {
@@ -2802,11 +2802,11 @@ Error generating stack: ` + c.message + `
     return n !== null ? n : Je.pooledCache;
   }
   function wo(n, s) {
-    s === null ? ne(pa, pa.current) : ne(pa, s.pool);
+    s === null ? ae(pa, pa.current) : ae(pa, s.pool);
   }
   function Em() {
     var n = iu();
-    return n === null ? null : { parent: ht._currentValue, pool: n };
+    return n === null ? null : { parent: ft._currentValue, pool: n };
   }
   var Wa = Error(a(460)), au = Error(a(474)), xo = Error(a(542)), Mo = { then: function() {
   } };
@@ -2885,8 +2885,8 @@ Error generating stack: ` + c.message + `
   function xm(n) {
     function s(P, D) {
       if (n) {
-        var I = P.deletions;
-        I === null ? (P.deletions = [D], P.flags |= 16) : I.push(D);
+        var U = P.deletions;
+        U === null ? (P.deletions = [D], P.flags |= 16) : U.push(D);
       }
     }
     function o(P, D) {
@@ -2903,151 +2903,151 @@ Error generating stack: ` + c.message + `
     function m(P, D) {
       return P = Xn(P, D), P.index = 0, P.sibling = null, P;
     }
-    function p(P, D, I) {
-      return P.index = I, n ? (I = P.alternate, I !== null ? (I = I.index, I < D ? (P.flags |= 67108866, D) : I) : (P.flags |= 67108866, D)) : (P.flags |= 1048576, D);
+    function p(P, D, U) {
+      return P.index = U, n ? (U = P.alternate, U !== null ? (U = U.index, U < D ? (P.flags |= 67108866, D) : U) : (P.flags |= 67108866, D)) : (P.flags |= 1048576, D);
     }
     function y(P) {
       return n && P.alternate === null && (P.flags |= 67108866), P;
     }
-    function T(P, D, I, X) {
-      return D === null || D.tag !== 6 ? (D = Yc(I, P.mode, X), D.return = P, D) : (D = m(D, I), D.return = P, D);
+    function T(P, D, U, X) {
+      return D === null || D.tag !== 6 ? (D = Yc(U, P.mode, X), D.return = P, D) : (D = m(D, U), D.return = P, D);
     }
-    function w(P, D, I, X) {
-      var be = I.type;
-      return be === C ? K(
+    function w(P, D, U, X) {
+      var be = U.type;
+      return be === C ? Y(
         P,
         D,
-        I.props.children,
+        U.props.children,
         X,
-        I.key
-      ) : D !== null && (D.elementType === be || typeof be == "object" && be !== null && be.$$typeof === Q && ga(be) === D.type) ? (D = m(D, I.props), tr(D, I), D.return = P, D) : (D = Eo(
-        I.type,
-        I.key,
-        I.props,
+        U.key
+      ) : D !== null && (D.elementType === be || typeof be == "object" && be !== null && be.$$typeof === Q && ga(be) === D.type) ? (D = m(D, U.props), tr(D, U), D.return = P, D) : (D = Eo(
+        U.type,
+        U.key,
+        U.props,
         null,
         P.mode,
         X
-      ), tr(D, I), D.return = P, D);
+      ), tr(D, U), D.return = P, D);
     }
-    function U(P, D, I, X) {
-      return D === null || D.tag !== 4 || D.stateNode.containerInfo !== I.containerInfo || D.stateNode.implementation !== I.implementation ? (D = Kc(I, P.mode, X), D.return = P, D) : (D = m(D, I.children || []), D.return = P, D);
+    function L(P, D, U, X) {
+      return D === null || D.tag !== 4 || D.stateNode.containerInfo !== U.containerInfo || D.stateNode.implementation !== U.implementation ? (D = Kc(U, P.mode, X), D.return = P, D) : (D = m(D, U.children || []), D.return = P, D);
     }
-    function K(P, D, I, X, be) {
+    function Y(P, D, U, X, be) {
       return D === null || D.tag !== 7 ? (D = da(
-        I,
+        U,
         P.mode,
         X,
         be
-      ), D.return = P, D) : (D = m(D, I), D.return = P, D);
+      ), D.return = P, D) : (D = m(D, U), D.return = P, D);
     }
-    function W(P, D, I) {
+    function Z(P, D, U) {
       if (typeof D == "string" && D !== "" || typeof D == "number" || typeof D == "bigint")
         return D = Yc(
           "" + D,
           P.mode,
-          I
+          U
         ), D.return = P, D;
       if (typeof D == "object" && D !== null) {
         switch (D.$$typeof) {
           case S:
-            return I = Eo(
+            return U = Eo(
               D.type,
               D.key,
               D.props,
               null,
               P.mode,
-              I
-            ), tr(I, D), I.return = P, I;
+              U
+            ), tr(U, D), U.return = P, U;
           case k:
             return D = Kc(
               D,
               P.mode,
-              I
+              U
             ), D.return = P, D;
           case Q:
-            return D = ga(D), W(P, D, I);
+            return D = ga(D), Z(P, D, U);
         }
-        if (Ae(D) || ie(D))
+        if (Ce(D) || ee(D))
           return D = da(
             D,
             P.mode,
-            I,
+            U,
             null
           ), D.return = P, D;
         if (typeof D.then == "function")
-          return W(P, Do(D), I);
+          return Z(P, Do(D), U);
         if (D.$$typeof === O)
-          return W(
+          return Z(
             P,
             Ao(P, D),
-            I
+            U
           );
         Oo(P, D);
       }
       return null;
     }
-    function z(P, D, I, X) {
+    function F(P, D, U, X) {
       var be = D !== null ? D.key : null;
-      if (typeof I == "string" && I !== "" || typeof I == "number" || typeof I == "bigint")
-        return be !== null ? null : T(P, D, "" + I, X);
-      if (typeof I == "object" && I !== null) {
-        switch (I.$$typeof) {
+      if (typeof U == "string" && U !== "" || typeof U == "number" || typeof U == "bigint")
+        return be !== null ? null : T(P, D, "" + U, X);
+      if (typeof U == "object" && U !== null) {
+        switch (U.$$typeof) {
           case S:
-            return I.key === be ? w(P, D, I, X) : null;
+            return U.key === be ? w(P, D, U, X) : null;
           case k:
-            return I.key === be ? U(P, D, I, X) : null;
+            return U.key === be ? L(P, D, U, X) : null;
           case Q:
-            return I = ga(I), z(P, D, I, X);
+            return U = ga(U), F(P, D, U, X);
         }
-        if (Ae(I) || ie(I))
-          return be !== null ? null : K(P, D, I, X, null);
-        if (typeof I.then == "function")
-          return z(
+        if (Ce(U) || ee(U))
+          return be !== null ? null : Y(P, D, U, X, null);
+        if (typeof U.then == "function")
+          return F(
             P,
             D,
-            Do(I),
+            Do(U),
             X
           );
-        if (I.$$typeof === O)
-          return z(
+        if (U.$$typeof === O)
+          return F(
             P,
             D,
-            Ao(P, I),
+            Ao(P, U),
             X
           );
-        Oo(P, I);
+        Oo(P, U);
       }
       return null;
     }
-    function j(P, D, I, X, be) {
+    function j(P, D, U, X, be) {
       if (typeof X == "string" && X !== "" || typeof X == "number" || typeof X == "bigint")
-        return P = P.get(I) || null, T(D, P, "" + X, be);
+        return P = P.get(U) || null, T(D, P, "" + X, be);
       if (typeof X == "object" && X !== null) {
         switch (X.$$typeof) {
           case S:
             return P = P.get(
-              X.key === null ? I : X.key
+              X.key === null ? U : X.key
             ) || null, w(D, P, X, be);
           case k:
             return P = P.get(
-              X.key === null ? I : X.key
-            ) || null, U(D, P, X, be);
+              X.key === null ? U : X.key
+            ) || null, L(D, P, X, be);
           case Q:
             return X = ga(X), j(
               P,
               D,
-              I,
+              U,
               X,
               be
             );
         }
-        if (Ae(X) || ie(X))
-          return P = P.get(I) || null, K(D, P, X, be, null);
+        if (Ce(X) || ee(X))
+          return P = P.get(U) || null, Y(D, P, X, be, null);
         if (typeof X.then == "function")
           return j(
             P,
             D,
-            I,
+            U,
             Do(X),
             be
           );
@@ -3055,7 +3055,7 @@ Error generating stack: ` + c.message + `
           return j(
             P,
             D,
-            I,
+            U,
             Ao(D, X),
             be
           );
@@ -3063,89 +3063,89 @@ Error generating stack: ` + c.message + `
       }
       return null;
     }
-    function fe(P, D, I, X) {
-      for (var be = null, Fe = null, pe = D, _e = D = 0, Ue = null; pe !== null && _e < I.length; _e++) {
-        pe.index > _e ? (Ue = pe, pe = null) : Ue = pe.sibling;
-        var ze = z(
+    function pe(P, D, U, X) {
+      for (var be = null, Fe = null, ve = D, Ae = D = 0, Ue = null; ve !== null && Ae < U.length; Ae++) {
+        ve.index > Ae ? (Ue = ve, ve = null) : Ue = ve.sibling;
+        var ze = F(
           P,
-          pe,
-          I[_e],
+          ve,
+          U[Ae],
           X
         );
         if (ze === null) {
-          pe === null && (pe = Ue);
+          ve === null && (ve = Ue);
           break;
         }
-        n && pe && ze.alternate === null && s(P, pe), D = p(ze, D, _e), Fe === null ? be = ze : Fe.sibling = ze, Fe = ze, pe = Ue;
+        n && ve && ze.alternate === null && s(P, ve), D = p(ze, D, Ae), Fe === null ? be = ze : Fe.sibling = ze, Fe = ze, ve = Ue;
       }
-      if (_e === I.length)
-        return o(P, pe), Le && Qn(P, _e), be;
-      if (pe === null) {
-        for (; _e < I.length; _e++)
-          pe = W(P, I[_e], X), pe !== null && (D = p(
-            pe,
+      if (Ae === U.length)
+        return o(P, ve), Le && Qn(P, Ae), be;
+      if (ve === null) {
+        for (; Ae < U.length; Ae++)
+          ve = Z(P, U[Ae], X), ve !== null && (D = p(
+            ve,
             D,
-            _e
-          ), Fe === null ? be = pe : Fe.sibling = pe, Fe = pe);
-        return Le && Qn(P, _e), be;
+            Ae
+          ), Fe === null ? be = ve : Fe.sibling = ve, Fe = ve);
+        return Le && Qn(P, Ae), be;
       }
-      for (pe = c(pe); _e < I.length; _e++)
+      for (ve = c(ve); Ae < U.length; Ae++)
         Ue = j(
-          pe,
+          ve,
           P,
-          _e,
-          I[_e],
+          Ae,
+          U[Ae],
           X
-        ), Ue !== null && (n && Ue.alternate !== null && pe.delete(
-          Ue.key === null ? _e : Ue.key
+        ), Ue !== null && (n && Ue.alternate !== null && ve.delete(
+          Ue.key === null ? Ae : Ue.key
         ), D = p(
           Ue,
           D,
-          _e
+          Ae
         ), Fe === null ? be = Ue : Fe.sibling = Ue, Fe = Ue);
-      return n && pe.forEach(function(qi) {
+      return n && ve.forEach(function(qi) {
         return s(P, qi);
-      }), Le && Qn(P, _e), be;
+      }), Le && Qn(P, Ae), be;
     }
-    function Se(P, D, I, X) {
-      if (I == null) throw Error(a(151));
-      for (var be = null, Fe = null, pe = D, _e = D = 0, Ue = null, ze = I.next(); pe !== null && !ze.done; _e++, ze = I.next()) {
-        pe.index > _e ? (Ue = pe, pe = null) : Ue = pe.sibling;
-        var qi = z(P, pe, ze.value, X);
+    function Se(P, D, U, X) {
+      if (U == null) throw Error(a(151));
+      for (var be = null, Fe = null, ve = D, Ae = D = 0, Ue = null, ze = U.next(); ve !== null && !ze.done; Ae++, ze = U.next()) {
+        ve.index > Ae ? (Ue = ve, ve = null) : Ue = ve.sibling;
+        var qi = F(P, ve, ze.value, X);
         if (qi === null) {
-          pe === null && (pe = Ue);
+          ve === null && (ve = Ue);
           break;
         }
-        n && pe && qi.alternate === null && s(P, pe), D = p(qi, D, _e), Fe === null ? be = qi : Fe.sibling = qi, Fe = qi, pe = Ue;
+        n && ve && qi.alternate === null && s(P, ve), D = p(qi, D, Ae), Fe === null ? be = qi : Fe.sibling = qi, Fe = qi, ve = Ue;
       }
       if (ze.done)
-        return o(P, pe), Le && Qn(P, _e), be;
-      if (pe === null) {
-        for (; !ze.done; _e++, ze = I.next())
-          ze = W(P, ze.value, X), ze !== null && (D = p(ze, D, _e), Fe === null ? be = ze : Fe.sibling = ze, Fe = ze);
-        return Le && Qn(P, _e), be;
+        return o(P, ve), Le && Qn(P, Ae), be;
+      if (ve === null) {
+        for (; !ze.done; Ae++, ze = U.next())
+          ze = Z(P, ze.value, X), ze !== null && (D = p(ze, D, Ae), Fe === null ? be = ze : Fe.sibling = ze, Fe = ze);
+        return Le && Qn(P, Ae), be;
       }
-      for (pe = c(pe); !ze.done; _e++, ze = I.next())
-        ze = j(pe, P, _e, ze.value, X), ze !== null && (n && ze.alternate !== null && pe.delete(ze.key === null ? _e : ze.key), D = p(ze, D, _e), Fe === null ? be = ze : Fe.sibling = ze, Fe = ze);
-      return n && pe.forEach(function(WC) {
+      for (ve = c(ve); !ze.done; Ae++, ze = U.next())
+        ze = j(ve, P, Ae, ze.value, X), ze !== null && (n && ze.alternate !== null && ve.delete(ze.key === null ? Ae : ze.key), D = p(ze, D, Ae), Fe === null ? be = ze : Fe.sibling = ze, Fe = ze);
+      return n && ve.forEach(function(WC) {
         return s(P, WC);
-      }), Le && Qn(P, _e), be;
+      }), Le && Qn(P, Ae), be;
     }
-    function Ke(P, D, I, X) {
-      if (typeof I == "object" && I !== null && I.type === C && I.key === null && (I = I.props.children), typeof I == "object" && I !== null) {
-        switch (I.$$typeof) {
+    function Ke(P, D, U, X) {
+      if (typeof U == "object" && U !== null && U.type === C && U.key === null && (U = U.props.children), typeof U == "object" && U !== null) {
+        switch (U.$$typeof) {
           case S:
             e: {
-              for (var be = I.key; D !== null; ) {
+              for (var be = U.key; D !== null; ) {
                 if (D.key === be) {
-                  if (be = I.type, be === C) {
+                  if (be = U.type, be === C) {
                     if (D.tag === 7) {
                       o(
                         P,
                         D.sibling
                       ), X = m(
                         D,
-                        I.props.children
+                        U.props.children
                       ), X.return = P, P = X;
                       break e;
                     }
@@ -3153,7 +3153,7 @@ Error generating stack: ` + c.message + `
                     o(
                       P,
                       D.sibling
-                    ), X = m(D, I.props), tr(X, I), X.return = P, P = X;
+                    ), X = m(D, U.props), tr(X, U), X.return = P, P = X;
                     break e;
                   }
                   o(P, D);
@@ -3161,30 +3161,30 @@ Error generating stack: ` + c.message + `
                 } else s(P, D);
                 D = D.sibling;
               }
-              I.type === C ? (X = da(
-                I.props.children,
+              U.type === C ? (X = da(
+                U.props.children,
                 P.mode,
                 X,
-                I.key
+                U.key
               ), X.return = P, P = X) : (X = Eo(
-                I.type,
-                I.key,
-                I.props,
+                U.type,
+                U.key,
+                U.props,
                 null,
                 P.mode,
                 X
-              ), tr(X, I), X.return = P, P = X);
+              ), tr(X, U), X.return = P, P = X);
             }
             return y(P);
           case k:
             e: {
-              for (be = I.key; D !== null; ) {
+              for (be = U.key; D !== null; ) {
                 if (D.key === be)
-                  if (D.tag === 4 && D.stateNode.containerInfo === I.containerInfo && D.stateNode.implementation === I.implementation) {
+                  if (D.tag === 4 && D.stateNode.containerInfo === U.containerInfo && D.stateNode.implementation === U.implementation) {
                     o(
                       P,
                       D.sibling
-                    ), X = m(D, I.children || []), X.return = P, P = X;
+                    ), X = m(D, U.children || []), X.return = P, P = X;
                     break e;
                   } else {
                     o(P, D);
@@ -3193,64 +3193,64 @@ Error generating stack: ` + c.message + `
                 else s(P, D);
                 D = D.sibling;
               }
-              X = Kc(I, P.mode, X), X.return = P, P = X;
+              X = Kc(U, P.mode, X), X.return = P, P = X;
             }
             return y(P);
           case Q:
-            return I = ga(I), Ke(
+            return U = ga(U), Ke(
               P,
               D,
-              I,
+              U,
               X
             );
         }
-        if (Ae(I))
-          return fe(
+        if (Ce(U))
+          return pe(
             P,
             D,
-            I,
+            U,
             X
           );
-        if (ie(I)) {
-          if (be = ie(I), typeof be != "function") throw Error(a(150));
-          return I = be.call(I), Se(
+        if (ee(U)) {
+          if (be = ee(U), typeof be != "function") throw Error(a(150));
+          return U = be.call(U), Se(
             P,
             D,
-            I,
+            U,
             X
           );
         }
-        if (typeof I.then == "function")
+        if (typeof U.then == "function")
           return Ke(
             P,
             D,
-            Do(I),
+            Do(U),
             X
           );
-        if (I.$$typeof === O)
+        if (U.$$typeof === O)
           return Ke(
             P,
             D,
-            Ao(P, I),
+            Ao(P, U),
             X
           );
-        Oo(P, I);
+        Oo(P, U);
       }
-      return typeof I == "string" && I !== "" || typeof I == "number" || typeof I == "bigint" ? (I = "" + I, D !== null && D.tag === 6 ? (o(P, D.sibling), X = m(D, I), X.return = P, P = X) : (o(P, D), X = Yc(I, P.mode, X), X.return = P, P = X), y(P)) : o(P, D);
+      return typeof U == "string" && U !== "" || typeof U == "number" || typeof U == "bigint" ? (U = "" + U, D !== null && D.tag === 6 ? (o(P, D.sibling), X = m(D, U), X.return = P, P = X) : (o(P, D), X = Yc(U, P.mode, X), X.return = P, P = X), y(P)) : o(P, D);
     }
-    return function(P, D, I, X) {
+    return function(P, D, U, X) {
       try {
         er = 0;
         var be = Ke(
           P,
           D,
-          I,
+          U,
           X
         );
         return $a = null, be;
-      } catch (pe) {
-        if (pe === Wa || pe === xo) throw pe;
-        var Fe = nn(29, pe, null, P.mode);
+      } catch (ve) {
+        if (ve === Wa || ve === xo) throw ve;
+        var Fe = nn(29, ve, null, P.mode);
         return Fe.lanes = X, Fe.return = P, Fe;
       } finally {
       }
@@ -3335,18 +3335,18 @@ Error generating stack: ` + c.message + `
     var p = m.firstBaseUpdate, y = m.lastBaseUpdate, T = m.shared.pending;
     if (T !== null) {
       m.shared.pending = null;
-      var w = T, U = w.next;
-      w.next = null, y === null ? p = U : y.next = U, y = w;
-      var K = n.alternate;
-      K !== null && (K = K.updateQueue, T = K.lastBaseUpdate, T !== y && (T === null ? K.firstBaseUpdate = U : T.next = U, K.lastBaseUpdate = w));
+      var w = T, L = w.next;
+      w.next = null, y === null ? p = L : y.next = L, y = w;
+      var Y = n.alternate;
+      Y !== null && (Y = Y.updateQueue, T = Y.lastBaseUpdate, T !== y && (T === null ? Y.firstBaseUpdate = L : T.next = L, Y.lastBaseUpdate = w));
     }
     if (p !== null) {
-      var W = m.baseState;
-      y = 0, K = U = w = null, T = p;
+      var Z = m.baseState;
+      y = 0, Y = L = w = null, T = p;
       do {
-        var z = T.lane & -536870913, j = z !== T.lane;
-        if (j ? (Ie & z) === z : (c & z) === z) {
-          z !== 0 && z === Ja && (lu = !0), K !== null && (K = K.next = {
+        var F = T.lane & -536870913, j = F !== T.lane;
+        if (j ? (Ie & F) === F : (c & F) === F) {
+          F !== 0 && F === Ja && (lu = !0), Y !== null && (Y = Y.next = {
             lane: 0,
             tag: T.tag,
             payload: T.payload,
@@ -3354,43 +3354,43 @@ Error generating stack: ` + c.message + `
             next: null
           });
           e: {
-            var fe = n, Se = T;
-            z = s;
+            var pe = n, Se = T;
+            F = s;
             var Ke = o;
             switch (Se.tag) {
               case 1:
-                if (fe = Se.payload, typeof fe == "function") {
-                  W = fe.call(Ke, W, z);
+                if (pe = Se.payload, typeof pe == "function") {
+                  Z = pe.call(Ke, Z, F);
                   break e;
                 }
-                W = fe;
+                Z = pe;
                 break e;
               case 3:
-                fe.flags = fe.flags & -65537 | 128;
+                pe.flags = pe.flags & -65537 | 128;
               case 0:
-                if (fe = Se.payload, z = typeof fe == "function" ? fe.call(Ke, W, z) : fe, z == null) break e;
-                W = v({}, W, z);
+                if (pe = Se.payload, F = typeof pe == "function" ? pe.call(Ke, Z, F) : pe, F == null) break e;
+                Z = v({}, Z, F);
                 break e;
               case 2:
                 _i = !0;
             }
           }
-          z = T.callback, z !== null && (n.flags |= 64, j && (n.flags |= 8192), j = m.callbacks, j === null ? m.callbacks = [z] : j.push(z));
+          F = T.callback, F !== null && (n.flags |= 64, j && (n.flags |= 8192), j = m.callbacks, j === null ? m.callbacks = [F] : j.push(F));
         } else
           j = {
-            lane: z,
+            lane: F,
             tag: T.tag,
             payload: T.payload,
             callback: T.callback,
             next: null
-          }, K === null ? (U = K = j, w = W) : K = K.next = j, y |= z;
+          }, Y === null ? (L = Y = j, w = Z) : Y = Y.next = j, y |= F;
         if (T = T.next, T === null) {
           if (T = m.shared.pending, T === null)
             break;
           j = T, T = j.next, j.next = null, m.lastBaseUpdate = j, m.shared.pending = null;
         }
       } while (!0);
-      K === null && (w = W), m.baseState = w, m.firstBaseUpdate = U, m.lastBaseUpdate = K, p === null && (m.shared.lanes = 0), Oi |= y, n.lanes = y, n.memoizedState = W;
+      Y === null && (w = Z), m.baseState = w, m.firstBaseUpdate = L, m.lastBaseUpdate = Y, p === null && (m.shared.lanes = 0), Oi |= y, n.lanes = y, n.memoizedState = Z;
     }
   }
   function Dm(n, s) {
@@ -3406,10 +3406,10 @@ Error generating stack: ` + c.message + `
   }
   var es = M(null), No = M(0);
   function Nm(n, s) {
-    n = ri, ne(No, n), ne(es, s), ri = n | s.baseLanes;
+    n = ri, ae(No, n), ae(es, s), ri = n | s.baseLanes;
   }
   function cu() {
-    ne(No, ri), ne(es, es.current);
+    ae(No, ri), ae(es, es.current);
   }
   function uu() {
     ri = No.current, V(es), V(No);
@@ -3417,16 +3417,16 @@ Error generating stack: ` + c.message + `
   var an = M(null), vn = null;
   function wi(n) {
     var s = n.alternate;
-    ne(ct, ct.current & 1), ne(an, n), vn === null && (s === null || es.current !== null || s.memoizedState !== null) && (vn = n);
+    ae(ct, ct.current & 1), ae(an, n), vn === null && (s === null || es.current !== null || s.memoizedState !== null) && (vn = n);
   }
   function du(n) {
-    ne(ct, ct.current), ne(an, n), vn === null && (vn = n);
+    ae(ct, ct.current), ae(an, n), vn === null && (vn = n);
   }
   function Pm(n) {
-    n.tag === 22 ? (ne(ct, ct.current), ne(an, n), vn === null && (vn = n)) : xi();
+    n.tag === 22 ? (ae(ct, ct.current), ae(an, n), vn === null && (vn = n)) : xi();
   }
   function xi() {
-    ne(ct, ct.current), ne(an, an.current);
+    ae(ct, ct.current), ae(an, an.current);
   }
   function sn(n) {
     V(an), vn === n && (vn = null), V(ct);
@@ -3453,7 +3453,7 @@ Error generating stack: ` + c.message + `
     }
     return null;
   }
-  var Wn = 0, Ee = null, Ge = null, ft = null, Io = !1, ts = !1, ba = !1, Uo = 0, sr = 0, ns = null, qT = 0;
+  var Wn = 0, _e = null, Ge = null, mt = null, Io = !1, ts = !1, ba = !1, Uo = 0, sr = 0, ns = null, qT = 0;
   function it() {
     throw Error(a(321));
   }
@@ -3464,7 +3464,7 @@ Error generating stack: ` + c.message + `
     return !0;
   }
   function fu(n, s, o, c, m, p) {
-    return Wn = p, Ee = s, s.memoizedState = null, s.updateQueue = null, s.lanes = 0, q.H = n === null || n.memoizedState === null ? vp : wu, ba = !1, p = o(c, m), ba = !1, ts && (p = Um(
+    return Wn = p, _e = s, s.memoizedState = null, s.updateQueue = null, s.lanes = 0, q.H = n === null || n.memoizedState === null ? vp : wu, ba = !1, p = o(c, m), ba = !1, ts && (p = Um(
       s,
       o,
       c,
@@ -3474,15 +3474,15 @@ Error generating stack: ` + c.message + `
   function Im(n) {
     q.H = lr;
     var s = Ge !== null && Ge.next !== null;
-    if (Wn = 0, ft = Ge = Ee = null, Io = !1, sr = 0, ns = null, s) throw Error(a(300));
-    n === null || mt || (n = n.dependencies, n !== null && Ro(n) && (mt = !0));
+    if (Wn = 0, mt = Ge = _e = null, Io = !1, sr = 0, ns = null, s) throw Error(a(300));
+    n === null || pt || (n = n.dependencies, n !== null && Ro(n) && (pt = !0));
   }
   function Um(n, s, o, c) {
-    Ee = n;
+    _e = n;
     var m = 0;
     do {
       if (ts && (ns = null), sr = 0, ts = !1, 25 <= m) throw Error(a(301));
-      if (m += 1, ft = Ge = null, n.updateQueue != null) {
+      if (m += 1, mt = Ge = null, n.updateQueue != null) {
         var p = n.updateQueue;
         p.lastEffect = null, p.events = null, p.stores = null, p.memoCache != null && (p.memoCache.index = 0);
       }
@@ -3492,7 +3492,7 @@ Error generating stack: ` + c.message + `
   }
   function VT() {
     var n = q.H, s = n.useState()[0];
-    return s = typeof s.then == "function" ? rr(s) : s, n = n.useState()[0], (Ge !== null ? Ge.memoizedState : null) !== n && (Ee.flags |= 1024), s;
+    return s = typeof s.then == "function" ? rr(s) : s, n = n.useState()[0], (Ge !== null ? Ge.memoizedState : null) !== n && (_e.flags |= 1024), s;
   }
   function mu() {
     var n = Uo !== 0;
@@ -3509,9 +3509,9 @@ Error generating stack: ` + c.message + `
       }
       Io = !1;
     }
-    Wn = 0, ft = Ge = Ee = null, ts = !1, sr = Uo = 0, ns = null;
+    Wn = 0, mt = Ge = _e = null, ts = !1, sr = Uo = 0, ns = null;
   }
-  function Ut() {
+  function Lt() {
     var n = {
       memoizedState: null,
       baseState: null,
@@ -3519,47 +3519,47 @@ Error generating stack: ` + c.message + `
       queue: null,
       next: null
     };
-    return ft === null ? Ee.memoizedState = ft = n : ft = ft.next = n, ft;
+    return mt === null ? _e.memoizedState = mt = n : mt = mt.next = n, mt;
   }
   function ut() {
     if (Ge === null) {
-      var n = Ee.alternate;
+      var n = _e.alternate;
       n = n !== null ? n.memoizedState : null;
     } else n = Ge.next;
-    var s = ft === null ? Ee.memoizedState : ft.next;
+    var s = mt === null ? _e.memoizedState : mt.next;
     if (s !== null)
-      ft = s, Ge = n;
+      mt = s, Ge = n;
     else {
       if (n === null)
-        throw Ee.alternate === null ? Error(a(467)) : Error(a(310));
+        throw _e.alternate === null ? Error(a(467)) : Error(a(310));
       Ge = n, n = {
         memoizedState: Ge.memoizedState,
         baseState: Ge.baseState,
         baseQueue: Ge.baseQueue,
         queue: Ge.queue,
         next: null
-      }, ft === null ? Ee.memoizedState = ft = n : ft = ft.next = n;
+      }, mt === null ? _e.memoizedState = mt = n : mt = mt.next = n;
     }
-    return ft;
+    return mt;
   }
   function Lo() {
     return { lastEffect: null, events: null, stores: null, memoCache: null };
   }
   function rr(n) {
     var s = sr;
-    return sr += 1, ns === null && (ns = []), n = Rm(ns, n, s), s = Ee, (ft === null ? s.memoizedState : ft.next) === null && (s = s.alternate, q.H = s === null || s.memoizedState === null ? vp : wu), n;
+    return sr += 1, ns === null && (ns = []), n = Rm(ns, n, s), s = _e, (mt === null ? s.memoizedState : mt.next) === null && (s = s.alternate, q.H = s === null || s.memoizedState === null ? vp : wu), n;
   }
   function Bo(n) {
     if (n !== null && typeof n == "object") {
       if (typeof n.then == "function") return rr(n);
-      if (n.$$typeof === O) return wt(n);
+      if (n.$$typeof === O) return xt(n);
     }
     throw Error(a(438, String(n)));
   }
   function vu(n) {
-    var s = null, o = Ee.updateQueue;
+    var s = null, o = _e.updateQueue;
     if (o !== null && (s = o.memoCache), s == null) {
-      var c = Ee.alternate;
+      var c = _e.alternate;
       c !== null && (c = c.updateQueue, c !== null && (c = c.memoCache, c != null && (s = {
         data: c.data.map(function(m) {
           return m.slice();
@@ -3567,9 +3567,9 @@ Error generating stack: ` + c.message + `
         index: 0
       })));
     }
-    if (s == null && (s = { data: [], index: 0 }), o === null && (o = Lo(), Ee.updateQueue = o), o.memoCache = s, o = s.data[s.index], o === void 0)
+    if (s == null && (s = { data: [], index: 0 }), o === null && (o = Lo(), _e.updateQueue = o), o.memoCache = s, o = s.data[s.index], o === void 0)
       for (o = s.data[s.index] = Array(n), c = 0; c < n; c++)
-        o[c] = H;
+        o[c] = G;
     return s.index++, o;
   }
   function $n(n, s) {
@@ -3594,48 +3594,48 @@ Error generating stack: ` + c.message + `
     if (p = n.baseState, m === null) n.memoizedState = p;
     else {
       s = m.next;
-      var T = y = null, w = null, U = s, K = !1;
+      var T = y = null, w = null, L = s, Y = !1;
       do {
-        var W = U.lane & -536870913;
-        if (W !== U.lane ? (Ie & W) === W : (Wn & W) === W) {
-          var z = U.revertLane;
-          if (z === 0)
+        var Z = L.lane & -536870913;
+        if (Z !== L.lane ? (Ie & Z) === Z : (Wn & Z) === Z) {
+          var F = L.revertLane;
+          if (F === 0)
             w !== null && (w = w.next = {
               lane: 0,
               revertLane: 0,
               gesture: null,
-              action: U.action,
-              hasEagerState: U.hasEagerState,
-              eagerState: U.eagerState,
+              action: L.action,
+              hasEagerState: L.hasEagerState,
+              eagerState: L.eagerState,
               next: null
-            }), W === Ja && (K = !0);
-          else if ((Wn & z) === z) {
-            U = U.next, z === Ja && (K = !0);
+            }), Z === Ja && (Y = !0);
+          else if ((Wn & F) === F) {
+            L = L.next, F === Ja && (Y = !0);
             continue;
           } else
-            W = {
+            Z = {
               lane: 0,
-              revertLane: U.revertLane,
+              revertLane: L.revertLane,
               gesture: null,
-              action: U.action,
-              hasEagerState: U.hasEagerState,
-              eagerState: U.eagerState,
+              action: L.action,
+              hasEagerState: L.hasEagerState,
+              eagerState: L.eagerState,
               next: null
-            }, w === null ? (T = w = W, y = p) : w = w.next = W, Ee.lanes |= z, Oi |= z;
-          W = U.action, ba && o(p, W), p = U.hasEagerState ? U.eagerState : o(p, W);
+            }, w === null ? (T = w = Z, y = p) : w = w.next = Z, _e.lanes |= F, Oi |= F;
+          Z = L.action, ba && o(p, Z), p = L.hasEagerState ? L.eagerState : o(p, Z);
         } else
-          z = {
-            lane: W,
-            revertLane: U.revertLane,
-            gesture: U.gesture,
-            action: U.action,
-            hasEagerState: U.hasEagerState,
-            eagerState: U.eagerState,
+          F = {
+            lane: Z,
+            revertLane: L.revertLane,
+            gesture: L.gesture,
+            action: L.action,
+            hasEagerState: L.hasEagerState,
+            eagerState: L.eagerState,
             next: null
-          }, w === null ? (T = w = z, y = p) : w = w.next = z, Ee.lanes |= W, Oi |= W;
-        U = U.next;
-      } while (U !== null && U !== s);
-      if (w === null ? y = p : w.next = T, !tn(p, n.memoizedState) && (mt = !0, K && (o = Za, o !== null)))
+          }, w === null ? (T = w = F, y = p) : w = w.next = F, _e.lanes |= Z, Oi |= Z;
+        L = L.next;
+      } while (L !== null && L !== s);
+      if (w === null ? y = p : w.next = T, !tn(p, n.memoizedState) && (pt = !0, Y && (o = Za, o !== null)))
         throw o;
       n.memoizedState = p, n.baseState = y, n.baseQueue = w, c.lastRenderedState = p;
     }
@@ -3652,12 +3652,12 @@ Error generating stack: ` + c.message + `
       do
         p = n(p, y.action), y = y.next;
       while (y !== m);
-      tn(p, s.memoizedState) || (mt = !0), s.memoizedState = p, s.baseQueue === null && (s.baseState = p), o.lastRenderedState = p;
+      tn(p, s.memoizedState) || (pt = !0), s.memoizedState = p, s.baseQueue === null && (s.baseState = p), o.lastRenderedState = p;
     }
     return [p, c];
   }
   function Lm(n, s, o) {
-    var c = Ee, m = ut(), p = Le;
+    var c = _e, m = ut(), p = Le;
     if (p) {
       if (o === void 0) throw Error(a(407));
       o = o();
@@ -3666,9 +3666,9 @@ Error generating stack: ` + c.message + `
       (Ge || m).memoizedState,
       o
     );
-    if (y && (m.memoizedState = o, mt = !0), m = m.queue, Cu(zm.bind(null, c, m, n), [
+    if (y && (m.memoizedState = o, pt = !0), m = m.queue, Cu(zm.bind(null, c, m, n), [
       n
-    ]), m.getSnapshot !== s || y || ft !== null && ft.memoizedState.tag & 1) {
+    ]), m.getSnapshot !== s || y || mt !== null && mt.memoizedState.tag & 1) {
       if (c.flags |= 2048, is(
         9,
         { destroy: void 0 },
@@ -3686,7 +3686,7 @@ Error generating stack: ` + c.message + `
     return o;
   }
   function Bm(n, s, o) {
-    n.flags |= 16384, n = { getSnapshot: s, value: o }, s = Ee.updateQueue, s === null ? (s = Lo(), Ee.updateQueue = s, s.stores = [n]) : (o = s.stores, o === null ? s.stores = [n] : o.push(n));
+    n.flags |= 16384, n = { getSnapshot: s, value: o }, s = _e.updateQueue, s === null ? (s = Lo(), _e.updateQueue = s, s.stores = [n]) : (o = s.stores, o === null ? s.stores = [n] : o.push(n));
   }
   function Fm(n, s, o, c) {
     s.value = o, s.getSnapshot = c, jm(s) && qm(n);
@@ -3708,10 +3708,10 @@ Error generating stack: ` + c.message + `
   }
   function qm(n) {
     var s = ua(n, 2);
-    s !== null && Xt(s, n, 2);
+    s !== null && Qt(s, n, 2);
   }
   function Su(n) {
-    var s = Ut();
+    var s = Lt();
     if (typeof n == "function") {
       var o = n;
       if (n = o(), ba) {
@@ -3765,16 +3765,16 @@ Error generating stack: ` + c.message + `
       try {
         var T = o(m, c), w = q.S;
         w !== null && w(y, T), Gm(n, s, T);
-      } catch (U) {
-        Tu(n, s, U);
+      } catch (L) {
+        Tu(n, s, L);
       } finally {
         p !== null && y.types !== null && (p.types = y.types), q.T = p;
       }
     } else
       try {
         p = o(m, c), Gm(n, s, p);
-      } catch (U) {
-        Tu(n, s, U);
+      } catch (L) {
+        Tu(n, s, L);
       }
   }
   function Gm(n, s, o) {
@@ -3812,7 +3812,7 @@ Error generating stack: ` + c.message + `
       var o = Je.formState;
       if (o !== null) {
         e: {
-          var c = Ee;
+          var c = _e;
           if (Le) {
             if (We) {
               t: {
@@ -3844,7 +3844,7 @@ Error generating stack: ` + c.message + `
         c && (s = o[0]);
       }
     }
-    return o = Ut(), o.memoizedState = o.baseState = s, c = {
+    return o = Lt(), o.memoizedState = o.baseState = s, c = {
       pending: null,
       lanes: 0,
       dispatch: null,
@@ -3852,21 +3852,21 @@ Error generating stack: ` + c.message + `
       lastRenderedState: s
     }, o.queue = c, o = mp.bind(
       null,
-      Ee,
+      _e,
       c
     ), c.dispatch = o, c = Su(!1), p = Au.bind(
       null,
-      Ee,
+      _e,
       !1,
       c.queue
-    ), c = Ut(), m = {
+    ), c = Lt(), m = {
       state: s,
       dispatch: null,
       action: n,
       pending: null
     }, c.queue = m, o = HT.bind(
       null,
-      Ee,
+      _e,
       m,
       p,
       o
@@ -3890,7 +3890,7 @@ Error generating stack: ` + c.message + `
     else c = s;
     s = ut();
     var m = s.queue, p = m.dispatch;
-    return o !== s.memoizedState && (Ee.flags |= 2048, is(
+    return o !== s.memoizedState && (_e.flags |= 2048, is(
       9,
       { destroy: void 0 },
       GT.bind(null, m, o),
@@ -3909,14 +3909,14 @@ Error generating stack: ` + c.message + `
     return o.memoizedState = n, [s, c, !1];
   }
   function is(n, s, o, c) {
-    return n = { tag: n, create: o, deps: c, inst: s, next: null }, s = Ee.updateQueue, s === null && (s = Lo(), Ee.updateQueue = s), o = s.lastEffect, o === null ? s.lastEffect = n.next = n : (c = o.next, o.next = n, n.next = c, s.lastEffect = n), n;
+    return n = { tag: n, create: o, deps: c, inst: s, next: null }, s = _e.updateQueue, s === null && (s = Lo(), _e.updateQueue = s), o = s.lastEffect, o === null ? s.lastEffect = n.next = n : (c = o.next, o.next = n, n.next = c, s.lastEffect = n), n;
   }
   function $m() {
     return ut().memoizedState;
   }
   function zo(n, s, o, c) {
-    var m = Ut();
-    Ee.flags |= n, m.memoizedState = is(
+    var m = Lt();
+    _e.flags |= n, m.memoizedState = is(
       1 | s,
       { destroy: void 0 },
       o,
@@ -3927,7 +3927,7 @@ Error generating stack: ` + c.message + `
     var m = ut();
     c = c === void 0 ? null : c;
     var p = m.memoizedState.inst;
-    Ge !== null && c !== null && hu(c, Ge.memoizedState.deps) ? m.memoizedState = is(s, p, o, c) : (Ee.flags |= n, m.memoizedState = is(
+    Ge !== null && c !== null && hu(c, Ge.memoizedState.deps) ? m.memoizedState = is(s, p, o, c) : (_e.flags |= n, m.memoizedState = is(
       1 | s,
       p,
       o,
@@ -3941,10 +3941,10 @@ Error generating stack: ` + c.message + `
     jo(2048, 8, n, s);
   }
   function YT(n) {
-    Ee.flags |= 4;
-    var s = Ee.updateQueue;
+    _e.flags |= 4;
+    var s = _e.updateQueue;
     if (s === null)
-      s = Lo(), Ee.updateQueue = s, s.events = [n];
+      s = Lo(), _e.updateQueue = s, s.events = [n];
     else {
       var o = s.events;
       o === null ? s.events = [n] : o.push(n);
@@ -4004,27 +4004,27 @@ Error generating stack: ` + c.message + `
     return o.memoizedState = [c, s], c;
   }
   function Eu(n, s, o) {
-    return o === void 0 || (Wn & 1073741824) !== 0 && (Ie & 261930) === 0 ? n.memoizedState = s : (n.memoizedState = o, n = lg(), Ee.lanes |= n, Oi |= n, o);
+    return o === void 0 || (Wn & 1073741824) !== 0 && (Ie & 261930) === 0 ? n.memoizedState = s : (n.memoizedState = o, n = lg(), _e.lanes |= n, Oi |= n, o);
   }
   function lp(n, s, o, c) {
-    return tn(o, s) ? o : es.current !== null ? (n = Eu(n, o, c), tn(n, s) || (mt = !0), n) : (Wn & 42) === 0 || (Wn & 1073741824) !== 0 && (Ie & 261930) === 0 ? (mt = !0, n.memoizedState = o) : (n = lg(), Ee.lanes |= n, Oi |= n, s);
+    return tn(o, s) ? o : es.current !== null ? (n = Eu(n, o, c), tn(n, s) || (pt = !0), n) : (Wn & 42) === 0 || (Wn & 1073741824) !== 0 && (Ie & 261930) === 0 ? (pt = !0, n.memoizedState = o) : (n = lg(), _e.lanes |= n, Oi |= n, s);
   }
   function cp(n, s, o, c, m) {
-    var p = ee.p;
-    ee.p = p !== 0 && 8 > p ? p : 8;
+    var p = $.p;
+    $.p = p !== 0 && 8 > p ? p : 8;
     var y = q.T, T = {};
     q.T = T, Au(n, !1, s, o);
     try {
-      var w = m(), U = q.S;
-      if (U !== null && U(T, w), w !== null && typeof w == "object" && typeof w.then == "function") {
-        var K = jT(
+      var w = m(), L = q.S;
+      if (L !== null && L(T, w), w !== null && typeof w == "object" && typeof w.then == "function") {
+        var Y = jT(
           w,
           c
         );
         or(
           n,
           s,
-          K,
+          Y,
           ln(n)
         );
       } else
@@ -4034,16 +4034,16 @@ Error generating stack: ` + c.message + `
           c,
           ln(n)
         );
-    } catch (W) {
+    } catch (Z) {
       or(
         n,
         s,
         { then: function() {
-        }, status: "rejected", reason: W },
+        }, status: "rejected", reason: Z },
         ln()
       );
     } finally {
-      ee.p = p, y !== null && T.types !== null && (y.types = T.types), q.T = y;
+      $.p = p, y !== null && T.types !== null && (y.types = T.types), q.T = y;
     }
   }
   function KT() {
@@ -4102,7 +4102,7 @@ Error generating stack: ` + c.message + `
     );
   }
   function Ru() {
-    return wt(Er);
+    return xt(Er);
   }
   function hp() {
     return ut().memoizedState;
@@ -4118,7 +4118,7 @@ Error generating stack: ` + c.message + `
           var o = ln();
           n = Ri(o);
           var c = Ai(s, n, o);
-          c !== null && (Xt(c, s, o), nr(c, s, o)), s = { cache: tu() }, n.payload = s;
+          c !== null && (Qt(c, s, o), nr(c, s, o)), s = { cache: tu() }, n.payload = s;
           return;
       }
       s = s.return;
@@ -4134,7 +4134,7 @@ Error generating stack: ` + c.message + `
       hasEagerState: !1,
       eagerState: null,
       next: null
-    }, qo(n) ? pp(s, o) : (o = Hc(n, s, o, c), o !== null && (Xt(o, n, c), gp(o, s, c)));
+    }, qo(n) ? pp(s, o) : (o = Hc(n, s, o, c), o !== null && (Qt(o, n, c), gp(o, s, c)));
   }
   function mp(n, s, o) {
     var c = ln();
@@ -4162,7 +4162,7 @@ Error generating stack: ` + c.message + `
         } finally {
         }
       if (o = Hc(n, s, m, c), o !== null)
-        return Xt(o, n, c), gp(o, s, c), !0;
+        return Qt(o, n, c), gp(o, s, c), !0;
     }
     return !1;
   }
@@ -4183,11 +4183,11 @@ Error generating stack: ` + c.message + `
         o,
         c,
         2
-      ), s !== null && Xt(s, n, 2);
+      ), s !== null && Qt(s, n, 2);
   }
   function qo(n) {
     var s = n.alternate;
-    return n === Ee || s !== null && s === Ee;
+    return n === _e || s !== null && s === _e;
   }
   function pp(n, s) {
     ts = Io = !0;
@@ -4201,7 +4201,7 @@ Error generating stack: ` + c.message + `
     }
   }
   var lr = {
-    readContext: wt,
+    readContext: xt,
     use: Bo,
     useCallback: it,
     useContext: it,
@@ -4227,15 +4227,15 @@ Error generating stack: ` + c.message + `
   };
   lr.useEffectEvent = it;
   var vp = {
-    readContext: wt,
+    readContext: xt,
     use: Bo,
     useCallback: function(n, s) {
-      return Ut().memoizedState = [
+      return Lt().memoizedState = [
         n,
         s === void 0 ? null : s
       ], n;
     },
-    useContext: wt,
+    useContext: xt,
     useEffect: ep,
     useImperativeHandle: function(n, s, o) {
       o = o != null ? o.concat([n]) : null, zo(
@@ -4252,7 +4252,7 @@ Error generating stack: ` + c.message + `
       zo(4, 2, n, s);
     },
     useMemo: function(n, s) {
-      var o = Ut();
+      var o = Lt();
       s = s === void 0 ? null : s;
       var c = n();
       if (ba) {
@@ -4266,7 +4266,7 @@ Error generating stack: ` + c.message + `
       return o.memoizedState = [c, s], c;
     },
     useReducer: function(n, s, o) {
-      var c = Ut();
+      var c = Lt();
       if (o !== void 0) {
         var m = o(s);
         if (ba) {
@@ -4286,36 +4286,36 @@ Error generating stack: ` + c.message + `
         lastRenderedState: m
       }, c.queue = n, n = n.dispatch = QT.bind(
         null,
-        Ee,
+        _e,
         n
       ), [c.memoizedState, n];
     },
     useRef: function(n) {
-      var s = Ut();
+      var s = Lt();
       return n = { current: n }, s.memoizedState = n;
     },
     useState: function(n) {
       n = Su(n);
-      var s = n.queue, o = mp.bind(null, Ee, s);
+      var s = n.queue, o = mp.bind(null, _e, s);
       return s.dispatch = o, [n.memoizedState, o];
     },
     useDebugValue: ku,
     useDeferredValue: function(n, s) {
-      var o = Ut();
+      var o = Lt();
       return Eu(o, n, s);
     },
     useTransition: function() {
       var n = Su(!1);
       return n = cp.bind(
         null,
-        Ee,
+        _e,
         n.queue,
         !0,
         !1
-      ), Ut().memoizedState = n, [!1, n];
+      ), Lt().memoizedState = n, [!1, n];
     },
     useSyncExternalStore: function(n, s, o) {
-      var c = Ee, m = Ut();
+      var c = _e, m = Lt();
       if (Le) {
         if (o === void 0)
           throw Error(a(407));
@@ -4343,7 +4343,7 @@ Error generating stack: ` + c.message + `
       ), o;
     },
     useId: function() {
-      var n = Ut(), s = Je.identifierPrefix;
+      var n = Lt(), s = Je.identifierPrefix;
       if (Le) {
         var o = In, c = Pn;
         o = (c & ~(1 << 32 - en(c) - 1)).toString(32) + o, s = "_" + s + "R_" + o, o = Uo++, 0 < o && (s += "H" + o.toString(32)), s += "_";
@@ -4355,7 +4355,7 @@ Error generating stack: ` + c.message + `
     useFormState: Qm,
     useActionState: Qm,
     useOptimistic: function(n) {
-      var s = Ut();
+      var s = Lt();
       s.memoizedState = s.baseState = n;
       var o = {
         pending: null,
@@ -4366,20 +4366,20 @@ Error generating stack: ` + c.message + `
       };
       return s.queue = o, s = Au.bind(
         null,
-        Ee,
+        _e,
         !0,
         o
       ), o.dispatch = s, [n, s];
     },
     useMemoCache: vu,
     useCacheRefresh: function() {
-      return Ut().memoizedState = XT.bind(
+      return Lt().memoizedState = XT.bind(
         null,
-        Ee
+        _e
       );
     },
     useEffectEvent: function(n) {
-      var s = Ut(), o = { impl: n };
+      var s = Lt(), o = { impl: n };
       return s.memoizedState = o, function() {
         if ((qe & 2) !== 0)
           throw Error(a(440));
@@ -4387,10 +4387,10 @@ Error generating stack: ` + c.message + `
       };
     }
   }, wu = {
-    readContext: wt,
+    readContext: xt,
     use: Bo,
     useCallback: rp,
-    useContext: wt,
+    useContext: xt,
     useEffect: Cu,
     useImperativeHandle: sp,
     useInsertionEffect: np,
@@ -4432,10 +4432,10 @@ Error generating stack: ` + c.message + `
   };
   wu.useEffectEvent = tp;
   var yp = {
-    readContext: wt,
+    readContext: xt,
     use: Bo,
     useCallback: rp,
-    useContext: wt,
+    useContext: xt,
     useEffect: Cu,
     useImperativeHandle: sp,
     useInsertionEffect: np,
@@ -4483,17 +4483,17 @@ Error generating stack: ` + c.message + `
     enqueueSetState: function(n, s, o) {
       n = n._reactInternals;
       var c = ln(), m = Ri(c);
-      m.payload = s, o != null && (m.callback = o), s = Ai(n, m, c), s !== null && (Xt(s, n, c), nr(s, n, c));
+      m.payload = s, o != null && (m.callback = o), s = Ai(n, m, c), s !== null && (Qt(s, n, c), nr(s, n, c));
     },
     enqueueReplaceState: function(n, s, o) {
       n = n._reactInternals;
       var c = ln(), m = Ri(c);
-      m.tag = 1, m.payload = s, o != null && (m.callback = o), s = Ai(n, m, c), s !== null && (Xt(s, n, c), nr(s, n, c));
+      m.tag = 1, m.payload = s, o != null && (m.callback = o), s = Ai(n, m, c), s !== null && (Qt(s, n, c), nr(s, n, c));
     },
     enqueueForceUpdate: function(n, s) {
       n = n._reactInternals;
       var o = ln(), c = Ri(o);
-      c.tag = 2, s != null && (c.callback = s), s = Ai(n, c, o), s !== null && (Xt(s, n, o), nr(s, n, o));
+      c.tag = 2, s != null && (c.callback = s), s = Ai(n, c, o), s !== null && (Qt(s, n, o), nr(s, n, o));
     }
   };
   function bp(n, s, o, c, m, p, y) {
@@ -4628,8 +4628,8 @@ Error generating stack: ` + c.message + `
     } while (o !== null);
     return !1;
   }
-  var Ou = Error(a(461)), mt = !1;
-  function xt(n, s, o, c) {
+  var Ou = Error(a(461)), pt = !1;
+  function Mt(n, s, o, c) {
     s.child = n === null ? Mm(s, null, o, c) : ya(
       s,
       n.child,
@@ -4652,7 +4652,7 @@ Error generating stack: ` + c.message + `
       y,
       p,
       m
-    ), T = mu(), n !== null && !mt ? (pu(n, s, m), ei(n, s, m)) : (Le && T && Xc(s), s.flags |= 1, xt(n, s, c, m), s.child);
+    ), T = mu(), n !== null && !pt ? (pu(n, s, m), ei(n, s, m)) : (Le && T && Xc(s), s.flags |= 1, Mt(n, s, c, m), s.child);
   }
   function wp(n, s, o, c, m) {
     if (n === null) {
@@ -4683,8 +4683,8 @@ Error generating stack: ` + c.message + `
     if (n !== null) {
       var p = n.memoizedProps;
       if (Xs(p, c) && n.ref === s.ref)
-        if (mt = !1, s.pendingProps = c = p, zu(n, m))
-          (n.flags & 131072) !== 0 && (mt = !0);
+        if (pt = !1, s.pendingProps = c = p, zu(n, m))
+          (n.flags & 131072) !== 0 && (pt = !0);
         else
           return s.lanes = n.lanes, ei(n, s, m);
     }
@@ -4733,7 +4733,7 @@ Error generating stack: ` + c.message + `
         );
     } else
       p !== null ? (wo(s, p.cachePool), Nm(s, p), xi(), s.memoizedState = null) : (n !== null && wo(s, null), cu(), xi());
-    return xt(n, s, m, o), s.child;
+    return Mt(n, s, m, o), s.child;
   }
   function cr(n, s) {
     return n !== null && n.tag === 22 || s.stateNode !== null || (s.stateNode = {
@@ -4745,7 +4745,7 @@ Error generating stack: ` + c.message + `
   }
   function Dp(n, s, o, c, m) {
     var p = iu();
-    return p = p === null ? null : { parent: ht._currentValue, pool: p }, s.memoizedState = {
+    return p = p === null ? null : { parent: ft._currentValue, pool: p }, s.memoizedState = {
       baseLanes: o,
       cachePool: p
     }, n !== null && wo(s, null), cu(), Pm(s), n !== null && Qa(n, s, c, !0), s.childLanes = m, null;
@@ -4773,7 +4773,7 @@ Error generating stack: ` + c.message + `
           treeContext: Ti !== null ? { id: Pn, overflow: In } : null,
           retryLane: 536870912,
           hydrationErrors: null
-        }, o = pm(n), o.return = s, s.child = o, At = s, We = null)) : n = null, n === null) throw ki(s);
+        }, o = pm(n), o.return = s, s.child = o, wt = s, We = null)) : n = null, n === null) throw ki(s);
         return s.lanes = 536870912, null;
       }
       return Ho(s, c);
@@ -4791,16 +4791,16 @@ Error generating stack: ` + c.message + `
         else if (s.memoizedState !== null)
           s.child = n.child, s.flags |= 128, s = null;
         else throw Error(a(558));
-      else if (mt || Qa(n, s, o, !1), m = (o & n.childLanes) !== 0, mt || m) {
+      else if (pt || Qa(n, s, o, !1), m = (o & n.childLanes) !== 0, pt || m) {
         if (c = Je, c !== null && (y = Cf(c, o), y !== 0 && y !== p.retryLane))
-          throw p.retryLane = y, ua(n, y), Xt(c, n, y), Ou;
+          throw p.retryLane = y, ua(n, y), Qt(c, n, y), Ou;
         tl(), s = Op(
           n,
           s,
           o
         );
       } else
-        n = p.treeContext, We = yn(y.nextSibling), At = s, Le = !0, Ci = null, gn = !1, n !== null && ym(s, n), s = Ho(s, c), s.flags |= 4096;
+        n = p.treeContext, We = yn(y.nextSibling), wt = s, Le = !0, Ci = null, gn = !1, n !== null && ym(s, n), s = Ho(s, c), s.flags |= 4096;
       return s;
     }
     return n = Xn(n.child, {
@@ -4826,7 +4826,7 @@ Error generating stack: ` + c.message + `
       c,
       void 0,
       m
-    ), c = mu(), n !== null && !mt ? (pu(n, s, m), ei(n, s, m)) : (Le && c && Xc(s), s.flags |= 1, xt(n, s, o, m), s.child);
+    ), c = mu(), n !== null && !pt ? (pu(n, s, m), ei(n, s, m)) : (Le && c && Xc(s), s.flags |= 1, Mt(n, s, o, m), s.child);
   }
   function Np(n, s, o, c, m, p) {
     return ma(s), s.updateQueue = null, o = Um(
@@ -4834,12 +4834,12 @@ Error generating stack: ` + c.message + `
       c,
       o,
       m
-    ), Im(n), c = mu(), n !== null && !mt ? (pu(n, s, p), ei(n, s, p)) : (Le && c && Xc(s), s.flags |= 1, xt(n, s, o, p), s.child);
+    ), Im(n), c = mu(), n !== null && !pt ? (pu(n, s, p), ei(n, s, p)) : (Le && c && Xc(s), s.flags |= 1, Mt(n, s, o, p), s.child);
   }
   function Pp(n, s, o, c, m) {
     if (ma(s), s.stateNode === null) {
       var p = Ga, y = o.contextType;
-      typeof y == "object" && y !== null && (p = wt(y)), p = new o(c, p), s.memoizedState = p.state !== null && p.state !== void 0 ? p.state : null, p.updater = Mu, s.stateNode = p, p._reactInternals = s, p = s.stateNode, p.props = c, p.state = s.memoizedState, p.refs = {}, su(s), y = o.contextType, p.context = typeof y == "object" && y !== null ? wt(y) : Ga, p.state = s.memoizedState, y = o.getDerivedStateFromProps, typeof y == "function" && (xu(
+      typeof y == "object" && y !== null && (p = xt(y)), p = new o(c, p), s.memoizedState = p.state !== null && p.state !== void 0 ? p.state : null, p.updater = Mu, s.stateNode = p, p._reactInternals = s, p = s.stateNode, p.props = c, p.state = s.memoizedState, p.refs = {}, su(s), y = o.contextType, p.context = typeof y == "object" && y !== null ? xt(y) : Ga, p.state = s.memoizedState, y = o.getDerivedStateFromProps, typeof y == "function" && (xu(
         s,
         o,
         y,
@@ -4849,56 +4849,56 @@ Error generating stack: ` + c.message + `
       p = s.stateNode;
       var T = s.memoizedProps, w = Sa(o, T);
       p.props = w;
-      var U = p.context, K = o.contextType;
-      y = Ga, typeof K == "object" && K !== null && (y = wt(K));
-      var W = o.getDerivedStateFromProps;
-      K = typeof W == "function" || typeof p.getSnapshotBeforeUpdate == "function", T = s.pendingProps !== T, K || typeof p.UNSAFE_componentWillReceiveProps != "function" && typeof p.componentWillReceiveProps != "function" || (T || U !== y) && Sp(
+      var L = p.context, Y = o.contextType;
+      y = Ga, typeof Y == "object" && Y !== null && (y = xt(Y));
+      var Z = o.getDerivedStateFromProps;
+      Y = typeof Z == "function" || typeof p.getSnapshotBeforeUpdate == "function", T = s.pendingProps !== T, Y || typeof p.UNSAFE_componentWillReceiveProps != "function" && typeof p.componentWillReceiveProps != "function" || (T || L !== y) && Sp(
         s,
         p,
         c,
         y
       ), _i = !1;
-      var z = s.memoizedState;
-      p.state = z, ar(s, c, p, m), ir(), U = s.memoizedState, T || z !== U || _i ? (typeof W == "function" && (xu(
+      var F = s.memoizedState;
+      p.state = F, ar(s, c, p, m), ir(), L = s.memoizedState, T || F !== L || _i ? (typeof Z == "function" && (xu(
         s,
         o,
-        W,
+        Z,
         c
-      ), U = s.memoizedState), (w = _i || bp(
+      ), L = s.memoizedState), (w = _i || bp(
         s,
         o,
         w,
         c,
-        z,
-        U,
+        F,
+        L,
         y
-      )) ? (K || typeof p.UNSAFE_componentWillMount != "function" && typeof p.componentWillMount != "function" || (typeof p.componentWillMount == "function" && p.componentWillMount(), typeof p.UNSAFE_componentWillMount == "function" && p.UNSAFE_componentWillMount()), typeof p.componentDidMount == "function" && (s.flags |= 4194308)) : (typeof p.componentDidMount == "function" && (s.flags |= 4194308), s.memoizedProps = c, s.memoizedState = U), p.props = c, p.state = U, p.context = y, c = w) : (typeof p.componentDidMount == "function" && (s.flags |= 4194308), c = !1);
+      )) ? (Y || typeof p.UNSAFE_componentWillMount != "function" && typeof p.componentWillMount != "function" || (typeof p.componentWillMount == "function" && p.componentWillMount(), typeof p.UNSAFE_componentWillMount == "function" && p.UNSAFE_componentWillMount()), typeof p.componentDidMount == "function" && (s.flags |= 4194308)) : (typeof p.componentDidMount == "function" && (s.flags |= 4194308), s.memoizedProps = c, s.memoizedState = L), p.props = c, p.state = L, p.context = y, c = w) : (typeof p.componentDidMount == "function" && (s.flags |= 4194308), c = !1);
     } else {
-      p = s.stateNode, ru(n, s), y = s.memoizedProps, K = Sa(o, y), p.props = K, W = s.pendingProps, z = p.context, U = o.contextType, w = Ga, typeof U == "object" && U !== null && (w = wt(U)), T = o.getDerivedStateFromProps, (U = typeof T == "function" || typeof p.getSnapshotBeforeUpdate == "function") || typeof p.UNSAFE_componentWillReceiveProps != "function" && typeof p.componentWillReceiveProps != "function" || (y !== W || z !== w) && Sp(
+      p = s.stateNode, ru(n, s), y = s.memoizedProps, Y = Sa(o, y), p.props = Y, Z = s.pendingProps, F = p.context, L = o.contextType, w = Ga, typeof L == "object" && L !== null && (w = xt(L)), T = o.getDerivedStateFromProps, (L = typeof T == "function" || typeof p.getSnapshotBeforeUpdate == "function") || typeof p.UNSAFE_componentWillReceiveProps != "function" && typeof p.componentWillReceiveProps != "function" || (y !== Z || F !== w) && Sp(
         s,
         p,
         c,
         w
-      ), _i = !1, z = s.memoizedState, p.state = z, ar(s, c, p, m), ir();
+      ), _i = !1, F = s.memoizedState, p.state = F, ar(s, c, p, m), ir();
       var j = s.memoizedState;
-      y !== W || z !== j || _i || n !== null && n.dependencies !== null && Ro(n.dependencies) ? (typeof T == "function" && (xu(
+      y !== Z || F !== j || _i || n !== null && n.dependencies !== null && Ro(n.dependencies) ? (typeof T == "function" && (xu(
         s,
         o,
         T,
         c
-      ), j = s.memoizedState), (K = _i || bp(
+      ), j = s.memoizedState), (Y = _i || bp(
         s,
         o,
-        K,
+        Y,
         c,
-        z,
+        F,
         j,
         w
-      ) || n !== null && n.dependencies !== null && Ro(n.dependencies)) ? (U || typeof p.UNSAFE_componentWillUpdate != "function" && typeof p.componentWillUpdate != "function" || (typeof p.componentWillUpdate == "function" && p.componentWillUpdate(c, j, w), typeof p.UNSAFE_componentWillUpdate == "function" && p.UNSAFE_componentWillUpdate(
+      ) || n !== null && n.dependencies !== null && Ro(n.dependencies)) ? (L || typeof p.UNSAFE_componentWillUpdate != "function" && typeof p.componentWillUpdate != "function" || (typeof p.componentWillUpdate == "function" && p.componentWillUpdate(c, j, w), typeof p.UNSAFE_componentWillUpdate == "function" && p.UNSAFE_componentWillUpdate(
         c,
         j,
         w
-      )), typeof p.componentDidUpdate == "function" && (s.flags |= 4), typeof p.getSnapshotBeforeUpdate == "function" && (s.flags |= 1024)) : (typeof p.componentDidUpdate != "function" || y === n.memoizedProps && z === n.memoizedState || (s.flags |= 4), typeof p.getSnapshotBeforeUpdate != "function" || y === n.memoizedProps && z === n.memoizedState || (s.flags |= 1024), s.memoizedProps = c, s.memoizedState = j), p.props = c, p.state = j, p.context = w, c = K) : (typeof p.componentDidUpdate != "function" || y === n.memoizedProps && z === n.memoizedState || (s.flags |= 4), typeof p.getSnapshotBeforeUpdate != "function" || y === n.memoizedProps && z === n.memoizedState || (s.flags |= 1024), c = !1);
+      )), typeof p.componentDidUpdate == "function" && (s.flags |= 4), typeof p.getSnapshotBeforeUpdate == "function" && (s.flags |= 1024)) : (typeof p.componentDidUpdate != "function" || y === n.memoizedProps && F === n.memoizedState || (s.flags |= 4), typeof p.getSnapshotBeforeUpdate != "function" || y === n.memoizedProps && F === n.memoizedState || (s.flags |= 1024), s.memoizedProps = c, s.memoizedState = j), p.props = c, p.state = j, p.context = w, c = Y) : (typeof p.componentDidUpdate != "function" || y === n.memoizedProps && F === n.memoizedState || (s.flags |= 4), typeof p.getSnapshotBeforeUpdate != "function" || y === n.memoizedProps && F === n.memoizedState || (s.flags |= 1024), c = !1);
     }
     return p = c, Go(n, s), c = (s.flags & 128) !== 0, p || c ? (p = s.stateNode, o = c && typeof o.getDerivedStateFromError != "function" ? null : p.render(), s.flags |= 1, n !== null && c ? (s.child = ya(
       s,
@@ -4910,14 +4910,14 @@ Error generating stack: ` + c.message + `
       null,
       o,
       m
-    )) : xt(n, s, o, m), s.memoizedState = p.state, n = s.child) : n = ei(
+    )) : Mt(n, s, o, m), s.memoizedState = p.state, n = s.child) : n = ei(
       n,
       s,
       m
     ), n;
   }
   function Ip(n, s, o, c) {
-    return ha(), s.flags |= 256, xt(n, s, o, c), s.child;
+    return ha(), s.flags |= 256, Mt(n, s, o, c), s.child;
   }
   var Pu = {
     dehydrated: null,
@@ -4943,7 +4943,7 @@ Error generating stack: ` + c.message + `
           treeContext: Ti !== null ? { id: Pn, overflow: In } : null,
           retryLane: 536870912,
           hydrationErrors: null
-        }, o = pm(n), o.return = s, s.child = o, At = s, We = null)) : n = null, n === null) throw ki(s);
+        }, o = pm(n), o.return = s, s.child = o, wt = s, We = null)) : n = null, n === null) throw ki(s);
         return yd(n) ? s.lanes = 32 : s.lanes = 536870912, null;
       }
       var T = c.children;
@@ -4987,15 +4987,15 @@ Error generating stack: ` + c.message + `
           o
         ), s.memoizedState = Pu, s = cr(null, c));
       else if (wi(s), yd(T)) {
-        if (y = T.nextSibling && T.nextSibling.dataset, y) var U = y.dgst;
-        y = U, c = Error(a(419)), c.stack = "", c.digest = y, Zs({ value: c, source: null, stack: null }), s = Bu(
+        if (y = T.nextSibling && T.nextSibling.dataset, y) var L = y.dgst;
+        y = L, c = Error(a(419)), c.stack = "", c.digest = y, Zs({ value: c, source: null, stack: null }), s = Bu(
           n,
           s,
           o
         );
-      } else if (mt || Qa(n, s, o, !1), y = (o & n.childLanes) !== 0, mt || y) {
+      } else if (pt || Qa(n, s, o, !1), y = (o & n.childLanes) !== 0, pt || y) {
         if (y = Je, y !== null && (c = Cf(y, o), c !== 0 && c !== w.retryLane))
-          throw w.retryLane = c, ua(n, c), Xt(y, n, c), Ou;
+          throw w.retryLane = c, ua(n, c), Qt(y, n, c), Ou;
         vd(T) || tl(), s = Bu(
           n,
           s,
@@ -5004,24 +5004,24 @@ Error generating stack: ` + c.message + `
       } else
         vd(T) ? (s.flags |= 192, s.child = n.child, s = null) : (n = w.treeContext, We = yn(
           T.nextSibling
-        ), At = s, Le = !0, Ci = null, gn = !1, n !== null && ym(s, n), s = Lu(
+        ), wt = s, Le = !0, Ci = null, gn = !1, n !== null && ym(s, n), s = Lu(
           s,
           c.children
         ), s.flags |= 4096);
       return s;
     }
-    return m ? (xi(), T = c.fallback, m = s.mode, w = n.child, U = w.sibling, c = Xn(w, {
+    return m ? (xi(), T = c.fallback, m = s.mode, w = n.child, L = w.sibling, c = Xn(w, {
       mode: "hidden",
       children: c.children
-    }), c.subtreeFlags = w.subtreeFlags & 65011712, U !== null ? T = Xn(
-      U,
+    }), c.subtreeFlags = w.subtreeFlags & 65011712, L !== null ? T = Xn(
+      L,
       T
     ) : (T = da(
       T,
       m,
       o,
       null
-    ), T.flags |= 2), T.return = s, c.return = s, c.sibling = T, s.child = c, cr(null, c), c = s.child, T = n.child.memoizedState, T === null ? T = Iu(o) : (m = T.cachePool, m !== null ? (w = ht._currentValue, m = m.parent !== w ? { parent: w, pool: w } : m) : m = Em(), T = {
+    ), T.flags |= 2), T.return = s, c.return = s, c.sibling = T, s.child = c, cr(null, c), c = s.child, T = n.child.memoizedState, T === null ? T = Iu(o) : (m = T.cachePool, m !== null ? (w = ft._currentValue, m = m.parent !== w ? { parent: w, pool: w } : m) : m = Em(), T = {
       baseLanes: T.baseLanes | o,
       cachePool: m
     }), c.memoizedState = T, c.childLanes = Uu(
@@ -5069,7 +5069,7 @@ Error generating stack: ` + c.message + `
     var c = s.pendingProps, m = c.revealOrder, p = c.tail;
     c = c.children;
     var y = ct.current, T = (y & 2) !== 0;
-    if (T ? (y = y & 1 | 2, s.flags |= 128) : y &= 1, ne(ct, y), xt(n, s, c, o), c = Le ? Js : 0, !T && n !== null && (n.flags & 128) !== 0)
+    if (T ? (y = y & 1 | 2, s.flags |= 128) : y &= 1, ae(ct, y), Mt(n, s, c, o), c = Le ? Js : 0, !T && n !== null && (n.flags & 128) !== 0)
       e: for (n = s.child; n !== null; ) {
         if (n.tag === 13)
           n.memoizedState !== null && Lp(n, o, s);
@@ -5159,14 +5159,14 @@ Error generating stack: ` + c.message + `
   function WT(n, s, o) {
     switch (s.tag) {
       case 3:
-        we(s, s.stateNode.containerInfo), Ei(s, ht, n.memoizedState.cache), ha();
+        xe(s, s.stateNode.containerInfo), Ei(s, ft, n.memoizedState.cache), ha();
         break;
       case 27:
       case 5:
         lt(s);
         break;
       case 4:
-        we(s, s.stateNode.containerInfo);
+        xe(s, s.stateNode.containerInfo);
         break;
       case 10:
         Ei(
@@ -5205,7 +5205,7 @@ Error generating stack: ` + c.message + `
             );
           s.flags |= 128;
         }
-        if (m = s.memoizedState, m !== null && (m.rendering = null, m.tail = null, m.lastEffect = null), ne(ct, ct.current), c) break;
+        if (m = s.memoizedState, m !== null && (m.rendering = null, m.tail = null, m.lastEffect = null), ae(ct, ct.current), c) break;
         return null;
       case 22:
         return s.lanes = 0, Mp(
@@ -5215,25 +5215,25 @@ Error generating stack: ` + c.message + `
           s.pendingProps
         );
       case 24:
-        Ei(s, ht, n.memoizedState.cache);
+        Ei(s, ft, n.memoizedState.cache);
     }
     return ei(n, s, o);
   }
   function Fp(n, s, o) {
     if (n !== null)
       if (n.memoizedProps !== s.pendingProps)
-        mt = !0;
+        pt = !0;
       else {
         if (!zu(n, o) && (s.flags & 128) === 0)
-          return mt = !1, WT(
+          return pt = !1, WT(
             n,
             s,
             o
           );
-        mt = (n.flags & 131072) !== 0;
+        pt = (n.flags & 131072) !== 0;
       }
     else
-      mt = !1, Le && (s.flags & 1048576) !== 0 && vm(s, Js, s.index);
+      pt = !1, Le && (s.flags & 1048576) !== 0 && vm(s, Js, s.index);
     switch (s.lanes = 0, s.tag) {
       case 16:
         e: {
@@ -5264,7 +5264,7 @@ Error generating stack: ` + c.message + `
                   o
                 );
                 break e;
-              } else if (m === F) {
+              } else if (m === z) {
                 s.tag = 14, s = wp(
                   null,
                   s,
@@ -5275,7 +5275,7 @@ Error generating stack: ` + c.message + `
                 break e;
               }
             }
-            throw s = oe(n) || n, Error(a(306, s, ""));
+            throw s = ue(n) || n, Error(a(306, s, ""));
           }
         }
         return s;
@@ -5300,7 +5300,7 @@ Error generating stack: ` + c.message + `
         );
       case 3:
         e: {
-          if (we(
+          if (xe(
             s,
             s.stateNode.containerInfo
           ), n === null) throw Error(a(387));
@@ -5308,9 +5308,9 @@ Error generating stack: ` + c.message + `
           var p = s.memoizedState;
           m = p.element, ru(n, s), ar(s, c, null, o);
           var y = s.memoizedState;
-          if (c = y.cache, Ei(s, ht, c), c !== p.cache && eu(
+          if (c = y.cache, Ei(s, ft, c), c !== p.cache && eu(
             s,
-            [ht],
+            [ft],
             o,
             !0
           ), ir(), c = y.element, p.isDehydrated)
@@ -5345,7 +5345,7 @@ Error generating stack: ` + c.message + `
                 default:
                   n = n.nodeName === "HTML" ? n.ownerDocument.body : n;
               }
-              for (We = yn(n.firstChild), At = s, Le = !0, Ci = null, gn = !0, o = Mm(
+              for (We = yn(n.firstChild), wt = s, Le = !0, Ci = null, gn = !0, o = Mm(
                 s,
                 null,
                 c,
@@ -5362,7 +5362,7 @@ Error generating stack: ` + c.message + `
               );
               break e;
             }
-            xt(n, s, c, o);
+            Mt(n, s, c, o);
           }
           s = s.child;
         }
@@ -5374,8 +5374,8 @@ Error generating stack: ` + c.message + `
           s.pendingProps,
           null
         )) ? s.memoizedState = o : Le || (o = s.type, n = s.pendingProps, c = ll(
-          ye.current
-        ).createElement(o), c[Rt] = s, c[qt] = n, Mt(c, o, n), Tt(c), s.stateNode = c) : s.memoizedState = Jg(
+          fe.current
+        ).createElement(o), c[At] = s, c[Vt] = n, Dt(c, o, n), kt(c), s.stateNode = c) : s.memoizedState = Jg(
           s.type,
           n.memoizedProps,
           s.pendingProps,
@@ -5385,8 +5385,8 @@ Error generating stack: ` + c.message + `
         return lt(s), n === null && Le && (c = s.stateNode = Kg(
           s.type,
           s.pendingProps,
-          ye.current
-        ), At = s, gn = !0, m = We, Li(s.type) ? (bd = m, We = yn(c.firstChild)) : We = m), xt(
+          fe.current
+        ), wt = s, gn = !0, m = We, Li(s.type) ? (bd = m, We = yn(c.firstChild)) : We = m), Mt(
           n,
           s,
           s.pendingProps.children,
@@ -5398,24 +5398,24 @@ Error generating stack: ` + c.message + `
           s.type,
           s.pendingProps,
           gn
-        ), c !== null ? (s.stateNode = c, At = s, We = yn(c.firstChild), gn = !1, m = !0) : m = !1), m || ki(s)), lt(s), m = s.type, p = s.pendingProps, y = n !== null ? n.memoizedProps : null, c = p.children, md(m, p) ? c = null : y !== null && md(m, y) && (s.flags |= 32), s.memoizedState !== null && (m = fu(
+        ), c !== null ? (s.stateNode = c, wt = s, We = yn(c.firstChild), gn = !1, m = !0) : m = !1), m || ki(s)), lt(s), m = s.type, p = s.pendingProps, y = n !== null ? n.memoizedProps : null, c = p.children, md(m, p) ? c = null : y !== null && md(m, y) && (s.flags |= 32), s.memoizedState !== null && (m = fu(
           n,
           s,
           VT,
           null,
           null,
           o
-        ), Er._currentValue = m), Go(n, s), xt(n, s, c, o), s.child;
+        ), Er._currentValue = m), Go(n, s), Mt(n, s, c, o), s.child;
       case 6:
         return n === null && Le && ((n = o = We) && (o = xC(
           o,
           s.pendingProps,
           gn
-        ), o !== null ? (s.stateNode = o, At = s, We = null, n = !0) : n = !1), n || ki(s)), null;
+        ), o !== null ? (s.stateNode = o, wt = s, We = null, n = !0) : n = !1), n || ki(s)), null;
       case 13:
         return Up(n, s, o);
       case 4:
-        return we(
+        return xe(
           s,
           s.stateNode.containerInfo
         ), c = s.pendingProps, n === null ? s.child = ya(
@@ -5423,7 +5423,7 @@ Error generating stack: ` + c.message + `
           null,
           c,
           o
-        ) : xt(n, s, c, o), s.child;
+        ) : Mt(n, s, c, o), s.child;
       case 11:
         return Ap(
           n,
@@ -5433,30 +5433,30 @@ Error generating stack: ` + c.message + `
           o
         );
       case 7:
-        return xt(
+        return Mt(
           n,
           s,
           s.pendingProps,
           o
         ), s.child;
       case 8:
-        return xt(
+        return Mt(
           n,
           s,
           s.pendingProps.children,
           o
         ), s.child;
       case 12:
-        return xt(
+        return Mt(
           n,
           s,
           s.pendingProps.children,
           o
         ), s.child;
       case 10:
-        return c = s.pendingProps, Ei(s, s.type, c.value), xt(n, s, c.children, o), s.child;
+        return c = s.pendingProps, Ei(s, s.type, c.value), Mt(n, s, c.children, o), s.child;
       case 9:
-        return m = s.type._context, c = s.pendingProps.children, ma(s), m = wt(m), c = c(m), s.flags |= 1, xt(n, s, c, o), s.child;
+        return m = s.type._context, c = s.pendingProps.children, ma(s), m = xt(m), c = c(m), s.flags |= 1, Mt(n, s, c, o), s.child;
       case 14:
         return wp(
           n,
@@ -5485,12 +5485,12 @@ Error generating stack: ` + c.message + `
           s.pendingProps
         );
       case 24:
-        return ma(s), c = wt(ht), n === null ? (m = iu(), m === null && (m = Je, p = tu(), m.pooledCache = p, p.refCount++, p !== null && (m.pooledCacheLanes |= o), m = p), s.memoizedState = { parent: c, cache: m }, su(s), Ei(s, ht, m)) : ((n.lanes & o) !== 0 && (ru(n, s), ar(s, null, null, o), ir()), m = n.memoizedState, p = s.memoizedState, m.parent !== c ? (m = { parent: c, cache: c }, s.memoizedState = m, s.lanes === 0 && (s.memoizedState = s.updateQueue.baseState = m), Ei(s, ht, c)) : (c = p.cache, Ei(s, ht, c), c !== m.cache && eu(
+        return ma(s), c = xt(ft), n === null ? (m = iu(), m === null && (m = Je, p = tu(), m.pooledCache = p, p.refCount++, p !== null && (m.pooledCacheLanes |= o), m = p), s.memoizedState = { parent: c, cache: m }, su(s), Ei(s, ft, m)) : ((n.lanes & o) !== 0 && (ru(n, s), ar(s, null, null, o), ir()), m = n.memoizedState, p = s.memoizedState, m.parent !== c ? (m = { parent: c, cache: c }, s.memoizedState = m, s.lanes === 0 && (s.memoizedState = s.updateQueue.baseState = m), Ei(s, ft, c)) : (c = p.cache, Ei(s, ft, c), c !== m.cache && eu(
           s,
-          [ht],
+          [ft],
           o,
           !0
-        ))), xt(
+        ))), Mt(
           n,
           s,
           s.pendingProps.children,
@@ -5566,7 +5566,7 @@ Error generating stack: ` + c.message + `
       case 1:
         return $e(s), null;
       case 3:
-        return o = s.stateNode, c = null, n !== null && (c = n.memoizedState.cache), s.memoizedState.cache !== c && (s.flags |= 2048), Zn(ht), Pe(), o.pendingContext && (o.context = o.pendingContext, o.pendingContext = null), (n === null || n.child === null) && (Xa(s) ? ti(s) : n === null || n.memoizedState.isDehydrated && (s.flags & 256) === 0 || (s.flags |= 1024, Zc())), $e(s), null;
+        return o = s.stateNode, c = null, n !== null && (c = n.memoizedState.cache), s.memoizedState.cache !== c && (s.flags |= 2048), Zn(ft), Re(), o.pendingContext && (o.context = o.pendingContext, o.pendingContext = null), (n === null || n.child === null) && (Xa(s) ? ti(s) : n === null || n.memoizedState.isDehydrated && (s.flags & 256) === 0 || (s.flags |= 1024, Zc())), $e(s), null;
       case 26:
         var m = s.type, p = s.memoizedState;
         return n === null ? (ti(s), p !== null ? ($e(s), zp(s, p)) : ($e(s), ju(
@@ -5583,7 +5583,7 @@ Error generating stack: ` + c.message + `
           o
         )), null;
       case 27:
-        if (_t(s), o = ye.current, m = s.type, n !== null && s.stateNode != null)
+        if (ht(s), o = fe.current, m = s.type, n !== null && s.stateNode != null)
           n.memoizedProps !== c && ti(s);
         else {
           if (!c) {
@@ -5595,7 +5595,7 @@ Error generating stack: ` + c.message + `
         }
         return $e(s), null;
       case 5:
-        if (_t(s), m = s.type, n !== null && s.stateNode != null)
+        if (ht(s), m = s.type, n !== null && s.stateNode != null)
           n.memoizedProps !== c && ti(s);
         else {
           if (!c) {
@@ -5607,7 +5607,7 @@ Error generating stack: ` + c.message + `
             bm(s);
           else {
             var y = ll(
-              ye.current
+              fe.current
             );
             switch (p) {
               case 1:
@@ -5650,7 +5650,7 @@ Error generating stack: ` + c.message + `
                     p = typeof c.is == "string" ? y.createElement(m, { is: c.is }) : y.createElement(m);
                 }
             }
-            p[Rt] = s, p[qt] = c;
+            p[At] = s, p[Vt] = c;
             e: for (y = s.child; y !== null; ) {
               if (y.tag === 5 || y.tag === 6)
                 p.appendChild(y.stateNode);
@@ -5667,7 +5667,7 @@ Error generating stack: ` + c.message + `
               y.sibling.return = y.return, y = y.sibling;
             }
             s.stateNode = p;
-            e: switch (Mt(p, m, c), m) {
+            e: switch (Dt(p, m, c), m) {
               case "button":
               case "input":
               case "select":
@@ -5696,18 +5696,18 @@ Error generating stack: ` + c.message + `
         else {
           if (typeof c != "string" && s.stateNode === null)
             throw Error(a(166));
-          if (n = ye.current, Xa(s)) {
-            if (n = s.stateNode, o = s.memoizedProps, c = null, m = At, m !== null)
+          if (n = fe.current, Xa(s)) {
+            if (n = s.stateNode, o = s.memoizedProps, c = null, m = wt, m !== null)
               switch (m.tag) {
                 case 27:
                 case 5:
                   c = m.memoizedProps;
               }
-            n[Rt] = s, n = !!(n.nodeValue === o || c !== null && c.suppressHydrationWarning === !0 || Ug(n.nodeValue, o)), n || ki(s, !0);
+            n[At] = s, n = !!(n.nodeValue === o || c !== null && c.suppressHydrationWarning === !0 || Ug(n.nodeValue, o)), n || ki(s, !0);
           } else
             n = ll(n).createTextNode(
               c
-            ), n[Rt] = s, s.stateNode = n;
+            ), n[At] = s, s.stateNode = n;
         }
         return $e(s), null;
       case 31:
@@ -5716,7 +5716,7 @@ Error generating stack: ` + c.message + `
             if (n === null) {
               if (!c) throw Error(a(318));
               if (n = s.memoizedState, n = n !== null ? n.dehydrated : null, !n) throw Error(a(557));
-              n[Rt] = s;
+              n[At] = s;
             } else
               ha(), (s.flags & 128) === 0 && (s.memoizedState = null), s.flags |= 4;
             $e(s), n = !1;
@@ -5734,7 +5734,7 @@ Error generating stack: ` + c.message + `
             if (n === null) {
               if (!m) throw Error(a(318));
               if (m = s.memoizedState, m = m !== null ? m.dehydrated : null, !m) throw Error(a(317));
-              m[Rt] = s;
+              m[At] = s;
             } else
               ha(), (s.flags & 128) === 0 && (s.memoizedState = null), s.flags |= 4;
             $e(s), m = !1;
@@ -5745,7 +5745,7 @@ Error generating stack: ` + c.message + `
         }
         return sn(s), (s.flags & 128) !== 0 ? (s.lanes = o, s) : (o = c !== null, n = n !== null && n.memoizedState !== null, o && (c = s.child, m = null, c.alternate !== null && c.alternate.memoizedState !== null && c.alternate.memoizedState.cachePool !== null && (m = c.alternate.memoizedState.cachePool.pool), p = null, c.memoizedState !== null && c.memoizedState.cachePool !== null && (p = c.memoizedState.cachePool.pool), p !== m && (c.flags |= 2048)), o !== n && o && (s.child.flags |= 8192), Ko(s, s.updateQueue), $e(s), null);
       case 4:
-        return Pe(), n === null && cd(s.stateNode.containerInfo), $e(s), null;
+        return Re(), n === null && cd(s.stateNode.containerInfo), $e(s), null;
       case 10:
         return Zn(s.type), $e(s), null;
       case 19:
@@ -5758,14 +5758,14 @@ Error generating stack: ` + c.message + `
                 if (p = Po(n), p !== null) {
                   for (s.flags |= 128, ur(c, !1), n = p.updateQueue, s.updateQueue = n, Ko(s, n), s.subtreeFlags = 0, n = o, o = s.child; o !== null; )
                     mm(o, n), o = o.sibling;
-                  return ne(
+                  return ae(
                     ct,
                     ct.current & 1 | 2
                   ), Le && Qn(s, c.treeForkCount), s.child;
                 }
                 n = n.sibling;
               }
-            c.tail !== null && Pt() > Wo && (s.flags |= 128, m = !0, ur(c, !1), s.lanes = 4194304);
+            c.tail !== null && It() > Wo && (s.flags |= 128, m = !0, ur(c, !1), s.lanes = 4194304);
           }
         else {
           if (!m)
@@ -5773,10 +5773,10 @@ Error generating stack: ` + c.message + `
               if (s.flags |= 128, m = !0, n = n.updateQueue, s.updateQueue = n, Ko(s, n), ur(c, !0), c.tail === null && c.tailMode === "hidden" && !p.alternate && !Le)
                 return $e(s), null;
             } else
-              2 * Pt() - c.renderingStartTime > Wo && o !== 536870912 && (s.flags |= 128, m = !0, ur(c, !1), s.lanes = 4194304);
+              2 * It() - c.renderingStartTime > Wo && o !== 536870912 && (s.flags |= 128, m = !0, ur(c, !1), s.lanes = 4194304);
           c.isBackwards ? (p.sibling = s.child, s.child = p) : (n = c.last, n !== null ? n.sibling = p : s.child = p, c.last = p);
         }
-        return c.tail !== null ? (n = c.tail, c.rendering = n, c.tail = n.sibling, c.renderingStartTime = Pt(), n.sibling = null, o = ct.current, ne(
+        return c.tail !== null ? (n = c.tail, c.rendering = n, c.tail = n.sibling, c.renderingStartTime = It(), n.sibling = null, o = ct.current, ae(
           ct,
           m ? o & 1 | 2 : o & 1
         ), Le && Qn(s, c.treeForkCount), n) : ($e(s), null);
@@ -5784,7 +5784,7 @@ Error generating stack: ` + c.message + `
       case 23:
         return sn(s), uu(), c = s.memoizedState !== null, n !== null ? n.memoizedState !== null !== c && (s.flags |= 8192) : c && (s.flags |= 8192), c ? (o & 536870912) !== 0 && (s.flags & 128) === 0 && ($e(s), s.subtreeFlags & 6 && (s.flags |= 8192)) : $e(s), o = s.updateQueue, o !== null && Ko(s, o.retryQueue), o = null, n !== null && n.memoizedState !== null && n.memoizedState.cachePool !== null && (o = n.memoizedState.cachePool.pool), c = null, s.memoizedState !== null && s.memoizedState.cachePool !== null && (c = s.memoizedState.cachePool.pool), c !== o && (s.flags |= 2048), n !== null && V(pa), null;
       case 24:
-        return o = null, n !== null && (o = n.memoizedState.cache), s.memoizedState.cache !== o && (s.flags |= 2048), Zn(ht), $e(s), null;
+        return o = null, n !== null && (o = n.memoizedState.cache), s.memoizedState.cache !== o && (s.flags |= 2048), Zn(ft), $e(s), null;
       case 25:
         return null;
       case 30:
@@ -5797,11 +5797,11 @@ Error generating stack: ` + c.message + `
       case 1:
         return n = s.flags, n & 65536 ? (s.flags = n & -65537 | 128, s) : null;
       case 3:
-        return Zn(ht), Pe(), n = s.flags, (n & 65536) !== 0 && (n & 128) === 0 ? (s.flags = n & -65537 | 128, s) : null;
+        return Zn(ft), Re(), n = s.flags, (n & 65536) !== 0 && (n & 128) === 0 ? (s.flags = n & -65537 | 128, s) : null;
       case 26:
       case 27:
       case 5:
-        return _t(s), null;
+        return ht(s), null;
       case 31:
         if (s.memoizedState !== null) {
           if (sn(s), s.alternate === null)
@@ -5819,14 +5819,14 @@ Error generating stack: ` + c.message + `
       case 19:
         return V(ct), null;
       case 4:
-        return Pe(), null;
+        return Re(), null;
       case 10:
         return Zn(s.type), null;
       case 22:
       case 23:
         return sn(s), uu(), n !== null && V(pa), n = s.flags, n & 65536 ? (s.flags = n & -65537 | 128, s) : null;
       case 24:
-        return Zn(ht), null;
+        return Zn(ft), null;
       case 25:
         return null;
       default:
@@ -5836,15 +5836,15 @@ Error generating stack: ` + c.message + `
   function jp(n, s) {
     switch (Qc(s), s.tag) {
       case 3:
-        Zn(ht), Pe();
+        Zn(ft), Re();
         break;
       case 26:
       case 27:
       case 5:
-        _t(s);
+        ht(s);
         break;
       case 4:
-        Pe();
+        Re();
         break;
       case 31:
         s.memoizedState !== null && sn(s);
@@ -5863,7 +5863,7 @@ Error generating stack: ` + c.message + `
         sn(s), uu(), n !== null && V(pa);
         break;
       case 24:
-        Zn(ht);
+        Zn(ft);
     }
   }
   function dr(n, s) {
@@ -5896,14 +5896,14 @@ Error generating stack: ` + c.message + `
             var y = c.inst, T = y.destroy;
             if (T !== void 0) {
               y.destroy = void 0, m = s;
-              var w = o, U = T;
+              var w = o, L = T;
               try {
-                U();
-              } catch (K) {
+                L();
+              } catch (Y) {
                 He(
                   m,
                   w,
-                  K
+                  Y
                 );
               }
             }
@@ -5911,8 +5911,8 @@ Error generating stack: ` + c.message + `
           c = c.next;
         } while (c !== p);
       }
-    } catch (K) {
-      He(s, s.return, K);
+    } catch (Y) {
+      He(s, s.return, Y);
     }
   }
   function qp(n) {
@@ -5998,7 +5998,7 @@ Error generating stack: ` + c.message + `
   function qu(n, s, o) {
     try {
       var c = n.stateNode;
-      CC(c, n.type, o, s), c[qt] = s;
+      CC(c, n.type, o, s), c[Vt] = s;
     } catch (m) {
       He(n, n.return, m);
     }
@@ -6040,12 +6040,12 @@ Error generating stack: ` + c.message + `
     try {
       for (var c = n.type, m = s.attributes; m.length; )
         s.removeAttributeNode(m[0]);
-      Mt(s, c, o), s[Rt] = n, s[qt] = o;
+      Dt(s, c, o), s[At] = n, s[Vt] = o;
     } catch (p) {
       He(n, n.return, p);
     }
   }
-  var ni = !1, pt = !1, Gu = !1, Kp = typeof WeakSet == "function" ? WeakSet : Set, Ct = null;
+  var ni = !1, gt = !1, Gu = !1, Kp = typeof WeakSet == "function" ? WeakSet : Set, Et = null;
   function tC(n, s) {
     if (n = n.containerInfo, hd = pl, n = sm(n), Bc(n)) {
       if ("selectionStart" in n)
@@ -6067,28 +6067,28 @@ Error generating stack: ` + c.message + `
               o = null;
               break e;
             }
-            var y = 0, T = -1, w = -1, U = 0, K = 0, W = n, z = null;
+            var y = 0, T = -1, w = -1, L = 0, Y = 0, Z = n, F = null;
             t: for (; ; ) {
-              for (var j; W !== o || m !== 0 && W.nodeType !== 3 || (T = y + m), W !== p || c !== 0 && W.nodeType !== 3 || (w = y + c), W.nodeType === 3 && (y += W.nodeValue.length), (j = W.firstChild) !== null; )
-                z = W, W = j;
+              for (var j; Z !== o || m !== 0 && Z.nodeType !== 3 || (T = y + m), Z !== p || c !== 0 && Z.nodeType !== 3 || (w = y + c), Z.nodeType === 3 && (y += Z.nodeValue.length), (j = Z.firstChild) !== null; )
+                F = Z, Z = j;
               for (; ; ) {
-                if (W === n) break t;
-                if (z === o && ++U === m && (T = y), z === p && ++K === c && (w = y), (j = W.nextSibling) !== null) break;
-                W = z, z = W.parentNode;
+                if (Z === n) break t;
+                if (F === o && ++L === m && (T = y), F === p && ++Y === c && (w = y), (j = Z.nextSibling) !== null) break;
+                Z = F, F = Z.parentNode;
               }
-              W = j;
+              Z = j;
             }
             o = T === -1 || w === -1 ? null : { start: T, end: w };
           } else o = null;
         }
       o = o || { start: 0, end: 0 };
     } else o = null;
-    for (fd = { focusedElem: n, selectionRange: o }, pl = !1, Ct = s; Ct !== null; )
-      if (s = Ct, n = s.child, (s.subtreeFlags & 1028) !== 0 && n !== null)
-        n.return = s, Ct = n;
+    for (fd = { focusedElem: n, selectionRange: o }, pl = !1, Et = s; Et !== null; )
+      if (s = Et, n = s.child, (s.subtreeFlags & 1028) !== 0 && n !== null)
+        n.return = s, Et = n;
       else
-        for (; Ct !== null; ) {
-          switch (s = Ct, p = s.alternate, n = s.flags, s.tag) {
+        for (; Et !== null; ) {
+          switch (s = Et, p = s.alternate, n = s.flags, s.tag) {
             case 0:
               if ((n & 4) !== 0 && (n = s.updateQueue, n = n !== null ? n.events : null, n !== null))
                 for (o = 0; o < n.length; o++)
@@ -6101,12 +6101,12 @@ Error generating stack: ` + c.message + `
               if ((n & 1024) !== 0 && p !== null) {
                 n = void 0, o = s, m = p.memoizedProps, p = p.memoizedState, c = o.stateNode;
                 try {
-                  var fe = Sa(
+                  var pe = Sa(
                     o.type,
                     m
                   );
                   n = c.getSnapshotBeforeUpdate(
-                    fe,
+                    pe,
                     p
                   ), c.__reactInternalSnapshotBeforeUpdate = n;
                 } catch (Se) {
@@ -6145,10 +6145,10 @@ Error generating stack: ` + c.message + `
               if ((n & 1024) !== 0) throw Error(a(163));
           }
           if (n = s.sibling, n !== null) {
-            n.return = s.return, Ct = n;
+            n.return = s.return, Et = n;
             break;
           }
-          Ct = s.return;
+          Et = s.return;
         }
   }
   function Xp(n, s, o) {
@@ -6227,13 +6227,13 @@ Error generating stack: ` + c.message + `
         break;
       case 22:
         if (c = o.memoizedState !== null || ni, !c) {
-          s = s !== null && s.memoizedState !== null || pt, m = ni;
-          var p = pt;
-          ni = c, (pt = s) && !p ? si(
+          s = s !== null && s.memoizedState !== null || gt, m = ni;
+          var p = gt;
+          ni = c, (gt = s) && !p ? si(
             n,
             o,
             (o.subtreeFlags & 8772) !== 0
-          ) : ai(n, o), ni = m, pt = p;
+          ) : ai(n, o), ni = m, gt = p;
         }
         break;
       case 30:
@@ -6246,7 +6246,7 @@ Error generating stack: ` + c.message + `
     var s = n.alternate;
     s !== null && (n.alternate = null, Qp(s)), n.child = null, n.deletions = null, n.sibling = null, n.tag === 5 && (s = n.stateNode, s !== null && Tc(s)), n.stateNode = null, n.return = null, n.dependencies = null, n.memoizedProps = null, n.memoizedState = null, n.pendingProps = null, n.stateNode = null, n.updateQueue = null;
   }
-  var tt = null, Ht = !1;
+  var tt = null, Gt = !1;
   function ii(n, s, o) {
     for (o = o.child; o !== null; )
       Jp(n, s, o), o = o.sibling;
@@ -6259,30 +6259,30 @@ Error generating stack: ` + c.message + `
       }
     switch (o.tag) {
       case 26:
-        pt || Un(o, s), ii(
+        gt || Un(o, s), ii(
           n,
           s,
           o
         ), o.memoizedState ? o.memoizedState.count-- : o.stateNode && (o = o.stateNode, o.parentNode.removeChild(o));
         break;
       case 27:
-        pt || Un(o, s);
-        var c = tt, m = Ht;
-        Li(o.type) && (tt = o.stateNode, Ht = !1), ii(
+        gt || Un(o, s);
+        var c = tt, m = Gt;
+        Li(o.type) && (tt = o.stateNode, Gt = !1), ii(
           n,
           s,
           o
-        ), Tr(o.stateNode), tt = c, Ht = m;
+        ), Tr(o.stateNode), tt = c, Gt = m;
         break;
       case 5:
-        pt || Un(o, s);
+        gt || Un(o, s);
       case 6:
-        if (c = tt, m = Ht, tt = null, ii(
+        if (c = tt, m = Gt, tt = null, ii(
           n,
           s,
           o
-        ), tt = c, Ht = m, tt !== null)
-          if (Ht)
+        ), tt = c, Gt = m, tt !== null)
+          if (Gt)
             try {
               (tt.nodeType === 9 ? tt.body : tt.nodeName === "HTML" ? tt.ownerDocument.body : tt).removeChild(o.stateNode);
             } catch (p) {
@@ -6304,30 +6304,30 @@ Error generating stack: ` + c.message + `
             }
         break;
       case 18:
-        tt !== null && (Ht ? (n = tt, qg(
+        tt !== null && (Gt ? (n = tt, qg(
           n.nodeType === 9 ? n.body : n.nodeName === "HTML" ? n.ownerDocument.body : n,
           o.stateNode
         ), ps(n)) : qg(tt, o.stateNode));
         break;
       case 4:
-        c = tt, m = Ht, tt = o.stateNode.containerInfo, Ht = !0, ii(
+        c = tt, m = Gt, tt = o.stateNode.containerInfo, Gt = !0, ii(
           n,
           s,
           o
-        ), tt = c, Ht = m;
+        ), tt = c, Gt = m;
         break;
       case 0:
       case 11:
       case 14:
       case 15:
-        Mi(2, o, s), pt || Mi(4, o, s), ii(
+        Mi(2, o, s), gt || Mi(4, o, s), ii(
           n,
           s,
           o
         );
         break;
       case 1:
-        pt || (Un(o, s), c = o.stateNode, typeof c.componentWillUnmount == "function" && Vp(
+        gt || (Un(o, s), c = o.stateNode, typeof c.componentWillUnmount == "function" && Vp(
           o,
           s,
           c
@@ -6345,11 +6345,11 @@ Error generating stack: ` + c.message + `
         );
         break;
       case 22:
-        pt = (c = pt) || o.memoizedState !== null, ii(
+        gt = (c = gt) || o.memoizedState !== null, ii(
           n,
           s,
           o
-        ), pt = c;
+        ), gt = c;
         break;
       default:
         ii(
@@ -6400,7 +6400,7 @@ Error generating stack: ` + c.message + `
       }
     });
   }
-  function Gt(n, s) {
+  function Yt(n, s) {
     var o = s.deletions;
     if (o !== null)
       for (var c = 0; c < o.length; c++) {
@@ -6409,22 +6409,22 @@ Error generating stack: ` + c.message + `
           switch (T.tag) {
             case 27:
               if (Li(T.type)) {
-                tt = T.stateNode, Ht = !1;
+                tt = T.stateNode, Gt = !1;
                 break e;
               }
               break;
             case 5:
-              tt = T.stateNode, Ht = !1;
+              tt = T.stateNode, Gt = !1;
               break e;
             case 3:
             case 4:
-              tt = T.stateNode.containerInfo, Ht = !0;
+              tt = T.stateNode.containerInfo, Gt = !0;
               break e;
           }
           T = T.return;
         }
         if (tt === null) throw Error(a(160));
-        Jp(p, y, m), tt = null, Ht = !1, p = m.alternate, p !== null && (p.return = null), m.return = null;
+        Jp(p, y, m), tt = null, Gt = !1, p = m.alternate, p !== null && (p.return = null), m.return = null;
       }
     if (s.subtreeFlags & 13886)
       for (s = s.child; s !== null; )
@@ -6438,14 +6438,14 @@ Error generating stack: ` + c.message + `
       case 11:
       case 14:
       case 15:
-        Gt(s, n), Yt(n), c & 4 && (Mi(3, n, n.return), dr(3, n), Mi(5, n, n.return));
+        Yt(s, n), Kt(n), c & 4 && (Mi(3, n, n.return), dr(3, n), Mi(5, n, n.return));
         break;
       case 1:
-        Gt(s, n), Yt(n), c & 512 && (pt || o === null || Un(o, o.return)), c & 64 && ni && (n = n.updateQueue, n !== null && (c = n.callbacks, c !== null && (o = n.shared.hiddenCallbacks, n.shared.hiddenCallbacks = o === null ? c : o.concat(c))));
+        Yt(s, n), Kt(n), c & 512 && (gt || o === null || Un(o, o.return)), c & 64 && ni && (n = n.updateQueue, n !== null && (c = n.callbacks, c !== null && (o = n.shared.hiddenCallbacks, n.shared.hiddenCallbacks = o === null ? c : o.concat(c))));
         break;
       case 26:
         var m = En;
-        if (Gt(s, n), Yt(n), c & 512 && (pt || o === null || Un(o, o.return)), c & 4) {
+        if (Yt(s, n), Kt(n), c & 512 && (gt || o === null || Un(o, o.return)), c & 4) {
           var p = o !== null ? o.memoizedState : null;
           if (c = n.memoizedState, o === null)
             if (c === null)
@@ -6454,10 +6454,10 @@ Error generating stack: ` + c.message + `
                   c = n.type, o = n.memoizedProps, m = m.ownerDocument || m;
                   t: switch (c) {
                     case "title":
-                      p = m.getElementsByTagName("title")[0], (!p || p[Fs] || p[Rt] || p.namespaceURI === "http://www.w3.org/2000/svg" || p.hasAttribute("itemprop")) && (p = m.createElement(c), m.head.insertBefore(
+                      p = m.getElementsByTagName("title")[0], (!p || p[Fs] || p[At] || p.namespaceURI === "http://www.w3.org/2000/svg" || p.hasAttribute("itemprop")) && (p = m.createElement(c), m.head.insertBefore(
                         p,
                         m.querySelector("head > title")
-                      )), Mt(p, c, o), p[Rt] = n, Tt(p), c = p;
+                      )), Dt(p, c, o), p[At] = n, kt(p), c = p;
                       break e;
                     case "link":
                       var y = $g(
@@ -6472,7 +6472,7 @@ Error generating stack: ` + c.message + `
                             break t;
                           }
                       }
-                      p = m.createElement(c), Mt(p, c, o), m.head.appendChild(p);
+                      p = m.createElement(c), Dt(p, c, o), m.head.appendChild(p);
                       break;
                     case "meta":
                       if (y = $g(
@@ -6486,12 +6486,12 @@ Error generating stack: ` + c.message + `
                             break t;
                           }
                       }
-                      p = m.createElement(c), Mt(p, c, o), m.head.appendChild(p);
+                      p = m.createElement(c), Dt(p, c, o), m.head.appendChild(p);
                       break;
                     default:
                       throw Error(a(468, c));
                   }
-                  p[Rt] = n, Tt(p), c = p;
+                  p[At] = n, kt(p), c = p;
                 }
                 n.stateNode = c;
               } else
@@ -6523,19 +6523,19 @@ Error generating stack: ` + c.message + `
         }
         break;
       case 27:
-        Gt(s, n), Yt(n), c & 512 && (pt || o === null || Un(o, o.return)), o !== null && c & 4 && qu(
+        Yt(s, n), Kt(n), c & 512 && (gt || o === null || Un(o, o.return)), o !== null && c & 4 && qu(
           n,
           n.memoizedProps,
           o.memoizedProps
         );
         break;
       case 5:
-        if (Gt(s, n), Yt(n), c & 512 && (pt || o === null || Un(o, o.return)), n.flags & 32) {
+        if (Yt(s, n), Kt(n), c & 512 && (gt || o === null || Un(o, o.return)), n.flags & 32) {
           m = n.stateNode;
           try {
             Ba(m, "");
-          } catch (fe) {
-            He(n, n.return, fe);
+          } catch (pe) {
+            He(n, n.return, pe);
           }
         }
         c & 4 && n.stateNode != null && (m = n.memoizedProps, qu(
@@ -6545,45 +6545,45 @@ Error generating stack: ` + c.message + `
         )), c & 1024 && (Gu = !0);
         break;
       case 6:
-        if (Gt(s, n), Yt(n), c & 4) {
+        if (Yt(s, n), Kt(n), c & 4) {
           if (n.stateNode === null)
             throw Error(a(162));
           c = n.memoizedProps, o = n.stateNode;
           try {
             o.nodeValue = c;
-          } catch (fe) {
-            He(n, n.return, fe);
+          } catch (pe) {
+            He(n, n.return, pe);
           }
         }
         break;
       case 3:
-        if (dl = null, m = En, En = cl(s.containerInfo), Gt(s, n), En = m, Yt(n), c & 4 && o !== null && o.memoizedState.isDehydrated)
+        if (dl = null, m = En, En = cl(s.containerInfo), Yt(s, n), En = m, Kt(n), c & 4 && o !== null && o.memoizedState.isDehydrated)
           try {
             ps(s.containerInfo);
-          } catch (fe) {
-            He(n, n.return, fe);
+          } catch (pe) {
+            He(n, n.return, pe);
           }
         Gu && (Gu = !1, eg(n));
         break;
       case 4:
         c = En, En = cl(
           n.stateNode.containerInfo
-        ), Gt(s, n), Yt(n), En = c;
+        ), Yt(s, n), Kt(n), En = c;
         break;
       case 12:
-        Gt(s, n), Yt(n);
+        Yt(s, n), Kt(n);
         break;
       case 31:
-        Gt(s, n), Yt(n), c & 4 && (c = n.updateQueue, c !== null && (n.updateQueue = null, Qo(n, c)));
+        Yt(s, n), Kt(n), c & 4 && (c = n.updateQueue, c !== null && (n.updateQueue = null, Qo(n, c)));
         break;
       case 13:
-        Gt(s, n), Yt(n), n.child.flags & 8192 && n.memoizedState !== null != (o !== null && o.memoizedState !== null) && (Zo = Pt()), c & 4 && (c = n.updateQueue, c !== null && (n.updateQueue = null, Qo(n, c)));
+        Yt(s, n), Kt(n), n.child.flags & 8192 && n.memoizedState !== null != (o !== null && o.memoizedState !== null) && (Zo = It()), c & 4 && (c = n.updateQueue, c !== null && (n.updateQueue = null, Qo(n, c)));
         break;
       case 22:
         m = n.memoizedState !== null;
-        var w = o !== null && o.memoizedState !== null, U = ni, K = pt;
-        if (ni = U || m, pt = K || w, Gt(s, n), pt = K, ni = U, Yt(n), c & 8192)
-          e: for (s = n.stateNode, s._visibility = m ? s._visibility & -2 : s._visibility | 1, m && (o === null || w || ni || pt || Ta(n)), o = null, s = n; ; ) {
+        var w = o !== null && o.memoizedState !== null, L = ni, Y = gt;
+        if (ni = L || m, gt = Y || w, Yt(s, n), gt = Y, ni = L, Kt(n), c & 8192)
+          e: for (s = n.stateNode, s._visibility = m ? s._visibility & -2 : s._visibility | 1, m && (o === null || w || ni || gt || Ta(n)), o = null, s = n; ; ) {
             if (s.tag === 5 || s.tag === 26) {
               if (o === null) {
                 w = o = s;
@@ -6592,11 +6592,11 @@ Error generating stack: ` + c.message + `
                     y = p.style, typeof y.setProperty == "function" ? y.setProperty("display", "none", "important") : y.display = "none";
                   else {
                     T = w.stateNode;
-                    var W = w.memoizedProps.style, z = W != null && W.hasOwnProperty("display") ? W.display : null;
-                    T.style.display = z == null || typeof z == "boolean" ? "" : ("" + z).trim();
+                    var Z = w.memoizedProps.style, F = Z != null && Z.hasOwnProperty("display") ? Z.display : null;
+                    T.style.display = F == null || typeof F == "boolean" ? "" : ("" + F).trim();
                   }
-                } catch (fe) {
-                  He(w, w.return, fe);
+                } catch (pe) {
+                  He(w, w.return, pe);
                 }
               }
             } else if (s.tag === 6) {
@@ -6604,8 +6604,8 @@ Error generating stack: ` + c.message + `
                 w = s;
                 try {
                   w.stateNode.nodeValue = m ? "" : w.memoizedProps;
-                } catch (fe) {
-                  He(w, w.return, fe);
+                } catch (pe) {
+                  He(w, w.return, pe);
                 }
               }
             } else if (s.tag === 18) {
@@ -6614,8 +6614,8 @@ Error generating stack: ` + c.message + `
                 try {
                   var j = w.stateNode;
                   m ? Vg(j, !0) : Vg(w.stateNode, !1);
-                } catch (fe) {
-                  He(w, w.return, fe);
+                } catch (pe) {
+                  He(w, w.return, pe);
                 }
               }
             } else if ((s.tag !== 22 && s.tag !== 23 || s.memoizedState === null || s === n) && s.child !== null) {
@@ -6632,17 +6632,17 @@ Error generating stack: ` + c.message + `
         c & 4 && (c = n.updateQueue, c !== null && (o = c.retryQueue, o !== null && (c.retryQueue = null, Qo(n, o))));
         break;
       case 19:
-        Gt(s, n), Yt(n), c & 4 && (c = n.updateQueue, c !== null && (n.updateQueue = null, Qo(n, c)));
+        Yt(s, n), Kt(n), c & 4 && (c = n.updateQueue, c !== null && (n.updateQueue = null, Qo(n, c)));
         break;
       case 30:
         break;
       case 21:
         break;
       default:
-        Gt(s, n), Yt(n);
+        Yt(s, n), Kt(n);
     }
   }
-  function Yt(n) {
+  function Kt(n) {
     var s = n.flags;
     if (s & 2) {
       try {
@@ -6667,18 +6667,18 @@ Error generating stack: ` + c.message + `
             break;
           case 3:
           case 4:
-            var w = o.stateNode.containerInfo, U = Vu(n);
+            var w = o.stateNode.containerInfo, L = Vu(n);
             Hu(
               n,
-              U,
+              L,
               w
             );
             break;
           default:
             throw Error(a(161));
         }
-      } catch (K) {
-        He(n, n.return, K);
+      } catch (Y) {
+        He(n, n.return, Y);
       }
       n.flags &= -3;
     }
@@ -6754,8 +6754,8 @@ Error generating stack: ` + c.message + `
           ), c = p, m = c.stateNode, typeof m.componentDidMount == "function")
             try {
               m.componentDidMount();
-            } catch (U) {
-              He(c, c.return, U);
+            } catch (L) {
+              He(c, c.return, L);
             }
           if (c = p, m = c.updateQueue, m !== null) {
             var T = c.stateNode;
@@ -6764,8 +6764,8 @@ Error generating stack: ` + c.message + `
               if (w !== null)
                 for (m.shared.hiddenCallbacks = null, m = 0; m < w.length; m++)
                   Dm(w[m], T);
-            } catch (U) {
-              He(c, c.return, U);
+            } catch (L) {
+              He(c, c.return, L);
             }
           }
           o && y & 64 && qp(p), hr(p, p.return);
@@ -6949,7 +6949,7 @@ Error generating stack: ` + c.message + `
   }
   function as(n, s, o, c, m) {
     for (m = m && ((s.subtreeFlags & 10256) !== 0 || !1), s = s.child; s !== null; ) {
-      var p = n, y = s, T = o, w = c, U = y.flags;
+      var p = n, y = s, T = o, w = c, L = y.flags;
       switch (y.tag) {
         case 0:
         case 11:
@@ -6965,8 +6965,8 @@ Error generating stack: ` + c.message + `
         case 23:
           break;
         case 22:
-          var K = y.stateNode;
-          y.memoizedState !== null ? K._visibility & 2 ? as(
+          var Y = y.stateNode;
+          y.memoizedState !== null ? Y._visibility & 2 ? as(
             p,
             y,
             T,
@@ -6975,13 +6975,13 @@ Error generating stack: ` + c.message + `
           ) : fr(
             p,
             y
-          ) : (K._visibility |= 2, as(
+          ) : (Y._visibility |= 2, as(
             p,
             y,
             T,
             w,
             m
-          )), m && U & 2048 && Yu(
+          )), m && L & 2048 && Yu(
             y.alternate,
             y
           );
@@ -6993,7 +6993,7 @@ Error generating stack: ` + c.message + `
             T,
             w,
             m
-          ), m && U & 2048 && Ku(y.alternate, y);
+          ), m && L & 2048 && Ku(y.alternate, y);
           break;
         default:
           as(
@@ -7101,7 +7101,7 @@ Error generating stack: ` + c.message + `
       if (s !== null)
         for (var o = 0; o < s.length; o++) {
           var c = s[o];
-          Ct = c, sg(
+          Et = c, sg(
             c,
             n
           );
@@ -7139,7 +7139,7 @@ Error generating stack: ` + c.message + `
       if (s !== null)
         for (var o = 0; o < s.length; o++) {
           var c = s[o];
-          Ct = c, sg(
+          Et = c, sg(
             c,
             n
           );
@@ -7163,8 +7163,8 @@ Error generating stack: ` + c.message + `
     }
   }
   function sg(n, s) {
-    for (; Ct !== null; ) {
-      var o = Ct;
+    for (; Et !== null; ) {
+      var o = Et;
       switch (o.tag) {
         case 0:
         case 11:
@@ -7181,32 +7181,32 @@ Error generating stack: ` + c.message + `
         case 24:
           Ws(o.memoizedState.cache);
       }
-      if (c = o.child, c !== null) c.return = o, Ct = c;
+      if (c = o.child, c !== null) c.return = o, Et = c;
       else
-        e: for (o = n; Ct !== null; ) {
-          c = Ct;
+        e: for (o = n; Et !== null; ) {
+          c = Et;
           var m = c.sibling, p = c.return;
           if (Qp(c), c === o) {
-            Ct = null;
+            Et = null;
             break e;
           }
           if (m !== null) {
-            m.return = p, Ct = m;
+            m.return = p, Et = m;
             break e;
           }
-          Ct = p;
+          Et = p;
         }
     }
   }
   var iC = {
     getCacheForType: function(n) {
-      var s = wt(ht), o = s.data.get(n);
+      var s = xt(ft), o = s.data.get(n);
       return o === void 0 && (o = n(), s.data.set(n, o)), o;
     },
     cacheSignal: function() {
-      return wt(ht).controller.signal;
+      return xt(ft).controller.signal;
     }
-  }, aC = typeof WeakMap == "function" ? WeakMap : Map, qe = 0, Je = null, Me = null, Ie = 0, Ve = 0, rn = null, Di = !1, rs = !1, Xu = !1, ri = 0, at = 0, Oi = 0, Ca = 0, Qu = 0, on = 0, os = 0, gr = null, Kt = null, Ju = !1, Zo = 0, rg = 0, Wo = 1 / 0, $o = null, Ni = null, vt = 0, Pi = null, ls = null, oi = 0, Zu = 0, Wu = null, og = null, vr = 0, $u = null;
+  }, aC = typeof WeakMap == "function" ? WeakMap : Map, qe = 0, Je = null, De = null, Ie = 0, Ve = 0, rn = null, Di = !1, rs = !1, Xu = !1, ri = 0, at = 0, Oi = 0, Ca = 0, Qu = 0, on = 0, os = 0, gr = null, Xt = null, Ju = !1, Zo = 0, rg = 0, Wo = 1 / 0, $o = null, Ni = null, bt = 0, Pi = null, ls = null, oi = 0, Zu = 0, Wu = null, og = null, vr = 0, $u = null;
   function ln() {
     return (qe & 2) !== 0 && Ie !== 0 ? Ie & -Ie : q.T !== null ? sd() : kf();
   }
@@ -7218,7 +7218,7 @@ Error generating stack: ` + c.message + `
       } else on = 536870912;
     return n = an.current, n !== null && (n.flags |= 32), on;
   }
-  function Xt(n, s, o) {
+  function Qt(n, s, o) {
     (n === Je && (Ve === 2 || Ve === 9) || n.cancelPendingCommit !== null) && (cs(n, 0), Ii(
       n,
       Ie,
@@ -7263,8 +7263,8 @@ Error generating stack: ` + c.message + `
                   T.errorRecoveryDisabledLanes |= p, Ca |= p, m = 4;
                   break e;
                 }
-                p = Kt, Kt = m, p !== null && (Kt === null ? Kt = p : Kt.push.apply(
-                  Kt,
+                p = Xt, Xt = m, p !== null && (Xt === null ? Xt = p : Xt.push.apply(
+                  Xt,
                   p
                 ));
               }
@@ -7293,7 +7293,7 @@ Error generating stack: ` + c.message + `
               );
               break e;
             case 2:
-              Kt = null;
+              Xt = null;
               break;
             case 3:
             case 5:
@@ -7301,7 +7301,7 @@ Error generating stack: ` + c.message + `
             default:
               throw Error(a(329));
           }
-          if ((s & 62914560) === s && (m = Zo + 300 - Pt(), 10 < m)) {
+          if ((s & 62914560) === s && (m = Zo + 300 - It(), 10 < m)) {
             if (Ii(
               c,
               s,
@@ -7313,7 +7313,7 @@ Error generating stack: ` + c.message + `
                 null,
                 c,
                 o,
-                Kt,
+                Xt,
                 $o,
                 Ju,
                 s,
@@ -7333,7 +7333,7 @@ Error generating stack: ` + c.message + `
           ug(
             c,
             o,
-            Kt,
+            Xt,
             $o,
             Ju,
             s,
@@ -7352,9 +7352,9 @@ Error generating stack: ` + c.message + `
     } while (!0);
     Ln(n);
   }
-  function ug(n, s, o, c, m, p, y, T, w, U, K, W, z, j) {
-    if (n.timeoutHandle = -1, W = s.subtreeFlags, W & 8192 || (W & 16785408) === 16785408) {
-      W = {
+  function ug(n, s, o, c, m, p, y, T, w, L, Y, Z, F, j) {
+    if (n.timeoutHandle = -1, Z = s.subtreeFlags, Z & 8192 || (Z & 16785408) === 16785408) {
+      Z = {
         stylesheets: null,
         count: 0,
         imgCount: 0,
@@ -7366,14 +7366,14 @@ Error generating stack: ` + c.message + `
       }, ng(
         s,
         p,
-        W
+        Z
       );
-      var fe = (p & 62914560) === p ? Zo - Pt() : (p & 4194048) === p ? rg - Pt() : 0;
-      if (fe = VC(
-        W,
-        fe
-      ), fe !== null) {
-        oi = p, n.cancelPendingCommit = fe(
+      var pe = (p & 62914560) === p ? Zo - It() : (p & 4194048) === p ? rg - It() : 0;
+      if (pe = VC(
+        Z,
+        pe
+      ), pe !== null) {
+        oi = p, n.cancelPendingCommit = pe(
           yg.bind(
             null,
             n,
@@ -7385,13 +7385,13 @@ Error generating stack: ` + c.message + `
             y,
             T,
             w,
-            K,
-            W,
+            Y,
+            Z,
             null,
-            z,
+            F,
             j
           )
-        ), Ii(n, p, y, !U);
+        ), Ii(n, p, y, !L);
         return;
       }
     }
@@ -7445,19 +7445,19 @@ Error generating stack: ` + c.message + `
     return (qe & 6) === 0 ? (yr(0), !1) : !0;
   }
   function ed() {
-    if (Me !== null) {
+    if (De !== null) {
       if (Ve === 0)
-        var n = Me.return;
+        var n = De.return;
       else
-        n = Me, Jn = fa = null, gu(n), $a = null, er = 0, n = Me;
+        n = De, Jn = fa = null, gu(n), $a = null, er = 0, n = De;
       for (; n !== null; )
         jp(n.alternate, n), n = n.return;
-      Me = null;
+      De = null;
     }
   }
   function cs(n, s) {
     var o = n.timeoutHandle;
-    o !== -1 && (n.timeoutHandle = -1, _C(o)), o = n.cancelPendingCommit, o !== null && (n.cancelPendingCommit = null, o()), oi = 0, ed(), Je = n, Me = o = Xn(n.current, null), Ie = s, Ve = 0, rn = null, Di = !1, rs = Ls(n, s), Xu = !1, os = on = Qu = Ca = Oi = at = 0, Kt = gr = null, Ju = !1, (s & 8) !== 0 && (s |= s & 32);
+    o !== -1 && (n.timeoutHandle = -1, _C(o)), o = n.cancelPendingCommit, o !== null && (n.cancelPendingCommit = null, o()), oi = 0, ed(), Je = n, De = o = Xn(n.current, null), Ie = s, Ve = 0, rn = null, Di = !1, rs = Ls(n, s), Xu = !1, os = on = Qu = Ca = Oi = at = 0, Xt = gr = null, Ju = !1, (s & 8) !== 0 && (s |= s & 32);
     var c = n.entangledLanes;
     if (c !== 0)
       for (n = n.entanglements, c &= s; 0 < c; ) {
@@ -7467,7 +7467,7 @@ Error generating stack: ` + c.message + `
     return ri = s, To(), o;
   }
   function dg(n, s) {
-    Ee = null, q.H = lr, s === Wa || s === xo ? (s = Am(), Ve = 3) : s === au ? (s = Am(), Ve = 4) : Ve = s === Ou ? 8 : s !== null && typeof s == "object" && typeof s.then == "function" ? 6 : 1, rn = s, Me === null && (at = 1, Vo(
+    _e = null, q.H = lr, s === Wa || s === xo ? (s = Am(), Ve = 3) : s === au ? (s = Am(), Ve = 4) : Ve = s === Ou ? 8 : s !== null && typeof s == "object" && typeof s.then == "function" ? 6 : 1, rn = s, De === null && (at = 1, Vo(
       n,
       fn(s, n.current)
     ));
@@ -7500,8 +7500,8 @@ Error generating stack: ` + c.message + `
     var y = at;
     e: do
       try {
-        if (Ve !== 0 && Me !== null) {
-          var T = Me, w = rn;
+        if (Ve !== 0 && De !== null) {
+          var T = De, w = rn;
           switch (Ve) {
             case 8:
               ed(), y = 6;
@@ -7511,39 +7511,39 @@ Error generating stack: ` + c.message + `
             case 9:
             case 6:
               an.current === null && (s = !0);
-              var U = Ve;
-              if (Ve = 0, rn = null, us(n, T, w, U), o && rs) {
+              var L = Ve;
+              if (Ve = 0, rn = null, us(n, T, w, L), o && rs) {
                 y = 0;
                 break e;
               }
               break;
             default:
-              U = Ve, Ve = 0, rn = null, us(n, T, w, U);
+              L = Ve, Ve = 0, rn = null, us(n, T, w, L);
           }
         }
         rC(), y = at;
         break;
-      } catch (K) {
-        dg(n, K);
+      } catch (Y) {
+        dg(n, Y);
       }
     while (!0);
-    return s && n.shellSuspendCounter++, Jn = fa = null, qe = c, q.H = m, q.A = p, Me === null && (Je = null, Ie = 0, To()), y;
+    return s && n.shellSuspendCounter++, Jn = fa = null, qe = c, q.H = m, q.A = p, De === null && (Je = null, Ie = 0, To()), y;
   }
   function rC() {
-    for (; Me !== null; ) pg(Me);
+    for (; De !== null; ) pg(De);
   }
   function oC(n, s) {
     var o = qe;
     qe |= 2;
     var c = fg(), m = mg();
-    Je !== n || Ie !== s ? ($o = null, Wo = Pt() + 500, cs(n, s)) : rs = Ls(
+    Je !== n || Ie !== s ? ($o = null, Wo = It() + 500, cs(n, s)) : rs = Ls(
       n,
       s
     );
     e: do
       try {
-        if (Ve !== 0 && Me !== null) {
-          s = Me;
+        if (Ve !== 0 && De !== null) {
+          s = De;
           var p = rn;
           t: switch (Ve) {
             case 1:
@@ -7570,19 +7570,19 @@ Error generating stack: ` + c.message + `
               break;
             case 5:
               var y = null;
-              switch (Me.tag) {
+              switch (De.tag) {
                 case 26:
-                  y = Me.memoizedState;
+                  y = De.memoizedState;
                 case 5:
                 case 27:
-                  var T = Me;
+                  var T = De;
                   if (y ? tv(y) : T.stateNode.complete) {
                     Ve = 0, rn = null;
                     var w = T.sibling;
-                    if (w !== null) Me = w;
+                    if (w !== null) De = w;
                     else {
-                      var U = T.return;
-                      U !== null ? (Me = U, nl(U)) : Me = null;
+                      var L = T.return;
+                      L !== null ? (De = L, nl(L)) : De = null;
                     }
                     break t;
                   }
@@ -7601,19 +7601,19 @@ Error generating stack: ` + c.message + `
         }
         lC();
         break;
-      } catch (K) {
-        dg(n, K);
+      } catch (Y) {
+        dg(n, Y);
       }
     while (!0);
-    return Jn = fa = null, q.H = c, q.A = m, qe = o, Me !== null ? 0 : (Je = null, Ie = 0, To(), at);
+    return Jn = fa = null, q.H = c, q.A = m, qe = o, De !== null ? 0 : (Je = null, Ie = 0, To(), at);
   }
   function lC() {
-    for (; Me !== null && !gc(); )
-      pg(Me);
+    for (; De !== null && !gc(); )
+      pg(De);
   }
   function pg(n) {
     var s = Fp(n.alternate, n, ri);
-    n.memoizedProps = n.pendingProps, s === null ? nl(n) : Me = s;
+    n.memoizedProps = n.pendingProps, s === null ? nl(n) : De = s;
   }
   function gg(n) {
     var s = n, o = s.alternate;
@@ -7642,9 +7642,9 @@ Error generating stack: ` + c.message + `
       case 5:
         gu(s);
       default:
-        jp(o, s), s = Me = mm(s, ri), s = Fp(o, s, ri);
+        jp(o, s), s = De = mm(s, ri), s = Fp(o, s, ri);
     }
-    n.memoizedProps = n.pendingProps, s === null ? nl(n) : Me = s;
+    n.memoizedProps = n.pendingProps, s === null ? nl(n) : De = s;
   }
   function us(n, s, o, c) {
     Jn = fa = null, gu(s), $a = null, er = 0;
@@ -7660,15 +7660,15 @@ Error generating stack: ` + c.message + `
         at = 1, Vo(
           n,
           fn(o, n.current)
-        ), Me = null;
+        ), De = null;
         return;
       }
     } catch (p) {
-      if (m !== null) throw Me = m, p;
+      if (m !== null) throw De = m, p;
       at = 1, Vo(
         n,
         fn(o, n.current)
-      ), Me = null;
+      ), De = null;
       return;
     }
     s.flags & 32768 ? (Le || c === 1 ? n = !0 : rs || (Ie & 536870912) !== 0 ? n = !1 : (Di = n = !0, (c === 2 || c === 9 || c === 3 || c === 6) && (c = an.current, c !== null && c.tag === 13 && (c.flags |= 16384))), vg(s, n)) : nl(s);
@@ -7690,14 +7690,14 @@ Error generating stack: ` + c.message + `
         ri
       );
       if (o !== null) {
-        Me = o;
+        De = o;
         return;
       }
       if (s = s.sibling, s !== null) {
-        Me = s;
+        De = s;
         return;
       }
-      Me = s = n;
+      De = s = n;
     } while (s !== null);
     at === 0 && (at = 5);
   }
@@ -7705,22 +7705,22 @@ Error generating stack: ` + c.message + `
     do {
       var o = eC(n.alternate, n);
       if (o !== null) {
-        o.flags &= 32767, Me = o;
+        o.flags &= 32767, De = o;
         return;
       }
       if (o = n.return, o !== null && (o.flags |= 32768, o.subtreeFlags = 0, o.deletions = null), !s && (n = n.sibling, n !== null)) {
-        Me = n;
+        De = n;
         return;
       }
-      Me = n = o;
+      De = n = o;
     } while (n !== null);
-    at = 6, Me = null;
+    at = 6, De = null;
   }
   function yg(n, s, o, c, m, p, y, T, w) {
     n.cancelPendingCommit = null;
     do
       il();
-    while (vt !== 0);
+    while (bt !== 0);
     if ((qe & 6) !== 0) throw Error(a(327));
     if (s !== null) {
       if (s === n.current) throw Error(a(177));
@@ -7731,27 +7731,27 @@ Error generating stack: ` + c.message + `
         y,
         T,
         w
-      ), n === Je && (Me = Je = null, Ie = 0), ls = s, Pi = n, oi = o, Zu = p, Wu = m, og = c, (s.subtreeFlags & 10256) !== 0 || (s.flags & 10256) !== 0 ? (n.callbackNode = null, n.callbackPriority = 0, hC(ao, function() {
+      ), n === Je && (De = Je = null, Ie = 0), ls = s, Pi = n, oi = o, Zu = p, Wu = m, og = c, (s.subtreeFlags & 10256) !== 0 || (s.flags & 10256) !== 0 ? (n.callbackNode = null, n.callbackPriority = 0, hC(ao, function() {
         return kg(), null;
       })) : (n.callbackNode = null, n.callbackPriority = 0), c = (s.flags & 13878) !== 0, (s.subtreeFlags & 13878) !== 0 || c) {
-        c = q.T, q.T = null, m = ee.p, ee.p = 2, y = qe, qe |= 4;
+        c = q.T, q.T = null, m = $.p, $.p = 2, y = qe, qe |= 4;
         try {
           tC(n, s, o);
         } finally {
-          qe = y, ee.p = m, q.T = c;
+          qe = y, $.p = m, q.T = c;
         }
       }
-      vt = 1, bg(), Sg(), Tg();
+      bt = 1, bg(), Sg(), Tg();
     }
   }
   function bg() {
-    if (vt === 1) {
-      vt = 0;
+    if (bt === 1) {
+      bt = 0;
       var n = Pi, s = ls, o = (s.flags & 13878) !== 0;
       if ((s.subtreeFlags & 13878) !== 0 || o) {
         o = q.T, q.T = null;
-        var c = ee.p;
-        ee.p = 2;
+        var c = $.p;
+        $.p = 2;
         var m = qe;
         qe |= 4;
         try {
@@ -7762,16 +7762,16 @@ Error generating stack: ` + c.message + `
             T
           )) {
             if (w !== null && Bc(T)) {
-              var U = w.start, K = w.end;
-              if (K === void 0 && (K = U), "selectionStart" in T)
-                T.selectionStart = U, T.selectionEnd = Math.min(
-                  K,
+              var L = w.start, Y = w.end;
+              if (Y === void 0 && (Y = L), "selectionStart" in T)
+                T.selectionStart = L, T.selectionEnd = Math.min(
+                  Y,
                   T.value.length
                 );
               else {
-                var W = T.ownerDocument || document, z = W && W.defaultView || window;
-                if (z.getSelection) {
-                  var j = z.getSelection(), fe = T.textContent.length, Se = Math.min(w.start, fe), Ke = w.end === void 0 ? Se : Math.min(w.end, fe);
+                var Z = T.ownerDocument || document, F = Z && Z.defaultView || window;
+                if (F.getSelection) {
+                  var j = F.getSelection(), pe = T.textContent.length, Se = Math.min(w.start, pe), Ke = w.end === void 0 ? Se : Math.min(w.end, pe);
                   !j.extend && Se > Ke && (y = Ke, Ke = Se, Se = y);
                   var P = im(
                     T,
@@ -7781,55 +7781,55 @@ Error generating stack: ` + c.message + `
                     Ke
                   );
                   if (P && D && (j.rangeCount !== 1 || j.anchorNode !== P.node || j.anchorOffset !== P.offset || j.focusNode !== D.node || j.focusOffset !== D.offset)) {
-                    var I = W.createRange();
-                    I.setStart(P.node, P.offset), j.removeAllRanges(), Se > Ke ? (j.addRange(I), j.extend(D.node, D.offset)) : (I.setEnd(D.node, D.offset), j.addRange(I));
+                    var U = Z.createRange();
+                    U.setStart(P.node, P.offset), j.removeAllRanges(), Se > Ke ? (j.addRange(U), j.extend(D.node, D.offset)) : (U.setEnd(D.node, D.offset), j.addRange(U));
                   }
                 }
               }
             }
-            for (W = [], j = T; j = j.parentNode; )
-              j.nodeType === 1 && W.push({
+            for (Z = [], j = T; j = j.parentNode; )
+              j.nodeType === 1 && Z.push({
                 element: j,
                 left: j.scrollLeft,
                 top: j.scrollTop
               });
-            for (typeof T.focus == "function" && T.focus(), T = 0; T < W.length; T++) {
-              var X = W[T];
+            for (typeof T.focus == "function" && T.focus(), T = 0; T < Z.length; T++) {
+              var X = Z[T];
               X.element.scrollLeft = X.left, X.element.scrollTop = X.top;
             }
           }
           pl = !!hd, fd = hd = null;
         } finally {
-          qe = m, ee.p = c, q.T = o;
+          qe = m, $.p = c, q.T = o;
         }
       }
-      n.current = s, vt = 2;
+      n.current = s, bt = 2;
     }
   }
   function Sg() {
-    if (vt === 2) {
-      vt = 0;
+    if (bt === 2) {
+      bt = 0;
       var n = Pi, s = ls, o = (s.flags & 8772) !== 0;
       if ((s.subtreeFlags & 8772) !== 0 || o) {
         o = q.T, q.T = null;
-        var c = ee.p;
-        ee.p = 2;
+        var c = $.p;
+        $.p = 2;
         var m = qe;
         qe |= 4;
         try {
           Xp(n, s.alternate, s);
         } finally {
-          qe = m, ee.p = c, q.T = o;
+          qe = m, $.p = c, q.T = o;
         }
       }
-      vt = 3;
+      bt = 3;
     }
   }
   function Tg() {
-    if (vt === 4 || vt === 3) {
-      vt = 0, aa();
+    if (bt === 4 || bt === 3) {
+      bt = 0, aa();
       var n = Pi, s = ls, o = oi, c = og;
-      (s.subtreeFlags & 10256) !== 0 || (s.flags & 10256) !== 0 ? vt = 5 : (vt = 0, ls = Pi = null, Cg(n, n.pendingLanes));
+      (s.subtreeFlags & 10256) !== 0 || (s.flags & 10256) !== 0 ? bt = 5 : (bt = 0, ls = Pi = null, Cg(n, n.pendingLanes));
       var m = n.pendingLanes;
       if (m === 0 && (Ni = null), bc(o), s = s.stateNode, $t && typeof $t.onCommitFiberRoot == "function")
         try {
@@ -7842,7 +7842,7 @@ Error generating stack: ` + c.message + `
         } catch {
         }
       if (c !== null) {
-        s = q.T, m = ee.p, ee.p = 2, q.T = null;
+        s = q.T, m = $.p, $.p = 2, q.T = null;
         try {
           for (var p = n.onRecoverableError, y = 0; y < c.length; y++) {
             var T = c[y];
@@ -7851,7 +7851,7 @@ Error generating stack: ` + c.message + `
             });
           }
         } finally {
-          q.T = s, ee.p = m;
+          q.T = s, $.p = m;
         }
       }
       (oi & 3) !== 0 && il(), Ln(n), m = n.pendingLanes, (o & 261930) !== 0 && (m & 42) !== 0 ? n === $u ? vr++ : (vr = 0, $u = n) : vr = 0, yr(0);
@@ -7864,14 +7864,14 @@ Error generating stack: ` + c.message + `
     return bg(), Sg(), Tg(), kg();
   }
   function kg() {
-    if (vt !== 5) return !1;
+    if (bt !== 5) return !1;
     var n = Pi, s = Zu;
     Zu = 0;
-    var o = bc(oi), c = q.T, m = ee.p;
+    var o = bc(oi), c = q.T, m = $.p;
     try {
-      ee.p = 32 > o ? 32 : o, q.T = null, o = Wu, Wu = null;
+      $.p = 32 > o ? 32 : o, q.T = null, o = Wu, Wu = null;
       var p = Pi, y = oi;
-      if (vt = 0, ls = Pi = null, oi = 0, (qe & 6) !== 0) throw Error(a(331));
+      if (bt = 0, ls = Pi = null, oi = 0, (qe & 6) !== 0) throw Error(a(331));
       var T = qe;
       if (qe |= 4, ag(p.current), tg(
         p,
@@ -7885,7 +7885,7 @@ Error generating stack: ` + c.message + `
         }
       return !0;
     } finally {
-      ee.p = m, q.T = c, Cg(n, s);
+      $.p = m, q.T = c, Cg(n, s);
     }
   }
   function Eg(n, s, o) {
@@ -7930,7 +7930,7 @@ Error generating stack: ` + c.message + `
   }
   function cC(n, s, o) {
     var c = n.pingCache;
-    c !== null && c.delete(s), n.pingedLanes |= n.suspendedLanes & o, n.warmLanes &= ~o, Je === n && (Ie & o) === o && (at === 4 || at === 3 && (Ie & 62914560) === Ie && 300 > Pt() - Zo ? (qe & 2) === 0 && cs(n, 0) : Qu |= o, os === Ie && (os = 0)), Ln(n);
+    c !== null && c.delete(s), n.pingedLanes |= n.suspendedLanes & o, n.warmLanes &= ~o, Je === n && (Ie & o) === o && (at === 4 || at === 3 && (Ie & 62914560) === Ie && 300 > It() - Zo ? (qe & 2) === 0 && cs(n, 0) : Qu |= o, os === Ie && (os = 0)), Ln(n);
   }
   function _g(n, s) {
     s === 0 && (s = bf()), n = ua(n, s), n !== null && (Bs(n, s), Ln(n));
@@ -7997,11 +7997,11 @@ Error generating stack: ` + c.message + `
     sl = id = !1;
     var n = 0;
     Ui !== 0 && EC() && (n = Ui);
-    for (var s = Pt(), o = null, c = al; c !== null; ) {
+    for (var s = It(), o = null, c = al; c !== null; ) {
       var m = c.next, p = Ag(c, s);
       p === 0 ? (c.next = null, o === null ? al = m : o.next = m, m === null && (ds = o)) : (o = c, (n !== 0 || (p & 3) !== 0) && (sl = !0)), c = m;
     }
-    vt !== 0 && vt !== 5 || yr(n), Ui !== 0 && (Ui = 0);
+    bt !== 0 && bt !== 5 || yr(n), Ui !== 0 && (Ui = 0);
   }
   function Ag(n, s) {
     for (var o = n.suspendedLanes, c = n.pingedLanes, m = n.expirationTimes, p = n.pendingLanes & -62914561; 0 < p; ) {
@@ -8035,7 +8035,7 @@ Error generating stack: ` + c.message + `
     return c !== null && c !== null && ia(c), n.callbackPriority = 2, n.callbackNode = null, 2;
   }
   function wg(n, s) {
-    if (vt !== 0 && vt !== 5)
+    if (bt !== 0 && bt !== 5)
       return n.callbackNode = null, n.callbackPriority = 0, null;
     var o = n.callbackNode;
     if (il() && n.callbackNode !== o)
@@ -8045,7 +8045,7 @@ Error generating stack: ` + c.message + `
       n,
       n === Je ? c : 0,
       n.cancelPendingCommit !== null || n.timeoutHandle !== -1
-    ), c === 0 ? null : (cg(n, c, s), Ag(n, Pt()), n.callbackNode != null && n.callbackNode === o ? wg.bind(null, n) : null);
+    ), c === 0 ? null : (cg(n, c, s), Ag(n, It()), n.callbackNode != null && n.callbackNode === o ? wg.bind(null, n) : null);
   }
   function xg(n, s) {
     if (il()) return null;
@@ -8076,9 +8076,9 @@ Error generating stack: ` + c.message + `
   function pC(n, s, o, c, m) {
     if (s === "submit" && o && o.stateNode === m) {
       var p = Mg(
-        (m[qt] || null).action
+        (m[Vt] || null).action
       ), y = c.submitter;
-      y && (s = (s = y[qt] || null) ? Mg(s.formAction) : y.getAttribute("formAction"), s !== null && (p = s, y = null));
+      y && (s = (s = y[Vt] || null) ? Mg(s.formAction) : y.getAttribute("formAction"), s !== null && (p = s, y = null));
       var T = new vo(
         "action",
         "action",
@@ -8170,33 +8170,33 @@ Error generating stack: ` + c.message + `
         var p = void 0;
         if (s)
           for (var y = c.length - 1; 0 <= y; y--) {
-            var T = c[y], w = T.instance, U = T.currentTarget;
+            var T = c[y], w = T.instance, L = T.currentTarget;
             if (T = T.listener, w !== p && m.isPropagationStopped())
               break e;
-            p = T, m.currentTarget = U;
+            p = T, m.currentTarget = L;
             try {
               p(m);
-            } catch (K) {
-              So(K);
+            } catch (Y) {
+              So(Y);
             }
             m.currentTarget = null, p = w;
           }
         else
           for (y = 0; y < c.length; y++) {
-            if (T = c[y], w = T.instance, U = T.currentTarget, T = T.listener, w !== p && m.isPropagationStopped())
+            if (T = c[y], w = T.instance, L = T.currentTarget, T = T.listener, w !== p && m.isPropagationStopped())
               break e;
-            p = T, m.currentTarget = U;
+            p = T, m.currentTarget = L;
             try {
               p(m);
-            } catch (K) {
-              So(K);
+            } catch (Y) {
+              So(Y);
             }
             m.currentTarget = null, p = w;
           }
       }
     }
   }
-  function De(n, s) {
+  function Oe(n, s) {
     var o = s[Sc];
     o === void 0 && (o = s[Sc] = /* @__PURE__ */ new Set());
     var c = n + "__bubble";
@@ -8272,11 +8272,11 @@ Error generating stack: ` + c.message + `
         c = c.return;
       }
     Bf(function() {
-      var U = p, K = Ac(o), W = [];
+      var L = p, Y = Ac(o), Z = [];
       e: {
-        var z = hm.get(n);
-        if (z !== void 0) {
-          var j = vo, fe = n;
+        var F = hm.get(n);
+        if (F !== void 0) {
+          var j = vo, pe = n;
           switch (n) {
             case "keypress":
               if (po(o) === 0) break e;
@@ -8285,10 +8285,10 @@ Error generating stack: ` + c.message + `
               j = dT;
               break;
             case "focusin":
-              fe = "focus", j = Nc;
+              pe = "focus", j = Nc;
               break;
             case "focusout":
-              fe = "blur", j = Nc;
+              pe = "blur", j = Nc;
               break;
             case "beforeblur":
             case "afterblur":
@@ -8356,53 +8356,53 @@ Error generating stack: ` + c.message + `
             case "beforetoggle":
               j = ST;
           }
-          var Se = (s & 4) !== 0, Ke = !Se && (n === "scroll" || n === "scrollend"), P = Se ? z !== null ? z + "Capture" : null : z;
+          var Se = (s & 4) !== 0, Ke = !Se && (n === "scroll" || n === "scrollend"), P = Se ? F !== null ? F + "Capture" : null : F;
           Se = [];
-          for (var D = U, I; D !== null; ) {
+          for (var D = L, U; D !== null; ) {
             var X = D;
-            if (I = X.stateNode, X = X.tag, X !== 5 && X !== 26 && X !== 27 || I === null || P === null || (X = js(D, P), X != null && Se.push(
-              Sr(D, X, I)
+            if (U = X.stateNode, X = X.tag, X !== 5 && X !== 26 && X !== 27 || U === null || P === null || (X = js(D, P), X != null && Se.push(
+              Sr(D, X, U)
             )), Ke) break;
             D = D.return;
           }
-          0 < Se.length && (z = new j(
-            z,
-            fe,
+          0 < Se.length && (F = new j(
+            F,
+            pe,
             null,
             o,
-            K
-          ), W.push({ event: z, listeners: Se }));
+            Y
+          ), Z.push({ event: F, listeners: Se }));
         }
       }
       if ((s & 7) === 0) {
         e: {
-          if (z = n === "mouseover" || n === "pointerover", j = n === "mouseout" || n === "pointerout", z && o !== Rc && (fe = o.relatedTarget || o.fromElement) && (Na(fe) || fe[Oa]))
+          if (F = n === "mouseover" || n === "pointerover", j = n === "mouseout" || n === "pointerout", F && o !== Rc && (pe = o.relatedTarget || o.fromElement) && (Na(pe) || pe[Oa]))
             break e;
-          if ((j || z) && (z = K.window === K ? K : (z = K.ownerDocument) ? z.defaultView || z.parentWindow : window, j ? (fe = o.relatedTarget || o.toElement, j = U, fe = fe ? Na(fe) : null, fe !== null && (Ke = l(fe), Se = fe.tag, fe !== Ke || Se !== 5 && Se !== 27 && Se !== 6) && (fe = null)) : (j = null, fe = U), j !== fe)) {
-            if (Se = jf, X = "onMouseLeave", P = "onMouseEnter", D = "mouse", (n === "pointerout" || n === "pointerover") && (Se = Vf, X = "onPointerLeave", P = "onPointerEnter", D = "pointer"), Ke = j == null ? z : zs(j), I = fe == null ? z : zs(fe), z = new Se(
+          if ((j || F) && (F = Y.window === Y ? Y : (F = Y.ownerDocument) ? F.defaultView || F.parentWindow : window, j ? (pe = o.relatedTarget || o.toElement, j = L, pe = pe ? Na(pe) : null, pe !== null && (Ke = l(pe), Se = pe.tag, pe !== Ke || Se !== 5 && Se !== 27 && Se !== 6) && (pe = null)) : (j = null, pe = L), j !== pe)) {
+            if (Se = jf, X = "onMouseLeave", P = "onMouseEnter", D = "mouse", (n === "pointerout" || n === "pointerover") && (Se = Vf, X = "onPointerLeave", P = "onPointerEnter", D = "pointer"), Ke = j == null ? F : zs(j), U = pe == null ? F : zs(pe), F = new Se(
               X,
               D + "leave",
               j,
               o,
-              K
-            ), z.target = Ke, z.relatedTarget = I, X = null, Na(K) === U && (Se = new Se(
+              Y
+            ), F.target = Ke, F.relatedTarget = U, X = null, Na(Y) === L && (Se = new Se(
               P,
               D + "enter",
-              fe,
+              pe,
               o,
-              K
-            ), Se.target = I, Se.relatedTarget = Ke, X = Se), Ke = X, j && fe)
+              Y
+            ), Se.target = U, Se.relatedTarget = Ke, X = Se), Ke = X, j && pe)
               t: {
-                for (Se = bC, P = j, D = fe, I = 0, X = P; X; X = Se(X))
-                  I++;
+                for (Se = bC, P = j, D = pe, U = 0, X = P; X; X = Se(X))
+                  U++;
                 X = 0;
                 for (var be = D; be; be = Se(be))
                   X++;
-                for (; 0 < I - X; )
-                  P = Se(P), I--;
-                for (; 0 < X - I; )
+                for (; 0 < U - X; )
+                  P = Se(P), U--;
+                for (; 0 < X - U; )
                   D = Se(D), X--;
-                for (; I--; ) {
+                for (; U--; ) {
                   if (P === D || D !== null && P === D.alternate) {
                     Se = P;
                     break t;
@@ -8413,46 +8413,46 @@ Error generating stack: ` + c.message + `
               }
             else Se = null;
             j !== null && Pg(
-              W,
-              z,
+              Z,
+              F,
               j,
               Se,
               !1
-            ), fe !== null && Ke !== null && Pg(
-              W,
+            ), pe !== null && Ke !== null && Pg(
+              Z,
               Ke,
-              fe,
+              pe,
               Se,
               !0
             );
           }
         }
         e: {
-          if (z = U ? zs(U) : window, j = z.nodeName && z.nodeName.toLowerCase(), j === "select" || j === "input" && z.type === "file")
+          if (F = L ? zs(L) : window, j = F.nodeName && F.nodeName.toLowerCase(), j === "select" || j === "input" && F.type === "file")
             var Fe = Zf;
-          else if (Qf(z))
+          else if (Qf(F))
             if (Wf)
               Fe = MT;
             else {
               Fe = wT;
-              var pe = AT;
+              var ve = AT;
             }
           else
-            j = z.nodeName, !j || j.toLowerCase() !== "input" || z.type !== "checkbox" && z.type !== "radio" ? U && _c(U.elementType) && (Fe = Zf) : Fe = xT;
-          if (Fe && (Fe = Fe(n, U))) {
+            j = F.nodeName, !j || j.toLowerCase() !== "input" || F.type !== "checkbox" && F.type !== "radio" ? L && _c(L.elementType) && (Fe = Zf) : Fe = xT;
+          if (Fe && (Fe = Fe(n, L))) {
             Jf(
-              W,
+              Z,
               Fe,
               o,
-              K
+              Y
             );
             break e;
           }
-          pe && pe(n, z, U), n === "focusout" && U && z.type === "number" && U.memoizedProps.value != null && Ec(z, "number", z.value);
+          ve && ve(n, F, L), n === "focusout" && L && F.type === "number" && L.memoizedProps.value != null && Ec(F, "number", F.value);
         }
-        switch (pe = U ? zs(U) : window, n) {
+        switch (ve = L ? zs(L) : window, n) {
           case "focusin":
-            (Qf(pe) || pe.contentEditable === "true") && (qa = pe, Fc = U, Qs = null);
+            (Qf(ve) || ve.contentEditable === "true") && (qa = ve, Fc = L, Qs = null);
             break;
           case "focusout":
             Qs = Fc = qa = null;
@@ -8463,15 +8463,15 @@ Error generating stack: ` + c.message + `
           case "contextmenu":
           case "mouseup":
           case "dragend":
-            zc = !1, rm(W, o, K);
+            zc = !1, rm(Z, o, Y);
             break;
           case "selectionchange":
             if (OT) break;
           case "keydown":
           case "keyup":
-            rm(W, o, K);
+            rm(Z, o, Y);
         }
-        var _e;
+        var Ae;
         if (Ic)
           e: {
             switch (n) {
@@ -8489,30 +8489,30 @@ Error generating stack: ` + c.message + `
           }
         else
           ja ? Kf(n, o) && (Ue = "onCompositionEnd") : n === "keydown" && o.keyCode === 229 && (Ue = "onCompositionStart");
-        Ue && (Hf && o.locale !== "ko" && (ja || Ue !== "onCompositionStart" ? Ue === "onCompositionEnd" && ja && (_e = Ff()) : (Si = K, Mc = "value" in Si ? Si.value : Si.textContent, ja = !0)), pe = ol(U, Ue), 0 < pe.length && (Ue = new qf(
+        Ue && (Hf && o.locale !== "ko" && (ja || Ue !== "onCompositionStart" ? Ue === "onCompositionEnd" && ja && (Ae = Ff()) : (Si = Y, Mc = "value" in Si ? Si.value : Si.textContent, ja = !0)), ve = ol(L, Ue), 0 < ve.length && (Ue = new qf(
           Ue,
           n,
           null,
           o,
-          K
-        ), W.push({ event: Ue, listeners: pe }), _e ? Ue.data = _e : (_e = Xf(o), _e !== null && (Ue.data = _e)))), (_e = CT ? kT(n, o) : ET(n, o)) && (Ue = ol(U, "onBeforeInput"), 0 < Ue.length && (pe = new qf(
+          Y
+        ), Z.push({ event: Ue, listeners: ve }), Ae ? Ue.data = Ae : (Ae = Xf(o), Ae !== null && (Ue.data = Ae)))), (Ae = CT ? kT(n, o) : ET(n, o)) && (Ue = ol(L, "onBeforeInput"), 0 < Ue.length && (ve = new qf(
           "onBeforeInput",
           "beforeinput",
           null,
           o,
-          K
-        ), W.push({
-          event: pe,
+          Y
+        ), Z.push({
+          event: ve,
           listeners: Ue
-        }), pe.data = _e)), pC(
-          W,
+        }), ve.data = Ae)), pC(
+          Z,
           n,
-          U,
+          L,
           o,
-          K
+          Y
         );
       }
-      Og(W, s);
+      Og(Z, s);
     });
   }
   function Sr(n, s, o) {
@@ -8543,12 +8543,12 @@ Error generating stack: ` + c.message + `
   }
   function Pg(n, s, o, c, m) {
     for (var p = s._reactName, y = []; o !== null && o !== c; ) {
-      var T = o, w = T.alternate, U = T.stateNode;
+      var T = o, w = T.alternate, L = T.stateNode;
       if (T = T.tag, w !== null && w === c) break;
-      T !== 5 && T !== 26 && T !== 27 || U === null || (w = U, m ? (U = js(o, p), U != null && y.unshift(
-        Sr(o, U, w)
-      )) : m || (U = js(o, p), U != null && y.push(
-        Sr(o, U, w)
+      T !== 5 && T !== 26 && T !== 27 || L === null || (w = L, m ? (L = js(o, p), L != null && y.unshift(
+        Sr(o, L, w)
+      )) : m || (L = js(o, p), L != null && y.push(
+        Sr(o, L, w)
       ))), o = o.return;
     }
     y.length !== 0 && n.push({ event: s, listeners: y });
@@ -8640,10 +8640,10 @@ Error generating stack: ` + c.message + `
         c != null && (n.onclick = Yn);
         break;
       case "onScroll":
-        c != null && De("scroll", n);
+        c != null && Oe("scroll", n);
         break;
       case "onScrollEnd":
-        c != null && De("scrollend", n);
+        c != null && Oe("scrollend", n);
         break;
       case "dangerouslySetInnerHTML":
         if (c != null) {
@@ -8731,7 +8731,7 @@ Error generating stack: ` + c.message + `
         c == null || typeof c == "function" || typeof c == "symbol" || isNaN(c) ? n.removeAttribute(o) : n.setAttribute(o, c);
         break;
       case "popover":
-        De("beforetoggle", n), De("toggle", n), co(n, "popover", c);
+        Oe("beforetoggle", n), Oe("toggle", n), co(n, "popover", c);
         break;
       case "xlinkActuate":
         Gn(
@@ -8834,10 +8834,10 @@ Error generating stack: ` + c.message + `
         typeof c == "string" ? Ba(n, c) : (typeof c == "number" || typeof c == "bigint") && Ba(n, "" + c);
         break;
       case "onScroll":
-        c != null && De("scroll", n);
+        c != null && Oe("scroll", n);
         break;
       case "onScrollEnd":
-        c != null && De("scrollend", n);
+        c != null && Oe("scrollend", n);
         break;
       case "onClick":
         c != null && (n.onclick = Yn);
@@ -8853,7 +8853,7 @@ Error generating stack: ` + c.message + `
       default:
         if (!Af.hasOwnProperty(o))
           e: {
-            if (o[0] === "o" && o[1] === "n" && (m = o.endsWith("Capture"), s = o.slice(2, m ? o.length - 7 : void 0), p = n[qt] || null, p = p != null ? p[o] : null, typeof p == "function" && n.removeEventListener(s, p, m), typeof c == "function")) {
+            if (o[0] === "o" && o[1] === "n" && (m = o.endsWith("Capture"), s = o.slice(2, m ? o.length - 7 : void 0), p = n[Vt] || null, p = p != null ? p[o] : null, typeof p == "function" && n.removeEventListener(s, p, m), typeof c == "function")) {
               typeof p != "function" && p !== null && (o in n ? n[o] = null : n.hasAttribute(o) && n.removeAttribute(o)), n.addEventListener(s, c, m);
               break e;
             }
@@ -8861,7 +8861,7 @@ Error generating stack: ` + c.message + `
           }
     }
   }
-  function Mt(n, s, o) {
+  function Dt(n, s, o) {
     switch (s) {
       case "div":
       case "span":
@@ -8873,7 +8873,7 @@ Error generating stack: ` + c.message + `
       case "li":
         break;
       case "img":
-        De("error", n), De("load", n);
+        Oe("error", n), Oe("load", n);
         var c = !1, m = !1, p;
         for (p in o)
           if (o.hasOwnProperty(p)) {
@@ -8896,38 +8896,38 @@ Error generating stack: ` + c.message + `
         m && Ye(n, s, "srcSet", o.srcSet, o, null), c && Ye(n, s, "src", o.src, o, null);
         return;
       case "input":
-        De("invalid", n);
-        var T = p = y = m = null, w = null, U = null;
+        Oe("invalid", n);
+        var T = p = y = m = null, w = null, L = null;
         for (c in o)
           if (o.hasOwnProperty(c)) {
-            var K = o[c];
-            if (K != null)
+            var Y = o[c];
+            if (Y != null)
               switch (c) {
                 case "name":
-                  m = K;
+                  m = Y;
                   break;
                 case "type":
-                  y = K;
+                  y = Y;
                   break;
                 case "checked":
-                  w = K;
+                  w = Y;
                   break;
                 case "defaultChecked":
-                  U = K;
+                  L = Y;
                   break;
                 case "value":
-                  p = K;
+                  p = Y;
                   break;
                 case "defaultValue":
-                  T = K;
+                  T = Y;
                   break;
                 case "children":
                 case "dangerouslySetInnerHTML":
-                  if (K != null)
+                  if (Y != null)
                     throw Error(a(137, s));
                   break;
                 default:
-                  Ye(n, s, c, K, o, null);
+                  Ye(n, s, c, Y, o, null);
               }
           }
         Of(
@@ -8935,14 +8935,14 @@ Error generating stack: ` + c.message + `
           p,
           T,
           w,
-          U,
+          L,
           y,
           m,
           !1
         );
         return;
       case "select":
-        De("invalid", n), c = y = p = null;
+        Oe("invalid", n), c = y = p = null;
         for (m in o)
           if (o.hasOwnProperty(m) && (T = o[m], T != null))
             switch (m) {
@@ -8960,7 +8960,7 @@ Error generating stack: ` + c.message + `
         s = p, o = y, n.multiple = !!c, s != null ? La(n, !!c, s, !1) : o != null && La(n, !!c, o, !0);
         return;
       case "textarea":
-        De("invalid", n), p = m = c = null;
+        Oe("invalid", n), p = m = c = null;
         for (y in o)
           if (o.hasOwnProperty(y) && (T = o[y], T != null))
             switch (y) {
@@ -8993,27 +8993,27 @@ Error generating stack: ` + c.message + `
             }
         return;
       case "dialog":
-        De("beforetoggle", n), De("toggle", n), De("cancel", n), De("close", n);
+        Oe("beforetoggle", n), Oe("toggle", n), Oe("cancel", n), Oe("close", n);
         break;
       case "iframe":
       case "object":
-        De("load", n);
+        Oe("load", n);
         break;
       case "video":
       case "audio":
         for (c = 0; c < br.length; c++)
-          De(br[c], n);
+          Oe(br[c], n);
         break;
       case "image":
-        De("error", n), De("load", n);
+        Oe("error", n), Oe("load", n);
         break;
       case "details":
-        De("toggle", n);
+        Oe("toggle", n);
         break;
       case "embed":
       case "source":
       case "link":
-        De("error", n), De("load", n);
+        Oe("error", n), Oe("load", n);
       case "area":
       case "base":
       case "br":
@@ -9025,23 +9025,23 @@ Error generating stack: ` + c.message + `
       case "track":
       case "wbr":
       case "menuitem":
-        for (U in o)
-          if (o.hasOwnProperty(U) && (c = o[U], c != null))
-            switch (U) {
+        for (L in o)
+          if (o.hasOwnProperty(L) && (c = o[L], c != null))
+            switch (L) {
               case "children":
               case "dangerouslySetInnerHTML":
                 throw Error(a(137, s));
               default:
-                Ye(n, s, U, c, o, null);
+                Ye(n, s, L, c, o, null);
             }
         return;
       default:
         if (_c(s)) {
-          for (K in o)
-            o.hasOwnProperty(K) && (c = o[K], c !== void 0 && dd(
+          for (Y in o)
+            o.hasOwnProperty(Y) && (c = o[Y], c !== void 0 && dd(
               n,
               s,
-              K,
+              Y,
               c,
               o,
               void 0
@@ -9064,25 +9064,25 @@ Error generating stack: ` + c.message + `
       case "li":
         break;
       case "input":
-        var m = null, p = null, y = null, T = null, w = null, U = null, K = null;
+        var m = null, p = null, y = null, T = null, w = null, L = null, Y = null;
         for (j in o) {
-          var W = o[j];
-          if (o.hasOwnProperty(j) && W != null)
+          var Z = o[j];
+          if (o.hasOwnProperty(j) && Z != null)
             switch (j) {
               case "checked":
                 break;
               case "value":
                 break;
               case "defaultValue":
-                w = W;
+                w = Z;
               default:
-                c.hasOwnProperty(j) || Ye(n, s, j, null, c, W);
+                c.hasOwnProperty(j) || Ye(n, s, j, null, c, Z);
             }
         }
-        for (var z in c) {
-          var j = c[z];
-          if (W = o[z], c.hasOwnProperty(z) && (j != null || W != null))
-            switch (z) {
+        for (var F in c) {
+          var j = c[F];
+          if (Z = o[F], c.hasOwnProperty(F) && (j != null || Z != null))
+            switch (F) {
               case "type":
                 p = j;
                 break;
@@ -9090,10 +9090,10 @@ Error generating stack: ` + c.message + `
                 m = j;
                 break;
               case "checked":
-                U = j;
+                L = j;
                 break;
               case "defaultChecked":
-                K = j;
+                Y = j;
                 break;
               case "value":
                 y = j;
@@ -9107,13 +9107,13 @@ Error generating stack: ` + c.message + `
                   throw Error(a(137, s));
                 break;
               default:
-                j !== W && Ye(
+                j !== Z && Ye(
                   n,
                   s,
-                  z,
+                  F,
                   j,
                   c,
-                  W
+                  Z
                 );
             }
         }
@@ -9122,14 +9122,14 @@ Error generating stack: ` + c.message + `
           y,
           T,
           w,
-          U,
-          K,
+          L,
+          Y,
           p,
           m
         );
         return;
       case "select":
-        j = y = T = z = null;
+        j = y = T = F = null;
         for (p in o)
           if (w = o[p], o.hasOwnProperty(p) && w != null)
             switch (p) {
@@ -9151,7 +9151,7 @@ Error generating stack: ` + c.message + `
           if (p = c[m], w = o[m], c.hasOwnProperty(m) && (p != null || w != null))
             switch (m) {
               case "value":
-                z = p;
+                F = p;
                 break;
               case "defaultValue":
                 T = p;
@@ -9168,10 +9168,10 @@ Error generating stack: ` + c.message + `
                   w
                 );
             }
-        s = T, o = y, c = j, z != null ? La(n, !!o, z, !1) : !!c != !!o && (s != null ? La(n, !!o, s, !0) : La(n, !!o, o ? [] : "", !1));
+        s = T, o = y, c = j, F != null ? La(n, !!o, F, !1) : !!c != !!o && (s != null ? La(n, !!o, s, !0) : La(n, !!o, o ? [] : "", !1));
         return;
       case "textarea":
-        j = z = null;
+        j = F = null;
         for (T in o)
           if (m = o[T], o.hasOwnProperty(T) && m != null && !c.hasOwnProperty(T))
             switch (T) {
@@ -9186,7 +9186,7 @@ Error generating stack: ` + c.message + `
           if (m = c[y], p = o[y], c.hasOwnProperty(y) && (m != null || p != null))
             switch (y) {
               case "value":
-                z = m;
+                F = m;
                 break;
               case "defaultValue":
                 j = m;
@@ -9199,12 +9199,12 @@ Error generating stack: ` + c.message + `
               default:
                 m !== p && Ye(n, s, y, m, c, p);
             }
-        Nf(n, z, j);
+        Nf(n, F, j);
         return;
       case "option":
-        for (var fe in o)
-          if (z = o[fe], o.hasOwnProperty(fe) && z != null && !c.hasOwnProperty(fe))
-            switch (fe) {
+        for (var pe in o)
+          if (F = o[pe], o.hasOwnProperty(pe) && F != null && !c.hasOwnProperty(pe))
+            switch (pe) {
               case "selected":
                 n.selected = !1;
                 break;
@@ -9212,24 +9212,24 @@ Error generating stack: ` + c.message + `
                 Ye(
                   n,
                   s,
-                  fe,
+                  pe,
                   null,
                   c,
-                  z
+                  F
                 );
             }
         for (w in c)
-          if (z = c[w], j = o[w], c.hasOwnProperty(w) && z !== j && (z != null || j != null))
+          if (F = c[w], j = o[w], c.hasOwnProperty(w) && F !== j && (F != null || j != null))
             switch (w) {
               case "selected":
-                n.selected = z && typeof z != "function" && typeof z != "symbol";
+                n.selected = F && typeof F != "function" && typeof F != "symbol";
                 break;
               default:
                 Ye(
                   n,
                   s,
                   w,
-                  z,
+                  F,
                   c,
                   j
                 );
@@ -9251,21 +9251,21 @@ Error generating stack: ` + c.message + `
       case "wbr":
       case "menuitem":
         for (var Se in o)
-          z = o[Se], o.hasOwnProperty(Se) && z != null && !c.hasOwnProperty(Se) && Ye(n, s, Se, null, c, z);
-        for (U in c)
-          if (z = c[U], j = o[U], c.hasOwnProperty(U) && z !== j && (z != null || j != null))
-            switch (U) {
+          F = o[Se], o.hasOwnProperty(Se) && F != null && !c.hasOwnProperty(Se) && Ye(n, s, Se, null, c, F);
+        for (L in c)
+          if (F = c[L], j = o[L], c.hasOwnProperty(L) && F !== j && (F != null || j != null))
+            switch (L) {
               case "children":
               case "dangerouslySetInnerHTML":
-                if (z != null)
+                if (F != null)
                   throw Error(a(137, s));
                 break;
               default:
                 Ye(
                   n,
                   s,
-                  U,
-                  z,
+                  L,
+                  F,
                   c,
                   j
                 );
@@ -9274,20 +9274,20 @@ Error generating stack: ` + c.message + `
       default:
         if (_c(s)) {
           for (var Ke in o)
-            z = o[Ke], o.hasOwnProperty(Ke) && z !== void 0 && !c.hasOwnProperty(Ke) && dd(
+            F = o[Ke], o.hasOwnProperty(Ke) && F !== void 0 && !c.hasOwnProperty(Ke) && dd(
               n,
               s,
               Ke,
               void 0,
               c,
-              z
+              F
             );
-          for (K in c)
-            z = c[K], j = o[K], !c.hasOwnProperty(K) || z === j || z === void 0 && j === void 0 || dd(
+          for (Y in c)
+            F = c[Y], j = o[Y], !c.hasOwnProperty(Y) || F === j || F === void 0 && j === void 0 || dd(
               n,
               s,
-              K,
-              z,
+              Y,
+              F,
               c,
               j
             );
@@ -9295,9 +9295,9 @@ Error generating stack: ` + c.message + `
         }
     }
     for (var P in o)
-      z = o[P], o.hasOwnProperty(P) && z != null && !c.hasOwnProperty(P) && Ye(n, s, P, null, c, z);
-    for (W in c)
-      z = c[W], j = o[W], !c.hasOwnProperty(W) || z === j || z == null && j == null || Ye(n, s, W, z, c, j);
+      F = o[P], o.hasOwnProperty(P) && F != null && !c.hasOwnProperty(P) && Ye(n, s, P, null, c, F);
+    for (Z in c)
+      F = c[Z], j = o[Z], !c.hasOwnProperty(Z) || F === j || F == null && j == null || Ye(n, s, Z, F, c, j);
   }
   function Lg(n) {
     switch (n) {
@@ -9319,10 +9319,10 @@ Error generating stack: ` + c.message + `
         var m = o[c], p = m.transferSize, y = m.initiatorType, T = m.duration;
         if (p && T && Lg(y)) {
           for (y = 0, T = m.responseEnd, c += 1; c < o.length; c++) {
-            var w = o[c], U = w.startTime;
-            if (U > T) break;
-            var K = w.transferSize, W = w.initiatorType;
-            K && Lg(W) && (w = w.responseEnd, y += K * (w < T ? 1 : (T - U) / (w - U)));
+            var w = o[c], L = w.startTime;
+            if (L > T) break;
+            var Y = w.transferSize, Z = w.initiatorType;
+            Y && Lg(Z) && (w = w.responseEnd, y += Y * (w < T ? 1 : (T - L) / (w - L)));
           }
           if (--c, s += 8 * (p + y) / (m.duration / 1e3), n++, 10 < n) break;
         }
@@ -9569,8 +9569,8 @@ Error generating stack: ` + c.message + `
   function cl(n) {
     return typeof n.getRootNode == "function" ? n.getRootNode() : n.nodeType === 9 ? n : n.ownerDocument;
   }
-  var li = ee.d;
-  ee.d = {
+  var li = $.d;
+  $.d = {
     f: DC,
     r: OC,
     D: NC,
@@ -9594,7 +9594,7 @@ Error generating stack: ` + c.message + `
     var c = hs;
     if (c && typeof s == "string" && s) {
       var m = dn(s);
-      m = 'link[rel="' + n + '"][href="' + m + '"]', typeof o == "string" && (m += '[crossorigin="' + o + '"]'), Xg.has(m) || (Xg.add(m), n = { rel: n, crossOrigin: o, href: s }, c.querySelector(m) === null && (s = c.createElement("link"), Mt(s, "link", n), Tt(s), c.head.appendChild(s)));
+      m = 'link[rel="' + n + '"][href="' + m + '"]', typeof o == "string" && (m += '[crossorigin="' + o + '"]'), Xg.has(m) || (Xg.add(m), n = { rel: n, crossOrigin: o, href: s }, c.querySelector(m) === null && (s = c.createElement("link"), Dt(s, "link", n), kt(s), c.head.appendChild(s)));
     }
   }
   function NC(n) {
@@ -9628,7 +9628,7 @@ Error generating stack: ` + c.message + `
           as: s
         },
         o
-      ), bn.set(p, n), c.querySelector(m) !== null || s === "style" && c.querySelector(Cr(p)) || s === "script" && c.querySelector(kr(p)) || (s = c.createElement("link"), Mt(s, "link", n), Tt(s), c.head.appendChild(s)));
+      ), bn.set(p, n), c.querySelector(m) !== null || s === "style" && c.querySelector(Cr(p)) || s === "script" && c.querySelector(kr(p)) || (s = c.createElement("link"), Dt(s, "link", n), kt(s), c.head.appendChild(s)));
     }
   }
   function UC(n, s) {
@@ -9656,7 +9656,7 @@ Error generating stack: ` + c.message + `
             if (o.querySelector(kr(p)))
               return;
         }
-        c = o.createElement("link"), Mt(c, "link", n), Tt(c), o.head.appendChild(c);
+        c = o.createElement("link"), Dt(c, "link", n), kt(c), o.head.appendChild(c);
       }
     }
   }
@@ -9679,8 +9679,8 @@ Error generating stack: ` + c.message + `
             o
           ), (o = bn.get(p)) && Sd(n, o);
           var w = y = c.createElement("link");
-          Tt(w), Mt(w, "link", n), w._p = new Promise(function(U, K) {
-            w.onload = U, w.onerror = K;
+          kt(w), Dt(w, "link", n), w._p = new Promise(function(L, Y) {
+            w.onload = L, w.onerror = Y;
           }), w.addEventListener("load", function() {
             T.loading |= 1;
           }), w.addEventListener("error", function() {
@@ -9701,7 +9701,7 @@ Error generating stack: ` + c.message + `
     var o = hs;
     if (o && n) {
       var c = Ia(o).hoistableScripts, m = ms(n), p = c.get(m);
-      p || (p = o.querySelector(kr(m)), p || (n = v({ src: n, async: !0 }, s), (s = bn.get(m)) && Td(n, s), p = o.createElement("script"), Tt(p), Mt(p, "link", n), o.head.appendChild(p)), p = {
+      p || (p = o.querySelector(kr(m)), p || (n = v({ src: n, async: !0 }, s), (s = bn.get(m)) && Td(n, s), p = o.createElement("script"), kt(p), Dt(p, "link", n), o.head.appendChild(p)), p = {
         type: "script",
         instance: p,
         count: 1,
@@ -9714,7 +9714,7 @@ Error generating stack: ` + c.message + `
     var o = hs;
     if (o && n) {
       var c = Ia(o).hoistableScripts, m = ms(n), p = c.get(m);
-      p || (p = o.querySelector(kr(m)), p || (n = v({ src: n, async: !0, type: "module" }, s), (s = bn.get(m)) && Td(n, s), p = o.createElement("script"), Tt(p), Mt(p, "link", n), o.head.appendChild(p)), p = {
+      p || (p = o.querySelector(kr(m)), p || (n = v({ src: n, async: !0, type: "module" }, s), (s = bn.get(m)) && Td(n, s), p = o.createElement("script"), kt(p), Dt(p, "link", n), o.head.appendChild(p)), p = {
         type: "script",
         instance: p,
         count: 1,
@@ -9723,7 +9723,7 @@ Error generating stack: ` + c.message + `
     }
   }
   function Jg(n, s, o, c) {
-    var m = (m = ye.current) ? cl(m) : null;
+    var m = (m = fe.current) ? cl(m) : null;
     if (!m) throw Error(a(446));
     switch (n) {
       case "meta":
@@ -9802,7 +9802,7 @@ Error generating stack: ` + c.message + `
       return c.loading |= 1;
     }), s.addEventListener("error", function() {
       return c.loading |= 2;
-    }), Mt(s, "link", o), Tt(s), n.head.appendChild(s));
+    }), Dt(s, "link", o), kt(s), n.head.appendChild(s));
   }
   function ms(n) {
     return '[src="' + dn(n) + '"]';
@@ -9818,7 +9818,7 @@ Error generating stack: ` + c.message + `
             'style[data-href~="' + dn(o.href) + '"]'
           );
           if (c)
-            return s.instance = c, Tt(c), c;
+            return s.instance = c, kt(c), c;
           var m = v({}, o, {
             "data-href": o.href,
             "data-precedence": o.precedence,
@@ -9827,23 +9827,23 @@ Error generating stack: ` + c.message + `
           });
           return c = (n.ownerDocument || n).createElement(
             "style"
-          ), Tt(c), Mt(c, "style", m), ul(c, o.precedence, n), s.instance = c;
+          ), kt(c), Dt(c, "style", m), ul(c, o.precedence, n), s.instance = c;
         case "stylesheet":
           m = fs(o.href);
           var p = n.querySelector(
             Cr(m)
           );
           if (p)
-            return s.state.loading |= 4, s.instance = p, Tt(p), p;
-          c = Zg(o), (m = bn.get(m)) && Sd(c, m), p = (n.ownerDocument || n).createElement("link"), Tt(p);
+            return s.state.loading |= 4, s.instance = p, kt(p), p;
+          c = Zg(o), (m = bn.get(m)) && Sd(c, m), p = (n.ownerDocument || n).createElement("link"), kt(p);
           var y = p;
           return y._p = new Promise(function(T, w) {
             y.onload = T, y.onerror = w;
-          }), Mt(p, "link", c), s.state.loading |= 4, ul(p, o.precedence, n), s.instance = p;
+          }), Dt(p, "link", c), s.state.loading |= 4, ul(p, o.precedence, n), s.instance = p;
         case "script":
           return p = ms(o.src), (m = n.querySelector(
             kr(p)
-          )) ? (s.instance = m, Tt(m), m) : (c = o, (m = bn.get(p)) && (c = v({}, o), Td(c, m)), n = n.ownerDocument || n, m = n.createElement("script"), Tt(m), Mt(m, "link", c), n.head.appendChild(m), s.instance = m);
+          )) ? (s.instance = m, kt(m), m) : (c = o, (m = bn.get(p)) && (c = v({}, o), Td(c, m)), n = n.ownerDocument || n, m = n.createElement("script"), kt(m), Dt(m, "link", c), n.head.appendChild(m), s.instance = m);
         case "void":
           return null;
         default:
@@ -9879,7 +9879,7 @@ Error generating stack: ` + c.message + `
     if (c.has(n)) return c;
     for (c.set(n, null), o = o.getElementsByTagName(n), m = 0; m < o.length; m++) {
       var p = o[m];
-      if (!(p[Fs] || p[Rt] || n === "link" && p.getAttribute("rel") === "stylesheet") && p.namespaceURI !== "http://www.w3.org/2000/svg") {
+      if (!(p[Fs] || p[At] || n === "link" && p.getAttribute("rel") === "stylesheet") && p.namespaceURI !== "http://www.w3.org/2000/svg") {
         var y = p.getAttribute(s) || "";
         y = n + y;
         var T = c.get(y);
@@ -9929,14 +9929,14 @@ Error generating stack: ` + c.message + `
           Cr(m)
         );
         if (p) {
-          s = p._p, s !== null && typeof s == "object" && typeof s.then == "function" && (n.count++, n = hl.bind(n), s.then(n, n)), o.state.loading |= 4, o.instance = p, Tt(p);
+          s = p._p, s !== null && typeof s == "object" && typeof s.then == "function" && (n.count++, n = hl.bind(n), s.then(n, n)), o.state.loading |= 4, o.instance = p, kt(p);
           return;
         }
-        p = s.ownerDocument || s, c = Zg(c), (m = bn.get(m)) && Sd(c, m), p = p.createElement("link"), Tt(p);
+        p = s.ownerDocument || s, c = Zg(c), (m = bn.get(m)) && Sd(c, m), p = p.createElement("link"), kt(p);
         var y = p;
         y._p = new Promise(function(T, w) {
           y.onload = T, y.onerror = w;
-        }), Mt(p, "link", c), o.instance = p;
+        }), Dt(p, "link", c), o.instance = p;
       }
       n.stylesheets === null && (n.stylesheets = /* @__PURE__ */ new Map()), n.stylesheets.set(o, s), (s = o.state.preload) && (o.state.loading & 3) === 0 && (n.count++, o = hl.bind(n), s.addEventListener("load", o), s.addEventListener("error", o));
     }
@@ -10006,16 +10006,16 @@ Error generating stack: ` + c.message + `
   function GC(n, s, o, c, m, p, y, T, w) {
     this.tag = 1, this.containerInfo = n, this.pingCache = this.current = this.pendingChildren = null, this.timeoutHandle = -1, this.callbackNode = this.next = this.pendingContext = this.context = this.cancelPendingCommit = null, this.callbackPriority = 0, this.expirationTimes = vc(-1), this.entangledLanes = this.shellSuspendCounter = this.errorRecoveryDisabledLanes = this.expiredLanes = this.warmLanes = this.pingedLanes = this.suspendedLanes = this.pendingLanes = 0, this.entanglements = vc(0), this.hiddenUpdates = vc(null), this.identifierPrefix = c, this.onUncaughtError = m, this.onCaughtError = p, this.onRecoverableError = y, this.pooledCache = null, this.pooledCacheLanes = 0, this.formState = w, this.incompleteTransitions = /* @__PURE__ */ new Map();
   }
-  function nv(n, s, o, c, m, p, y, T, w, U, K, W) {
+  function nv(n, s, o, c, m, p, y, T, w, L, Y, Z) {
     return n = new GC(
       n,
       s,
       o,
       y,
       w,
-      U,
-      K,
-      W,
+      L,
+      Y,
+      Z,
       T
     ), s = 1, p === !0 && (s |= 24), p = nn(3, null, null, s), n.current = p, p.stateNode = n, s = tu(), s.refCount++, n.pooledCache = s, s.refCount++, p.memoizedState = {
       element: c,
@@ -10027,7 +10027,7 @@ Error generating stack: ` + c.message + `
     return n ? (n = Ga, n) : Ga;
   }
   function av(n, s, o, c, m, p) {
-    m = iv(m), c.context === null ? c.context = m : c.pendingContext = m, c = Ri(s), c.payload = { element: o }, p = p === void 0 ? null : p, p !== null && (c.callback = p), o = Ai(n, c, s), o !== null && (Xt(o, n, s), nr(o, n, s));
+    m = iv(m), c.context === null ? c.context = m : c.pendingContext = m, c = Ri(s), c.payload = { element: o }, p = p === void 0 ? null : p, p !== null && (c.callback = p), o = Ai(n, c, s), o !== null && (Qt(o, n, s), nr(o, n, s));
   }
   function sv(n, s) {
     if (n = n.memoizedState, n !== null && n.dehydrated !== null) {
@@ -10041,7 +10041,7 @@ Error generating stack: ` + c.message + `
   function rv(n) {
     if (n.tag === 13 || n.tag === 31) {
       var s = ua(n, 67108864);
-      s !== null && Xt(s, n, 67108864), kd(n, 67108864);
+      s !== null && Qt(s, n, 67108864), kd(n, 67108864);
     }
   }
   function ov(n) {
@@ -10049,28 +10049,28 @@ Error generating stack: ` + c.message + `
       var s = ln();
       s = yc(s);
       var o = ua(n, s);
-      o !== null && Xt(o, n, s), kd(n, s);
+      o !== null && Qt(o, n, s), kd(n, s);
     }
   }
   var pl = !0;
   function YC(n, s, o, c) {
     var m = q.T;
     q.T = null;
-    var p = ee.p;
+    var p = $.p;
     try {
-      ee.p = 2, Ed(n, s, o, c);
+      $.p = 2, Ed(n, s, o, c);
     } finally {
-      ee.p = p, q.T = m;
+      $.p = p, q.T = m;
     }
   }
   function KC(n, s, o, c) {
     var m = q.T;
     q.T = null;
-    var p = ee.p;
+    var p = $.p;
     try {
-      ee.p = 8, Ed(n, s, o, c);
+      $.p = 8, Ed(n, s, o, c);
     } finally {
-      ee.p = p, q.T = m;
+      $.p = p, q.T = m;
     }
   }
   function Ed(n, s, o, c) {
@@ -10106,13 +10106,13 @@ Error generating stack: ` + c.message + `
                       var w = 1 << 31 - en(y);
                       T.entanglements[1] |= w, y &= ~w;
                     }
-                    Ln(p), (qe & 6) === 0 && (Wo = Pt() + 500, yr(0));
+                    Ln(p), (qe & 6) === 0 && (Wo = It() + 500, yr(0));
                   }
                 }
                 break;
               case 31:
               case 13:
-                T = ua(p, 2), T !== null && Xt(T, p, 2), el(), kd(p, 2);
+                T = ua(p, 2), T !== null && Qt(T, p, 2), el(), kd(p, 2);
             }
           if (p = _d(c), p === null && ud(
             n,
@@ -10442,13 +10442,13 @@ Error generating stack: ` + c.message + `
       uv(o), o.blockedOn === null && ji.shift();
     if (o = (n.ownerDocument || n).$$reactFormReplay, o != null)
       for (c = 0; c < o.length; c += 3) {
-        var m = o[c], p = o[c + 1], y = m[qt] || null;
+        var m = o[c], p = o[c + 1], y = m[Vt] || null;
         if (typeof p == "function")
           y || hv(o);
         else if (y) {
           var T = null;
           if (p && p.hasAttribute("formAction")) {
-            if (m = p, y = p[qt] || null)
+            if (m = p, y = p[Vt] || null)
               T = y.formAction;
             else if (Rd(m) !== null) continue;
           } else T = y.action;
@@ -10524,7 +10524,7 @@ Error generating stack: ` + c.message + `
         "19.2.8"
       )
     );
-  ee.findDOMNode = function(n) {
+  $.findDOMNode = function(n) {
     var s = n._reactInternals;
     if (s === void 0)
       throw typeof n.render == "function" ? Error(a(188)) : (n = Object.keys(n).join(","), Error(a(268, n)));
@@ -10621,8 +10621,8 @@ async function dy(i) {
 class _v extends Error {
   constructor(t, a) {
     super(t);
-    ue(this, "closeCode");
-    ue(this, "closeReason");
+    de(this, "closeCode");
+    de(this, "closeReason");
     this.name = "SessionConnectionError", this.closeCode = a == null ? void 0 : a.closeCode, this.closeReason = a == null ? void 0 : a.closeReason;
   }
 }
@@ -10680,18 +10680,18 @@ function hy(i) {
 }
 class jl {
   constructor(e, t) {
-    ue(this, "options");
-    ue(this, "connection");
-    ue(this, "lastInterruptTimestamp", 0);
-    ue(this, "mode", "listening");
-    ue(this, "status", "connecting");
-    ue(this, "volume", 1);
-    ue(this, "currentEventId", 1);
-    ue(this, "canSendFeedback", !1);
-    ue(this, "endSessionWithDetails", async (e) => {
+    de(this, "options");
+    de(this, "connection");
+    de(this, "lastInterruptTimestamp", 0);
+    de(this, "mode", "listening");
+    de(this, "status", "connecting");
+    de(this, "volume", 1);
+    de(this, "currentEventId", 1);
+    de(this, "canSendFeedback", !1);
+    de(this, "endSessionWithDetails", async (e) => {
       this.status !== "connected" && this.status !== "connecting" || (this.updateStatus("disconnecting"), await this.handleEndSession(), this.updateStatus("disconnected"), this.options.onDisconnect && this.options.onDisconnect(e));
     });
-    ue(this, "onMessage", async (e) => {
+    de(this, "onMessage", async (e) => {
       switch (e.type) {
         case "interruption": {
           this.handleInterruption(e);
@@ -11103,12 +11103,12 @@ function v1(i) {
 }
 class my {
   constructor(e = {}) {
-    ue(this, "queue", []);
-    ue(this, "disconnectionDetails", null);
-    ue(this, "onDisconnectCallback", null);
-    ue(this, "onMessageCallback", null);
-    ue(this, "onModeChangeCallback", null);
-    ue(this, "onDebug");
+    de(this, "queue", []);
+    de(this, "disconnectionDetails", null);
+    de(this, "onDisconnectCallback", null);
+    de(this, "onMessageCallback", null);
+    de(this, "onModeChangeCallback", null);
+    de(this, "onDebug");
     this.onDebug = e.onDebug;
   }
   debug(e) {
@@ -11177,7 +11177,7 @@ var b1 = Object.defineProperty, S1 = (i, e, t) => e in i ? b1(i, e, {
   writable: !0,
   value: t
 }) : i[e] = t, wv = (i, e, t) => S1(i, typeof e != "symbol" ? e + "" : e, t);
-class Ft {
+class zt {
   constructor() {
     wv(this, "_locking"), wv(this, "_locks"), this._locking = Promise.resolve(), this._locks = 0;
   }
@@ -11550,10 +11550,10 @@ function N1() {
   };
 }
 const nt = N1();
-var te;
+var ne;
 (function(i) {
   i[i.DOUBLE = 1] = "DOUBLE", i[i.FLOAT = 2] = "FLOAT", i[i.INT64 = 3] = "INT64", i[i.UINT64 = 4] = "UINT64", i[i.INT32 = 5] = "INT32", i[i.FIXED64 = 6] = "FIXED64", i[i.FIXED32 = 7] = "FIXED32", i[i.BOOL = 8] = "BOOL", i[i.STRING = 9] = "STRING", i[i.BYTES = 12] = "BYTES", i[i.UINT32 = 13] = "UINT32", i[i.SFIXED32 = 15] = "SFIXED32", i[i.SFIXED64 = 16] = "SFIXED64", i[i.SINT32 = 17] = "SINT32", i[i.SINT64 = 18] = "SINT64";
-})(te || (te = {}));
+})(ne || (ne = {}));
 var Wi;
 (function(i) {
   i[i.BIGINT = 0] = "BIGINT", i[i.STRING = 1] = "STRING";
@@ -11561,7 +11561,7 @@ var Wi;
 function Vi(i, e, t) {
   if (e === t)
     return !0;
-  if (i == te.BYTES) {
+  if (i == ne.BYTES) {
     if (!(e instanceof Uint8Array) || !(t instanceof Uint8Array) || e.length !== t.length)
       return !1;
     for (let a = 0; a < e.length; a++)
@@ -11570,31 +11570,31 @@ function Vi(i, e, t) {
     return !0;
   }
   switch (i) {
-    case te.UINT64:
-    case te.FIXED64:
-    case te.INT64:
-    case te.SFIXED64:
-    case te.SINT64:
+    case ne.UINT64:
+    case ne.FIXED64:
+    case ne.INT64:
+    case ne.SFIXED64:
+    case ne.SINT64:
       return e == t;
   }
   return !1;
 }
 function Ms(i, e) {
   switch (i) {
-    case te.BOOL:
+    case ne.BOOL:
       return !1;
-    case te.UINT64:
-    case te.FIXED64:
-    case te.INT64:
-    case te.SFIXED64:
-    case te.SINT64:
+    case ne.UINT64:
+    case ne.FIXED64:
+    case ne.INT64:
+    case ne.SFIXED64:
+    case ne.SINT64:
       return e == 0 ? nt.zero : "0";
-    case te.DOUBLE:
-    case te.FLOAT:
+    case ne.DOUBLE:
+    case ne.FLOAT:
       return 0;
-    case te.BYTES:
+    case ne.BYTES:
       return new Uint8Array(0);
-    case te.STRING:
+    case ne.STRING:
       return "";
     default:
       return 0;
@@ -11602,11 +11602,11 @@ function Ms(i, e) {
 }
 function Cy(i, e) {
   switch (i) {
-    case te.BOOL:
+    case ne.BOOL:
       return e === !1;
-    case te.STRING:
+    case ne.STRING:
       return e === "";
-    case te.BYTES:
+    case ne.BYTES:
       return e instanceof Uint8Array && !e.byteLength;
     default:
       return e == 0;
@@ -12129,7 +12129,7 @@ function hi(i, e) {
 function wy(i, e) {
   return hi(e) || !i.fieldWrapper ? e : i.fieldWrapper.wrapField(e);
 }
-te.DOUBLE, te.FLOAT, te.INT64, te.UINT64, te.INT32, te.UINT32, te.BOOL, te.STRING, te.BYTES;
+ne.DOUBLE, ne.FLOAT, ne.INT64, ne.UINT64, ne.INT32, ne.UINT32, ne.BOOL, ne.STRING, ne.BYTES;
 const Nv = {
   ignoreUnknownFields: !1
 }, Pv = {
@@ -12339,7 +12339,7 @@ function Iv(i, e, t, a, r) {
     }
 }
 function H1(i, e) {
-  if (i === te.BOOL)
+  if (i === ne.BOOL)
     switch (e) {
       case "true":
         e = !0;
@@ -12356,8 +12356,8 @@ function Fr(i, e, t, a) {
   switch (i) {
     // float, double: JSON value will be a number or one of the special string values "NaN", "Infinity", and "-Infinity".
     // Either numbers or strings are accepted. Exponent notation is also accepted.
-    case te.DOUBLE:
-    case te.FLOAT:
+    case ne.DOUBLE:
+    case ne.FLOAT:
       if (e === "NaN") return Number.NaN;
       if (e === "Infinity") return Number.POSITIVE_INFINITY;
       if (e === "-Infinity") return Number.NEGATIVE_INFINITY;
@@ -12366,34 +12366,34 @@ function Fr(i, e, t, a) {
       const r = Number(e);
       if (Number.isNaN(r) || !Number.isFinite(r))
         break;
-      return i == te.FLOAT && py(r), r;
+      return i == ne.FLOAT && py(r), r;
     // int32, fixed32, uint32: JSON value will be a decimal number. Either numbers or strings are accepted.
-    case te.INT32:
-    case te.FIXED32:
-    case te.SFIXED32:
-    case te.SINT32:
-    case te.UINT32:
+    case ne.INT32:
+    case ne.FIXED32:
+    case ne.SFIXED32:
+    case ne.SINT32:
+    case ne.UINT32:
       let l;
       if (typeof e == "number" ? l = e : typeof e == "string" && e.length > 0 && e.trim().length === e.length && (l = Number(e)), l === void 0) break;
-      return i == te.UINT32 || i == te.FIXED32 ? ch(l) : Al(l), l;
+      return i == ne.UINT32 || i == ne.FIXED32 ? ch(l) : Al(l), l;
     // int64, fixed64, uint64: JSON value will be a decimal string. Either numbers or strings are accepted.
-    case te.INT64:
-    case te.SFIXED64:
-    case te.SINT64:
+    case ne.INT64:
+    case ne.SFIXED64:
+    case ne.SINT64:
       if (typeof e != "number" && typeof e != "string") break;
       const u = nt.parse(e);
       return t ? u.toString() : u;
-    case te.FIXED64:
-    case te.UINT64:
+    case ne.FIXED64:
+    case ne.UINT64:
       if (typeof e != "number" && typeof e != "string") break;
       const d = nt.uParse(e);
       return t ? d.toString() : d;
     // bool:
-    case te.BOOL:
+    case ne.BOOL:
       if (typeof e != "boolean") break;
       return e;
     // string:
-    case te.STRING:
+    case ne.STRING:
       if (typeof e != "string")
         break;
       try {
@@ -12404,7 +12404,7 @@ function Fr(i, e, t, a) {
       return e;
     // bytes: JSON value will be the data encoded as a string using standard base64 encoding with paddings.
     // Either standard or URL-safe base64 encoding with/without paddings are accepted.
-    case te.BYTES:
+    case ne.BYTES:
       if (e === "") return new Uint8Array(0);
       if (typeof e != "string") break;
       return Ey.dec(e);
@@ -12493,34 +12493,34 @@ function Ld(i, e, t) {
 function Ml(i, e) {
   switch (i) {
     // int32, fixed32, uint32: JSON value will be a decimal number. Either numbers or strings are accepted.
-    case te.INT32:
-    case te.SFIXED32:
-    case te.SINT32:
-    case te.FIXED32:
-    case te.UINT32:
+    case ne.INT32:
+    case ne.SFIXED32:
+    case ne.SINT32:
+    case ne.FIXED32:
+    case ne.UINT32:
       return rt(typeof e == "number"), e;
     // float, double: JSON value will be a number or one of the special string values "NaN", "Infinity", and "-Infinity".
     // Either numbers or strings are accepted. Exponent notation is also accepted.
-    case te.FLOAT:
+    case ne.FLOAT:
     // assertFloat32(value);
-    case te.DOUBLE:
+    case ne.DOUBLE:
       return rt(typeof e == "number"), Number.isNaN(e) ? "NaN" : e === Number.POSITIVE_INFINITY ? "Infinity" : e === Number.NEGATIVE_INFINITY ? "-Infinity" : e;
     // string:
-    case te.STRING:
+    case ne.STRING:
       return rt(typeof e == "string"), e;
     // bool:
-    case te.BOOL:
+    case ne.BOOL:
       return rt(typeof e == "boolean"), e;
     // JSON value will be a decimal string. Either numbers or strings are accepted.
-    case te.UINT64:
-    case te.FIXED64:
-    case te.INT64:
-    case te.SFIXED64:
-    case te.SINT64:
+    case ne.UINT64:
+    case ne.FIXED64:
+    case ne.INT64:
+    case ne.SFIXED64:
+    case ne.SINT64:
       return rt(typeof e == "bigint" || typeof e == "string" || typeof e == "number"), e.toString();
     // bytes: JSON value will be the data encoded as a string using standard base64 encoding with paddings.
     // Either standard or URL-safe base64 encoding with/without paddings are accepted.
-    case te.BYTES:
+    case ne.BYTES:
       return rt(e instanceof Uint8Array), Ey.enc(e);
   }
 }
@@ -12605,11 +12605,11 @@ function Fv(i, e, t, a, r) {
   switch (t.oneof && (i = i[t.oneof.localName], i.case != u && delete i.value, i.case = u, u = "value"), t.kind) {
     case "scalar":
     case "enum":
-      const d = t.kind == "enum" ? te.INT32 : t.T;
+      const d = t.kind == "enum" ? ne.INT32 : t.T;
       let h = Gl;
       if (t.kind == "scalar" && t.L > 0 && (h = J1), l) {
         let b = i[u];
-        if (a == dt.LengthDelimited && d != te.STRING && d != te.BYTES) {
+        if (a == dt.LengthDelimited && d != ne.STRING && d != ne.BYTES) {
           let k = e.uint32() + e.pos;
           for (; e.pos < k; )
             b.push(h(e, d));
@@ -12683,35 +12683,35 @@ function J1(i, e) {
 }
 function Gl(i, e) {
   switch (e) {
-    case te.STRING:
+    case ne.STRING:
       return i.string();
-    case te.BOOL:
+    case ne.BOOL:
       return i.bool();
-    case te.DOUBLE:
+    case ne.DOUBLE:
       return i.double();
-    case te.FLOAT:
+    case ne.FLOAT:
       return i.float();
-    case te.INT32:
+    case ne.INT32:
       return i.int32();
-    case te.INT64:
+    case ne.INT64:
       return i.int64();
-    case te.UINT64:
+    case ne.UINT64:
       return i.uint64();
-    case te.FIXED64:
+    case ne.FIXED64:
       return i.fixed64();
-    case te.BYTES:
+    case ne.BYTES:
       return i.bytes();
-    case te.FIXED32:
+    case ne.FIXED32:
       return i.fixed32();
-    case te.SFIXED32:
+    case ne.SFIXED32:
       return i.sfixed32();
-    case te.SFIXED64:
+    case ne.SFIXED64:
       return i.sfixed64();
-    case te.SINT64:
+    case ne.SINT64:
       return i.sint64();
-    case te.UINT32:
+    case ne.UINT32:
       return i.uint32();
-    case te.SINT32:
+    case ne.SINT32:
       return i.sint32();
   }
 }
@@ -12721,7 +12721,7 @@ function zv(i, e, t, a) {
   switch (i.kind) {
     case "scalar":
     case "enum":
-      let l = i.kind == "enum" ? te.INT32 : i.T;
+      let l = i.kind == "enum" ? ne.INT32 : i.T;
       if (r)
         if (rt(Array.isArray(e)), i.packed)
           W1(t, l, i.no, e);
@@ -12750,14 +12750,14 @@ function Z1(i, e, t, a, r) {
   i.tag(t.no, dt.LengthDelimited), i.fork();
   let l = a;
   switch (t.K) {
-    case te.INT32:
-    case te.FIXED32:
-    case te.UINT32:
-    case te.SFIXED32:
-    case te.SINT32:
+    case ne.INT32:
+    case ne.FIXED32:
+    case ne.UINT32:
+    case ne.SFIXED32:
+    case ne.SINT32:
       l = Number.parseInt(a);
       break;
-    case te.BOOL:
+    case ne.BOOL:
       rt(a == "true" || a == "false"), l = a == "true";
       break;
   }
@@ -12766,7 +12766,7 @@ function Z1(i, e, t, a, r) {
       zr(i, t.V.T, 2, r);
       break;
     case "enum":
-      zr(i, te.INT32, 2, r);
+      zr(i, ne.INT32, 2, r);
       break;
     case "message":
       rt(r !== void 0), i.tag(2, dt.LengthDelimited).bytes(r.toBinary(e));
@@ -12795,22 +12795,22 @@ function W1(i, e, t, a) {
 function xy(i) {
   let e = dt.Varint;
   switch (i) {
-    case te.BYTES:
-    case te.STRING:
+    case ne.BYTES:
+    case ne.STRING:
       e = dt.LengthDelimited;
       break;
-    case te.DOUBLE:
-    case te.FIXED64:
-    case te.SFIXED64:
+    case ne.DOUBLE:
+    case ne.FIXED64:
+    case ne.SFIXED64:
       e = dt.Bit64;
       break;
-    case te.FIXED32:
-    case te.SFIXED32:
-    case te.FLOAT:
+    case ne.FIXED32:
+    case ne.SFIXED32:
+    case ne.FLOAT:
       e = dt.Bit32;
       break;
   }
-  const t = te[i].toLowerCase();
+  const t = ne[i].toLowerCase();
   return [e, t];
 }
 function $1() {
@@ -12830,7 +12830,7 @@ function $1() {
                 continue;
               const h = a.findField(d);
               let f = u[r].value;
-              h && h.kind == "message" && !hi(f, h.T) ? f = new h.T(f) : h && h.kind === "scalar" && h.T === te.BYTES && (f = Mr(f)), l[r] = {
+              h && h.kind == "message" && !hi(f, h.T) ? f = new h.T(f) : h && h.kind === "scalar" && h.T === ne.BYTES && (f = Mr(f)), l[r] = {
                 case: d,
                 value: f
               };
@@ -12838,13 +12838,13 @@ function $1() {
             case "scalar":
             case "enum":
               let g = u[r];
-              a.T === te.BYTES && (g = a.repeated ? g.map(Mr) : Mr(g)), l[r] = g;
+              a.T === ne.BYTES && (g = a.repeated ? g.map(Mr) : Mr(g)), l[r] = g;
               break;
             case "map":
               switch (a.V.kind) {
                 case "scalar":
                 case "enum":
-                  if (a.V.T === te.BYTES)
+                  if (a.V.T === ne.BYTES)
                     for (const [S, k] of Object.entries(u[r]))
                       l[r][S] = Mr(k);
                   else
@@ -12884,7 +12884,7 @@ function $1() {
             case "scalar":
               return r.every((u, d) => Vi(a.T, u, l[d]));
             case "enum":
-              return r.every((u, d) => Vi(te.INT32, u, l[d]));
+              return r.every((u, d) => Vi(ne.INT32, u, l[d]));
           }
           throw new Error("repeated cannot contain ".concat(a.kind));
         }
@@ -12893,7 +12893,7 @@ function $1() {
             let u = r, d = l;
             return a.T.fieldWrapper && (u !== void 0 && !hi(u) && (u = a.T.fieldWrapper.wrapField(u)), d !== void 0 && !hi(d) && (d = a.T.fieldWrapper.wrapField(d))), a.T.equals(u, d);
           case "enum":
-            return Vi(te.INT32, r, l);
+            return Vi(ne.INT32, r, l);
           case "scalar":
             return Vi(a.T, r, l);
           case "oneof":
@@ -12906,7 +12906,7 @@ function $1() {
               case "message":
                 return h.T.equals(r.value, l.value);
               case "enum":
-                return Vi(te.INT32, r.value, l.value);
+                return Vi(ne.INT32, r.value, l.value);
               case "scalar":
                 return Vi(h.T, r.value, l.value);
             }
@@ -12918,7 +12918,7 @@ function $1() {
                 const g = a.V.T;
                 return f.every((b) => g.equals(r[b], l[b]));
               case "enum":
-                return f.every((b) => Vi(te.INT32, r[b], l[b]));
+                return f.every((b) => Vi(ne.INT32, r[b], l[b]));
               case "scalar":
                 const v = a.V.T;
                 return f.every((b) => Vi(v, r[b], l[b]));
@@ -13104,7 +13104,7 @@ function ck(i, e) {
   let f;
   for (const g of typeof i == "function" ? i() : i) {
     const v = g;
-    if (v.localName = My(g.name, g.oneof !== void 0), v.jsonName = (t = g.jsonName) !== null && t !== void 0 ? t : ik(g.name), v.repeated = (a = g.repeated) !== null && a !== void 0 ? a : !1, g.kind == "scalar" && (v.L = (r = g.L) !== null && r !== void 0 ? r : Wi.BIGINT), v.delimited = (l = g.delimited) !== null && l !== void 0 ? l : !1, v.req = (u = g.req) !== null && u !== void 0 ? u : !1, v.opt = (d = g.opt) !== null && d !== void 0 ? d : !1, g.packed === void 0 && (v.packed = g.kind == "enum" || g.kind == "scalar" && g.T != te.BYTES && g.T != te.STRING), g.oneof !== void 0) {
+    if (v.localName = My(g.name, g.oneof !== void 0), v.jsonName = (t = g.jsonName) !== null && t !== void 0 ? t : ik(g.name), v.repeated = (a = g.repeated) !== null && a !== void 0 ? a : !1, g.kind == "scalar" && (v.L = (r = g.L) !== null && r !== void 0 ? r : Wi.BIGINT), v.delimited = (l = g.delimited) !== null && l !== void 0 ? l : !1, v.req = (u = g.req) !== null && u !== void 0 ? u : !1, v.opt = (d = g.opt) !== null && d !== void 0 ? d : !1, g.packed === void 0 && (v.packed = g.kind == "enum" || g.kind == "scalar" && g.T != ne.BYTES && g.T != ne.STRING), g.oneof !== void 0) {
       const b = typeof g.oneof == "string" ? g.oneof : g.oneof.name;
       (!f || f.name != b) && (f = new lk(b)), v.oneof = f, f.addField(v);
     }
@@ -13112,7 +13112,7 @@ function ck(i, e) {
   }
   return h;
 }
-const L = ek(
+const B = ek(
   "proto3",
   (i) => new tk(i, (e) => ck(e)),
   // TODO merge with proto2 and initExtensionField, also see initPartial, equals, clone
@@ -13144,13 +13144,13 @@ const L = ek(
     }
   }
 );
-class Qt extends jh {
+class Jt extends jh {
   constructor(e) {
-    super(), this.seconds = nt.zero, this.nanos = 0, L.util.initPartial(e, this);
+    super(), this.seconds = nt.zero, this.nanos = 0, B.util.initPartial(e, this);
   }
   fromJson(e, t) {
     if (typeof e != "string")
-      throw new Error("cannot decode google.protobuf.Timestamp from JSON: ".concat(L.json.debug(e)));
+      throw new Error("cannot decode google.protobuf.Timestamp from JSON: ".concat(B.json.debug(e)));
     const a = e.match(/^([0-9]{4})-([0-9]{2})-([0-9]{2})T([0-9]{2}):([0-9]{2}):([0-9]{2})(?:Z|\.([0-9]{3,9})Z|([+-][0-9][0-9]:[0-9][0-9]))$/);
     if (!a)
       throw new Error("cannot decode google.protobuf.Timestamp from JSON: invalid RFC 3339 string");
@@ -13178,31 +13178,31 @@ class Qt extends jh {
     return new Date(Number(this.seconds) * 1e3 + Math.ceil(this.nanos / 1e6));
   }
   static now() {
-    return Qt.fromDate(/* @__PURE__ */ new Date());
+    return Jt.fromDate(/* @__PURE__ */ new Date());
   }
   static fromDate(e) {
     const t = e.getTime();
-    return new Qt({
+    return new Jt({
       seconds: nt.parse(Math.floor(t / 1e3)),
       nanos: t % 1e3 * 1e6
     });
   }
   static fromBinary(e, t) {
-    return new Qt().fromBinary(e, t);
+    return new Jt().fromBinary(e, t);
   }
   static fromJson(e, t) {
-    return new Qt().fromJson(e, t);
+    return new Jt().fromJson(e, t);
   }
   static fromJsonString(e, t) {
-    return new Qt().fromJsonString(e, t);
+    return new Jt().fromJsonString(e, t);
   }
   static equals(e, t) {
-    return L.util.equals(Qt, e, t);
+    return B.util.equals(Jt, e, t);
   }
 }
-Qt.runtime = L;
-Qt.typeName = "google.protobuf.Timestamp";
-Qt.fields = L.util.newFieldList(() => [{
+Jt.runtime = B;
+Jt.typeName = "google.protobuf.Timestamp";
+Jt.fields = B.util.newFieldList(() => [{
   no: 1,
   name: "seconds",
   kind: "scalar",
@@ -13215,7 +13215,7 @@ Qt.fields = L.util.newFieldList(() => [{
   T: 5
   /* ScalarType.INT32 */
 }]);
-const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
+const uk = /* @__PURE__ */ B.makeMessageType("livekit.MetricsBatch", () => [{
   no: 1,
   name: "timestamp_ms",
   kind: "scalar",
@@ -13225,7 +13225,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 2,
   name: "normalized_timestamp",
   kind: "message",
-  T: Qt
+  T: Jt
 }, {
   no: 3,
   name: "str_data",
@@ -13244,7 +13244,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "message",
   T: fk,
   repeated: !0
-}]), dk = /* @__PURE__ */ L.makeMessageType("livekit.TimeSeriesMetric", () => [{
+}]), dk = /* @__PURE__ */ B.makeMessageType("livekit.TimeSeriesMetric", () => [{
   no: 1,
   name: "label",
   kind: "scalar",
@@ -13274,7 +13274,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 13
   /* ScalarType.UINT32 */
-}]), hk = /* @__PURE__ */ L.makeMessageType("livekit.MetricSample", () => [{
+}]), hk = /* @__PURE__ */ B.makeMessageType("livekit.MetricSample", () => [{
   no: 1,
   name: "timestamp_ms",
   kind: "scalar",
@@ -13284,14 +13284,14 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 2,
   name: "normalized_timestamp",
   kind: "message",
-  T: Qt
+  T: Jt
 }, {
   no: 3,
   name: "value",
   kind: "scalar",
   T: 2
   /* ScalarType.FLOAT */
-}]), fk = /* @__PURE__ */ L.makeMessageType("livekit.EventMetric", () => [{
+}]), fk = /* @__PURE__ */ B.makeMessageType("livekit.EventMetric", () => [{
   no: 1,
   name: "label",
   kind: "scalar",
@@ -13325,12 +13325,12 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 6,
   name: "normalized_start_timestamp",
   kind: "message",
-  T: Qt
+  T: Jt
 }, {
   no: 7,
   name: "normalized_end_timestamp",
   kind: "message",
-  T: Qt,
+  T: Jt,
   opt: !0
 }, {
   no: 8,
@@ -13344,7 +13344,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 13
   /* ScalarType.UINT32 */
-}]), Ny = /* @__PURE__ */ L.makeEnum("livekit.BackupCodecPolicy", [{
+}]), Ny = /* @__PURE__ */ B.makeEnum("livekit.BackupCodecPolicy", [{
   no: 0,
   name: "PREFER_REGRESSION"
 }, {
@@ -13353,7 +13353,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
 }, {
   no: 2,
   name: "REGRESSION"
-}]), wn = /* @__PURE__ */ L.makeEnum("livekit.TrackType", [{
+}]), wn = /* @__PURE__ */ B.makeEnum("livekit.TrackType", [{
   no: 0,
   name: "AUDIO"
 }, {
@@ -13362,7 +13362,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
 }, {
   no: 2,
   name: "DATA"
-}]), gt = /* @__PURE__ */ L.makeEnum("livekit.TrackSource", [{
+}]), vt = /* @__PURE__ */ B.makeEnum("livekit.TrackSource", [{
   no: 0,
   name: "UNKNOWN"
 }, {
@@ -13377,7 +13377,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
 }, {
   no: 4,
   name: "SCREEN_SHARE_AUDIO"
-}]), Vh = /* @__PURE__ */ L.makeEnum("livekit.VideoQuality", [{
+}]), Vh = /* @__PURE__ */ B.makeEnum("livekit.VideoQuality", [{
   no: 0,
   name: "LOW"
 }, {
@@ -13389,7 +13389,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
 }, {
   no: 3,
   name: "OFF"
-}]), Lr = /* @__PURE__ */ L.makeEnum("livekit.ConnectionQuality", [{
+}]), Lr = /* @__PURE__ */ B.makeEnum("livekit.ConnectionQuality", [{
   no: 0,
   name: "POOR"
 }, {
@@ -13401,7 +13401,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
 }, {
   no: 3,
   name: "LOST"
-}]), Kr = /* @__PURE__ */ L.makeEnum("livekit.ClientConfigSetting", [{
+}]), Kr = /* @__PURE__ */ B.makeEnum("livekit.ClientConfigSetting", [{
   no: 0,
   name: "UNSET"
 }, {
@@ -13410,7 +13410,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
 }, {
   no: 2,
   name: "ENABLED"
-}]), Dn = /* @__PURE__ */ L.makeEnum("livekit.DisconnectReason", [{
+}]), Dn = /* @__PURE__ */ B.makeEnum("livekit.DisconnectReason", [{
   no: 0,
   name: "UNKNOWN_REASON"
 }, {
@@ -13458,7 +13458,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
 }, {
   no: 15,
   name: "MEDIA_FAILURE"
-}]), ka = /* @__PURE__ */ L.makeEnum("livekit.ReconnectReason", [{
+}]), ka = /* @__PURE__ */ B.makeEnum("livekit.ReconnectReason", [{
   no: 0,
   name: "RR_UNKNOWN"
 }, {
@@ -13473,7 +13473,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
 }, {
   no: 4,
   name: "RR_SWITCH_CANDIDATE"
-}]), mk = /* @__PURE__ */ L.makeEnum("livekit.SubscriptionError", [{
+}]), mk = /* @__PURE__ */ B.makeEnum("livekit.SubscriptionError", [{
   no: 0,
   name: "SE_UNKNOWN"
 }, {
@@ -13482,7 +13482,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
 }, {
   no: 2,
   name: "SE_TRACK_NOTFOUND"
-}]), kt = /* @__PURE__ */ L.makeEnum("livekit.AudioTrackFeature", [{
+}]), _t = /* @__PURE__ */ B.makeEnum("livekit.AudioTrackFeature", [{
   no: 0,
   name: "TF_STEREO"
 }, {
@@ -13503,7 +13503,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
 }, {
   no: 6,
   name: "TF_PRECONNECT_BUFFER"
-}]), rc = /* @__PURE__ */ L.makeMessageType("livekit.Room", () => [{
+}]), rc = /* @__PURE__ */ B.makeMessageType("livekit.Room", () => [{
   no: 1,
   name: "sid",
   kind: "scalar",
@@ -13586,7 +13586,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   name: "version",
   kind: "message",
   T: Yy
-}]), Yl = /* @__PURE__ */ L.makeMessageType("livekit.Codec", () => [{
+}]), Yl = /* @__PURE__ */ B.makeMessageType("livekit.Codec", () => [{
   no: 1,
   name: "mime",
   kind: "scalar",
@@ -13598,7 +13598,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 9
   /* ScalarType.STRING */
-}]), pk = /* @__PURE__ */ L.makeMessageType("livekit.ParticipantPermission", () => [{
+}]), pk = /* @__PURE__ */ B.makeMessageType("livekit.ParticipantPermission", () => [{
   no: 1,
   name: "can_subscribe",
   kind: "scalar",
@@ -13620,7 +13620,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 9,
   name: "can_publish_sources",
   kind: "enum",
-  T: L.getEnumType(gt),
+  T: B.getEnumType(vt),
   repeated: !0
 }, {
   no: 7,
@@ -13652,7 +13652,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 8
   /* ScalarType.BOOL */
-}]), Aa = /* @__PURE__ */ L.makeMessageType("livekit.ParticipantInfo", () => [{
+}]), Aa = /* @__PURE__ */ B.makeMessageType("livekit.ParticipantInfo", () => [{
   no: 1,
   name: "sid",
   kind: "scalar",
@@ -13668,7 +13668,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 3,
   name: "state",
   kind: "enum",
-  T: L.getEnumType(Cs)
+  T: B.getEnumType(Cs)
 }, {
   no: 4,
   name: "tracks",
@@ -13726,7 +13726,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 14,
   name: "kind",
   kind: "enum",
-  T: L.getEnumType(Xr)
+  T: B.getEnumType(Xr)
 }, {
   no: 15,
   name: "attributes",
@@ -13741,14 +13741,14 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 16,
   name: "disconnect_reason",
   kind: "enum",
-  T: L.getEnumType(Dn)
+  T: B.getEnumType(Dn)
 }, {
   no: 18,
   name: "kind_details",
   kind: "enum",
-  T: L.getEnumType(gk),
+  T: B.getEnumType(gk),
   repeated: !0
-}]), Cs = /* @__PURE__ */ L.makeEnum("livekit.ParticipantInfo.State", [{
+}]), Cs = /* @__PURE__ */ B.makeEnum("livekit.ParticipantInfo.State", [{
   no: 0,
   name: "JOINING"
 }, {
@@ -13760,7 +13760,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
 }, {
   no: 3,
   name: "DISCONNECTED"
-}]), Xr = /* @__PURE__ */ L.makeEnum("livekit.ParticipantInfo.Kind", [{
+}]), Xr = /* @__PURE__ */ B.makeEnum("livekit.ParticipantInfo.Kind", [{
   no: 0,
   name: "STANDARD"
 }, {
@@ -13778,13 +13778,13 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
 }, {
   no: 7,
   name: "CONNECTOR"
-}]), gk = /* @__PURE__ */ L.makeEnum("livekit.ParticipantInfo.KindDetail", [{
+}]), gk = /* @__PURE__ */ B.makeEnum("livekit.ParticipantInfo.KindDetail", [{
   no: 0,
   name: "CLOUD_AGENT"
 }, {
   no: 1,
   name: "FORWARDED"
-}]), bt = /* @__PURE__ */ L.makeEnum("livekit.Encryption.Type", [{
+}]), Tt = /* @__PURE__ */ B.makeEnum("livekit.Encryption.Type", [{
   no: 0,
   name: "NONE"
 }, {
@@ -13793,7 +13793,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
 }, {
   no: 2,
   name: "CUSTOM"
-}]), vk = /* @__PURE__ */ L.makeMessageType("livekit.SimulcastCodecInfo", () => [{
+}]), vk = /* @__PURE__ */ B.makeMessageType("livekit.SimulcastCodecInfo", () => [{
   no: 1,
   name: "mime_type",
   kind: "scalar",
@@ -13821,14 +13821,14 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 5,
   name: "video_layer_mode",
   kind: "enum",
-  T: L.getEnumType(Py)
+  T: B.getEnumType(Py)
 }, {
   no: 6,
   name: "sdp_cid",
   kind: "scalar",
   T: 9
   /* ScalarType.STRING */
-}]), ys = /* @__PURE__ */ L.makeMessageType("livekit.TrackInfo", () => [{
+}]), ys = /* @__PURE__ */ B.makeMessageType("livekit.TrackInfo", () => [{
   no: 1,
   name: "sid",
   kind: "scalar",
@@ -13838,7 +13838,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 2,
   name: "type",
   kind: "enum",
-  T: L.getEnumType(wn)
+  T: B.getEnumType(wn)
 }, {
   no: 3,
   name: "name",
@@ -13879,7 +13879,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 9,
   name: "source",
   kind: "enum",
-  T: L.getEnumType(gt)
+  T: B.getEnumType(vt)
 }, {
   no: 10,
   name: "layers",
@@ -13920,7 +13920,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 16,
   name: "encryption",
   kind: "enum",
-  T: L.getEnumType(bt)
+  T: B.getEnumType(Tt)
 }, {
   no: 17,
   name: "stream",
@@ -13936,18 +13936,18 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 19,
   name: "audio_features",
   kind: "enum",
-  T: L.getEnumType(kt),
+  T: B.getEnumType(_t),
   repeated: !0
 }, {
   no: 20,
   name: "backup_codec_policy",
   kind: "enum",
-  T: L.getEnumType(Ny)
-}]), Qi = /* @__PURE__ */ L.makeMessageType("livekit.VideoLayer", () => [{
+  T: B.getEnumType(Ny)
+}]), Qi = /* @__PURE__ */ B.makeMessageType("livekit.VideoLayer", () => [{
   no: 1,
   name: "quality",
   kind: "enum",
-  T: L.getEnumType(Vh)
+  T: B.getEnumType(Vh)
 }, {
   no: 2,
   name: "width",
@@ -13984,7 +13984,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 9
   /* ScalarType.STRING */
-}]), Py = /* @__PURE__ */ L.makeEnum("livekit.VideoLayer.Mode", [{
+}]), Py = /* @__PURE__ */ B.makeEnum("livekit.VideoLayer.Mode", [{
   no: 0,
   name: "MODE_UNUSED"
 }, {
@@ -13996,11 +13996,11 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
 }, {
   no: 3,
   name: "ONE_SPATIAL_LAYER_PER_STREAM_INCOMPLETE_RTCP_SR"
-}]), Bt = /* @__PURE__ */ L.makeMessageType("livekit.DataPacket", () => [{
+}]), Ft = /* @__PURE__ */ B.makeMessageType("livekit.DataPacket", () => [{
   no: 1,
   name: "kind",
   kind: "enum",
-  T: L.getEnumType(xe)
+  T: B.getEnumType(Me)
 }, {
   no: 4,
   name: "participant_identity",
@@ -14103,17 +14103,17 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 9
   /* ScalarType.STRING */
-}]), xe = /* @__PURE__ */ L.makeEnum("livekit.DataPacket.Kind", [{
+}]), Me = /* @__PURE__ */ B.makeEnum("livekit.DataPacket.Kind", [{
   no: 0,
   name: "RELIABLE"
 }, {
   no: 1,
   name: "LOSSY"
-}]), Iy = /* @__PURE__ */ L.makeMessageType("livekit.EncryptedPacket", () => [{
+}]), Iy = /* @__PURE__ */ B.makeMessageType("livekit.EncryptedPacket", () => [{
   no: 1,
   name: "encryption_type",
   kind: "enum",
-  T: L.getEnumType(bt)
+  T: B.getEnumType(Tt)
 }, {
   no: 2,
   name: "iv",
@@ -14132,7 +14132,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 12
   /* ScalarType.BYTES */
-}]), Uy = /* @__PURE__ */ L.makeMessageType("livekit.EncryptedPacketPayload", () => [{
+}]), Uy = /* @__PURE__ */ B.makeMessageType("livekit.EncryptedPacketPayload", () => [{
   no: 1,
   name: "user",
   kind: "message",
@@ -14180,13 +14180,13 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "message",
   T: Jl,
   oneof: "value"
-}]), yk = /* @__PURE__ */ L.makeMessageType("livekit.ActiveSpeakerUpdate", () => [{
+}]), yk = /* @__PURE__ */ B.makeMessageType("livekit.ActiveSpeakerUpdate", () => [{
   no: 1,
   name: "speakers",
   kind: "message",
   T: Ly,
   repeated: !0
-}]), Ly = /* @__PURE__ */ L.makeMessageType("livekit.SpeakerInfo", () => [{
+}]), Ly = /* @__PURE__ */ B.makeMessageType("livekit.SpeakerInfo", () => [{
   no: 1,
   name: "sid",
   kind: "scalar",
@@ -14204,7 +14204,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 8
   /* ScalarType.BOOL */
-}]), Hh = /* @__PURE__ */ L.makeMessageType("livekit.UserPacket", () => [{
+}]), Hh = /* @__PURE__ */ B.makeMessageType("livekit.UserPacket", () => [{
   no: 1,
   name: "participant_sid",
   kind: "scalar",
@@ -14264,7 +14264,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 12
   /* ScalarType.BYTES */
-}]), By = /* @__PURE__ */ L.makeMessageType("livekit.SipDTMF", () => [{
+}]), By = /* @__PURE__ */ B.makeMessageType("livekit.SipDTMF", () => [{
   no: 3,
   name: "code",
   kind: "scalar",
@@ -14276,7 +14276,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 9
   /* ScalarType.STRING */
-}]), bk = /* @__PURE__ */ L.makeMessageType("livekit.Transcription", () => [{
+}]), bk = /* @__PURE__ */ B.makeMessageType("livekit.Transcription", () => [{
   no: 2,
   name: "transcribed_participant_identity",
   kind: "scalar",
@@ -14294,7 +14294,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "message",
   T: Sk,
   repeated: !0
-}]), Sk = /* @__PURE__ */ L.makeMessageType("livekit.TranscriptionSegment", () => [{
+}]), Sk = /* @__PURE__ */ B.makeMessageType("livekit.TranscriptionSegment", () => [{
   no: 1,
   name: "id",
   kind: "scalar",
@@ -14330,7 +14330,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 9
   /* ScalarType.STRING */
-}]), Kl = /* @__PURE__ */ L.makeMessageType("livekit.ChatMessage", () => [{
+}]), Kl = /* @__PURE__ */ B.makeMessageType("livekit.ChatMessage", () => [{
   no: 1,
   name: "id",
   kind: "scalar",
@@ -14366,7 +14366,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 8
   /* ScalarType.BOOL */
-}]), Gh = /* @__PURE__ */ L.makeMessageType("livekit.RpcRequest", () => [{
+}]), Gh = /* @__PURE__ */ B.makeMessageType("livekit.RpcRequest", () => [{
   no: 1,
   name: "id",
   kind: "scalar",
@@ -14396,13 +14396,13 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 13
   /* ScalarType.UINT32 */
-}]), Yh = /* @__PURE__ */ L.makeMessageType("livekit.RpcAck", () => [{
+}]), Yh = /* @__PURE__ */ B.makeMessageType("livekit.RpcAck", () => [{
   no: 1,
   name: "request_id",
   kind: "scalar",
   T: 9
   /* ScalarType.STRING */
-}]), Kh = /* @__PURE__ */ L.makeMessageType("livekit.RpcResponse", () => [{
+}]), Kh = /* @__PURE__ */ B.makeMessageType("livekit.RpcResponse", () => [{
   no: 1,
   name: "request_id",
   kind: "scalar",
@@ -14420,7 +14420,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "message",
   T: Fy,
   oneof: "value"
-}]), Fy = /* @__PURE__ */ L.makeMessageType("livekit.RpcError", () => [{
+}]), Fy = /* @__PURE__ */ B.makeMessageType("livekit.RpcError", () => [{
   no: 1,
   name: "code",
   kind: "scalar",
@@ -14438,7 +14438,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 9
   /* ScalarType.STRING */
-}]), zy = /* @__PURE__ */ L.makeMessageType("livekit.ParticipantTracks", () => [{
+}]), zy = /* @__PURE__ */ B.makeMessageType("livekit.ParticipantTracks", () => [{
   no: 1,
   name: "participant_sid",
   kind: "scalar",
@@ -14450,11 +14450,11 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 9,
   repeated: !0
-}]), jy = /* @__PURE__ */ L.makeMessageType("livekit.ServerInfo", () => [{
+}]), jy = /* @__PURE__ */ B.makeMessageType("livekit.ServerInfo", () => [{
   no: 1,
   name: "edition",
   kind: "enum",
-  T: L.getEnumType(qy)
+  T: B.getEnumType(qy)
 }, {
   no: 2,
   name: "version",
@@ -14491,17 +14491,17 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 5
   /* ScalarType.INT32 */
-}]), qy = /* @__PURE__ */ L.makeEnum("livekit.ServerInfo.Edition", [{
+}]), qy = /* @__PURE__ */ B.makeEnum("livekit.ServerInfo.Edition", [{
   no: 0,
   name: "Standard"
 }, {
   no: 1,
   name: "Cloud"
-}]), Vy = /* @__PURE__ */ L.makeMessageType("livekit.ClientInfo", () => [{
+}]), Vy = /* @__PURE__ */ B.makeMessageType("livekit.ClientInfo", () => [{
   no: 1,
   name: "sdk",
   kind: "enum",
-  T: L.getEnumType(Hy)
+  T: B.getEnumType(Hy)
 }, {
   no: 2,
   name: "version",
@@ -14562,7 +14562,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 9
   /* ScalarType.STRING */
-}]), Hy = /* @__PURE__ */ L.makeEnum("livekit.ClientInfo.SDK", [{
+}]), Hy = /* @__PURE__ */ B.makeEnum("livekit.ClientInfo.SDK", [{
   no: 0,
   name: "UNKNOWN"
 }, {
@@ -14607,7 +14607,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
 }, {
   no: 14,
   name: "ESP32"
-}]), Gy = /* @__PURE__ */ L.makeMessageType("livekit.ClientConfiguration", () => [{
+}]), Gy = /* @__PURE__ */ B.makeMessageType("livekit.ClientConfiguration", () => [{
   no: 1,
   name: "video",
   kind: "message",
@@ -14621,7 +14621,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 3,
   name: "resume_connection",
   kind: "enum",
-  T: L.getEnumType(Kr)
+  T: B.getEnumType(Kr)
 }, {
   no: 4,
   name: "disabled_codecs",
@@ -14631,13 +14631,13 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 5,
   name: "force_relay",
   kind: "enum",
-  T: L.getEnumType(Kr)
-}]), qv = /* @__PURE__ */ L.makeMessageType("livekit.VideoConfiguration", () => [{
+  T: B.getEnumType(Kr)
+}]), qv = /* @__PURE__ */ B.makeMessageType("livekit.VideoConfiguration", () => [{
   no: 1,
   name: "hardware_encoder",
   kind: "enum",
-  T: L.getEnumType(Kr)
-}]), Tk = /* @__PURE__ */ L.makeMessageType("livekit.DisabledCodecs", () => [{
+  T: B.getEnumType(Kr)
+}]), Tk = /* @__PURE__ */ B.makeMessageType("livekit.DisabledCodecs", () => [{
   no: 1,
   name: "codecs",
   kind: "message",
@@ -14649,7 +14649,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "message",
   T: Yl,
   repeated: !0
-}]), Yy = /* @__PURE__ */ L.makeMessageType("livekit.TimedVersion", () => [{
+}]), Yy = /* @__PURE__ */ B.makeMessageType("livekit.TimedVersion", () => [{
   no: 1,
   name: "unix_micro",
   kind: "scalar",
@@ -14661,7 +14661,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 5
   /* ScalarType.INT32 */
-}]), uh = /* @__PURE__ */ L.makeEnum("livekit.DataStream.OperationType", [{
+}]), uh = /* @__PURE__ */ B.makeEnum("livekit.DataStream.OperationType", [{
   no: 0,
   name: "CREATE"
 }, {
@@ -14673,11 +14673,11 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
 }, {
   no: 3,
   name: "REACTION"
-}]), Ky = /* @__PURE__ */ L.makeMessageType("livekit.DataStream.TextHeader", () => [{
+}]), Ky = /* @__PURE__ */ B.makeMessageType("livekit.DataStream.TextHeader", () => [{
   no: 1,
   name: "operation_type",
   kind: "enum",
-  T: L.getEnumType(uh)
+  T: B.getEnumType(uh)
 }, {
   no: 2,
   name: "version",
@@ -14704,7 +14704,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   /* ScalarType.BOOL */
 }], {
   localName: "DataStream_TextHeader"
-}), Xy = /* @__PURE__ */ L.makeMessageType("livekit.DataStream.ByteHeader", () => [{
+}), Xy = /* @__PURE__ */ B.makeMessageType("livekit.DataStream.ByteHeader", () => [{
   no: 1,
   name: "name",
   kind: "scalar",
@@ -14712,7 +14712,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   /* ScalarType.STRING */
 }], {
   localName: "DataStream_ByteHeader"
-}), Xl = /* @__PURE__ */ L.makeMessageType("livekit.DataStream.Header", () => [{
+}), Xl = /* @__PURE__ */ B.makeMessageType("livekit.DataStream.Header", () => [{
   no: 1,
   name: "stream_id",
   kind: "scalar",
@@ -14746,7 +14746,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 7,
   name: "encryption_type",
   kind: "enum",
-  T: L.getEnumType(bt)
+  T: B.getEnumType(Tt)
 }, {
   no: 8,
   name: "attributes",
@@ -14771,7 +14771,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   oneof: "content_header"
 }], {
   localName: "DataStream_Header"
-}), Ql = /* @__PURE__ */ L.makeMessageType("livekit.DataStream.Chunk", () => [{
+}), Ql = /* @__PURE__ */ B.makeMessageType("livekit.DataStream.Chunk", () => [{
   no: 1,
   name: "stream_id",
   kind: "scalar",
@@ -14803,7 +14803,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   opt: !0
 }], {
   localName: "DataStream_Chunk"
-}), Jl = /* @__PURE__ */ L.makeMessageType("livekit.DataStream.Trailer", () => [{
+}), Jl = /* @__PURE__ */ B.makeMessageType("livekit.DataStream.Trailer", () => [{
   no: 1,
   name: "stream_id",
   kind: "scalar",
@@ -14827,7 +14827,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   }
 }], {
   localName: "DataStream_Trailer"
-}), Ck = /* @__PURE__ */ L.makeMessageType("livekit.SubscribedAudioCodec", () => [{
+}), Ck = /* @__PURE__ */ B.makeMessageType("livekit.SubscribedAudioCodec", () => [{
   no: 1,
   name: "codec",
   kind: "scalar",
@@ -14839,19 +14839,19 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 8
   /* ScalarType.BOOL */
-}]), xn = /* @__PURE__ */ L.makeEnum("livekit.SignalTarget", [{
+}]), xn = /* @__PURE__ */ B.makeEnum("livekit.SignalTarget", [{
   no: 0,
   name: "PUBLISHER"
 }, {
   no: 1,
   name: "SUBSCRIBER"
-}]), dh = /* @__PURE__ */ L.makeEnum("livekit.StreamState", [{
+}]), dh = /* @__PURE__ */ B.makeEnum("livekit.StreamState", [{
   no: 0,
   name: "ACTIVE"
 }, {
   no: 1,
   name: "PAUSED"
-}]), kk = /* @__PURE__ */ L.makeEnum("livekit.CandidateProtocol", [{
+}]), kk = /* @__PURE__ */ B.makeEnum("livekit.CandidateProtocol", [{
   no: 0,
   name: "UDP"
 }, {
@@ -14860,7 +14860,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
 }, {
   no: 2,
   name: "TLS"
-}]), Ek = /* @__PURE__ */ L.makeMessageType("livekit.SignalRequest", () => [{
+}]), Ek = /* @__PURE__ */ B.makeMessageType("livekit.SignalRequest", () => [{
   no: 1,
   name: "offer",
   kind: "message",
@@ -14962,7 +14962,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "message",
   T: Jy,
   oneof: "message"
-}]), Vv = /* @__PURE__ */ L.makeMessageType("livekit.SignalResponse", () => [{
+}]), Vv = /* @__PURE__ */ B.makeMessageType("livekit.SignalResponse", () => [{
   no: 1,
   name: "join",
   kind: "message",
@@ -15112,7 +15112,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "message",
   T: Lk,
   oneof: "message"
-}]), hh = /* @__PURE__ */ L.makeMessageType("livekit.SimulcastCodec", () => [{
+}]), hh = /* @__PURE__ */ B.makeMessageType("livekit.SimulcastCodec", () => [{
   no: 1,
   name: "codec",
   kind: "scalar",
@@ -15134,8 +15134,8 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 5,
   name: "video_layer_mode",
   kind: "enum",
-  T: L.getEnumType(Py)
-}]), Qr = /* @__PURE__ */ L.makeMessageType("livekit.AddTrackRequest", () => [{
+  T: B.getEnumType(Py)
+}]), Qr = /* @__PURE__ */ B.makeMessageType("livekit.AddTrackRequest", () => [{
   no: 1,
   name: "cid",
   kind: "scalar",
@@ -15151,7 +15151,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 3,
   name: "type",
   kind: "enum",
-  T: L.getEnumType(wn)
+  T: B.getEnumType(wn)
 }, {
   no: 4,
   name: "width",
@@ -15180,7 +15180,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 8,
   name: "source",
   kind: "enum",
-  T: L.getEnumType(gt)
+  T: B.getEnumType(vt)
 }, {
   no: 9,
   name: "layers",
@@ -15215,7 +15215,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 14,
   name: "encryption",
   kind: "enum",
-  T: L.getEnumType(bt)
+  T: B.getEnumType(Tt)
 }, {
   no: 15,
   name: "stream",
@@ -15226,14 +15226,14 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 16,
   name: "backup_codec_policy",
   kind: "enum",
-  T: L.getEnumType(Ny)
+  T: B.getEnumType(Ny)
 }, {
   no: 17,
   name: "audio_features",
   kind: "enum",
-  T: L.getEnumType(kt),
+  T: B.getEnumType(_t),
   repeated: !0
-}]), oc = /* @__PURE__ */ L.makeMessageType("livekit.TrickleRequest", () => [{
+}]), oc = /* @__PURE__ */ B.makeMessageType("livekit.TrickleRequest", () => [{
   no: 1,
   name: "candidateInit",
   kind: "scalar",
@@ -15243,14 +15243,14 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 2,
   name: "target",
   kind: "enum",
-  T: L.getEnumType(xn)
+  T: B.getEnumType(xn)
 }, {
   no: 3,
   name: "final",
   kind: "scalar",
   T: 8
   /* ScalarType.BOOL */
-}]), lc = /* @__PURE__ */ L.makeMessageType("livekit.MuteTrackRequest", () => [{
+}]), lc = /* @__PURE__ */ B.makeMessageType("livekit.MuteTrackRequest", () => [{
   no: 1,
   name: "sid",
   kind: "scalar",
@@ -15262,7 +15262,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 8
   /* ScalarType.BOOL */
-}]), _k = /* @__PURE__ */ L.makeMessageType("livekit.JoinResponse", () => [{
+}]), _k = /* @__PURE__ */ B.makeMessageType("livekit.JoinResponse", () => [{
   no: 1,
   name: "room",
   kind: "message",
@@ -15348,7 +15348,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 8
   /* ScalarType.BOOL */
-}]), Rk = /* @__PURE__ */ L.makeMessageType("livekit.ReconnectResponse", () => [{
+}]), Rk = /* @__PURE__ */ B.makeMessageType("livekit.ReconnectResponse", () => [{
   no: 1,
   name: "ice_servers",
   kind: "message",
@@ -15370,7 +15370,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 13
   /* ScalarType.UINT32 */
-}]), Xh = /* @__PURE__ */ L.makeMessageType("livekit.TrackPublishedResponse", () => [{
+}]), Xh = /* @__PURE__ */ B.makeMessageType("livekit.TrackPublishedResponse", () => [{
   no: 1,
   name: "cid",
   kind: "scalar",
@@ -15381,13 +15381,13 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   name: "track",
   kind: "message",
   T: ys
-}]), Ak = /* @__PURE__ */ L.makeMessageType("livekit.TrackUnpublishedResponse", () => [{
+}]), Ak = /* @__PURE__ */ B.makeMessageType("livekit.TrackUnpublishedResponse", () => [{
   no: 1,
   name: "track_sid",
   kind: "scalar",
   T: 9
   /* ScalarType.STRING */
-}]), $i = /* @__PURE__ */ L.makeMessageType("livekit.SessionDescription", () => [{
+}]), $i = /* @__PURE__ */ B.makeMessageType("livekit.SessionDescription", () => [{
   no: 1,
   name: "type",
   kind: "scalar",
@@ -15415,13 +15415,13 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
     T: 9
     /* ScalarType.STRING */
   }
-}]), wk = /* @__PURE__ */ L.makeMessageType("livekit.ParticipantUpdate", () => [{
+}]), wk = /* @__PURE__ */ B.makeMessageType("livekit.ParticipantUpdate", () => [{
   no: 1,
   name: "participants",
   kind: "message",
   T: Aa,
   repeated: !0
-}]), cc = /* @__PURE__ */ L.makeMessageType("livekit.UpdateSubscription", () => [{
+}]), cc = /* @__PURE__ */ B.makeMessageType("livekit.UpdateSubscription", () => [{
   no: 1,
   name: "track_sids",
   kind: "scalar",
@@ -15439,7 +15439,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "message",
   T: zy,
   repeated: !0
-}]), Qy = /* @__PURE__ */ L.makeMessageType("livekit.UpdateTrackSettings", () => [{
+}]), Qy = /* @__PURE__ */ B.makeMessageType("livekit.UpdateTrackSettings", () => [{
   no: 1,
   name: "track_sids",
   kind: "scalar",
@@ -15455,7 +15455,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 4,
   name: "quality",
   kind: "enum",
-  T: L.getEnumType(Vh)
+  T: B.getEnumType(Vh)
 }, {
   no: 5,
   name: "width",
@@ -15480,7 +15480,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 13
   /* ScalarType.UINT32 */
-}]), Qh = /* @__PURE__ */ L.makeMessageType("livekit.UpdateLocalAudioTrack", () => [{
+}]), Qh = /* @__PURE__ */ B.makeMessageType("livekit.UpdateLocalAudioTrack", () => [{
   no: 1,
   name: "track_sid",
   kind: "scalar",
@@ -15490,9 +15490,9 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 2,
   name: "features",
   kind: "enum",
-  T: L.getEnumType(kt),
+  T: B.getEnumType(_t),
   repeated: !0
-}]), Jy = /* @__PURE__ */ L.makeMessageType("livekit.UpdateLocalVideoTrack", () => [{
+}]), Jy = /* @__PURE__ */ B.makeMessageType("livekit.UpdateLocalVideoTrack", () => [{
   no: 1,
   name: "track_sid",
   kind: "scalar",
@@ -15510,7 +15510,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 13
   /* ScalarType.UINT32 */
-}]), uc = /* @__PURE__ */ L.makeMessageType("livekit.LeaveRequest", () => [{
+}]), uc = /* @__PURE__ */ B.makeMessageType("livekit.LeaveRequest", () => [{
   no: 1,
   name: "can_reconnect",
   kind: "scalar",
@@ -15520,18 +15520,18 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 2,
   name: "reason",
   kind: "enum",
-  T: L.getEnumType(Dn)
+  T: B.getEnumType(Dn)
 }, {
   no: 3,
   name: "action",
   kind: "enum",
-  T: L.getEnumType(ks)
+  T: B.getEnumType(ks)
 }, {
   no: 4,
   name: "regions",
   kind: "message",
   T: jk
-}]), ks = /* @__PURE__ */ L.makeEnum("livekit.LeaveRequest.Action", [{
+}]), ks = /* @__PURE__ */ B.makeEnum("livekit.LeaveRequest.Action", [{
   no: 0,
   name: "DISCONNECT"
 }, {
@@ -15540,7 +15540,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
 }, {
   no: 2,
   name: "RECONNECT"
-}]), Zy = /* @__PURE__ */ L.makeMessageType("livekit.UpdateVideoLayers", () => [{
+}]), Zy = /* @__PURE__ */ B.makeMessageType("livekit.UpdateVideoLayers", () => [{
   no: 1,
   name: "track_sid",
   kind: "scalar",
@@ -15552,7 +15552,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "message",
   T: Qi,
   repeated: !0
-}]), Jh = /* @__PURE__ */ L.makeMessageType("livekit.UpdateParticipantMetadata", () => [{
+}]), Jh = /* @__PURE__ */ B.makeMessageType("livekit.UpdateParticipantMetadata", () => [{
   no: 1,
   name: "metadata",
   kind: "scalar",
@@ -15580,7 +15580,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 13
   /* ScalarType.UINT32 */
-}]), Wy = /* @__PURE__ */ L.makeMessageType("livekit.ICEServer", () => [{
+}]), Wy = /* @__PURE__ */ B.makeMessageType("livekit.ICEServer", () => [{
   no: 1,
   name: "urls",
   kind: "scalar",
@@ -15598,18 +15598,18 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 9
   /* ScalarType.STRING */
-}]), xk = /* @__PURE__ */ L.makeMessageType("livekit.SpeakersChanged", () => [{
+}]), xk = /* @__PURE__ */ B.makeMessageType("livekit.SpeakersChanged", () => [{
   no: 1,
   name: "speakers",
   kind: "message",
   T: Ly,
   repeated: !0
-}]), Mk = /* @__PURE__ */ L.makeMessageType("livekit.RoomUpdate", () => [{
+}]), Mk = /* @__PURE__ */ B.makeMessageType("livekit.RoomUpdate", () => [{
   no: 1,
   name: "room",
   kind: "message",
   T: rc
-}]), Dk = /* @__PURE__ */ L.makeMessageType("livekit.ConnectionQualityInfo", () => [{
+}]), Dk = /* @__PURE__ */ B.makeMessageType("livekit.ConnectionQualityInfo", () => [{
   no: 1,
   name: "participant_sid",
   kind: "scalar",
@@ -15619,20 +15619,20 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 2,
   name: "quality",
   kind: "enum",
-  T: L.getEnumType(Lr)
+  T: B.getEnumType(Lr)
 }, {
   no: 3,
   name: "score",
   kind: "scalar",
   T: 2
   /* ScalarType.FLOAT */
-}]), Ok = /* @__PURE__ */ L.makeMessageType("livekit.ConnectionQualityUpdate", () => [{
+}]), Ok = /* @__PURE__ */ B.makeMessageType("livekit.ConnectionQualityUpdate", () => [{
   no: 1,
   name: "updates",
   kind: "message",
   T: Dk,
   repeated: !0
-}]), Nk = /* @__PURE__ */ L.makeMessageType("livekit.StreamStateInfo", () => [{
+}]), Nk = /* @__PURE__ */ B.makeMessageType("livekit.StreamStateInfo", () => [{
   no: 1,
   name: "participant_sid",
   kind: "scalar",
@@ -15648,25 +15648,25 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 3,
   name: "state",
   kind: "enum",
-  T: L.getEnumType(dh)
-}]), Pk = /* @__PURE__ */ L.makeMessageType("livekit.StreamStateUpdate", () => [{
+  T: B.getEnumType(dh)
+}]), Pk = /* @__PURE__ */ B.makeMessageType("livekit.StreamStateUpdate", () => [{
   no: 1,
   name: "stream_states",
   kind: "message",
   T: Nk,
   repeated: !0
-}]), Zh = /* @__PURE__ */ L.makeMessageType("livekit.SubscribedQuality", () => [{
+}]), Zh = /* @__PURE__ */ B.makeMessageType("livekit.SubscribedQuality", () => [{
   no: 1,
   name: "quality",
   kind: "enum",
-  T: L.getEnumType(Vh)
+  T: B.getEnumType(Vh)
 }, {
   no: 2,
   name: "enabled",
   kind: "scalar",
   T: 8
   /* ScalarType.BOOL */
-}]), Ik = /* @__PURE__ */ L.makeMessageType("livekit.SubscribedCodec", () => [{
+}]), Ik = /* @__PURE__ */ B.makeMessageType("livekit.SubscribedCodec", () => [{
   no: 1,
   name: "codec",
   kind: "scalar",
@@ -15678,7 +15678,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "message",
   T: Zh,
   repeated: !0
-}]), Uk = /* @__PURE__ */ L.makeMessageType("livekit.SubscribedQualityUpdate", () => [{
+}]), Uk = /* @__PURE__ */ B.makeMessageType("livekit.SubscribedQualityUpdate", () => [{
   no: 1,
   name: "track_sid",
   kind: "scalar",
@@ -15696,7 +15696,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "message",
   T: Ik,
   repeated: !0
-}]), Lk = /* @__PURE__ */ L.makeMessageType("livekit.SubscribedAudioCodecUpdate", () => [{
+}]), Lk = /* @__PURE__ */ B.makeMessageType("livekit.SubscribedAudioCodecUpdate", () => [{
   no: 1,
   name: "track_sid",
   kind: "scalar",
@@ -15708,7 +15708,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "message",
   T: Ck,
   repeated: !0
-}]), $y = /* @__PURE__ */ L.makeMessageType("livekit.TrackPermission", () => [{
+}]), $y = /* @__PURE__ */ B.makeMessageType("livekit.TrackPermission", () => [{
   no: 1,
   name: "participant_sid",
   kind: "scalar",
@@ -15732,7 +15732,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 9
   /* ScalarType.STRING */
-}]), eb = /* @__PURE__ */ L.makeMessageType("livekit.SubscriptionPermission", () => [{
+}]), eb = /* @__PURE__ */ B.makeMessageType("livekit.SubscriptionPermission", () => [{
   no: 1,
   name: "all_participants",
   kind: "scalar",
@@ -15744,7 +15744,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "message",
   T: $y,
   repeated: !0
-}]), Bk = /* @__PURE__ */ L.makeMessageType("livekit.SubscriptionPermissionUpdate", () => [{
+}]), Bk = /* @__PURE__ */ B.makeMessageType("livekit.SubscriptionPermissionUpdate", () => [{
   no: 1,
   name: "participant_sid",
   kind: "scalar",
@@ -15762,7 +15762,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 8
   /* ScalarType.BOOL */
-}]), Fk = /* @__PURE__ */ L.makeMessageType("livekit.RoomMovedResponse", () => [{
+}]), Fk = /* @__PURE__ */ B.makeMessageType("livekit.RoomMovedResponse", () => [{
   no: 1,
   name: "room",
   kind: "message",
@@ -15784,7 +15784,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "message",
   T: Aa,
   repeated: !0
-}]), Wh = /* @__PURE__ */ L.makeMessageType("livekit.SyncState", () => [{
+}]), Wh = /* @__PURE__ */ B.makeMessageType("livekit.SyncState", () => [{
   no: 1,
   name: "answer",
   kind: "message",
@@ -15823,7 +15823,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "message",
   T: tb,
   repeated: !0
-}]), tb = /* @__PURE__ */ L.makeMessageType("livekit.DataChannelReceiveState", () => [{
+}]), tb = /* @__PURE__ */ B.makeMessageType("livekit.DataChannelReceiveState", () => [{
   no: 1,
   name: "publisher_sid",
   kind: "scalar",
@@ -15835,7 +15835,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 13
   /* ScalarType.UINT32 */
-}]), nb = /* @__PURE__ */ L.makeMessageType("livekit.DataChannelInfo", () => [{
+}]), nb = /* @__PURE__ */ B.makeMessageType("livekit.DataChannelInfo", () => [{
   no: 1,
   name: "label",
   kind: "scalar",
@@ -15851,8 +15851,8 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 3,
   name: "target",
   kind: "enum",
-  T: L.getEnumType(xn)
-}]), Bn = /* @__PURE__ */ L.makeMessageType("livekit.SimulateScenario", () => [{
+  T: B.getEnumType(xn)
+}]), Bn = /* @__PURE__ */ B.makeMessageType("livekit.SimulateScenario", () => [{
   no: 1,
   name: "speaker_update",
   kind: "scalar",
@@ -15880,7 +15880,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 5,
   name: "switch_candidate_protocol",
   kind: "enum",
-  T: L.getEnumType(kk),
+  T: B.getEnumType(kk),
   oneof: "scenario"
 }, {
   no: 6,
@@ -15906,7 +15906,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 8,
   oneof: "scenario"
-}]), ib = /* @__PURE__ */ L.makeMessageType("livekit.Ping", () => [{
+}]), ib = /* @__PURE__ */ B.makeMessageType("livekit.Ping", () => [{
   no: 1,
   name: "timestamp",
   kind: "scalar",
@@ -15918,7 +15918,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 3
   /* ScalarType.INT64 */
-}]), zk = /* @__PURE__ */ L.makeMessageType("livekit.Pong", () => [{
+}]), zk = /* @__PURE__ */ B.makeMessageType("livekit.Pong", () => [{
   no: 1,
   name: "last_ping_timestamp",
   kind: "scalar",
@@ -15930,13 +15930,13 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 3
   /* ScalarType.INT64 */
-}]), jk = /* @__PURE__ */ L.makeMessageType("livekit.RegionSettings", () => [{
+}]), jk = /* @__PURE__ */ B.makeMessageType("livekit.RegionSettings", () => [{
   no: 1,
   name: "regions",
   kind: "message",
   T: qk,
   repeated: !0
-}]), qk = /* @__PURE__ */ L.makeMessageType("livekit.RegionInfo", () => [{
+}]), qk = /* @__PURE__ */ B.makeMessageType("livekit.RegionInfo", () => [{
   no: 1,
   name: "region",
   kind: "scalar",
@@ -15954,7 +15954,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 3
   /* ScalarType.INT64 */
-}]), Vk = /* @__PURE__ */ L.makeMessageType("livekit.SubscriptionResponse", () => [{
+}]), Vk = /* @__PURE__ */ B.makeMessageType("livekit.SubscriptionResponse", () => [{
   no: 1,
   name: "track_sid",
   kind: "scalar",
@@ -15964,8 +15964,8 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 2,
   name: "err",
   kind: "enum",
-  T: L.getEnumType(mk)
-}]), Hk = /* @__PURE__ */ L.makeMessageType("livekit.RequestResponse", () => [{
+  T: B.getEnumType(mk)
+}]), Hk = /* @__PURE__ */ B.makeMessageType("livekit.RequestResponse", () => [{
   no: 1,
   name: "request_id",
   kind: "scalar",
@@ -15975,7 +15975,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 2,
   name: "reason",
   kind: "enum",
-  T: L.getEnumType($h)
+  T: B.getEnumType($h)
 }, {
   no: 3,
   name: "message",
@@ -16018,7 +16018,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "message",
   T: Jy,
   oneof: "request"
-}]), $h = /* @__PURE__ */ L.makeEnum("livekit.RequestResponse.Reason", [{
+}]), $h = /* @__PURE__ */ B.makeEnum("livekit.RequestResponse.Reason", [{
   no: 0,
   name: "OK"
 }, {
@@ -16039,13 +16039,13 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
 }, {
   no: 6,
   name: "UNCLASSIFIED_ERROR"
-}]), Gk = /* @__PURE__ */ L.makeMessageType("livekit.TrackSubscribed", () => [{
+}]), Gk = /* @__PURE__ */ B.makeMessageType("livekit.TrackSubscribed", () => [{
   no: 1,
   name: "track_sid",
   kind: "scalar",
   T: 9
   /* ScalarType.STRING */
-}]), ab = /* @__PURE__ */ L.makeMessageType("livekit.ConnectionSettings", () => [{
+}]), ab = /* @__PURE__ */ B.makeMessageType("livekit.ConnectionSettings", () => [{
   no: 1,
   name: "auto_subscribe",
   kind: "scalar",
@@ -16069,7 +16069,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   kind: "scalar",
   T: 8
   /* ScalarType.BOOL */
-}]), Yk = /* @__PURE__ */ L.makeMessageType("livekit.JoinRequest", () => [{
+}]), Yk = /* @__PURE__ */ B.makeMessageType("livekit.JoinRequest", () => [{
   no: 1,
   name: "client_info",
   kind: "message",
@@ -16116,7 +16116,7 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   no: 8,
   name: "reconnect_reason",
   kind: "enum",
-  T: L.getEnumType(ka)
+  T: B.getEnumType(ka)
 }, {
   no: 9,
   name: "participant_sid",
@@ -16128,24 +16128,24 @@ const uk = /* @__PURE__ */ L.makeMessageType("livekit.MetricsBatch", () => [{
   name: "sync_state",
   kind: "message",
   T: Wh
-}]), Kk = /* @__PURE__ */ L.makeMessageType("livekit.WrappedJoinRequest", () => [{
+}]), Kk = /* @__PURE__ */ B.makeMessageType("livekit.WrappedJoinRequest", () => [{
   no: 1,
   name: "compression",
   kind: "enum",
-  T: L.getEnumType(Xk)
+  T: B.getEnumType(Xk)
 }, {
   no: 2,
   name: "join_request",
   kind: "scalar",
   T: 12
   /* ScalarType.BYTES */
-}]), Xk = /* @__PURE__ */ L.makeEnum("livekit.WrappedJoinRequest.Compression", [{
+}]), Xk = /* @__PURE__ */ B.makeEnum("livekit.WrappedJoinRequest.Compression", [{
   no: 0,
   name: "NONE"
 }, {
   no: 1,
   name: "GZIP"
-}]), Qk = /* @__PURE__ */ L.makeMessageType("livekit.MediaSectionsRequirement", () => [{
+}]), Qk = /* @__PURE__ */ B.makeMessageType("livekit.MediaSectionsRequirement", () => [{
   no: 1,
   name: "num_audios",
   kind: "scalar",
@@ -16169,8 +16169,8 @@ function Wk() {
     })(Zk, function() {
       var e = function() {
       }, t = "undefined", a = typeof window !== t && typeof window.navigator !== t && /Trident\/|MSIE /.test(window.navigator.userAgent), r = ["trace", "debug", "info", "warn", "error"], l = {}, u = null;
-      function d(C, R) {
-        var E = C[R];
+      function d(C, A) {
+        var E = C[A];
         if (typeof E.bind == "function")
           return E.bind(C);
         try {
@@ -16188,9 +16188,9 @@ function Wk() {
         return C === "debug" && (C = "log"), typeof console === t ? !1 : C === "trace" && a ? h : console[C] !== void 0 ? d(console, C) : console.log !== void 0 ? d(console, "log") : e;
       }
       function g() {
-        for (var C = this.getLevel(), R = 0; R < r.length; R++) {
-          var E = r[R];
-          this[E] = R < C ? e : this.methodFactory(E, C, this.name);
+        for (var C = this.getLevel(), A = 0; A < r.length; A++) {
+          var E = r[A];
+          this[E] = A < C ? e : this.methodFactory(E, C, this.name);
         }
         if (this.log = this.debug, typeof console === t && C < this.levels.SILENT)
           return "No console available for logging";
@@ -16200,27 +16200,27 @@ function Wk() {
           typeof console !== t && (g.call(this), this[C].apply(this, arguments));
         };
       }
-      function b(C, R, E) {
+      function b(C, A, E) {
         return f(C) || v.apply(this, arguments);
       }
-      function S(C, R) {
-        var E = this, B, O, _, x = "loglevel";
+      function S(C, A) {
+        var E = this, I, O, _, x = "loglevel";
         typeof C == "string" ? x += ":" + C : typeof C == "symbol" && (x = void 0);
         function N(J) {
-          var ie = (r[J] || "silent").toUpperCase();
+          var ee = (r[J] || "silent").toUpperCase();
           if (!(typeof window === t || !x)) {
             try {
-              window.localStorage[x] = ie;
+              window.localStorage[x] = ee;
               return;
             } catch {
             }
             try {
-              window.document.cookie = encodeURIComponent(x) + "=" + ie + ";";
+              window.document.cookie = encodeURIComponent(x) + "=" + ee + ";";
             } catch {
             }
           }
         }
-        function F() {
+        function z() {
           var J;
           if (!(typeof window === t || !x)) {
             try {
@@ -16229,8 +16229,8 @@ function Wk() {
             }
             if (typeof J === t)
               try {
-                var ie = window.document.cookie, Z = encodeURIComponent(x), oe = ie.indexOf(Z + "=");
-                oe !== -1 && (J = /^([^;]+)/.exec(ie.slice(oe + Z.length + 1))[1]);
+                var ee = window.document.cookie, te = encodeURIComponent(x), ue = ee.indexOf(te + "=");
+                ue !== -1 && (J = /^([^;]+)/.exec(ee.slice(ue + te.length + 1))[1]);
               } catch {
               }
             return E.levels[J] === void 0 && (J = void 0), J;
@@ -16248,10 +16248,10 @@ function Wk() {
             }
           }
         }
-        function Y(J) {
-          var ie = J;
-          if (typeof ie == "string" && E.levels[ie.toUpperCase()] !== void 0 && (ie = E.levels[ie.toUpperCase()]), typeof ie == "number" && ie >= 0 && ie <= E.levels.SILENT)
-            return ie;
+        function K(J) {
+          var ee = J;
+          if (typeof ee == "string" && E.levels[ee.toUpperCase()] !== void 0 && (ee = E.levels[ee.toUpperCase()]), typeof ee == "number" && ee >= 0 && ee <= E.levels.SILENT)
+            return ee;
           throw new TypeError("log.setLevel() called with invalid level: " + J);
         }
         E.name = C, E.levels = {
@@ -16261,12 +16261,12 @@ function Wk() {
           WARN: 3,
           ERROR: 4,
           SILENT: 5
-        }, E.methodFactory = R || b, E.getLevel = function() {
-          return _ ?? O ?? B;
-        }, E.setLevel = function(J, ie) {
-          return _ = Y(J), ie !== !1 && N(_), g.call(E);
+        }, E.methodFactory = A || b, E.getLevel = function() {
+          return _ ?? O ?? I;
+        }, E.setLevel = function(J, ee) {
+          return _ = K(J), ee !== !1 && N(_), g.call(E);
         }, E.setDefaultLevel = function(J) {
-          O = Y(J), F() || E.setLevel(J, !1);
+          O = K(J), z() || E.setLevel(J, !1);
         }, E.resetLevel = function() {
           _ = null, Q(), g.call(E);
         }, E.enableAll = function(J) {
@@ -16274,18 +16274,18 @@ function Wk() {
         }, E.disableAll = function(J) {
           E.setLevel(E.levels.SILENT, J);
         }, E.rebuild = function() {
-          if (u !== E && (B = Y(u.getLevel())), g.call(E), u === E)
+          if (u !== E && (I = K(u.getLevel())), g.call(E), u === E)
             for (var J in l)
               l[J].rebuild();
-        }, B = Y(u ? u.getLevel() : "WARN");
-        var H = F();
-        H != null && (_ = Y(H)), g.call(E);
+        }, I = K(u ? u.getLevel() : "WARN");
+        var G = z();
+        G != null && (_ = K(G)), g.call(E);
       }
-      u = new S(), u.getLogger = function(R) {
-        if (typeof R != "symbol" && typeof R != "string" || R === "")
+      u = new S(), u.getLogger = function(A) {
+        if (typeof A != "symbol" && typeof A != "string" || A === "")
           throw new TypeError("You must supply a name when creating a logger.");
-        var E = l[R];
-        return E || (E = l[R] = new S(R, u.methodFactory)), E;
+        var E = l[A];
+        return E || (E = l[A] = new S(A, u.methodFactory)), E;
       };
       var k = typeof window !== t ? window.log : void 0;
       return u.noConflict = function() {
@@ -16304,12 +16304,12 @@ var Nn;
 (function(i) {
   i.Default = "livekit", i.Room = "livekit-room", i.TokenSource = "livekit-token-source", i.Participant = "livekit-participant", i.Track = "livekit-track", i.Publication = "livekit-track-publication", i.Engine = "livekit-engine", i.Signal = "livekit-signal", i.PCManager = "livekit-pc-manager", i.PCTransport = "livekit-pc-transport", i.E2EE = "lk-e2ee";
 })(Nn || (Nn = {}));
-let Re = dc.getLogger("livekit");
+let we = dc.getLogger("livekit");
 Object.values(Nn).map((i) => dc.getLogger(i));
-Re.setDefaultLevel(fh.info);
+we.setDefaultLevel(fh.info);
 function pi(i) {
   const e = dc.getLogger(i);
-  return e.setDefaultLevel(Re.getLevel()), e;
+  return e.setDefaultLevel(we.getLevel()), e;
 }
 const $k = dc.getLogger("lk-e2ee"), Dr = 7e3, eE = [0, 300, 4 * 300, 9 * 300, 16 * 300, Dr, Dr, Dr, Dr, Dr];
 class tE {
@@ -16330,7 +16330,7 @@ function nE(i, e) {
       e.indexOf(a[r]) < 0 && Object.prototype.propertyIsEnumerable.call(i, a[r]) && (t[a[r]] = i[a[r]]);
   return t;
 }
-function A(i, e, t, a) {
+function R(i, e, t, a) {
   function r(l) {
     return l instanceof t ? l : new t(function(u) {
       u(l);
@@ -16390,8 +16390,8 @@ var kl = { exports: {} }, Yv;
 function iE() {
   if (Yv) return kl.exports;
   Yv = 1;
-  var i = typeof Reflect == "object" ? Reflect : null, e = i && typeof i.apply == "function" ? i.apply : function(x, N, F) {
-    return Function.prototype.apply.call(x, N, F);
+  var i = typeof Reflect == "object" ? Reflect : null, e = i && typeof i.apply == "function" ? i.apply : function(x, N, z) {
+    return Function.prototype.apply.call(x, N, z);
   }, t;
   i && typeof i.ownKeys == "function" ? t = i.ownKeys : Object.getOwnPropertySymbols ? t = function(x) {
     return Object.getOwnPropertyNames(x).concat(Object.getOwnPropertySymbols(x));
@@ -16436,33 +16436,33 @@ function iE() {
   l.prototype.getMaxListeners = function() {
     return h(this);
   }, l.prototype.emit = function(x) {
-    for (var N = [], F = 1; F < arguments.length; F++) N.push(arguments[F]);
-    var Q = x === "error", Y = this._events;
-    if (Y !== void 0) Q = Q && Y.error === void 0;
+    for (var N = [], z = 1; z < arguments.length; z++) N.push(arguments[z]);
+    var Q = x === "error", K = this._events;
+    if (K !== void 0) Q = Q && K.error === void 0;
     else if (!Q) return !1;
     if (Q) {
-      var H;
-      if (N.length > 0 && (H = N[0]), H instanceof Error)
-        throw H;
-      var J = new Error("Unhandled error." + (H ? " (" + H.message + ")" : ""));
-      throw J.context = H, J;
+      var G;
+      if (N.length > 0 && (G = N[0]), G instanceof Error)
+        throw G;
+      var J = new Error("Unhandled error." + (G ? " (" + G.message + ")" : ""));
+      throw J.context = G, J;
     }
-    var ie = Y[x];
-    if (ie === void 0) return !1;
-    if (typeof ie == "function")
-      e(ie, this, N);
+    var ee = K[x];
+    if (ee === void 0) return !1;
+    if (typeof ee == "function")
+      e(ee, this, N);
     else
-      for (var Z = ie.length, oe = k(ie, Z), F = 0; F < Z; ++F) e(oe[F], this, N);
+      for (var te = ee.length, ue = k(ee, te), z = 0; z < te; ++z) e(ue[z], this, N);
     return !0;
   };
-  function f(_, x, N, F) {
-    var Q, Y, H;
-    if (d(N), Y = _._events, Y === void 0 ? (Y = _._events = /* @__PURE__ */ Object.create(null), _._eventsCount = 0) : (Y.newListener !== void 0 && (_.emit("newListener", x, N.listener ? N.listener : N), Y = _._events), H = Y[x]), H === void 0)
-      H = Y[x] = N, ++_._eventsCount;
-    else if (typeof H == "function" ? H = Y[x] = F ? [N, H] : [H, N] : F ? H.unshift(N) : H.push(N), Q = h(_), Q > 0 && H.length > Q && !H.warned) {
-      H.warned = !0;
-      var J = new Error("Possible EventEmitter memory leak detected. " + H.length + " " + String(x) + " listeners added. Use emitter.setMaxListeners() to increase limit");
-      J.name = "MaxListenersExceededWarning", J.emitter = _, J.type = x, J.count = H.length, a(J);
+  function f(_, x, N, z) {
+    var Q, K, G;
+    if (d(N), K = _._events, K === void 0 ? (K = _._events = /* @__PURE__ */ Object.create(null), _._eventsCount = 0) : (K.newListener !== void 0 && (_.emit("newListener", x, N.listener ? N.listener : N), K = _._events), G = K[x]), G === void 0)
+      G = K[x] = N, ++_._eventsCount;
+    else if (typeof G == "function" ? G = K[x] = z ? [N, G] : [G, N] : z ? G.unshift(N) : G.push(N), Q = h(_), Q > 0 && G.length > Q && !G.warned) {
+      G.warned = !0;
+      var J = new Error("Possible EventEmitter memory leak detected. " + G.length + " " + String(x) + " listeners added. Use emitter.setMaxListeners() to increase limit");
+      J.name = "MaxListenersExceededWarning", J.emitter = _, J.type = x, J.count = G.length, a(J);
     }
     return _;
   }
@@ -16476,47 +16476,47 @@ function iE() {
       return this.target.removeListener(this.type, this.wrapFn), this.fired = !0, arguments.length === 0 ? this.listener.call(this.target) : this.listener.apply(this.target, arguments);
   }
   function v(_, x, N) {
-    var F = {
+    var z = {
       fired: !1,
       wrapFn: void 0,
       target: _,
       type: x,
       listener: N
-    }, Q = g.bind(F);
-    return Q.listener = N, F.wrapFn = Q, Q;
+    }, Q = g.bind(z);
+    return Q.listener = N, z.wrapFn = Q, Q;
   }
   l.prototype.once = function(x, N) {
     return d(N), this.on(x, v(this, x, N)), this;
   }, l.prototype.prependOnceListener = function(x, N) {
     return d(N), this.prependListener(x, v(this, x, N)), this;
   }, l.prototype.removeListener = function(x, N) {
-    var F, Q, Y, H, J;
+    var z, Q, K, G, J;
     if (d(N), Q = this._events, Q === void 0) return this;
-    if (F = Q[x], F === void 0) return this;
-    if (F === N || F.listener === N)
-      --this._eventsCount === 0 ? this._events = /* @__PURE__ */ Object.create(null) : (delete Q[x], Q.removeListener && this.emit("removeListener", x, F.listener || N));
-    else if (typeof F != "function") {
-      for (Y = -1, H = F.length - 1; H >= 0; H--)
-        if (F[H] === N || F[H].listener === N) {
-          J = F[H].listener, Y = H;
+    if (z = Q[x], z === void 0) return this;
+    if (z === N || z.listener === N)
+      --this._eventsCount === 0 ? this._events = /* @__PURE__ */ Object.create(null) : (delete Q[x], Q.removeListener && this.emit("removeListener", x, z.listener || N));
+    else if (typeof z != "function") {
+      for (K = -1, G = z.length - 1; G >= 0; G--)
+        if (z[G] === N || z[G].listener === N) {
+          J = z[G].listener, K = G;
           break;
         }
-      if (Y < 0) return this;
-      Y === 0 ? F.shift() : C(F, Y), F.length === 1 && (Q[x] = F[0]), Q.removeListener !== void 0 && this.emit("removeListener", x, J || N);
+      if (K < 0) return this;
+      K === 0 ? z.shift() : C(z, K), z.length === 1 && (Q[x] = z[0]), Q.removeListener !== void 0 && this.emit("removeListener", x, J || N);
     }
     return this;
   }, l.prototype.off = l.prototype.removeListener, l.prototype.removeAllListeners = function(x) {
-    var N, F, Q;
-    if (F = this._events, F === void 0) return this;
-    if (F.removeListener === void 0)
-      return arguments.length === 0 ? (this._events = /* @__PURE__ */ Object.create(null), this._eventsCount = 0) : F[x] !== void 0 && (--this._eventsCount === 0 ? this._events = /* @__PURE__ */ Object.create(null) : delete F[x]), this;
+    var N, z, Q;
+    if (z = this._events, z === void 0) return this;
+    if (z.removeListener === void 0)
+      return arguments.length === 0 ? (this._events = /* @__PURE__ */ Object.create(null), this._eventsCount = 0) : z[x] !== void 0 && (--this._eventsCount === 0 ? this._events = /* @__PURE__ */ Object.create(null) : delete z[x]), this;
     if (arguments.length === 0) {
-      var Y = Object.keys(F), H;
-      for (Q = 0; Q < Y.length; ++Q)
-        H = Y[Q], H !== "removeListener" && this.removeAllListeners(H);
+      var K = Object.keys(z), G;
+      for (Q = 0; Q < K.length; ++Q)
+        G = K[Q], G !== "removeListener" && this.removeAllListeners(G);
       return this.removeAllListeners("removeListener"), this._events = /* @__PURE__ */ Object.create(null), this._eventsCount = 0, this;
     }
-    if (N = F[x], typeof N == "function")
+    if (N = z[x], typeof N == "function")
       this.removeListener(x, N);
     else if (N !== void 0)
       for (Q = N.length - 1; Q >= 0; Q--)
@@ -16524,10 +16524,10 @@ function iE() {
     return this;
   };
   function b(_, x, N) {
-    var F = _._events;
-    if (F === void 0) return [];
-    var Q = F[x];
-    return Q === void 0 ? [] : typeof Q == "function" ? N ? [Q.listener || Q] : [Q] : N ? R(Q) : k(Q, Q.length);
+    var z = _._events;
+    if (z === void 0) return [];
+    var Q = z[x];
+    return Q === void 0 ? [] : typeof Q == "function" ? N ? [Q.listener || Q] : [Q] : N ? A(Q) : k(Q, Q.length);
   }
   l.prototype.listeners = function(x) {
     return b(this, x, !0);
@@ -16551,42 +16551,42 @@ function iE() {
     return this._eventsCount > 0 ? t(this._events) : [];
   };
   function k(_, x) {
-    for (var N = new Array(x), F = 0; F < x; ++F) N[F] = _[F];
+    for (var N = new Array(x), z = 0; z < x; ++z) N[z] = _[z];
     return N;
   }
   function C(_, x) {
     for (; x + 1 < _.length; x++) _[x] = _[x + 1];
     _.pop();
   }
-  function R(_) {
+  function A(_) {
     for (var x = new Array(_.length), N = 0; N < x.length; ++N)
       x[N] = _[N].listener || _[N];
     return x;
   }
   function E(_, x) {
-    return new Promise(function(N, F) {
-      function Q(H) {
-        _.removeListener(x, Y), F(H);
+    return new Promise(function(N, z) {
+      function Q(G) {
+        _.removeListener(x, K), z(G);
       }
-      function Y() {
+      function K() {
         typeof _.removeListener == "function" && _.removeListener("error", Q), N([].slice.call(arguments));
       }
-      O(_, x, Y, {
+      O(_, x, K, {
         once: !0
-      }), x !== "error" && B(_, Q, {
+      }), x !== "error" && I(_, Q, {
         once: !0
       });
     });
   }
-  function B(_, x, N) {
+  function I(_, x, N) {
     typeof _.on == "function" && O(_, "error", x, N);
   }
-  function O(_, x, N, F) {
+  function O(_, x, N, z) {
     if (typeof _.on == "function")
-      F.once ? _.once(x, N) : _.on(x, N);
+      z.once ? _.once(x, N) : _.on(x, N);
     else if (typeof _.addEventListener == "function")
-      _.addEventListener(x, function Q(Y) {
-        F.once && _.removeEventListener(x, Q), N(Y);
+      _.addEventListener(x, function Q(K) {
+        z.once && _.removeEventListener(x, Q), N(K);
       });
     else
       throw new TypeError('The "emitter" argument must be of type EventEmitter. Received type ' + typeof _);
@@ -18065,7 +18065,7 @@ dE({
 });
 const hE = /version\/(\d+(\.?_?\d+)+)/i;
 let Fd;
-function Zt(i) {
+function Wt(i) {
   let e = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : !0;
   if (typeof navigator > "u")
     return;
@@ -18177,7 +18177,7 @@ class vE extends Hn {
     super(10, e ?? "unsupported server"), this.name = "UnsupportedServer";
   }
 }
-class yt extends Hn {
+class St extends Hn {
   constructor(e) {
     super(12, e ?? "unexpected connection state"), this.name = "UnexpectedConnectionState";
   }
@@ -18197,13 +18197,13 @@ class t0 extends Hn {
     super(15, e), this.name = "SignalRequestError", this.reason = t, this.reasonName = typeof t == "string" ? t : $h[t];
   }
 }
-var Lt;
+var Bt;
 (function(i) {
   i[i.AlreadyOpened = 0] = "AlreadyOpened", i[i.AbnormalEnd = 1] = "AbnormalEnd", i[i.DecodeFailed = 2] = "DecodeFailed", i[i.LengthExceeded = 3] = "LengthExceeded", i[i.Incomplete = 4] = "Incomplete", i[i.HandlerAlreadyRegistered = 7] = "HandlerAlreadyRegistered", i[i.EncryptionTypeMismatch = 8] = "EncryptionTypeMismatch";
-})(Lt || (Lt = {}));
+})(Bt || (Bt = {}));
 class Tn extends Hn {
   constructor(e, t) {
-    super(16, e), this.name = "DataStreamError", this.reason = t, this.reasonName = Lt[t];
+    super(16, e), this.name = "DataStreamError", this.reason = t, this.reasonName = Bt[t];
   }
 }
 class vs extends Hn {
@@ -18222,25 +18222,25 @@ var Zl;
   }
   i.getFailure = e;
 })(Zl || (Zl = {}));
-class Dt {
+class Ot {
 }
-Dt.setTimeout = function() {
+Ot.setTimeout = function() {
   return setTimeout(...arguments);
 };
-Dt.setInterval = // eslint-disable-next-line @typescript-eslint/no-implied-eval
+Ot.setInterval = // eslint-disable-next-line @typescript-eslint/no-implied-eval
 function() {
   return setInterval(...arguments);
 };
-Dt.clearTimeout = function() {
+Ot.clearTimeout = function() {
   return clearTimeout(...arguments);
 };
-Dt.clearInterval = function() {
+Ot.clearInterval = function() {
   return clearInterval(...arguments);
 };
-var ae;
+var ie;
 (function(i) {
   i.Connected = "connected", i.Reconnecting = "reconnecting", i.SignalReconnecting = "signalReconnecting", i.Reconnected = "reconnected", i.Disconnected = "disconnected", i.ConnectionStateChanged = "connectionStateChanged", i.Moved = "moved", i.MediaDevicesChanged = "mediaDevicesChanged", i.ParticipantConnected = "participantConnected", i.ParticipantDisconnected = "participantDisconnected", i.TrackPublished = "trackPublished", i.TrackSubscribed = "trackSubscribed", i.TrackSubscriptionFailed = "trackSubscriptionFailed", i.TrackUnpublished = "trackUnpublished", i.TrackUnsubscribed = "trackUnsubscribed", i.TrackMuted = "trackMuted", i.TrackUnmuted = "trackUnmuted", i.LocalTrackPublished = "localTrackPublished", i.LocalTrackUnpublished = "localTrackUnpublished", i.LocalAudioSilenceDetected = "localAudioSilenceDetected", i.ActiveSpeakersChanged = "activeSpeakersChanged", i.ParticipantMetadataChanged = "participantMetadataChanged", i.ParticipantNameChanged = "participantNameChanged", i.ParticipantAttributesChanged = "participantAttributesChanged", i.ParticipantActive = "participantActive", i.RoomMetadataChanged = "roomMetadataChanged", i.DataReceived = "dataReceived", i.SipDTMFReceived = "sipDTMFReceived", i.TranscriptionReceived = "transcriptionReceived", i.ConnectionQualityChanged = "connectionQualityChanged", i.TrackStreamStateChanged = "trackStreamStateChanged", i.TrackSubscriptionPermissionChanged = "trackSubscriptionPermissionChanged", i.TrackSubscriptionStatusChanged = "trackSubscriptionStatusChanged", i.AudioPlaybackStatusChanged = "audioPlaybackChanged", i.VideoPlaybackStatusChanged = "videoPlaybackChanged", i.MediaDevicesError = "mediaDevicesError", i.ParticipantPermissionsChanged = "participantPermissionsChanged", i.SignalConnected = "signalConnected", i.RecordingStatusChanged = "recordingStatusChanged", i.ParticipantEncryptionStatusChanged = "participantEncryptionStatusChanged", i.EncryptionError = "encryptionError", i.DCBufferStatusChanged = "dcBufferStatusChanged", i.ActiveDeviceChanged = "activeDeviceChanged", i.ChatMessage = "chatMessage", i.LocalTrackSubscribed = "localTrackSubscribed", i.MetricsReceived = "metricsReceived";
-})(ae || (ae = {}));
+})(ie || (ie = {}));
 var ce;
 (function(i) {
   i.TrackPublished = "trackPublished", i.TrackSubscribed = "trackSubscribed", i.TrackSubscriptionFailed = "trackSubscriptionFailed", i.TrackUnpublished = "trackUnpublished", i.TrackUnsubscribed = "trackUnsubscribed", i.TrackMuted = "trackMuted", i.TrackUnmuted = "trackUnmuted", i.LocalTrackPublished = "localTrackPublished", i.LocalTrackUnpublished = "localTrackUnpublished", i.LocalTrackCpuConstrained = "localTrackCpuConstrained", i.LocalSenderCreated = "localSenderCreated", i.ParticipantMetadataChanged = "participantMetadataChanged", i.ParticipantNameChanged = "participantNameChanged", i.DataReceived = "dataReceived", i.SipDTMFReceived = "sipDTMFReceived", i.TranscriptionReceived = "transcriptionReceived", i.IsSpeakingChanged = "isSpeakingChanged", i.ConnectionQualityChanged = "connectionQualityChanged", i.TrackStreamStateChanged = "trackStreamStateChanged", i.TrackSubscriptionPermissionChanged = "trackSubscriptionPermissionChanged", i.TrackSubscriptionStatusChanged = "trackSubscriptionStatusChanged", i.TrackCpuConstrained = "trackCpuConstrained", i.MediaDevicesError = "mediaDevicesError", i.AudioStreamAcquired = "audioStreamAcquired", i.ParticipantPermissionsChanged = "participantPermissionsChanged", i.PCTrackAdded = "pcTrackAdded", i.AttributesChanged = "attributesChanged", i.LocalTrackSubscribed = "localTrackSubscribed", i.ChatMessage = "chatMessage", i.Active = "active";
@@ -18390,7 +18390,7 @@ function af(i) {
   } : l.audio = !1, l;
 }
 function Bb(i) {
-  return A(this, arguments, void 0, function(e) {
+  return R(this, arguments, void 0, function(e) {
     let t = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 200;
     return (function* () {
       const a = Fb();
@@ -18398,7 +18398,7 @@ function Bb(i) {
         const r = a.createAnalyser();
         r.fftSize = 2048;
         const l = r.frequencyBinCount, u = new Uint8Array(l);
-        a.createMediaStreamSource(new MediaStream([e.mediaStreamTrack])).connect(r), yield Ot(t), r.getByteTimeDomainData(u);
+        a.createMediaStreamSource(new MediaStream([e.mediaStreamTrack])).connect(r), yield Nt(t), r.getByteTimeDomainData(u);
         const h = u.some((f) => f !== 128 && f !== 0);
         return a.close(), !h;
       }
@@ -18417,7 +18417,7 @@ function Fb() {
       latencyHint: "interactive"
     });
     if (t.state === "suspended" && typeof window < "u" && (!((i = window.document) === null || i === void 0) && i.body)) {
-      const a = () => A(this, void 0, void 0, function* () {
+      const a = () => R(this, void 0, void 0, function* () {
         var r;
         try {
           t.state === "suspended" && (yield t.resume());
@@ -18436,10 +18436,10 @@ function Fb() {
   }
 }
 function kE(i) {
-  return i === "audioinput" ? $.Source.Microphone : i === "videoinput" ? $.Source.Camera : $.Source.Unknown;
+  return i === "audioinput" ? W.Source.Microphone : i === "videoinput" ? W.Source.Camera : W.Source.Unknown;
 }
 function Eh(i) {
-  return i === $.Source.Microphone ? "audioinput" : i === $.Source.Camera ? "videoinput" : void 0;
+  return i === W.Source.Microphone ? "audioinput" : i === W.Source.Camera ? "videoinput" : void 0;
 }
 function EE(i) {
   var e, t;
@@ -18483,7 +18483,7 @@ function _E(i) {
     }));
   }), e;
 }
-function Oe(i) {
+function Ne(i) {
   return "mediaStreamTrack" in i ? {
     trackID: i.sid,
     source: i.source,
@@ -18502,7 +18502,7 @@ function Oe(i) {
       encrypted: i.isEncrypted,
       kind: i.kind,
       source: i.source
-    }, i.track ? Oe(i.track) : {})
+    }, i.track ? Ne(i.track) : {})
   };
 }
 function RE() {
@@ -18531,16 +18531,16 @@ function zb(i) {
 }
 function wE(i) {
   switch (i) {
-    case gt.CAMERA:
-      return $.Source.Camera;
-    case gt.MICROPHONE:
-      return $.Source.Microphone;
-    case gt.SCREEN_SHARE:
-      return $.Source.ScreenShare;
-    case gt.SCREEN_SHARE_AUDIO:
-      return $.Source.ScreenShareAudio;
+    case vt.CAMERA:
+      return W.Source.Camera;
+    case vt.MICROPHONE:
+      return W.Source.Microphone;
+    case vt.SCREEN_SHARE:
+      return W.Source.ScreenShare;
+    case vt.SCREEN_SHARE_AUDIO:
+      return W.Source.ScreenShareAudio;
     default:
-      return $.Source.Unknown;
+      return W.Source.Unknown;
   }
 }
 function i0(i, e) {
@@ -18555,7 +18555,7 @@ var cn;
 (function(i) {
   i[i.LOW = 0] = "LOW", i[i.MEDIUM = 1] = "MEDIUM", i[i.HIGH = 2] = "HIGH";
 })(cn || (cn = {}));
-class $ extends Vn.EventEmitter {
+class W extends Vn.EventEmitter {
   /**
    * indicates current state of stream, it'll indicate `paused` if the track
    * has been paused by congestion controller
@@ -18570,13 +18570,13 @@ class $ extends Vn.EventEmitter {
   constructor(e, t) {
     let a = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : {};
     var r;
-    super(), this.attachedElements = [], this.isMuted = !1, this._streamState = $.StreamState.Active, this.isInBackground = !1, this._currentBitrate = 0, this.log = Re, this.appVisibilityChangedListener = () => {
+    super(), this.attachedElements = [], this.isMuted = !1, this._streamState = W.StreamState.Active, this.isInBackground = !1, this._currentBitrate = 0, this.log = we, this.appVisibilityChangedListener = () => {
       this.backgroundTimeout && clearTimeout(this.backgroundTimeout), document.visibilityState === "hidden" ? this.backgroundTimeout = setTimeout(() => this.handleAppVisibilityChanged(), ME) : this.handleAppVisibilityChanged();
-    }, this.log = pi((r = a.loggerName) !== null && r !== void 0 ? r : Nn.Track), this.loggerContextCb = a.loggerContextCb, this.setMaxListeners(100), this.kind = t, this._mediaStreamTrack = e, this._mediaStreamID = e.id, this.source = $.Source.Unknown;
+    }, this.log = pi((r = a.loggerName) !== null && r !== void 0 ? r : Nn.Track), this.loggerContextCb = a.loggerContextCb, this.setMaxListeners(100), this.kind = t, this._mediaStreamTrack = e, this._mediaStreamID = e.id, this.source = W.Source.Unknown;
   }
   get logContext() {
     var e;
-    return Object.assign(Object.assign({}, (e = this.loggerContextCb) === null || e === void 0 ? void 0 : e.call(this)), Oe(this));
+    return Object.assign(Object.assign({}, (e = this.loggerContextCb) === null || e === void 0 ? void 0 : e.call(this)), Ne(this));
   }
   /** current receive bits per second */
   get currentBitrate() {
@@ -18595,14 +18595,14 @@ class $ extends Vn.EventEmitter {
   }
   attach(e) {
     let t = "audio";
-    this.kind === $.Kind.Video && (t = "video"), this.attachedElements.length === 0 && this.kind === $.Kind.Video && this.addAppVisibilityListener(), e || (t === "audio" && (Or.forEach((l) => {
+    this.kind === W.Kind.Video && (t = "video"), this.attachedElements.length === 0 && this.kind === W.Kind.Video && this.addAppVisibilityListener(), e || (t === "audio" && (Or.forEach((l) => {
       l.parentElement === null && !e && (e = l);
     }), e && Or.splice(Or.indexOf(e), 1)), e || (e = document.createElement(t))), this.attachedElements.includes(e) || this.attachedElements.push(e), bs(this.mediaStreamTrack, e);
     const a = e.srcObject.getTracks(), r = a.some((l) => l.kind === "audio");
     return e.play().then(() => {
       this.emit(r ? re.AudioPlaybackStarted : re.VideoPlaybackStarted);
     }).catch((l) => {
-      l.name === "NotAllowedError" ? this.emit(r ? re.AudioPlaybackFailed : re.VideoPlaybackFailed, l) : l.name === "AbortError" ? Re.debug("".concat(r ? "audio" : "video", " playback aborted, likely due to new play request")) : Re.warn("could not playback ".concat(r ? "audio" : "video"), l), r && e && a.some((u) => u.kind === "video") && l.name === "NotAllowedError" && (e.muted = !0, e.play().catch(() => {
+      l.name === "NotAllowedError" ? this.emit(r ? re.AudioPlaybackFailed : re.VideoPlaybackFailed, l) : l.name === "AbortError" ? we.debug("".concat(r ? "audio" : "video", " playback aborted, likely due to new play request")) : we.warn("could not playback ".concat(r ? "audio" : "video"), l), r && e && a.some((u) => u.kind === "video") && l.name === "NotAllowedError" && (e.muted = !0, e.play().catch(() => {
       }));
     }), this.emit(re.ElementAttached, e), e;
   }
@@ -18647,16 +18647,16 @@ class $ extends Vn.EventEmitter {
     }
   }
   handleAppVisibilityChanged() {
-    return A(this, void 0, void 0, function* () {
-      this.isInBackground = document.visibilityState === "hidden", !this.isInBackground && this.kind === $.Kind.Video && setTimeout(() => this.attachedElements.forEach((e) => e.play().catch(() => {
+    return R(this, void 0, void 0, function* () {
+      this.isInBackground = document.visibilityState === "hidden", !this.isInBackground && this.kind === W.Kind.Video && setTimeout(() => this.attachedElements.forEach((e) => e.play().catch(() => {
       })), 0);
     });
   }
   addAppVisibilityListener() {
-    Jt() ? (this.isInBackground = document.visibilityState === "hidden", document.addEventListener("visibilitychange", this.appVisibilityChangedListener)) : this.isInBackground = !1;
+    Zt() ? (this.isInBackground = document.visibilityState === "hidden", document.addEventListener("visibilitychange", this.appVisibilityChangedListener)) : this.isInBackground = !1;
   }
   removeAppVisibilityListener() {
-    Jt() && document.removeEventListener("visibilitychange", this.appVisibilityChangedListener);
+    Zt() && document.removeEventListener("visibilitychange", this.appVisibilityChangedListener);
   }
 }
 function bs(i, e) {
@@ -18714,27 +18714,27 @@ function _s(i, e) {
   function u(f) {
     switch (f) {
       case t.Camera:
-        return gt.CAMERA;
+        return vt.CAMERA;
       case t.Microphone:
-        return gt.MICROPHONE;
+        return vt.MICROPHONE;
       case t.ScreenShare:
-        return gt.SCREEN_SHARE;
+        return vt.SCREEN_SHARE;
       case t.ScreenShareAudio:
-        return gt.SCREEN_SHARE_AUDIO;
+        return vt.SCREEN_SHARE_AUDIO;
       default:
-        return gt.UNKNOWN;
+        return vt.UNKNOWN;
     }
   }
   i.sourceToProto = u;
   function d(f) {
     switch (f) {
-      case gt.CAMERA:
+      case vt.CAMERA:
         return t.Camera;
-      case gt.MICROPHONE:
+      case vt.MICROPHONE:
         return t.Microphone;
-      case gt.SCREEN_SHARE:
+      case vt.SCREEN_SHARE:
         return t.ScreenShare;
-      case gt.SCREEN_SHARE_AUDIO:
+      case vt.SCREEN_SHARE_AUDIO:
         return t.ScreenShareAudio;
       default:
         return t.Unknown;
@@ -18752,15 +18752,15 @@ function _s(i, e) {
     }
   }
   i.streamStateFromProto = h;
-})($ || ($ = {}));
+})(W || (W = {}));
 const DE = "|", a0 = "https://aomediacodec.github.io/av1-rtp-spec/#dependency-descriptor-rtp-header-extension";
 function OE(i) {
   const e = i.split(DE);
   return e.length > 1 ? [e[0], i.substr(e[0].length + 1)] : [i, ""];
 }
-function Ot(i) {
-  return A(this, void 0, void 0, function* () {
-    return new Promise((e) => Dt.setTimeout(e, i));
+function Nt(i) {
+  return R(this, void 0, void 0, function* () {
+    return new Promise((e) => Ot.setTimeout(e, i));
   });
 }
 function _h() {
@@ -18787,7 +18787,7 @@ function PE() {
   if (!("getCapabilities" in RTCRtpSender) || wa())
     return !1;
   if (xa()) {
-    const t = Zt();
+    const t = Wt();
     if (t != null && t.version && qn(t.version, "16") < 0 || (t == null ? void 0 : t.os) === "iOS" && (t != null && t.osVersion) && qn(t.osVersion, "16") < 0)
       return !1;
   }
@@ -18813,40 +18813,40 @@ function IE() {
 }
 function wa() {
   var i;
-  return ((i = Zt()) === null || i === void 0 ? void 0 : i.name) === "Firefox";
+  return ((i = Wt()) === null || i === void 0 ? void 0 : i.name) === "Firefox";
 }
 function s0() {
-  const i = Zt();
+  const i = Wt();
   return !!i && i.name === "Chrome" && i.os !== "iOS";
 }
 function xa() {
   var i;
-  return ((i = Zt()) === null || i === void 0 ? void 0 : i.name) === "Safari";
+  return ((i = Wt()) === null || i === void 0 ? void 0 : i.name) === "Safari";
 }
 function Zr() {
-  const i = Zt();
+  const i = Wt();
   return (i == null ? void 0 : i.name) === "Safari" || (i == null ? void 0 : i.os) === "iOS";
 }
 function UE() {
-  const i = Zt();
+  const i = Wt();
   return (i == null ? void 0 : i.name) === "Safari" && i.version.startsWith("17.") || (i == null ? void 0 : i.os) === "iOS" && !!(i != null && i.osVersion) && qn(i.osVersion, "17") >= 0;
 }
 function LE(i) {
-  return i || (i = Zt()), (i == null ? void 0 : i.name) === "Safari" && qn(i.version, "18.3") > 0 || (i == null ? void 0 : i.os) === "iOS" && !!(i != null && i.osVersion) && qn(i.osVersion, "18.3") > 0;
+  return i || (i = Wt()), (i == null ? void 0 : i.name) === "Safari" && qn(i.version, "18.3") > 0 || (i == null ? void 0 : i.os) === "iOS" && !!(i != null && i.osVersion) && qn(i.osVersion, "18.3") > 0;
 }
 function jb() {
   var i, e;
-  return Jt() ? (
+  return Zt() ? (
     // @ts-expect-error `userAgentData` is not yet part of typescript
     (e = (i = navigator.userAgentData) === null || i === void 0 ? void 0 : i.mobile) !== null && e !== void 0 ? e : /Tablet|iPad|Mobile|Android|BlackBerry/.test(navigator.userAgent)
   ) : !1;
 }
 function BE() {
-  const i = Zt(), e = "17.2";
+  const i = Wt(), e = "17.2";
   if (i)
     return i.name !== "Safari" && i.os !== "iOS" || i.os === "iOS" && i.osVersion && qn(i.osVersion, e) >= 0 ? !0 : i.name === "Safari" && qn(i.version, e) >= 0;
 }
-function Jt() {
+function Zt() {
   return typeof document < "u";
 }
 function jn() {
@@ -18870,7 +18870,7 @@ function Vb() {
     return i.platform;
 }
 function r0() {
-  if (Jt())
+  if (Zt())
     return window.devicePixelRatio;
   if (jn()) {
     let i = qb();
@@ -18941,7 +18941,7 @@ class Cn {
     return this._isResolved;
   }
   constructor(e, t) {
-    this._isResolved = !1, this.onFinally = t, this.promise = new Promise((a, r) => A(this, void 0, void 0, function* () {
+    this._isResolved = !1, this.onFinally = t, this.promise = new Promise((a, r) => R(this, void 0, void 0, function* () {
       this.resolve = a, this.reject = r, e && (yield e(a, r));
     })).finally(() => {
       var a;
@@ -19031,10 +19031,10 @@ function Rs(i) {
   return !!i && !(i instanceof MediaStreamTrack) && i.isLocal;
 }
 function zn(i) {
-  return !!i && i.kind == $.Kind.Audio;
+  return !!i && i.kind == W.Kind.Audio;
 }
 function ea(i) {
-  return !!i && i.kind == $.Kind.Video;
+  return !!i && i.kind == W.Kind.Video;
 }
 function Hi(i) {
   return Rs(i) && ea(i);
@@ -19161,7 +19161,7 @@ class qx extends Vn.EventEmitter {
   constructor() {
     let e = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
     super(), this.onKeyRatcheted = (t, a, r) => {
-      Re.debug("key ratcheted event received", {
+      we.debug("key ratcheted event received", {
         ratchetResult: t,
         participantId: a,
         keyIndex: r
@@ -19208,7 +19208,7 @@ class s_ extends Vn.EventEmitter {
       } = a.data;
       switch (u) {
         case "error":
-          if (Re.error(d.error.message), d.uuid) {
+          if (we.error(d.error.message), d.uuid) {
             const g = this.decryptDataRequests.get(d.uuid);
             if (g != null && g.reject) {
               g.reject(d.error);
@@ -19252,7 +19252,7 @@ class s_ extends Vn.EventEmitter {
           break;
       }
     }, this.onWorkerError = (a) => {
-      Re.error("e2ee worker encountered an error:", {
+      we.error("e2ee worker encountered an error:", {
         error: a.error
       }), this.emit(Xi.EncryptionError, a.error, void 0);
     }, this.keyProvider = e.keyProvider, this.worker = e.worker, this.encryptionEnabled = !1, this.dataChannelEncryptionEnabled = t;
@@ -19269,7 +19269,7 @@ class s_ extends Vn.EventEmitter {
   setup(e) {
     if (!n_())
       throw new tf("tried to setup end-to-end encryption on an unsupported browser");
-    if (Re.info("setting up e2ee"), e !== this.room) {
+    if (we.info("setting up e2ee"), e !== this.room) {
       this.room = e, this.setupEventListeners(e, this.keyProvider);
       const t = {
         kind: "init",
@@ -19278,7 +19278,7 @@ class s_ extends Vn.EventEmitter {
           loglevel: $k.getLevel()
         }
       };
-      this.worker && (Re.info("initializing worker", {
+      this.worker && (we.info("initializing worker", {
         worker: this.worker
       }), this.worker.onmessage = this.onWorkerMessage, this.worker.onerror = this.onWorkerError, this.worker.postMessage(t));
     }
@@ -19287,13 +19287,13 @@ class s_ extends Vn.EventEmitter {
    * @internal
    */
   setParticipantCryptorEnabled(e, t) {
-    Re.debug("set e2ee to ".concat(e, " for participant ").concat(t)), this.postEnable(e, t);
+    we.debug("set e2ee to ".concat(e, " for participant ").concat(t)), this.postEnable(e, t);
   }
   /**
    * @internal
    */
   setSifTrailer(e) {
-    !e || e.length === 0 ? Re.warn("ignoring server sent trailer as it's empty") : this.postSifTrailer(e);
+    !e || e.length === 0 ? we.warn("ignoring server sent trailer as it's empty") : this.postSifTrailer(e);
   }
   setupEngine(e) {
     e.on(le.RTPVideoMapUpdate, (t) => {
@@ -19301,13 +19301,13 @@ class s_ extends Vn.EventEmitter {
     });
   }
   setupEventListeners(e, t) {
-    e.on(ae.TrackPublished, (a, r) => this.setParticipantCryptorEnabled(a.trackInfo.encryption !== bt.NONE, r.identity)), e.on(ae.ConnectionStateChanged, (a) => {
+    e.on(ie.TrackPublished, (a, r) => this.setParticipantCryptorEnabled(a.trackInfo.encryption !== Tt.NONE, r.identity)), e.on(ie.ConnectionStateChanged, (a) => {
       a === je.Connected && e.remoteParticipants.forEach((r) => {
         r.trackPublications.forEach((l) => {
-          this.setParticipantCryptorEnabled(l.trackInfo.encryption !== bt.NONE, r.identity);
+          this.setParticipantCryptorEnabled(l.trackInfo.encryption !== Tt.NONE, r.identity);
         });
       });
-    }).on(ae.TrackUnsubscribed, (a, r, l) => {
+    }).on(ie.TrackUnsubscribed, (a, r, l) => {
       var u;
       const d = {
         kind: "removeTransform",
@@ -19317,15 +19317,15 @@ class s_ extends Vn.EventEmitter {
         }
       };
       (u = this.worker) === null || u === void 0 || u.postMessage(d);
-    }).on(ae.TrackSubscribed, (a, r, l) => {
+    }).on(ie.TrackSubscribed, (a, r, l) => {
       this.setupE2EEReceiver(a, l.identity, r.trackInfo);
-    }).on(ae.SignalConnected, () => {
+    }).on(ie.SignalConnected, () => {
       if (!this.room)
         throw new TypeError("expected room to be present on signal connect");
       t.getKeys().forEach((a) => {
         this.postKey(a);
       }), this.setParticipantCryptorEnabled(this.room.localParticipant.isE2EEEnabled, this.room.localParticipant.identity);
-    }), e.localParticipant.on(ce.LocalSenderCreated, (a, r) => A(this, void 0, void 0, function* () {
+    }), e.localParticipant.on(ce.LocalSenderCreated, (a, r) => R(this, void 0, void 0, function* () {
       this.setupE2EESender(r, a);
     })), e.localParticipant.on(ce.LocalTrackPublished, (a) => {
       if (!ea(a.track) || !Zr())
@@ -19342,7 +19342,7 @@ class s_ extends Vn.EventEmitter {
     }), t.on(Zi.SetKey, (a) => this.postKey(a)).on(Zi.RatchetRequest, (a, r) => this.postRatchetRequest(a, r));
   }
   encryptData(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       if (!this.worker)
         throw Error("could not encrypt data, worker is missing");
       const t = crypto.randomUUID(), a = {
@@ -19455,7 +19455,7 @@ class s_ extends Vn.EventEmitter {
   }
   setupE2EESender(e, t) {
     if (!Rs(e) || !t) {
-      t || Re.warn("early return because sender is not ready");
+      t || we.warn("early return because sender is not ready");
       return;
     }
     this.handleSender(t, e.mediaStreamID, void 0);
@@ -19466,7 +19466,7 @@ class s_ extends Vn.EventEmitter {
    *
    */
   handleReceiver(e, t, a, r) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       if (this.worker) {
         if (xh() && // Chrome occasionally throws an `InvalidState` error when using script transforms directly after introducing this API in 141.
         // Disabling it for Chrome based browsers until the API has stabilized
@@ -19526,7 +19526,7 @@ class s_ extends Vn.EventEmitter {
       if (xh() && // Chrome occasionally throws an `InvalidState` error when using script transforms directly after introducing this API in 141.
       // Disabling it for Chrome based browsers until the API has stabilized
       !s0()) {
-        Re.info("initialize script transform");
+        we.info("initialize script transform");
         const l = {
           kind: "encode",
           participantIdentity: this.room.localParticipant.identity,
@@ -19535,7 +19535,7 @@ class s_ extends Vn.EventEmitter {
         };
         e.transform = new RTCRtpScriptTransform(this.worker, l);
       } else {
-        Re.info("initialize encoded streams");
+        we.info("initialize encoded streams");
         const l = e.createEncodedStreams(), u = {
           kind: "encode",
           data: {
@@ -19568,7 +19568,7 @@ class As {
     if (!r)
       return;
     let l = (t = this.failedConnectionAttempts.get(r)) !== null && t !== void 0 ? t : 0;
-    this.failedConnectionAttempts.set(r, l + 1), this.backOffPromises.set(r, Ot(Math.min(r_ * Math.pow(2, l), o_)));
+    this.failedConnectionAttempts.set(r, l + 1), this.backOffPromises.set(r, Nt(Math.min(r_ * Math.pow(2, l), o_)));
   }
   getBackOffPromise(e) {
     const t = new URL(e), a = t && jd(t);
@@ -19584,28 +19584,28 @@ class As {
 }
 As._instance = null;
 const Yd = "default";
-class Et {
+class Rt {
   constructor() {
     this._previousDevices = [];
   }
   static getInstance() {
-    return this.instance === void 0 && (this.instance = new Et()), this.instance;
+    return this.instance === void 0 && (this.instance = new Rt()), this.instance;
   }
   get previousDevices() {
     return this._previousDevices;
   }
   getDevices(e) {
-    return A(this, arguments, void 0, function(t) {
+    return R(this, arguments, void 0, function(t) {
       var a = this;
       let r = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : !0;
       return (function* () {
         var l;
-        if (((l = Et.userMediaPromiseMap) === null || l === void 0 ? void 0 : l.size) > 0) {
-          Re.debug("awaiting getUserMedia promise");
+        if (((l = Rt.userMediaPromiseMap) === null || l === void 0 ? void 0 : l.size) > 0) {
+          we.debug("awaiting getUserMedia promise");
           try {
-            t ? yield Et.userMediaPromiseMap.get(t) : yield Promise.all(Et.userMediaPromiseMap.values());
+            t ? yield Rt.userMediaPromiseMap.get(t) : yield Promise.all(Rt.userMediaPromiseMap.values());
           } catch {
-            Re.warn("error waiting for media permissons");
+            we.warn("error waiting for media permissons");
           }
         }
         let u = yield navigator.mediaDevices.enumerateDevices();
@@ -19631,38 +19631,38 @@ class Et {
     });
   }
   normalizeDeviceId(e, t, a) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       if (t !== Yd)
         return t;
       const r = yield this.getDevices(e), l = r.find((d) => d.deviceId === Yd);
       if (!l) {
-        Re.warn("could not reliably determine default device");
+        we.warn("could not reliably determine default device");
         return;
       }
       const u = r.find((d) => d.deviceId !== Yd && d.groupId === (a ?? l.groupId));
       if (!u) {
-        Re.warn("could not reliably determine default device");
+        we.warn("could not reliably determine default device");
         return;
       }
       return u == null ? void 0 : u.deviceId;
     });
   }
   hasDeviceInUse(e) {
-    return e ? Et.userMediaPromiseMap.has(e) : Et.userMediaPromiseMap.size > 0;
+    return e ? Rt.userMediaPromiseMap.has(e) : Rt.userMediaPromiseMap.size > 0;
   }
 }
-Et.mediaDeviceKinds = ["audioinput", "audiooutput", "videoinput"];
-Et.userMediaPromiseMap = /* @__PURE__ */ new Map();
+Rt.mediaDeviceKinds = ["audioinput", "audiooutput", "videoinput"];
+Rt.userMediaPromiseMap = /* @__PURE__ */ new Map();
 var qr;
 (function(i) {
   i[i.WAITING = 0] = "WAITING", i[i.RUNNING = 1] = "RUNNING", i[i.COMPLETED = 2] = "COMPLETED";
 })(qr || (qr = {}));
 class l_ {
   constructor() {
-    this.pendingTasks = /* @__PURE__ */ new Map(), this.taskMutex = new Ft(), this.nextTaskIndex = 0;
+    this.pendingTasks = /* @__PURE__ */ new Map(), this.taskMutex = new zt(), this.nextTaskIndex = 0;
   }
   run(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       const t = {
         id: this.nextTaskIndex++,
         enqueuedAt: Date.now(),
@@ -19678,8 +19678,8 @@ class l_ {
     });
   }
   flush() {
-    return A(this, void 0, void 0, function* () {
-      return this.run(() => A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
+      return this.run(() => R(this, void 0, void 0, function* () {
       }));
     });
   }
@@ -19734,14 +19734,14 @@ class c_ {
         }), l.removeEventListener("error", h);
       }, l.addEventListener("error", h);
     }), this.closed = new Promise((d, h) => {
-      const f = () => A(this, void 0, void 0, function* () {
+      const f = () => R(this, void 0, void 0, function* () {
         const g = new Promise((b) => {
           l.readyState !== WebSocket.CLOSED && l.addEventListener("close", (S) => {
             b(S);
           }, {
             once: !0
           });
-        }), v = yield Promise.race([Ot(250), g]);
+        }), v = yield Promise.race([Nt(250), g]);
         v ? d(v) : h(new Error("Encountered unspecified websocket error without a timely close event"));
       });
       l.onclose = (g) => {
@@ -19760,7 +19760,7 @@ class c_ {
 const u_ = ["syncState", "trickle", "offer", "answer", "simulate", "leave"];
 function d_(i) {
   const e = u_.indexOf(i.case) >= 0;
-  return Re.trace("request allowed to bypass queue:", {
+  return we.trace("request allowed to bypass queue:", {
     canPass: e,
     req: i
   }), e;
@@ -19786,21 +19786,21 @@ class sf {
   constructor() {
     let e = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : !1, t = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
     var a;
-    this.rtt = 0, this.state = Ze.DISCONNECTED, this.log = Re, this._requestId = 0, this.resetCallbacks = () => {
+    this.rtt = 0, this.state = Ze.DISCONNECTED, this.log = we, this._requestId = 0, this.resetCallbacks = () => {
       this.onAnswer = void 0, this.onLeave = void 0, this.onLocalTrackPublished = void 0, this.onLocalTrackUnpublished = void 0, this.onNegotiateRequested = void 0, this.onOffer = void 0, this.onRemoteMuteChanged = void 0, this.onSubscribedQualityUpdate = void 0, this.onTokenRefresh = void 0, this.onTrickle = void 0, this.onClose = void 0, this.onMediaSectionsRequirement = void 0;
-    }, this.log = pi((a = t.loggerName) !== null && a !== void 0 ? a : Nn.Signal), this.loggerContextCb = t.loggerContextCb, this.useJSON = e, this.requestQueue = new l_(), this.queuedRequests = [], this.closingLock = new Ft(), this.connectionLock = new Ft(), this.state = Ze.DISCONNECTED;
+    }, this.log = pi((a = t.loggerName) !== null && a !== void 0 ? a : Nn.Signal), this.loggerContextCb = t.loggerContextCb, this.useJSON = e, this.requestQueue = new l_(), this.queuedRequests = [], this.closingLock = new zt(), this.connectionLock = new zt(), this.state = Ze.DISCONNECTED;
   }
   get logContext() {
     var e, t;
     return (t = (e = this.loggerContextCb) === null || e === void 0 ? void 0 : e.call(this)) !== null && t !== void 0 ? t : {};
   }
   join(e, t, a, r) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       return this.state = Ze.CONNECTING, this.options = a, yield this.connect(e, t, a, r);
     });
   }
   reconnect(e, t, a, r) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       if (!this.options) {
         this.log.warn("attempted to reconnect without signal options being set, ignoring", this.logContext);
         return;
@@ -19813,29 +19813,29 @@ class sf {
     });
   }
   connect(e, t, a, r) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       const l = yield this.connectionLock.lock();
       this.connectOptions = a;
       const u = jE(), d = a.singlePeerConnection ? m_(t, u, a) : f_(t, u, a), h = JE(e, d), f = ZE(h);
-      return new Promise((g, v) => A(this, void 0, void 0, function* () {
+      return new Promise((g, v) => R(this, void 0, void 0, function* () {
         var b, S;
         try {
           let k = !1;
-          const C = (_) => A(this, void 0, void 0, function* () {
+          const C = (_) => R(this, void 0, void 0, function* () {
             if (k)
               return;
             k = !0;
             const x = _ instanceof Event ? _.currentTarget : _, N = WE(x, "Abort handler called");
-            this.streamWriter && !this.isDisconnected ? this.sendLeave().then(() => this.close(N)).catch((F) => {
-              this.log.error(F), this.close();
-            }) : this.close(), R(), v(Te.cancelled(N));
+            this.streamWriter && !this.isDisconnected ? this.sendLeave().then(() => this.close(N)).catch((z) => {
+              this.log.error(z), this.close();
+            }) : this.close(), A(), v(Te.cancelled(N));
           });
           r == null || r.addEventListener("abort", C);
-          const R = () => {
+          const A = () => {
             clearTimeout(E), r == null || r.removeEventListener("abort", C);
           }, E = setTimeout(() => {
             C(Te.timeout("room connection has timed out (signal)"));
-          }, a.websocketTimeout), B = (_, x) => {
+          }, a.websocketTimeout), I = (_, x) => {
             this.handleSignalConnected(_, E, x);
           }, O = new URL(h);
           O.searchParams.has("access_token") && O.searchParams.set("access_token", "<redacted>"), this.log.debug("connecting to ".concat(O), Object.assign({
@@ -19843,25 +19843,25 @@ class sf {
             reconnectReason: a.reconnectReason
           }, this.logContext)), this.ws && (yield this.close(!1)), this.ws = new c_(h);
           try {
-            this.ws.closed.then((H) => {
+            this.ws.closed.then((G) => {
               var J;
-              this.isEstablishingConnection && v(Te.internal("Websocket got closed during a (re)connection attempt: ".concat(H.reason))), H.closeCode !== 1e3 && (this.log.warn("websocket closed", Object.assign(Object.assign({}, this.logContext), {
-                reason: H.reason,
-                code: H.closeCode,
-                wasClean: H.closeCode === 1e3,
+              this.isEstablishingConnection && v(Te.internal("Websocket got closed during a (re)connection attempt: ".concat(G.reason))), G.closeCode !== 1e3 && (this.log.warn("websocket closed", Object.assign(Object.assign({}, this.logContext), {
+                reason: G.reason,
+                code: G.closeCode,
+                wasClean: G.closeCode === 1e3,
                 state: this.state
-              })), this.state === Ze.CONNECTED && this.handleOnClose((J = H.reason) !== null && J !== void 0 ? J : "Unexpected WS error"));
-            }).catch((H) => {
-              this.isEstablishingConnection && v(Te.internal("Websocket error during a (re)connection attempt: ".concat(H)));
+              })), this.state === Ze.CONNECTED && this.handleOnClose((J = G.reason) !== null && J !== void 0 ? J : "Unexpected WS error"));
+            }).catch((G) => {
+              this.isEstablishingConnection && v(Te.internal("Websocket error during a (re)connection attempt: ".concat(G)));
             });
-            const _ = yield this.ws.opened.catch((H) => A(this, void 0, void 0, function* () {
+            const _ = yield this.ws.opened.catch((G) => R(this, void 0, void 0, function* () {
               if (this.state !== Ze.CONNECTED) {
                 this.state = Ze.DISCONNECTED, clearTimeout(E);
-                const J = yield this.handleConnectionError(H, f);
+                const J = yield this.handleConnectionError(G, f);
                 v(J);
                 return;
               }
-              this.handleWSError(H), v(H);
+              this.handleWSError(G), v(G);
             }));
             if (clearTimeout(E), !_)
               return;
@@ -19870,21 +19870,21 @@ class sf {
             const N = yield x.read();
             if (x.releaseLock(), !N.value)
               throw Te.internal("no message received as first message");
-            const F = d0(N.value), Q = this.validateFirstMessage(F, (b = a.reconnect) !== null && b !== void 0 ? b : !1);
+            const z = d0(N.value), Q = this.validateFirstMessage(z, (b = a.reconnect) !== null && b !== void 0 ? b : !1);
             if (!Q.isValid) {
               v(Q.error);
               return;
             }
-            ((S = F.message) === null || S === void 0 ? void 0 : S.case) === "join" && (this.pingTimeoutDuration = F.message.value.pingTimeout, this.pingIntervalDuration = F.message.value.pingInterval, this.pingTimeoutDuration && this.pingTimeoutDuration > 0 && this.log.debug("ping config", Object.assign(Object.assign({}, this.logContext), {
+            ((S = z.message) === null || S === void 0 ? void 0 : S.case) === "join" && (this.pingTimeoutDuration = z.message.value.pingTimeout, this.pingIntervalDuration = z.message.value.pingInterval, this.pingTimeoutDuration && this.pingTimeoutDuration > 0 && this.log.debug("ping config", Object.assign(Object.assign({}, this.logContext), {
               timeout: this.pingTimeoutDuration,
               interval: this.pingIntervalDuration
             })));
-            const Y = Q.shouldProcessFirstMessage ? F : void 0;
-            B(_, Y), g(Q.response);
+            const K = Q.shouldProcessFirstMessage ? z : void 0;
+            I(_, K), g(Q.response);
           } catch (_) {
             v(_);
           } finally {
-            R();
+            A();
           }
         } finally {
           l();
@@ -19893,9 +19893,9 @@ class sf {
     });
   }
   startReadingLoop(e, t) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       for (t && this.handleSignalResponse(t); ; ) {
-        this.signalLatency && (yield Ot(this.signalLatency));
+        this.signalLatency && (yield Nt(this.signalLatency));
         const {
           done: a,
           value: r
@@ -19908,7 +19908,7 @@ class sf {
     });
   }
   close() {
-    return A(this, arguments, void 0, function() {
+    return R(this, arguments, void 0, function() {
       var e = this;
       let t = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : !0, a = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : "Close method called on signal client";
       return (function* () {
@@ -19924,7 +19924,7 @@ class sf {
               reason: a
             });
             const l = e.ws.closed;
-            e.ws = void 0, e.streamWriter = void 0, yield Promise.race([l, Ot(h_)]);
+            e.ws = void 0, e.streamWriter = void 0, yield Promise.race([l, Nt(h_)]);
           }
         } catch (l) {
           e.log.debug("websocket error while closing", Object.assign(Object.assign({}, e.logContext), {
@@ -19981,7 +19981,7 @@ class sf {
     });
   }
   sendUpdateLocalMetadata(e, t) {
-    return A(this, arguments, void 0, function(a, r) {
+    return R(this, arguments, void 0, function(a, r) {
       var l = this;
       let u = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : {};
       return (function* () {
@@ -20072,17 +20072,17 @@ class sf {
     });
   }
   sendRequest(e) {
-    return A(this, arguments, void 0, function(t) {
+    return R(this, arguments, void 0, function(t) {
       var a = this;
       let r = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : !1;
       return (function* () {
         if (!r && !d_(t) && a.state === Ze.RECONNECTING) {
-          a.queuedRequests.push(() => A(a, void 0, void 0, function* () {
+          a.queuedRequests.push(() => R(a, void 0, void 0, function* () {
             yield this.sendRequest(t, !0);
           }));
           return;
         }
-        if (r || (yield a.requestQueue.flush()), a.signalLatency && (yield Ot(a.signalLatency)), a.isDisconnected) {
+        if (r || (yield a.requestQueue.flush()), a.signalLatency && (yield Nt(a.signalLatency)), a.isDisconnected) {
           a.log.debug("skipping signal request (type: ".concat(t.case, ") - SignalClient disconnected"));
           return;
         }
@@ -20132,7 +20132,7 @@ class sf {
     }
   }
   handleOnClose(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       if (this.state === Ze.DISCONNECTED) return;
       const t = this.onClose;
       yield this.close(void 0, e), this.log.debug("websocket connection closed: ".concat(e), Object.assign(Object.assign({}, this.logContext), {
@@ -20154,7 +20154,7 @@ class sf {
       this.log.warn("ping timeout duration not set", this.logContext);
       return;
     }
-    this.pingTimeout = Dt.setTimeout(() => {
+    this.pingTimeout = Ot.setTimeout(() => {
       this.log.warn("ping timeout triggered. last pong received at: ".concat(new Date(Date.now() - this.pingTimeoutDuration * 1e3).toUTCString()), this.logContext), this.handleOnClose("ping timeout");
     }, this.pingTimeoutDuration * 1e3);
   }
@@ -20162,19 +20162,19 @@ class sf {
    * Clears ping timeout (does not start a new timeout)
    */
   clearPingTimeout() {
-    this.pingTimeout && Dt.clearTimeout(this.pingTimeout);
+    this.pingTimeout && Ot.clearTimeout(this.pingTimeout);
   }
   startPingInterval() {
     if (this.clearPingInterval(), this.resetPingTimeout(), !this.pingIntervalDuration) {
       this.log.warn("ping interval duration not set", this.logContext);
       return;
     }
-    this.log.debug("start ping interval", this.logContext), this.pingInterval = Dt.setInterval(() => {
+    this.log.debug("start ping interval", this.logContext), this.pingInterval = Ot.setInterval(() => {
       this.sendPing();
     }, this.pingIntervalDuration * 1e3);
   }
   clearPingInterval() {
-    this.log.debug("clearing ping interval", this.logContext), this.clearPingTimeout(), this.pingInterval && Dt.clearInterval(this.pingInterval);
+    this.log.debug("clearing ping interval", this.logContext), this.clearPingTimeout(), this.pingInterval && Ot.clearInterval(this.pingInterval);
   }
   /**
    * Handles the successful connection to the signal server
@@ -20224,7 +20224,7 @@ class sf {
    * @internal
    */
   handleConnectionError(e, t) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       try {
         const a = yield fetch(t);
         if (a.status.toFixed(0).startsWith("4")) {
@@ -20983,7 +20983,7 @@ function of(i, e, t) {
   }
   var b = function() {
     var S = [].slice.call(arguments), k = this;
-    return new Promise(function(C, R) {
+    return new Promise(function(C, A) {
       var E = u && l === void 0;
       if (l !== void 0 && clearTimeout(l), l = setTimeout(function() {
         if (l = void 0, f = Date.now(), !u) {
@@ -20993,12 +20993,12 @@ function of(i, e, t) {
           }), g = [];
         }
       }, v()), E) {
-        var B = i.apply(k, S);
-        return d && d(B), C(B);
+        var I = i.apply(k, S);
+        return d && d(I), C(I);
       }
       g.push({
         resolve: C,
-        reject: R
+        reject: A
       });
     });
   };
@@ -21020,7 +21020,7 @@ class T0 extends Vn.EventEmitter {
   constructor(e) {
     let t = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
     var a;
-    super(), this.log = Re, this.ddExtID = 0, this.latestOfferId = 0, this.pendingCandidates = [], this.restartingIce = !1, this.renegotiate = !1, this.trackBitrates = [], this.remoteStereoMids = [], this.remoteNackMids = [], this.negotiate = of((r) => A(this, void 0, void 0, function* () {
+    super(), this.log = we, this.ddExtID = 0, this.latestOfferId = 0, this.pendingCandidates = [], this.restartingIce = !1, this.renegotiate = !1, this.trackBitrates = [], this.remoteStereoMids = [], this.remoteNackMids = [], this.negotiate = of((r) => R(this, void 0, void 0, function* () {
       this.emit(ws.NegotiationStarted);
       try {
         yield this.createAndSendOffer();
@@ -21032,7 +21032,7 @@ class T0 extends Vn.EventEmitter {
       }
     }), S_), this.close = () => {
       this._pc && (this._pc.close(), this._pc.onconnectionstatechange = null, this._pc.oniceconnectionstatechange = null, this._pc.onicegatheringstatechange = null, this._pc.ondatachannel = null, this._pc.onnegotiationneeded = null, this._pc.onsignalingstatechange = null, this._pc.onicecandidate = null, this._pc.ondatachannel = null, this._pc.ontrack = null, this._pc.onconnectionstatechange = null, this._pc.oniceconnectionstatechange = null, this._pc = null);
-    }, this.log = pi((a = t.loggerName) !== null && a !== void 0 ? a : Nn.PCTransport), this.loggerOptions = t, this.config = e, this._pc = this.createPC(), this.offerLock = new Ft();
+    }, this.log = pi((a = t.loggerName) !== null && a !== void 0 ? a : Nn.PCTransport), this.loggerOptions = t, this.config = e, this._pc = this.createPC(), this.offerLock = new zt();
   }
   createPC() {
     const e = new RTCPeerConnection(this.config);
@@ -21067,14 +21067,14 @@ class T0 extends Vn.EventEmitter {
     return this._pc !== null && (this.pc.iceConnectionState === "connected" || this.pc.iceConnectionState === "completed");
   }
   addIceCandidate(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       if (this.pc.remoteDescription && !this.restartingIce)
         return this.pc.addIceCandidate(e);
       this.pendingCandidates.push(e);
     });
   }
   setRemoteDescription(e, t) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var a;
       if (e.type === "answer" && this.latestOfferId > 0 && t > 0 && t !== this.latestOfferId)
         return this.log.warn("ignoring answer for old offer", Object.assign(Object.assign({}, this.logContext), {
@@ -21119,7 +21119,7 @@ class T0 extends Vn.EventEmitter {
     });
   }
   createAndSendOffer(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var t;
       const a = yield this.offerLock.lock();
       try {
@@ -21174,7 +21174,7 @@ class T0 extends Vn.EventEmitter {
     });
   }
   createAndSetAnswer() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var e;
       const t = yield this.pc.createAnswer(), a = Yi.parse((e = t.sdp) !== null && e !== void 0 ? e : "");
       return a.media.forEach((r) => {
@@ -21193,7 +21193,7 @@ class T0 extends Vn.EventEmitter {
   }
   addTrack(e) {
     if (!this._pc)
-      throw new yt("PC closed, cannot add track");
+      throw new St("PC closed, cannot add track");
     return this._pc.addTrack(e);
   }
   setTrackCodecBitrate(e) {
@@ -21202,7 +21202,7 @@ class T0 extends Vn.EventEmitter {
   setConfiguration(e) {
     var t;
     if (!this._pc)
-      throw new yt("PC closed, cannot configure");
+      throw new St("PC closed, cannot configure");
     return (t = this._pc) === null || t === void 0 ? void 0 : t.setConfiguration(e);
   }
   canRemoveTrack() {
@@ -21245,7 +21245,7 @@ class T0 extends Vn.EventEmitter {
     return this.pc.getStats();
   }
   getConnectedAddress() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var e;
       if (!this._pc)
         return;
@@ -21271,7 +21271,7 @@ class T0 extends Vn.EventEmitter {
     });
   }
   setMungedSDP(e, t, a) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       if (t) {
         const r = e.sdp;
         e.sdp = t;
@@ -21403,7 +21403,7 @@ class E_ {
   }
   constructor(e, t, a) {
     var r;
-    this.peerConnectionTimeout = cf.peerConnectionTimeout, this.log = Re, this.updateState = () => {
+    this.peerConnectionTimeout = cf.peerConnectionTimeout, this.log = we, this.updateState = () => {
       var l, u;
       const d = this.state, h = this.requiredTransports.map((f) => f.getConnectionState());
       h.every((f) => f === "connected") ? this.state = st.CONNECTED : h.some((f) => f === "failed") ? this.state = st.FAILED : h.some((f) => f === "connecting") ? this.state = st.CONNECTING : h.every((f) => f === "closed") ? this.state = st.CLOSED : h.some((f) => f === "closed") ? this.state = st.CLOSING : h.every((f) => f === "new") && (this.state = st.NEW), d !== this.state && (this.log.debug("pc state change: from ".concat(st[d], " to ").concat(st[this.state]), this.logContext), (l = this.onStateChange) === null || l === void 0 || l.call(this, this.state, this.publisher.getConnectionState(), (u = this.subscriber) === null || u === void 0 ? void 0 : u.getConnectionState()));
@@ -21425,7 +21425,7 @@ class E_ {
     }, this.publisher.onOffer = (l, u) => {
       var d;
       (d = this.onPublisherOffer) === null || d === void 0 || d.call(this, l, u);
-    }, this.state = st.NEW, this.connectionLock = new Ft(), this.remoteOfferLock = new Ft();
+    }, this.state = st.NEW, this.connectionLock = new zt(), this.remoteOfferLock = new zt();
   }
   get logContext() {
     var e, t;
@@ -21445,7 +21445,7 @@ class E_ {
     return this.publisher.removeTrack(e);
   }
   close() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var e;
       if (this.publisher && this.publisher.getSignallingState() !== "closed") {
         const t = this.publisher;
@@ -21462,20 +21462,20 @@ class E_ {
     });
   }
   triggerIceRestart() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       this.subscriber && (this.subscriber.restartingIce = !0), this.needsPublisher && (yield this.createAndSendPublisherOffer({
         iceRestart: !0
       }));
     });
   }
   addIceCandidate(e, t) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var a;
       t === xn.PUBLISHER ? yield this.publisher.addIceCandidate(e) : yield (a = this.subscriber) === null || a === void 0 ? void 0 : a.addIceCandidate(e);
     });
   }
   createSubscriberAnswerFromOffer(e, t) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var a, r, l;
       this.log.debug("received server offer", Object.assign(Object.assign({}, this.logContext), {
         RTCSdpType: e.type,
@@ -21495,7 +21495,7 @@ class E_ {
     this.publisher.setConfiguration(e), (a = this.subscriber) === null || a === void 0 || a.setConfiguration(e), t && this.triggerIceRestart();
   }
   ensurePCTransportConnection(e, t) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var a;
       const r = yield this.connectionLock.lock();
       try {
@@ -21506,8 +21506,8 @@ class E_ {
     });
   }
   negotiate(e) {
-    return A(this, void 0, void 0, function* () {
-      return new Promise((t, a) => A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
+      return new Promise((t, a) => R(this, void 0, void 0, function* () {
         const r = setTimeout(() => {
           a("negotiation timed out");
         }, this.peerConnectionTimeout), l = () => {
@@ -21550,25 +21550,25 @@ class E_ {
     return this.isPublisherConnectionRequired && e.push(this.publisher), this.isSubscriberConnectionRequired && this.subscriber && e.push(this.subscriber), e;
   }
   ensureTransportConnected(e, t) {
-    return A(this, arguments, void 0, function(a, r) {
+    return R(this, arguments, void 0, function(a, r) {
       var l = this;
       let u = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : this.peerConnectionTimeout;
       return (function* () {
         if (a.getConnectionState() !== "connected")
-          return new Promise((h, f) => A(l, void 0, void 0, function* () {
+          return new Promise((h, f) => R(l, void 0, void 0, function* () {
             const g = () => {
-              this.log.warn("abort transport connection", this.logContext), Dt.clearTimeout(v), f(Te.cancelled("room connection has been cancelled"));
+              this.log.warn("abort transport connection", this.logContext), Ot.clearTimeout(v), f(Te.cancelled("room connection has been cancelled"));
             };
             r != null && r.signal.aborted && g(), r == null || r.signal.addEventListener("abort", g);
-            const v = Dt.setTimeout(() => {
+            const v = Ot.setTimeout(() => {
               r == null || r.signal.removeEventListener("abort", g), f(Te.internal("could not establish pc connection"));
             }, u);
             for (; this.state !== st.CONNECTED; )
-              if (yield Ot(50), r != null && r.signal.aborted) {
+              if (yield Nt(50), r != null && r.signal.aborted) {
                 f(Te.cancelled("room connection has been cancelled"));
                 return;
               }
-            Dt.clearTimeout(v), r == null || r.signal.removeEventListener("abort", g), h();
+            Ot.clearTimeout(v), r == null || r.signal.removeEventListener("abort", g), h();
           }));
       })();
     });
@@ -21577,7 +21577,7 @@ class E_ {
 const Xb = 5e3, __ = 3e4;
 class Be {
   static fetchRegionSettings(e, t, a) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       const r = yield Be.fetchLock.lock();
       try {
         const l = yield fetch("".concat(R_(e), "/regions"), {
@@ -21603,18 +21603,18 @@ class Be {
     });
   }
   static scheduleRefetch(e, t, a) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       const r = Be.settingsTimeouts.get(e.hostname);
-      clearTimeout(r), Be.settingsTimeouts.set(e.hostname, setTimeout(() => A(this, void 0, void 0, function* () {
+      clearTimeout(r), Be.settingsTimeouts.set(e.hostname, setTimeout(() => R(this, void 0, void 0, function* () {
         try {
           const l = yield Be.fetchRegionSettings(e, t);
           Be.updateCachedRegionSettings(e, t, l);
         } catch (l) {
           if (l instanceof Te && l.reason === et.NotAllowed) {
-            Re.debug("token is not valid, cancelling auto region refresh");
+            we.debug("token is not valid, cancelling auto region refresh");
             return;
           }
-          Re.debug("auto refetching of region settings failed", {
+          we.debug("auto refetching of region settings failed", {
             error: l
           }), Be.scheduleRefetch(e, t, a);
         }
@@ -21632,7 +21632,7 @@ class Be {
     let t = Be.connectionTrackers.get(e);
     t && (t.cleanupTimeout && clearTimeout(t.cleanupTimeout), t.cleanupTimeout = setTimeout(() => {
       const a = Be.connectionTrackers.get(e);
-      a && a.connectionCount === 0 && (Re.debug("stopping region refetch after disconnect delay", {
+      a && a.connectionCount === 0 && (we.debug("stopping region refetch after disconnect delay", {
         hostname: e
       }), Be.stopRefetch(e)), a && (a.cleanupTimeout = void 0);
     }, __));
@@ -21666,12 +21666,12 @@ class Be {
   }
   /** @internal */
   fetchRegionSettings(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       return Be.fetchRegionSettings(this.serverUrl, this.token, e);
     });
   }
   getNextBestRegionUrl(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       if (!this.isCloud())
         throw Error("region availability is only supported for LiveKit Cloud domains");
       let t = Be.cache.get(this.serverUrl.hostname);
@@ -21679,7 +21679,7 @@ class Be {
       const a = t.regionSettings.regions.filter((r) => !this.attemptedRegions.find((l) => l.url === r.url));
       if (a.length > 0) {
         const r = a[0];
-        return this.attemptedRegions.push(r), Re.debug("next region: ".concat(r.region)), r.url;
+        return this.attemptedRegions.push(r), we.debug("next region: ".concat(r.region)), r.url;
       } else
         return null;
     });
@@ -21694,7 +21694,7 @@ class Be {
 Be.cache = /* @__PURE__ */ new Map();
 Be.settingsTimeouts = /* @__PURE__ */ new Map();
 Be.connectionTrackers = /* @__PURE__ */ new Map();
-Be.fetchLock = new Ft();
+Be.fetchLock = new zt();
 function R_(i) {
   return "".concat(i.protocol.replace("ws", "http"), "//").concat(i.host, "/settings");
 }
@@ -21804,7 +21804,7 @@ class x_ extends w_ {
     };
     this.byteStream = new ReadableStream({
       start: (h) => {
-        r = h, a = (f) => A(this, void 0, void 0, function* () {
+        r = h, a = (f) => R(this, void 0, void 0, function* () {
           let g;
           if (f.data.arrayBuffer) {
             const v = yield f.data.arrayBuffer();
@@ -21826,7 +21826,7 @@ function M_() {
   return hf;
 }
 const D_ = 1e3, O_ = 1e4;
-class Jb extends $ {
+class Jb extends W {
   /** @internal */
   get sender() {
     return this._sender;
@@ -21850,13 +21850,13 @@ class Jb extends $ {
    */
   constructor(e, t, a) {
     let r = arguments.length > 3 && arguments[3] !== void 0 ? arguments[3] : !1, l = arguments.length > 4 ? arguments[4] : void 0;
-    super(e, t, l), this.manuallyStopped = !1, this._isUpstreamPaused = !1, this.handleTrackMuteEvent = () => this.debouncedTrackMuteHandler().catch(() => this.log.debug("track mute bounce got cancelled by an unmute event", this.logContext)), this.debouncedTrackMuteHandler = of(() => A(this, void 0, void 0, function* () {
+    super(e, t, l), this.manuallyStopped = !1, this._isUpstreamPaused = !1, this.handleTrackMuteEvent = () => this.debouncedTrackMuteHandler().catch(() => this.log.debug("track mute bounce got cancelled by an unmute event", this.logContext)), this.debouncedTrackMuteHandler = of(() => R(this, void 0, void 0, function* () {
       yield this.pauseUpstream();
-    }), 5e3), this.handleTrackUnmuteEvent = () => A(this, void 0, void 0, function* () {
+    }), 5e3), this.handleTrackUnmuteEvent = () => R(this, void 0, void 0, function* () {
       this.debouncedTrackMuteHandler.cancel("unmute"), yield this.resumeUpstream();
     }), this.handleEnded = () => {
       this.isInBackground && (this.reacquireTrack = !0), this._mediaStreamTrack.removeEventListener("mute", this.handleTrackMuteEvent), this._mediaStreamTrack.removeEventListener("unmute", this.handleTrackUnmuteEvent), this.emit(re.Ended, this);
-    }, this.reacquireTrack = !1, this.providedByUser = r, this.muteLock = new Ft(), this.pauseUpstreamLock = new Ft(), this.trackChangeLock = new Ft(), this.trackChangeLock.lock().then((u) => A(this, void 0, void 0, function* () {
+    }, this.reacquireTrack = !1, this.providedByUser = r, this.muteLock = new zt(), this.pauseUpstreamLock = new zt(), this.trackChangeLock = new zt(), this.trackChangeLock.lock().then((u) => R(this, void 0, void 0, function* () {
       try {
         yield this.setMediaStreamTrack(e, !0);
       } finally {
@@ -21868,7 +21868,7 @@ class Jb extends $ {
     return this._mediaStreamTrack.id;
   }
   get dimensions() {
-    if (this.kind !== $.Kind.Video)
+    if (this.kind !== W.Kind.Video)
       return;
     const {
       width: e,
@@ -21901,7 +21901,7 @@ class Jb extends $ {
     return this._mediaStreamTrack.getSettings();
   }
   setMediaStreamTrack(e, t) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var a;
       if (e === this._mediaStreamTrack && !t)
         return;
@@ -21924,27 +21924,27 @@ class Jb extends $ {
     });
   }
   waitForDimensions() {
-    return A(this, arguments, void 0, function() {
+    return R(this, arguments, void 0, function() {
       var e = this;
       let t = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : D_;
       return (function* () {
         var a;
-        if (e.kind === $.Kind.Audio)
+        if (e.kind === W.Kind.Audio)
           throw new Error("cannot get dimensions for audio tracks");
-        ((a = Zt()) === null || a === void 0 ? void 0 : a.os) === "iOS" && (yield Ot(10));
+        ((a = Wt()) === null || a === void 0 ? void 0 : a.os) === "iOS" && (yield Nt(10));
         const r = Date.now();
         for (; Date.now() - r < t; ) {
           const l = e.dimensions;
           if (l)
             return l;
-          yield Ot(50);
+          yield Nt(50);
         }
         throw new mi("unable to get track dimensions after timeout");
       })();
     });
   }
   setDeviceId(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       return this._constraints.deviceId === e && this._mediaStreamTrack.getSettings().deviceId === Ji(e) || (this._constraints.deviceId = e, this.isMuted) ? !0 : (yield this.restartTrack(), Ji(e) === this._mediaStreamTrack.getSettings().deviceId);
     });
   }
@@ -21952,32 +21952,32 @@ class Jb extends $ {
    * @returns DeviceID of the device that is currently being used for this track
    */
   getDeviceId() {
-    return A(this, arguments, void 0, function() {
+    return R(this, arguments, void 0, function() {
       var e = this;
       let t = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : !0;
       return (function* () {
-        if (e.source === $.Source.ScreenShare)
+        if (e.source === W.Source.ScreenShare)
           return;
         const {
           deviceId: a,
           groupId: r
-        } = e._mediaStreamTrack.getSettings(), l = e.kind === $.Kind.Audio ? "audioinput" : "videoinput";
-        return t ? Et.getInstance().normalizeDeviceId(l, a, r) : a;
+        } = e._mediaStreamTrack.getSettings(), l = e.kind === W.Kind.Audio ? "audioinput" : "videoinput";
+        return t ? Rt.getInstance().normalizeDeviceId(l, a, r) : a;
       })();
     });
   }
   mute() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       return this.setTrackMuted(!0), this;
     });
   }
   unmute() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       return this.setTrackMuted(!1), this;
     });
   }
   replaceTrack(e, t) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       const a = yield this.trackChangeLock.lock();
       try {
         if (!this.sender)
@@ -21990,7 +21990,7 @@ class Jb extends $ {
     });
   }
   restart(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       this.manuallyStopped = !1;
       const t = yield this.trackChangeLock.lock();
       try {
@@ -22006,7 +22006,7 @@ class Jb extends $ {
           audio: !1,
           video: !1
         };
-        this.kind === $.Kind.Video ? u.video = a || r ? {
+        this.kind === W.Kind.Video ? u.video = a || r ? {
           deviceId: a,
           facingMode: r
         } : !0 : u.audio = a ? Object.assign({
@@ -22015,7 +22015,7 @@ class Jb extends $ {
           _s(this.mediaStreamTrack, f);
         }), this._mediaStreamTrack.removeEventListener("ended", this.handleEnded), this._mediaStreamTrack.stop();
         const h = (yield navigator.mediaDevices.getUserMedia(u)).getTracks()[0];
-        return this.kind === $.Kind.Video && (yield h.applyConstraints(l)), h.addEventListener("ended", this.handleEnded), this.log.debug("re-acquired MediaStreamTrack", this.logContext), yield this.setMediaStreamTrack(h), this._constraints = e, this.emit(re.Restarted, this), this.manuallyStopped && (this.log.warn("track was stopped during a restart, stopping restarted track", this.logContext), this.stop()), this;
+        return this.kind === W.Kind.Video && (yield h.applyConstraints(l)), h.addEventListener("ended", this.handleEnded), this.log.debug("re-acquired MediaStreamTrack", this.logContext), yield this.setMediaStreamTrack(h), this._constraints = e, this.emit(re.Restarted, this), this.manuallyStopped && (this.log.warn("track was stopped during a restart, stopping restarted track", this.logContext), this.stop()), this;
       } finally {
         t();
       }
@@ -22033,7 +22033,7 @@ class Jb extends $ {
         get: () => super.handleAppVisibilityChanged
       }
     });
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       yield e.handleAppVisibilityChanged.call(this), jb() && (this.log.debug("visibility changed, is in Background: ".concat(this.isInBackground), this.logContext), !this.isInBackground && this.needsReAcquisition && !this.isUserProvided && !this.isMuted && (this.log.debug("track needs to be reacquired, restarting ".concat(this.source), this.logContext), yield this.restart(), this.reacquireTrack = !1));
     });
   }
@@ -22048,7 +22048,7 @@ class Jb extends $ {
    * this API is unsupported on Safari < 12 due to a bug
    **/
   pauseUpstream() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var e;
       const t = yield this.pauseUpstreamLock.lock();
       try {
@@ -22059,7 +22059,7 @@ class Jb extends $ {
           return;
         }
         this._isUpstreamPaused = !0, this.emit(re.UpstreamPaused, this);
-        const a = Zt();
+        const a = Wt();
         if ((a == null ? void 0 : a.name) === "Safari" && qn(a.version, "12.0") < 0)
           throw new tf("pauseUpstream is not supported on Safari < 12.");
         ((e = this.sender.transport) === null || e === void 0 ? void 0 : e.state) !== "closed" && (yield this.sender.replaceTrack(null));
@@ -22069,7 +22069,7 @@ class Jb extends $ {
     });
   }
   resumeUpstream() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var e;
       const t = yield this.pauseUpstreamLock.lock();
       try {
@@ -22092,7 +22092,7 @@ class Jb extends $ {
    * @returns Promise<RTCStatsReport> | undefined
    */
   getRTCStatsReport() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var e;
       return !((e = this.sender) === null || e === void 0) && e.getStats ? yield this.sender.getStats() : void 0;
     });
@@ -22106,7 +22106,7 @@ class Jb extends $ {
    * @returns
    */
   setProcessor(e) {
-    return A(this, arguments, void 0, function(t) {
+    return R(this, arguments, void 0, function(t) {
       var a = this;
       let r = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : !0;
       return (function* () {
@@ -22155,7 +22155,7 @@ class Jb extends $ {
    *
    */
   stopProcessor() {
-    return A(this, arguments, void 0, function() {
+    return R(this, arguments, void 0, function() {
       var e = this;
       let t = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : !0;
       return (function* () {
@@ -22174,7 +22174,7 @@ class Jb extends $ {
    * The public facing method for stopping the processor is `stopProcessor` and it wraps this method in the trackChangeLock.
    */
   internalStopProcessor() {
-    return A(this, arguments, void 0, function() {
+    return R(this, arguments, void 0, function() {
       var e = this;
       let t = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : !0;
       return (function* () {
@@ -22232,7 +22232,7 @@ class Wl extends Jb {
    */
   constructor(e, t) {
     let a = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : !0, r = arguments.length > 3 ? arguments[3] : void 0, l = arguments.length > 4 ? arguments[4] : void 0;
-    super(e, $.Kind.Audio, t, a, l), this.stopOnMute = !1, this.isKrispNoiseFilterEnabled = !1, this.monitorSender = () => A(this, void 0, void 0, function* () {
+    super(e, W.Kind.Audio, t, a, l), this.stopOnMute = !1, this.isKrispNoiseFilterEnabled = !1, this.monitorSender = () => R(this, void 0, void 0, function* () {
       if (!this.sender) {
         this._currentBitrate = 0;
         return;
@@ -22248,9 +22248,9 @@ class Wl extends Jb {
       }
       u && this.prevStats && (this._currentBitrate = hc(u, this.prevStats)), this.prevStats = u;
     }), this.handleKrispNoiseFilterEnable = () => {
-      this.isKrispNoiseFilterEnabled = !0, this.log.debug("Krisp noise filter enabled", this.logContext), this.emit(re.AudioTrackFeatureUpdate, this, kt.TF_ENHANCED_NOISE_CANCELLATION, !0);
+      this.isKrispNoiseFilterEnabled = !0, this.log.debug("Krisp noise filter enabled", this.logContext), this.emit(re.AudioTrackFeatureUpdate, this, _t.TF_ENHANCED_NOISE_CANCELLATION, !0);
     }, this.handleKrispNoiseFilterDisable = () => {
-      this.isKrispNoiseFilterEnabled = !1, this.log.debug("Krisp noise filter disabled", this.logContext), this.emit(re.AudioTrackFeatureUpdate, this, kt.TF_ENHANCED_NOISE_CANCELLATION, !1);
+      this.isKrispNoiseFilterEnabled = !1, this.log.debug("Krisp noise filter disabled", this.logContext), this.emit(re.AudioTrackFeatureUpdate, this, _t.TF_ENHANCED_NOISE_CANCELLATION, !1);
     }, this.audioContext = r, this.checkForSilence();
   }
   mute() {
@@ -22259,10 +22259,10 @@ class Wl extends Jb {
         get: () => super.mute
       }
     });
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       const t = yield this.muteLock.lock();
       try {
-        return this.isMuted ? (this.log.debug("Track already muted", this.logContext), this) : (this.source === $.Source.Microphone && this.stopOnMute && !this.isUserProvided && (this.log.debug("stopping mic track", this.logContext), this._mediaStreamTrack.stop()), yield e.mute.call(this), this);
+        return this.isMuted ? (this.log.debug("Track already muted", this.logContext), this) : (this.source === W.Source.Microphone && this.stopOnMute && !this.isUserProvided && (this.log.debug("stopping mic track", this.logContext), this._mediaStreamTrack.stop()), yield e.mute.call(this), this);
       } finally {
         t();
       }
@@ -22274,20 +22274,20 @@ class Wl extends Jb {
         get: () => super.unmute
       }
     });
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       const t = yield this.muteLock.lock();
       try {
         if (!this.isMuted)
           return this.log.debug("Track already unmuted", this.logContext), this;
         const a = this._constraints.deviceId && this._mediaStreamTrack.getSettings().deviceId !== Ji(this._constraints.deviceId);
-        return this.source === $.Source.Microphone && (this.stopOnMute || this._mediaStreamTrack.readyState === "ended" || a) && !this.isUserProvided && (this.log.debug("reacquiring mic track", this.logContext), yield this.restartTrack()), yield e.unmute.call(this), this;
+        return this.source === W.Source.Microphone && (this.stopOnMute || this._mediaStreamTrack.readyState === "ended" || a) && !this.isUserProvided && (this.log.debug("reacquiring mic track", this.logContext), yield this.restartTrack()), yield e.unmute.call(this), this;
       } finally {
         t();
       }
     });
   }
   restartTrack(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       let t;
       if (e) {
         const a = af({
@@ -22304,19 +22304,19 @@ class Wl extends Jb {
         get: () => super.restart
       }
     });
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       const a = yield t.restart.call(this, e);
       return this.checkForSilence(), a;
     });
   }
   /* @internal */
   startMonitor() {
-    Jt() && (this.monitorInterval || (this.monitorInterval = setInterval(() => {
+    Zt() && (this.monitorInterval || (this.monitorInterval = setInterval(() => {
       this.monitorSender();
     }, df)));
   }
   setProcessor(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var t;
       const a = yield this.trackChangeLock.lock();
       try {
@@ -22343,7 +22343,7 @@ class Wl extends Jb {
     this.audioContext = e;
   }
   getSenderStats() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var e;
       if (!(!((e = this.sender) === null || e === void 0) && e.getStats))
         return;
@@ -22364,7 +22364,7 @@ class Wl extends Jb {
     });
   }
   checkForSilence() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       const e = yield Bb(this);
       return e && (this.isMuted || this.log.debug("silence detected on local audio track", this.logContext), this.emit(re.AudioSilenceDetected)), e;
     });
@@ -22394,24 +22394,24 @@ function Oh(i, e, t, a) {
   const d = a == null ? void 0 : a.simulcast, h = a == null ? void 0 : a.scalabilityMode, f = a == null ? void 0 : a.videoCodec;
   if (!u && !d && !h || !e || !t)
     return [{}];
-  u || (u = j_(i, e, t, f), Re.debug("using video encoding", u));
+  u || (u = j_(i, e, t, f), we.debug("using video encoding", u));
   const g = u.maxFramerate, v = new Xe(e, t, u.maxBitrate, u.maxFramerate, u.priority);
   if (h && Mn(f)) {
     const k = new Zb(h), C = [];
     if (k.spatial > 3)
       throw new Error("unsupported scalabilityMode: ".concat(h));
-    const R = Zt();
+    const A = Wt();
     if (Zr() || // Even tho RN runs M114, it does not produce SVC layers when a single encoding
     // is provided. So we'll use the legacy SVC specification for now.
     // TODO: when we upstream libwebrtc, this will need additional verification
-    jn() || (R == null ? void 0 : R.name) === "Chrome" && qn(R == null ? void 0 : R.version, "113") < 0) {
-      const E = k.suffix == "h" ? 2 : 3, B = LE(R);
+    jn() || (A == null ? void 0 : A.name) === "Chrome" && qn(A == null ? void 0 : A.version, "113") < 0) {
+      const E = k.suffix == "h" ? 2 : 3, I = LE(A);
       for (let O = 0; O < k.spatial; O += 1)
         C.push({
           rid: Dh[2 - O],
           maxBitrate: u.maxBitrate / Math.pow(E, O),
           maxFramerate: v.encoding.maxFramerate,
-          scaleResolutionDownBy: B ? Math.pow(2, O) : void 0
+          scaleResolutionDownBy: I ? Math.pow(2, O) : void 0
         });
       C[0].scalabilityMode = h;
     } else
@@ -22421,7 +22421,7 @@ function Oh(i, e, t, a) {
         /* @ts-ignore */
         scalabilityMode: h
       });
-    return v.encoding.priority && (C[0].priority = v.encoding.priority, C[0].networkPriority = v.encoding.priority), Re.debug("using svc encoding", {
+    return v.encoding.priority && (C[0].priority = v.encoding.priority, C[0].networkPriority = v.encoding.priority), we.debug("using svc encoding", {
       encodings: C
     }), C;
   }
@@ -22445,12 +22445,12 @@ function z_(i, e, t) {
   var a, r, l, u;
   if (!t.backupCodec || t.backupCodec === !0 || t.backupCodec.codec === t.videoCodec)
     return;
-  e !== t.backupCodec.codec && Re.warn("requested a different codec than specified as backup", {
+  e !== t.backupCodec.codec && we.warn("requested a different codec than specified as backup", {
     serverRequested: e,
     backup: t.backupCodec.codec
   }), t.videoCodec = e, t.videoEncoding = t.backupCodec.encoding;
   const d = i.mediaStreamTrack.getSettings(), h = (a = d.width) !== null && a !== void 0 ? a : (r = i.dimensions) === null || r === void 0 ? void 0 : r.width, f = (l = d.height) !== null && l !== void 0 ? l : (u = i.dimensions) === null || u === void 0 ? void 0 : u.height;
-  return i.source === $.Source.ScreenShare && t.simulcast && (t.simulcast = !1), Oh(i.source === $.Source.ScreenShare, h, f, t);
+  return i.source === W.Source.ScreenShare && t.simulcast && (t.simulcast = !1), Oh(i.source === W.Source.ScreenShare, h, f, t);
 }
 function j_(i, e, t, a) {
   const r = q_(i, e, t);
@@ -22511,7 +22511,7 @@ function Jd(i, e, t, a) {
     let u = !0;
     r.forEach((d) => {
       var h;
-      d.maxFramerate != l && (u && (u = !1, Re.info("Simulcast on iOS React-Native requires all encodings to share the same framerate.")), Re.info('Setting framerate of encoding "'.concat((h = d.rid) !== null && h !== void 0 ? h : "", '" to ').concat(l)), d.maxFramerate = l);
+      d.maxFramerate != l && (u && (u = !1, we.info("Simulcast on iOS React-Native requires all encodings to share the same framerate.")), we.info('Setting framerate of encoding "'.concat((h = d.rid) !== null && h !== void 0 ? h : "", '" to ').concat(l)), d.maxFramerate = l);
     });
   }
   return r;
@@ -22546,7 +22546,7 @@ class Zb {
   }
 }
 function V_(i) {
-  return i.source === $.Source.ScreenShare || i.constraints.height && Ji(i.constraints.height) >= 1080 ? "maintain-resolution" : "balanced";
+  return i.source === W.Source.ScreenShare || i.constraints.height && Ji(i.constraints.height) >= 1080 ? "maintain-resolution" : "balanced";
 }
 const H_ = 5e3;
 class $l extends Jb {
@@ -22564,7 +22564,7 @@ class $l extends Jb {
    */
   constructor(e, t) {
     let a = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : !0, r = arguments.length > 3 ? arguments[3] : void 0;
-    super(e, $.Kind.Video, t, a, r), this.simulcastCodecs = /* @__PURE__ */ new Map(), this.degradationPreference = "balanced", this.isCpuConstrained = !1, this.optimizeForPerformance = !1, this.monitorSender = () => A(this, void 0, void 0, function* () {
+    super(e, W.Kind.Video, t, a, r), this.simulcastCodecs = /* @__PURE__ */ new Map(), this.degradationPreference = "balanced", this.isCpuConstrained = !1, this.optimizeForPerformance = !1, this.monitorSender = () => R(this, void 0, void 0, function* () {
       if (!this.sender) {
         this._currentBitrate = 0;
         return;
@@ -22588,7 +22588,7 @@ class $l extends Jb {
         }), this._currentBitrate = h;
       }
       this.prevStats = u;
-    }), this.senderLock = new Ft();
+    }), this.senderLock = new zt();
   }
   get isSimulcast() {
     return !!(this.sender && this.sender.getParameters().encodings.length > 1);
@@ -22596,7 +22596,7 @@ class $l extends Jb {
   /* @internal */
   startMonitor(e) {
     var t;
-    if (this.signalClient = e, !Jt())
+    if (this.signalClient = e, !Zt())
       return;
     const a = (t = this.sender) === null || t === void 0 ? void 0 : t.getParameters();
     a && (this.encodings = a.encodings), !this.monitorInterval && (this.monitorInterval = setInterval(() => {
@@ -22614,7 +22614,7 @@ class $l extends Jb {
         get: () => super.pauseUpstream
       }
     });
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var t, a, r, l, u;
       yield e.pauseUpstream.call(this);
       try {
@@ -22639,7 +22639,7 @@ class $l extends Jb {
         get: () => super.resumeUpstream
       }
     });
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var t, a, r, l, u;
       yield e.resumeUpstream.call(this);
       try {
@@ -22667,10 +22667,10 @@ class $l extends Jb {
         get: () => super.mute
       }
     });
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       const t = yield this.muteLock.lock();
       try {
-        return this.isMuted ? (this.log.debug("Track already muted", this.logContext), this) : (this.source === $.Source.Camera && !this.isUserProvided && (this.log.debug("stopping camera track", this.logContext), this._mediaStreamTrack.stop()), yield e.mute.call(this), this);
+        return this.isMuted ? (this.log.debug("Track already muted", this.logContext), this) : (this.source === W.Source.Camera && !this.isUserProvided && (this.log.debug("stopping camera track", this.logContext), this._mediaStreamTrack.stop()), yield e.mute.call(this), this);
       } finally {
         t();
       }
@@ -22682,10 +22682,10 @@ class $l extends Jb {
         get: () => super.unmute
       }
     });
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       const t = yield this.muteLock.lock();
       try {
-        return this.isMuted ? (this.source === $.Source.Camera && !this.isUserProvided && (this.log.debug("reacquiring camera track", this.logContext), yield this.restartTrack()), yield e.unmute.call(this), this) : (this.log.debug("Track already unmuted", this.logContext), this);
+        return this.isMuted ? (this.source === W.Source.Camera && !this.isUserProvided && (this.log.debug("reacquiring camera track", this.logContext), yield this.restartTrack()), yield e.unmute.call(this), this) : (this.log.debug("Track already unmuted", this.logContext), this);
       } finally {
         t();
       }
@@ -22697,7 +22697,7 @@ class $l extends Jb {
       t.mediaStreamTrack.enabled = !e;
   }
   getSenderStats() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var e;
       if (!(!((e = this.sender) === null || e === void 0) && e.getStats))
         return [];
@@ -22743,7 +22743,7 @@ class $l extends Jb {
     this.log.debug("setting publishing quality. max quality ".concat(e), this.logContext), this.setPublishingLayers(Mn(this.codec), t);
   }
   restartTrack(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var t, a, r, l, u;
       let d;
       if (e) {
@@ -22778,7 +22778,7 @@ class $l extends Jb {
         get: () => super.setProcessor
       }
     });
-    return A(this, arguments, void 0, function(a) {
+    return R(this, arguments, void 0, function(a) {
       var r = this;
       let l = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : !0;
       return (function* () {
@@ -22802,7 +22802,7 @@ class $l extends Jb {
     });
   }
   setDegradationPreference(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       if (this.degradationPreference = e, this.sender)
         try {
           this.log.debug("setting degradationPreference to ".concat(e), this.logContext);
@@ -22840,7 +22840,7 @@ class $l extends Jb {
    * been published
    */
   setPublishingCodecs(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var t, a, r, l, u, d, h;
       if (this.log.debug("setting publishing codecs", Object.assign(Object.assign({}, this.logContext), {
         codecs: e,
@@ -22887,7 +22887,7 @@ class $l extends Jb {
    * Sets layers that should be publishing
    */
   setPublishingLayers(e, t) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       if (this.optimizeForPerformance) {
         this.log.info("skipping setPublishingLayers due to optimized publishing performance", Object.assign(Object.assign({}, this.logContext), {
           qualities: t
@@ -22904,7 +22904,7 @@ class $l extends Jb {
    * @experimental
    */
   prioritizePerformance() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       if (!this.sender)
         throw new Error("sender not found");
       const e = yield this.senderLock.lock();
@@ -22938,13 +22938,13 @@ class $l extends Jb {
         get: () => super.handleAppVisibilityChanged
       }
     });
-    return A(this, void 0, void 0, function* () {
-      yield e.handleAppVisibilityChanged.call(this), jb() && this.isInBackground && this.source === $.Source.Camera && (this._mediaStreamTrack.enabled = !1);
+    return R(this, void 0, void 0, function* () {
+      yield e.handleAppVisibilityChanged.call(this), jb() && this.isInBackground && this.source === W.Source.Camera && (this._mediaStreamTrack.enabled = !1);
     });
   }
 }
 function A0(i, e, t, a, r, l, u) {
-  return A(this, void 0, void 0, function* () {
+  return R(this, void 0, void 0, function* () {
     const d = yield a.lock();
     l.debug("setPublishingLayersForSender", Object.assign(Object.assign({}, u), {
       sender: i,
@@ -22969,7 +22969,7 @@ function A0(i, e, t, a, r, l, u) {
         var k;
         let C = (k = b.rid) !== null && k !== void 0 ? k : "";
         C === "" && (C = "q");
-        const R = Wb(C), E = t.find((B) => B.quality === R);
+        const A = Wb(C), E = t.find((I) => I.quality === A);
         E && b.active !== E.enabled && (g = !0, b.active = E.enabled, l.debug("setting layer ".concat(E.quality, " to ").concat(b.active ? "enabled" : "disabled"), u), wa() && (E.enabled ? (b.scaleResolutionDownBy = e[S].scaleResolutionDownBy, b.maxBitrate = e[S].maxBitrate, b.maxFrameRate = e[S].maxFrameRate) : (b.scaleResolutionDownBy = 4, b.maxBitrate = 10, b.maxFrameRate = 2)));
       })), g && (h.encodings = f, l.debug("setting encodings", Object.assign(Object.assign({}, u), {
         encodings: h.encodings
@@ -23039,7 +23039,7 @@ class Q_ extends Vn.EventEmitter {
   }
   constructor(e) {
     var t;
-    super(), this.options = e, this.rtcConfig = {}, this.peerConnectionTimeout = cf.peerConnectionTimeout, this.fullReconnectOnNext = !1, this.latestRemoteOfferId = 0, this.subscriberPrimary = !1, this.pcState = Sn.New, this._isClosed = !0, this.pendingTrackResolvers = {}, this.reconnectAttempts = 0, this.reconnectStart = 0, this.attemptingReconnect = !1, this.joinAttempts = 0, this.maxJoinAttempts = 1, this.shouldFailNext = !1, this.log = Re, this.reliableDataSequence = 1, this.reliableMessageBuffer = new g0(), this.reliableReceivedState = new p_(Y_), this.lossyDataStatCurrentBytes = 0, this.lossyDataStatByterate = 0, this.lossyDataDropCount = 0, this.midToTrackId = {}, this.isWaitingForNetworkReconnect = !1, this.handleDataChannel = (a) => A(this, [a], void 0, function(r) {
+    super(), this.options = e, this.rtcConfig = {}, this.peerConnectionTimeout = cf.peerConnectionTimeout, this.fullReconnectOnNext = !1, this.latestRemoteOfferId = 0, this.subscriberPrimary = !1, this.pcState = Sn.New, this._isClosed = !0, this.pendingTrackResolvers = {}, this.reconnectAttempts = 0, this.reconnectStart = 0, this.attemptingReconnect = !1, this.joinAttempts = 0, this.maxJoinAttempts = 1, this.shouldFailNext = !1, this.log = we, this.reliableDataSequence = 1, this.reliableMessageBuffer = new g0(), this.reliableReceivedState = new p_(Y_), this.lossyDataStatCurrentBytes = 0, this.lossyDataStatByterate = 0, this.lossyDataDropCount = 0, this.midToTrackId = {}, this.isWaitingForNetworkReconnect = !1, this.handleDataChannel = (a) => R(this, [a], void 0, function(r) {
       var l = this;
       let {
         channel: u
@@ -23055,7 +23055,7 @@ class Q_ extends Vn.EventEmitter {
           l.log.debug("on data channel ".concat(u.id, ", ").concat(u.label), l.logContext), u.onmessage = l.handleDataMessage;
         }
       })();
-    }), this.handleDataMessage = (a) => A(this, void 0, void 0, function* () {
+    }), this.handleDataMessage = (a) => R(this, void 0, void 0, function* () {
       var r, l, u, d, h;
       const f = yield this.dataProcessLock.lock();
       try {
@@ -23070,7 +23070,7 @@ class Q_ extends Vn.EventEmitter {
           }));
           return;
         }
-        const v = Bt.fromBinary(new Uint8Array(g));
+        const v = Ft.fromBinary(new Uint8Array(g));
         if (v.sequence > 0 && v.participantSid !== "") {
           const b = this.reliableReceivedState.get(v.participantSid);
           if (b && v.sequence <= b)
@@ -23084,14 +23084,14 @@ class Q_ extends Vn.EventEmitter {
             this.log.error("Received encrypted packet but E2EE not set up", this.logContext);
             return;
           }
-          const b = yield (u = this.e2eeManager) === null || u === void 0 ? void 0 : u.handleEncryptedData(v.value.value.encryptedValue, v.value.value.iv, v.participantIdentity, v.value.value.keyIndex), S = Uy.fromBinary(b.payload), k = new Bt({
+          const b = yield (u = this.e2eeManager) === null || u === void 0 ? void 0 : u.handleEncryptedData(v.value.value.encryptedValue, v.value.value.iv, v.participantIdentity, v.value.value.keyIndex), S = Uy.fromBinary(b.payload), k = new Ft({
             value: S.value,
             participantIdentity: v.participantIdentity,
             participantSid: v.participantSid
           });
           ((d = k.value) === null || d === void 0 ? void 0 : d.case) === "user" && D0(k, k.value.value), this.emit(le.DataPacketReceived, k, v.value.value.encryptionType);
         } else
-          ((h = v.value) === null || h === void 0 ? void 0 : h.case) === "user" && D0(v, v.value.value), this.emit(le.DataPacketReceived, v, bt.NONE);
+          ((h = v.value) === null || h === void 0 ? void 0 : h.case) === "user" && D0(v, v.value.value), this.emit(le.DataPacketReceived, v, Tt.NONE);
       } finally {
         f();
       }
@@ -23109,7 +23109,7 @@ class Q_ extends Vn.EventEmitter {
           event: a
         }));
     }, this.handleBufferedAmountLow = (a) => {
-      const l = a.currentTarget.maxRetransmits === 0 ? xe.LOSSY : xe.RELIABLE;
+      const l = a.currentTarget.maxRetransmits === 0 ? Me.LOSSY : Me.RELIABLE;
       this.updateAndEmitDCBufferStatus(l);
     }, this.handleDisconnect = (a, r) => {
       if (this._isClosed)
@@ -23126,7 +23126,7 @@ class Q_ extends Vn.EventEmitter {
         l(u);
         return;
       }
-      a === Zd && (d = 0), this.log.debug("reconnecting in ".concat(d, "ms"), this.logContext), this.clearReconnectTimeout(), this.token && this.regionUrlProvider && this.regionUrlProvider.updateToken(this.token), this.reconnectTimeout = Dt.setTimeout(() => this.attemptReconnect(r).finally(() => this.reconnectTimeout = void 0), d);
+      a === Zd && (d = 0), this.log.debug("reconnecting in ".concat(d, "ms"), this.logContext), this.clearReconnectTimeout(), this.token && this.regionUrlProvider && this.regionUrlProvider.updateToken(this.token), this.reconnectTimeout = Ot.setTimeout(() => this.attemptReconnect(r).finally(() => this.reconnectTimeout = void 0), d);
     }, this.waitForRestarted = () => new Promise((a, r) => {
       this.pcState === Sn.Connected && a();
       const l = () => {
@@ -23136,7 +23136,7 @@ class Q_ extends Vn.EventEmitter {
       };
       this.once(le.Restarted, l), this.once(le.Disconnected, u);
     }), this.updateAndEmitDCBufferStatus = (a) => {
-      if (a === xe.RELIABLE) {
+      if (a === Me.RELIABLE) {
         const l = this.dataChannelForKind(a);
         l && this.reliableMessageBuffer.alignBufferedAmount(l.bufferedAmount);
       }
@@ -23146,13 +23146,13 @@ class Q_ extends Vn.EventEmitter {
       const r = this.dataChannelForKind(a);
       if (r)
         return r.bufferedAmount <= r.bufferedAmountLowThreshold;
-    }, this.handleBrowserOnLine = () => A(this, void 0, void 0, function* () {
+    }, this.handleBrowserOnLine = () => R(this, void 0, void 0, function* () {
       !this.url || !(yield fetch(Wr(this.url), {
         method: "HEAD"
       }).then((r) => r.ok).catch(() => !1)) || (this.log.info("detected network reconnected"), // in case the engine is currently reconnecting, attempt a reconnect immediately after the browser state has changed to 'onLine'
       (this.client.currentState === Ze.RECONNECTING || // also if the browser went offline before and the engine still thinks it's in a connected state, treat it as a network interruption that we haven't noticed yet
       this.isWaitingForNetworkReconnect && this.client.currentState === Ze.CONNECTED) && (this.clearReconnectTimeout(), this.attemptReconnect(ka.RR_SIGNAL_DISCONNECTED), this.isWaitingForNetworkReconnect = !1));
-    }), this.handleBrowserOffline = () => A(this, void 0, void 0, function* () {
+    }), this.handleBrowserOffline = () => R(this, void 0, void 0, function* () {
       if (this.url)
         try {
           yield Promise.race([
@@ -23160,7 +23160,7 @@ class Q_ extends Vn.EventEmitter {
               method: "HEAD"
             }),
             // if there's no internet connection the fetch rejects immediately, so we only use a short timeout here
-            Ot(4e3).then(() => Promise.reject())
+            Nt(4e3).then(() => Promise.reject())
           ]);
         } catch {
           window.navigator.onLine === !1 && (this.log.info("detected network interruption"), this.isWaitingForNetworkReconnect = !0);
@@ -23168,7 +23168,7 @@ class Q_ extends Vn.EventEmitter {
     }), this.log = pi((t = e.loggerName) !== null && t !== void 0 ? t : Nn.Engine), this.loggerOptions = {
       loggerName: e.loggerName,
       loggerContextCb: () => this.logContext
-    }, this.client = new sf(void 0, this.loggerOptions), this.client.signalLatency = this.options.expSignalLatency, this.reconnectPolicy = this.options.reconnectPolicy, this.closingLock = new Ft(), this.dataProcessLock = new Ft(), this.dcBufferStatus = /* @__PURE__ */ new Map([[xe.LOSSY, !0], [xe.RELIABLE, !0]]), this.client.onParticipantUpdate = (a) => this.emit(le.ParticipantUpdate, a), this.client.onConnectionQuality = (a) => this.emit(le.ConnectionQualityUpdate, a), this.client.onRoomUpdate = (a) => this.emit(le.RoomUpdate, a), this.client.onSubscriptionError = (a) => this.emit(le.SubscriptionError, a), this.client.onSubscriptionPermissionUpdate = (a) => this.emit(le.SubscriptionPermissionUpdate, a), this.client.onSpeakersChanged = (a) => this.emit(le.SpeakersChanged, a), this.client.onStreamStateUpdate = (a) => this.emit(le.StreamStateChanged, a), this.client.onRequestResponse = (a) => this.emit(le.SignalRequestResponse, a);
+    }, this.client = new sf(void 0, this.loggerOptions), this.client.signalLatency = this.options.expSignalLatency, this.reconnectPolicy = this.options.reconnectPolicy, this.closingLock = new zt(), this.dataProcessLock = new zt(), this.dcBufferStatus = /* @__PURE__ */ new Map([[Me.LOSSY, !0], [Me.RELIABLE, !0]]), this.client.onParticipantUpdate = (a) => this.emit(le.ParticipantUpdate, a), this.client.onConnectionQuality = (a) => this.emit(le.ConnectionQualityUpdate, a), this.client.onRoomUpdate = (a) => this.emit(le.RoomUpdate, a), this.client.onSubscriptionError = (a) => this.emit(le.SubscriptionError, a), this.client.onSubscriptionPermissionUpdate = (a) => this.emit(le.SubscriptionPermissionUpdate, a), this.client.onSpeakersChanged = (a) => this.emit(le.SpeakersChanged, a), this.client.onStreamStateUpdate = (a) => this.emit(le.StreamStateChanged, a), this.client.onRequestResponse = (a) => this.emit(le.SignalRequestResponse, a);
   }
   /** @internal */
   get logContext() {
@@ -23181,13 +23181,13 @@ class Q_ extends Vn.EventEmitter {
     };
   }
   join(e, t, a, r) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       this.url = e, this.token = t, this.signalOpts = a, this.maxJoinAttempts = a.maxRetries;
       try {
         this.joinAttempts += 1, this.setupSignalClientCallbacks();
         const l = yield this.client.join(e, t, a, r);
         return this._isClosed = !1, this.latestJoinResponse = l, this.subscriberPrimary = l.subscriberPrimary, this.pcManager || (yield this.configure(l)), (!this.subscriberPrimary || l.fastPublish) && this.negotiate().catch((u) => {
-          Re.error(u, this.logContext);
+          we.error(u, this.logContext);
         }), this.registerOnLineListener(), this.clientConfiguration = l.clientConfiguration, this.emit(le.SignalConnected, l), l;
       } catch (l) {
         if (l instanceof Te && l.reason === et.ServerUnreachable && (this.log.warn("Couldn't connect to server, attempt ".concat(this.joinAttempts, " of ").concat(this.maxJoinAttempts), this.logContext), this.joinAttempts < this.maxJoinAttempts))
@@ -23197,7 +23197,7 @@ class Q_ extends Vn.EventEmitter {
     });
   }
   close() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       const e = yield this.closingLock.lock();
       if (this.isClosed) {
         e();
@@ -23211,7 +23211,7 @@ class Q_ extends Vn.EventEmitter {
     });
   }
   cleanupPeerConnections() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var e;
       yield (e = this.pcManager) === null || e === void 0 ? void 0 : e.close(), this.pcManager = void 0;
       const t = (a) => {
@@ -23224,7 +23224,7 @@ class Q_ extends Vn.EventEmitter {
     this.lossyDataStatByterate = 0, this.lossyDataStatCurrentBytes = 0, this.lossyDataStatInterval && (clearInterval(this.lossyDataStatInterval), this.lossyDataStatInterval = void 0), this.lossyDataDropCount = 0;
   }
   cleanupClient() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       yield this.client.close(), this.client.resetCallbacks();
     });
   }
@@ -23275,7 +23275,7 @@ class Q_ extends Vn.EventEmitter {
     return (e = this.reliableDCSub) === null || e === void 0 ? void 0 : e.readyState;
   }
   getConnectedServerAddress() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var e;
       return (e = this.pcManager) === null || e === void 0 ? void 0 : e.getConnectedAddress();
     });
@@ -23285,7 +23285,7 @@ class Q_ extends Vn.EventEmitter {
     this.regionUrlProvider = e;
   }
   configure(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var t, a;
       if (this.pcManager && this.pcManager.currentState !== st.NEW)
         return;
@@ -23295,7 +23295,7 @@ class Q_ extends Vn.EventEmitter {
         this.client.sendIceCandidate(l, u);
       }, this.pcManager.onPublisherOffer = (l, u) => {
         this.client.sendOffer(l, u);
-      }, this.pcManager.onDataChannel = this.handleDataChannel, this.pcManager.onStateChange = (l, u, d) => A(this, void 0, void 0, function* () {
+      }, this.pcManager.onDataChannel = this.handleDataChannel, this.pcManager.onStateChange = (l, u, d) => R(this, void 0, void 0, function* () {
         if (this.log.debug("primary PC state changed ".concat(l), this.logContext), ["closed", "disconnected", "failed"].includes(u) && (this.publisherConnectionPromise = void 0), l === st.CONNECTED) {
           const g = this.pcState === Sn.New;
           this.pcState = Sn.Connected, g && this.emit(le.Connected, e);
@@ -23308,7 +23308,7 @@ class Q_ extends Vn.EventEmitter {
     });
   }
   setupSignalClientCallbacks() {
-    this.client.onAnswer = (e, t, a) => A(this, void 0, void 0, function* () {
+    this.client.onAnswer = (e, t, a) => R(this, void 0, void 0, function* () {
       this.pcManager && (this.log.debug("received server answer", Object.assign(Object.assign({}, this.logContext), {
         RTCSdpType: e.type,
         sdp: e.sdp,
@@ -23319,7 +23319,7 @@ class Q_ extends Vn.EventEmitter {
         candidate: e,
         target: t
       })), this.pcManager.addIceCandidate(e, t));
-    }, this.client.onOffer = (e, t, a) => A(this, void 0, void 0, function* () {
+    }, this.client.onOffer = (e, t, a) => R(this, void 0, void 0, function* () {
       if (this.latestRemoteOfferId = t, !this.pcManager)
         return;
       this.midToTrackId = a;
@@ -23407,7 +23407,7 @@ class Q_ extends Vn.EventEmitter {
       ordered: !0
     }), this.lossyDC.onmessage = this.handleDataMessage, this.reliableDC.onmessage = this.handleDataMessage, this.lossyDC.onerror = this.handleDataError, this.reliableDC.onerror = this.handleDataError, this.lossyDC.bufferedAmountLowThreshold = 65535, this.reliableDC.bufferedAmountLowThreshold = 65535, this.lossyDC.onbufferedamountlow = this.handleBufferedAmountLow, this.reliableDC.onbufferedamountlow = this.handleBufferedAmountLow, this.cleanupLossyDataStats(), this.lossyDataStatInterval = setInterval(() => {
       this.lossyDataStatByterate = this.lossyDataStatCurrentBytes, this.lossyDataStatCurrentBytes = 0;
-      const e = this.dataChannelForKind(xe.LOSSY);
+      const e = this.dataChannelForKind(Me.LOSSY);
       if (e) {
         const t = this.lossyDataStatByterate / 10;
         e.bufferedAmountLowThreshold = Math.min(Math.max(t, K_), X_);
@@ -23415,27 +23415,27 @@ class Q_ extends Vn.EventEmitter {
     }, 1e3));
   }
   createSender(e, t, a) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       if (_h())
         return yield this.createTransceiverRTCRtpSender(e, t, a);
       if (Rh())
         return this.log.warn("using add-track fallback", this.logContext), yield this.createRTCRtpSender(e.mediaStreamTrack);
-      throw new yt("Required webRTC APIs not supported on this device");
+      throw new St("Required webRTC APIs not supported on this device");
     });
   }
   createSimulcastSender(e, t, a, r) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       if (_h())
         return this.createSimulcastTransceiverSender(e, t, a, r);
       if (Rh())
         return this.log.debug("using add-track fallback", this.logContext), this.createRTCRtpSender(e.mediaStreamTrack);
-      throw new yt("Cannot stream on this device");
+      throw new St("Cannot stream on this device");
     });
   }
   createTransceiverRTCRtpSender(e, t, a) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       if (!this.pcManager)
-        throw new yt("publisher is closed");
+        throw new St("publisher is closed");
       const r = [];
       e.mediaStream && r.push(e.mediaStream), ea(e) && (e.codec = t.videoCodec);
       const l = {
@@ -23446,9 +23446,9 @@ class Q_ extends Vn.EventEmitter {
     });
   }
   createSimulcastTransceiverSender(e, t, a, r) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       if (!this.pcManager)
-        throw new yt("publisher is closed");
+        throw new St("publisher is closed");
       const l = {
         direction: "sendonly"
       };
@@ -23459,18 +23459,18 @@ class Q_ extends Vn.EventEmitter {
     });
   }
   createRTCRtpSender(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       if (!this.pcManager)
-        throw new yt("publisher is closed");
+        throw new St("publisher is closed");
       return this.pcManager.addPublisherTrack(e);
     });
   }
   attemptReconnect(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var t, a, r;
       if (!this._isClosed) {
         if (this.attemptingReconnect) {
-          Re.warn("already attempting reconnect, returning early", this.logContext);
+          we.warn("already attempting reconnect, returning early", this.logContext);
           return;
         }
         (((t = this.clientConfiguration) === null || t === void 0 ? void 0 : t.resumeConnection) === Kr.DISABLED || // signaling state could change to closed due to hardware sleep
@@ -23481,7 +23481,7 @@ class Q_ extends Vn.EventEmitter {
         } catch (l) {
           this.reconnectAttempts += 1;
           let u = !0;
-          l instanceof yt ? (this.log.debug("received unrecoverable error", Object.assign(Object.assign({}, this.logContext), {
+          l instanceof St ? (this.log.debug("received unrecoverable error", Object.assign(Object.assign({}, this.logContext), {
             error: l
           })), u = !1) : l instanceof vs || (this.fullReconnectOnNext = !0), u ? this.handleDisconnect("reconnect", ka.RR_UNKNOWN) : (this.log.info("could not recover connection after ".concat(this.reconnectAttempts, " attempts, ").concat(Date.now() - this.reconnectStart, "ms. giving up"), this.logContext), this.emit(le.Disconnected), yield this.close());
         } finally {
@@ -23501,11 +23501,11 @@ class Q_ extends Vn.EventEmitter {
     return null;
   }
   restartConnection(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var t, a, r;
       try {
         if (!this.url || !this.token)
-          throw new yt("could not reconnect, url or token not saved");
+          throw new St("could not reconnect, url or token not saved");
         this.log.info("reconnecting, attempt: ".concat(this.reconnectAttempts), this.logContext), this.emit(le.Restarting), this.client.isDisconnected || (yield this.client.sendLeave()), yield this.cleanupPeerConnections(), yield this.cleanupClient();
         let l;
         try {
@@ -23513,7 +23513,7 @@ class Q_ extends Vn.EventEmitter {
             throw this.log.warn("attempted connection restart, without signal options present", this.logContext), new vs();
           l = yield this.join(e ?? this.url, this.token, this.signalOpts);
         } catch (u) {
-          throw u instanceof Te && u.reason === et.NotAllowed ? new yt("could not reconnect, token might be expired") : new vs();
+          throw u instanceof Te && u.reason === et.NotAllowed ? new St("could not reconnect, token might be expired") : new vs();
         }
         if (this.shouldFailNext)
           throw this.shouldFailNext = !1, new Error("simulated failure");
@@ -23531,12 +23531,12 @@ class Q_ extends Vn.EventEmitter {
     });
   }
   resumeConnection(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var t;
       if (!this.url || !this.token)
-        throw new yt("could not reconnect, url or token not saved");
+        throw new St("could not reconnect, url or token not saved");
       if (!this.pcManager)
-        throw new yt("publisher and subscriber connections unset");
+        throw new St("publisher and subscriber connections unset");
       this.log.info("resuming signal connection, attempt ".concat(this.reconnectAttempts), this.logContext), this.emit(le.Resuming);
       let a;
       try {
@@ -23545,7 +23545,7 @@ class Q_ extends Vn.EventEmitter {
         let l = "";
         throw r instanceof Error && (l = r.message, this.log.error(r.message, Object.assign(Object.assign({}, this.logContext), {
           error: r
-        }))), r instanceof Te && r.reason === et.NotAllowed ? new yt("could not reconnect, token might be expired") : r instanceof Te && r.reason === et.LeaveRequest ? r : new vs(l);
+        }))), r instanceof Te && r.reason === et.NotAllowed ? new St("could not reconnect, token might be expired") : r instanceof Te && r.reason === et.LeaveRequest ? r : new vs(l);
       }
       if (this.emit(le.SignalResumed), a) {
         const r = this.makeRTCConfiguration(a);
@@ -23560,18 +23560,18 @@ class Q_ extends Vn.EventEmitter {
     });
   }
   waitForPCInitialConnection(e, t) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       if (!this.pcManager)
-        throw new yt("PC manager is closed");
+        throw new St("PC manager is closed");
       yield this.pcManager.ensurePCTransportConnection(t, e);
     });
   }
   waitForPCReconnected() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       this.pcState = Sn.Reconnecting, this.log.debug("waiting for peer connection to reconnect", this.logContext);
       try {
-        if (yield Ot(G_), !this.pcManager)
-          throw new yt("PC manager is closed");
+        if (yield Nt(G_), !this.pcManager)
+          throw new St("PC manager is closed");
         yield this.pcManager.ensurePCTransportConnection(void 0, this.peerConnectionTimeout), this.pcState = Sn.Connected;
       } catch (e) {
         throw this.pcState = Sn.Disconnected, Te.internal("could not establish PC connection, ".concat(e.message));
@@ -23580,10 +23580,10 @@ class Q_ extends Vn.EventEmitter {
   }
   /** @internal */
   publishRpcResponse(e, t, a, r) {
-    return A(this, void 0, void 0, function* () {
-      const l = new Bt({
+    return R(this, void 0, void 0, function* () {
+      const l = new Ft({
         destinationIdentities: [e],
-        kind: xe.RELIABLE,
+        kind: Me.RELIABLE,
         value: {
           case: "rpcResponse",
           value: new Kh({
@@ -23598,15 +23598,15 @@ class Q_ extends Vn.EventEmitter {
           })
         }
       });
-      yield this.sendDataPacket(l, xe.RELIABLE);
+      yield this.sendDataPacket(l, Me.RELIABLE);
     });
   }
   /** @internal */
   publishRpcAck(e, t) {
-    return A(this, void 0, void 0, function* () {
-      const a = new Bt({
+    return R(this, void 0, void 0, function* () {
+      const a = new Ft({
         destinationIdentities: [e],
-        kind: xe.RELIABLE,
+        kind: Me.RELIABLE,
         value: {
           case: "rpcAck",
           value: new Yh({
@@ -23614,12 +23614,12 @@ class Q_ extends Vn.EventEmitter {
           })
         }
       });
-      yield this.sendDataPacket(a, xe.RELIABLE);
+      yield this.sendDataPacket(a, Me.RELIABLE);
     });
   }
   /* @internal */
   sendDataPacket(e, t) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       if (yield this.ensurePublisherConnected(t), this.e2eeManager && this.e2eeManager.isDataChannelEncryptionEnabled) {
         const l = a_(e);
         if (l) {
@@ -23634,10 +23634,10 @@ class Q_ extends Vn.EventEmitter {
           };
         }
       }
-      t === xe.RELIABLE && (e.sequence = this.reliableDataSequence, this.reliableDataSequence += 1);
+      t === Me.RELIABLE && (e.sequence = this.reliableDataSequence, this.reliableDataSequence += 1);
       const a = e.toBinary(), r = this.dataChannelForKind(t);
       if (r) {
-        if (t === xe.RELIABLE)
+        if (t === Me.RELIABLE)
           yield this.waitForBufferStatusLow(t), this.reliableMessageBuffer.push({
             data: a,
             sequence: e.sequence
@@ -23657,22 +23657,22 @@ class Q_ extends Vn.EventEmitter {
     });
   }
   resendReliableMessagesForResume(e) {
-    return A(this, void 0, void 0, function* () {
-      yield this.ensurePublisherConnected(xe.RELIABLE);
-      const t = this.dataChannelForKind(xe.RELIABLE);
+    return R(this, void 0, void 0, function* () {
+      yield this.ensurePublisherConnected(Me.RELIABLE);
+      const t = this.dataChannelForKind(Me.RELIABLE);
       t && (this.reliableMessageBuffer.popToSequence(e), this.reliableMessageBuffer.getAll().forEach((a) => {
         t.send(a.data);
-      })), this.updateAndEmitDCBufferStatus(xe.RELIABLE);
+      })), this.updateAndEmitDCBufferStatus(Me.RELIABLE);
     });
   }
   waitForBufferStatusLow(e) {
-    return new Promise((t, a) => A(this, void 0, void 0, function* () {
+    return new Promise((t, a) => R(this, void 0, void 0, function* () {
       if (this.isBufferStatusLow(e))
         t();
       else {
         const r = () => a("Engine closed");
         for (this.once(le.Closing, r); !this.dcBufferStatus.get(e); )
-          yield Ot(10);
+          yield Nt(10);
         this.off(le.Closing, r), t();
       }
     }));
@@ -23681,19 +23681,19 @@ class Q_ extends Vn.EventEmitter {
    * @internal
    */
   ensureDataTransportConnected(e) {
-    return A(this, arguments, void 0, function(t) {
+    return R(this, arguments, void 0, function(t) {
       var a = this;
       let r = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : this.subscriberPrimary;
       return (function* () {
         var l;
         if (!a.pcManager)
-          throw new yt("PC manager is closed");
+          throw new St("PC manager is closed");
         const u = r ? a.pcManager.subscriber : a.pcManager.publisher, d = r ? "Subscriber" : "Publisher";
         if (!u)
           throw Te.internal("".concat(d, " connection not set"));
         let h = !1;
         !r && !a.dataChannelForKind(t, r) && (a.createDataChannels(), h = !0), !h && !r && !a.pcManager.publisher.isICEConnected && a.pcManager.publisher.getICEConnectionState() !== "checking" && (h = !0), h && a.negotiate().catch((v) => {
-          Re.error(v, a.logContext);
+          we.error(v, a.logContext);
         });
         const f = a.dataChannelForKind(t, r);
         if ((f == null ? void 0 : f.readyState) === "open")
@@ -23702,14 +23702,14 @@ class Q_ extends Vn.EventEmitter {
         for (; (/* @__PURE__ */ new Date()).getTime() < g; ) {
           if (u.isICEConnected && ((l = a.dataChannelForKind(t, r)) === null || l === void 0 ? void 0 : l.readyState) === "open")
             return;
-          yield Ot(50);
+          yield Nt(50);
         }
         throw Te.internal("could not establish ".concat(d, " connection, state: ").concat(u.getICEConnectionState()));
       })();
     });
   }
   ensurePublisherConnected(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       this.publisherConnectionPromise || (this.publisherConnectionPromise = this.ensureDataTransportConnected(e, !1)), yield this.publisherConnectionPromise;
     });
   }
@@ -23719,8 +23719,8 @@ class Q_ extends Vn.EventEmitter {
   }
   /** @internal */
   negotiate() {
-    return A(this, void 0, void 0, function* () {
-      return new Promise((e, t) => A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
+      return new Promise((e, t) => R(this, void 0, void 0, function* () {
         if (!this.pcManager) {
           t(new Sh("PC manager is closed"));
           return;
@@ -23748,14 +23748,14 @@ class Q_ extends Vn.EventEmitter {
   }
   dataChannelForKind(e, t) {
     if (t) {
-      if (e === xe.LOSSY)
+      if (e === Me.LOSSY)
         return this.lossyDCSub;
-      if (e === xe.RELIABLE)
+      if (e === Me.RELIABLE)
         return this.reliableDCSub;
     } else {
-      if (e === xe.LOSSY)
+      if (e === Me.LOSSY)
         return this.lossyDC;
-      if (e === xe.RELIABLE)
+      if (e === Me.RELIABLE)
         return this.reliableDC;
     }
   }
@@ -23810,19 +23810,19 @@ class Q_ extends Vn.EventEmitter {
         target: r
       }));
     };
-    return t(this.dataChannelForKind(xe.LOSSY), xn.PUBLISHER), t(this.dataChannelForKind(xe.RELIABLE), xn.PUBLISHER), t(this.dataChannelForKind(xe.LOSSY, !0), xn.SUBSCRIBER), t(this.dataChannelForKind(xe.RELIABLE, !0), xn.SUBSCRIBER), e;
+    return t(this.dataChannelForKind(Me.LOSSY), xn.PUBLISHER), t(this.dataChannelForKind(Me.RELIABLE), xn.PUBLISHER), t(this.dataChannelForKind(Me.LOSSY, !0), xn.SUBSCRIBER), t(this.dataChannelForKind(Me.RELIABLE, !0), xn.SUBSCRIBER), e;
   }
   clearReconnectTimeout() {
-    this.reconnectTimeout && Dt.clearTimeout(this.reconnectTimeout);
+    this.reconnectTimeout && Ot.clearTimeout(this.reconnectTimeout);
   }
   clearPendingReconnect() {
     this.clearReconnectTimeout(), this.reconnectAttempts = 0;
   }
   registerOnLineListener() {
-    Jt() && (window.addEventListener("online", this.handleBrowserOnLine), window.addEventListener("offline", this.handleBrowserOffline));
+    Zt() && (window.addEventListener("online", this.handleBrowserOnLine), window.addEventListener("offline", this.handleBrowserOffline));
   }
   deregisterOnLineListener() {
-    Jt() && (window.removeEventListener("online", this.handleBrowserOnLine), window.removeEventListener("offline", this.handleBrowserOffline));
+    Zt() && (window.removeEventListener("online", this.handleBrowserOnLine), window.removeEventListener("offline", this.handleBrowserOffline));
   }
   getTrackIdForReceiver(e) {
     var t;
@@ -23855,9 +23855,9 @@ class $b {
     let e = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : !1;
     if (!(typeof this.totalByteSize != "number" || this.totalByteSize === 0)) {
       if (e && this.bytesReceived < this.totalByteSize)
-        throw new Tn("Not enough chunk(s) received - expected ".concat(this.totalByteSize, " bytes of data total, only received ").concat(this.bytesReceived, " bytes"), Lt.Incomplete);
+        throw new Tn("Not enough chunk(s) received - expected ".concat(this.totalByteSize, " bytes of data total, only received ").concat(this.bytesReceived, " bytes"), Bt.Incomplete);
       if (this.bytesReceived > this.totalByteSize)
-        throw new Tn("Extra chunk(s) received - expected ".concat(this.totalByteSize, " bytes of data total, received ").concat(this.bytesReceived, " bytes"), Lt.LengthExceeded);
+        throw new Tn("Extra chunk(s) received - expected ".concat(this.totalByteSize, " bytes of data total, received ").concat(this.bytesReceived, " bytes"), Bt.LengthExceeded);
     }
   }
   constructor(e, t, a, r) {
@@ -23885,7 +23885,7 @@ class Z_ extends $b {
       e.releaseLock(), a && r && a.removeEventListener("abort", r), this.signal = void 0;
     };
     return {
-      next: () => A(this, void 0, void 0, function* () {
+      next: () => R(this, void 0, void 0, function* () {
         var u, d;
         try {
           const {
@@ -23913,7 +23913,7 @@ class Z_ extends $b {
       // note: `return` runs only for premature exits, see:
       // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#errors_during_iteration
       return() {
-        return A(this, void 0, void 0, function* () {
+        return R(this, void 0, void 0, function* () {
           return l(), {
             done: !0,
             value: void 0
@@ -23933,7 +23933,7 @@ class Z_ extends $b {
     return this.signal = e, this;
   }
   readAll() {
-    return A(this, arguments, void 0, function() {
+    return R(this, arguments, void 0, function() {
       var e = this;
       let t = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
       return (function* () {
@@ -24000,7 +24000,7 @@ class W_ extends $b {
       e.releaseLock(), r && l && r.removeEventListener("abort", l), this.signal = void 0;
     };
     return {
-      next: () => A(this, void 0, void 0, function* () {
+      next: () => R(this, void 0, void 0, function* () {
         var d, h;
         try {
           const {
@@ -24025,7 +24025,7 @@ class W_ extends $b {
             try {
               v = t.decode(g.content);
             } catch (b) {
-              throw new Tn("Cannot decode datastream chunk ".concat(g.chunkIndex, " as text: ").concat(b), Lt.DecodeFailed);
+              throw new Tn("Cannot decode datastream chunk ".concat(g.chunkIndex, " as text: ").concat(b), Bt.DecodeFailed);
             }
             return {
               done: !1,
@@ -24039,7 +24039,7 @@ class W_ extends $b {
       // note: `return` runs only for premature exits, see:
       // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#errors_during_iteration
       return() {
-        return A(this, void 0, void 0, function* () {
+        return R(this, void 0, void 0, function* () {
           return u(), {
             done: !0,
             value: void 0
@@ -24059,7 +24059,7 @@ class W_ extends $b {
     return this.signal = e, this;
   }
   readAll() {
-    return A(this, arguments, void 0, function() {
+    return R(this, arguments, void 0, function() {
       var e = this;
       let t = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
       return (function* () {
@@ -24087,11 +24087,11 @@ class W_ extends $b {
 }
 class $_ {
   constructor() {
-    this.log = Re, this.byteStreamControllers = /* @__PURE__ */ new Map(), this.textStreamControllers = /* @__PURE__ */ new Map(), this.byteStreamHandlers = /* @__PURE__ */ new Map(), this.textStreamHandlers = /* @__PURE__ */ new Map();
+    this.log = we, this.byteStreamControllers = /* @__PURE__ */ new Map(), this.textStreamControllers = /* @__PURE__ */ new Map(), this.byteStreamHandlers = /* @__PURE__ */ new Map(), this.textStreamHandlers = /* @__PURE__ */ new Map();
   }
   registerTextStreamHandler(e, t) {
     if (this.textStreamHandlers.has(e))
-      throw new Tn('A text stream handler for topic "'.concat(e, '" has already been set.'), Lt.HandlerAlreadyRegistered);
+      throw new Tn('A text stream handler for topic "'.concat(e, '" has already been set.'), Bt.HandlerAlreadyRegistered);
     this.textStreamHandlers.set(e, t);
   }
   unregisterTextStreamHandler(e) {
@@ -24099,7 +24099,7 @@ class $_ {
   }
   registerByteStreamHandler(e, t) {
     if (this.byteStreamHandlers.has(e))
-      throw new Tn('A byte stream handler for topic "'.concat(e, '" has already been set.'), Lt.HandlerAlreadyRegistered);
+      throw new Tn('A byte stream handler for topic "'.concat(e, '" has already been set.'), Bt.HandlerAlreadyRegistered);
     this.byteStreamHandlers.set(e, t);
   }
   unregisterByteStreamHandler(e) {
@@ -24112,7 +24112,7 @@ class $_ {
     var t, a, r, l;
     const u = Array.from(this.textStreamControllers.entries()).filter((h) => h[1].sendingParticipantIdentity === e), d = Array.from(this.byteStreamControllers.entries()).filter((h) => h[1].sendingParticipantIdentity === e);
     if (u.length > 0 || d.length > 0) {
-      const h = new Tn("Participant ".concat(e, " unexpectedly disconnected in the middle of sending data"), Lt.AbnormalEnd);
+      const h = new Tn("Participant ".concat(e, " unexpectedly disconnected in the middle of sending data"), Bt.AbnormalEnd);
       for (const [f, g] of d)
         (a = (t = g.outOfBandFailureRejectingFuture).reject) === null || a === void 0 || a.call(t, h), this.byteStreamControllers.delete(f);
       for (const [f, g] of u)
@@ -24120,7 +24120,7 @@ class $_ {
     }
   }
   handleDataStreamPacket(e, t) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       switch (e.value.case) {
         case "streamHeader":
           return this.handleStreamHeader(e.value.value, e.participantIdentity, t);
@@ -24134,7 +24134,7 @@ class $_ {
     });
   }
   handleStreamHeader(e, t, a) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var r;
       if (e.contentHeader.case === "byteHeader") {
         const l = this.byteStreamHandlers.get(e.topic);
@@ -24159,7 +24159,7 @@ class $_ {
         }, f = new ReadableStream({
           start: (g) => {
             if (u = g, this.textStreamControllers.has(e.streamId))
-              throw new Tn("A data stream read is already in progress for a stream with id ".concat(e.streamId, "."), Lt.AlreadyOpened);
+              throw new Tn("A data stream read is already in progress for a stream with id ".concat(e.streamId, "."), Bt.AlreadyOpened);
             this.byteStreamControllers.set(e.streamId, {
               info: h,
               controller: u,
@@ -24194,7 +24194,7 @@ class $_ {
         }, f = new ReadableStream({
           start: (g) => {
             if (u = g, this.textStreamControllers.has(e.streamId))
-              throw new Tn("A data stream read is already in progress for a stream with id ".concat(e.streamId, "."), Lt.AlreadyOpened);
+              throw new Tn("A data stream read is already in progress for a stream with id ".concat(e.streamId, "."), Bt.AlreadyOpened);
             this.textStreamControllers.set(e.streamId, {
               info: h,
               controller: u,
@@ -24212,15 +24212,15 @@ class $_ {
   }
   handleStreamChunk(e, t) {
     const a = this.byteStreamControllers.get(e.streamId);
-    a && (a.info.encryptionType !== t ? (a.controller.error(new Tn("Encryption type mismatch for stream ".concat(e.streamId, ". Expected ").concat(t, ", got ").concat(a.info.encryptionType), Lt.EncryptionTypeMismatch)), this.byteStreamControllers.delete(e.streamId)) : e.content.length > 0 && a.controller.enqueue(e));
+    a && (a.info.encryptionType !== t ? (a.controller.error(new Tn("Encryption type mismatch for stream ".concat(e.streamId, ". Expected ").concat(t, ", got ").concat(a.info.encryptionType), Bt.EncryptionTypeMismatch)), this.byteStreamControllers.delete(e.streamId)) : e.content.length > 0 && a.controller.enqueue(e));
     const r = this.textStreamControllers.get(e.streamId);
-    r && (r.info.encryptionType !== t ? (r.controller.error(new Tn("Encryption type mismatch for stream ".concat(e.streamId, ". Expected ").concat(t, ", got ").concat(r.info.encryptionType), Lt.EncryptionTypeMismatch)), this.textStreamControllers.delete(e.streamId)) : e.content.length > 0 && r.controller.enqueue(e));
+    r && (r.info.encryptionType !== t ? (r.controller.error(new Tn("Encryption type mismatch for stream ".concat(e.streamId, ". Expected ").concat(t, ", got ").concat(r.info.encryptionType), Bt.EncryptionTypeMismatch)), this.textStreamControllers.delete(e.streamId)) : e.content.length > 0 && r.controller.enqueue(e));
   }
   handleStreamTrailer(e, t) {
     const a = this.textStreamControllers.get(e.streamId);
-    a && (a.info.encryptionType !== t ? a.controller.error(new Tn("Encryption type mismatch for stream ".concat(e.streamId, ". Expected ").concat(t, ", got ").concat(a.info.encryptionType), Lt.EncryptionTypeMismatch)) : (a.info.attributes = Object.assign(Object.assign({}, a.info.attributes), e.attributes), a.controller.close(), this.textStreamControllers.delete(e.streamId)));
+    a && (a.info.encryptionType !== t ? a.controller.error(new Tn("Encryption type mismatch for stream ".concat(e.streamId, ". Expected ").concat(t, ", got ").concat(a.info.encryptionType), Bt.EncryptionTypeMismatch)) : (a.info.attributes = Object.assign(Object.assign({}, a.info.attributes), e.attributes), a.controller.close(), this.textStreamControllers.delete(e.streamId)));
     const r = this.byteStreamControllers.get(e.streamId);
-    r && (r.info.encryptionType !== t ? r.controller.error(new Tn("Encryption type mismatch for stream ".concat(e.streamId, ". Expected ").concat(t, ", got ").concat(r.info.encryptionType), Lt.EncryptionTypeMismatch)) : (r.info.attributes = Object.assign(Object.assign({}, r.info.attributes), e.attributes), r.controller.close()), this.byteStreamControllers.delete(e.streamId));
+    r && (r.info.encryptionType !== t ? r.controller.error(new Tn("Encryption type mismatch for stream ".concat(e.streamId, ". Expected ").concat(t, ", got ").concat(r.info.encryptionType), Bt.EncryptionTypeMismatch)) : (r.info.attributes = Object.assign(Object.assign({}, r.info.attributes), e.attributes), r.controller.close()), this.byteStreamControllers.delete(e.streamId));
   }
 }
 class eS {
@@ -24231,7 +24231,7 @@ class eS {
     return this.defaultWriter.write(e);
   }
   close() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var e;
       yield this.defaultWriter.close(), this.defaultWriter.releaseLock(), (e = this.onClose) === null || e === void 0 || e.call(this);
     });
@@ -24251,12 +24251,12 @@ class nR {
   }
   /** {@inheritDoc LocalParticipant.sendText} */
   sendText(e, t) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var a;
       const r = crypto.randomUUID(), u = new TextEncoder().encode(e).byteLength, d = (a = t == null ? void 0 : t.attachments) === null || a === void 0 ? void 0 : a.map(() => crypto.randomUUID()), h = new Array(d ? d.length + 1 : 1).fill(0), f = (v, b) => {
         var S;
         h[b] = v;
-        const k = h.reduce((C, R) => C + R, 0);
+        const k = h.reduce((C, A) => C + A, 0);
         (S = t == null ? void 0 : t.onProgress) === null || S === void 0 || S.call(t, k);
       }, g = yield this.streamText({
         streamId: r,
@@ -24266,7 +24266,7 @@ class nR {
         attachedStreamIds: d,
         attributes: t == null ? void 0 : t.attributes
       });
-      return yield g.write(e), f(1, 0), yield g.close(), t != null && t.attachments && d && (yield Promise.all(t.attachments.map((v, b) => A(this, void 0, void 0, function* () {
+      return yield g.write(e), f(1, 0), yield g.close(), t != null && t.attachments && d && (yield Promise.all(t.attachments.map((v, b) => R(this, void 0, void 0, function* () {
         return this._sendFile(d[b], v, {
           topic: t.topic,
           mimeType: v.type,
@@ -24281,7 +24281,7 @@ class nR {
    * @internal
    */
   streamText(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var t, a, r;
       const l = (t = e == null ? void 0 : e.streamId) !== null && t !== void 0 ? t : crypto.randomUUID(), u = {
         id: l,
@@ -24290,7 +24290,7 @@ class nR {
         topic: (a = e == null ? void 0 : e.topic) !== null && a !== void 0 ? a : "",
         size: e == null ? void 0 : e.totalSize,
         attributes: e == null ? void 0 : e.attributes,
-        encryptionType: !((r = this.engine.e2eeManager) === null || r === void 0) && r.isDataChannelEncryptionEnabled ? bt.GCM : bt.NONE
+        encryptionType: !((r = this.engine.e2eeManager) === null || r === void 0) && r.isDataChannelEncryptionEnabled ? Tt.GCM : Tt.NONE
       }, d = new Xl({
         streamId: l,
         mimeType: u.mimeType,
@@ -24307,54 +24307,54 @@ class nR {
             operationType: (e == null ? void 0 : e.type) === "update" ? uh.UPDATE : uh.CREATE
           })
         }
-      }), h = e == null ? void 0 : e.destinationIdentities, f = new Bt({
+      }), h = e == null ? void 0 : e.destinationIdentities, f = new Ft({
         destinationIdentities: h,
         value: {
           case: "streamHeader",
           value: d
         }
       });
-      yield this.engine.sendDataPacket(f, xe.RELIABLE);
+      yield this.engine.sendDataPacket(f, Me.RELIABLE);
       let g = 0;
       const v = this.engine, b = new WritableStream({
         // Implement the sink
         write(C) {
-          return A(this, void 0, void 0, function* () {
-            for (const R of XE(C, O0)) {
+          return R(this, void 0, void 0, function* () {
+            for (const A of XE(C, O0)) {
               const E = new Ql({
-                content: R,
+                content: A,
                 streamId: l,
                 chunkIndex: Ea(g)
-              }), B = new Bt({
+              }), I = new Ft({
                 destinationIdentities: h,
                 value: {
                   case: "streamChunk",
                   value: E
                 }
               });
-              yield v.sendDataPacket(B, xe.RELIABLE), g += 1;
+              yield v.sendDataPacket(I, Me.RELIABLE), g += 1;
             }
           });
         },
         close() {
-          return A(this, void 0, void 0, function* () {
+          return R(this, void 0, void 0, function* () {
             const C = new Jl({
               streamId: l
-            }), R = new Bt({
+            }), A = new Ft({
               destinationIdentities: h,
               value: {
                 case: "streamTrailer",
                 value: C
               }
             });
-            yield v.sendDataPacket(R, xe.RELIABLE);
+            yield v.sendDataPacket(A, Me.RELIABLE);
           });
         },
         abort(C) {
           console.log("Sink error:", C);
         }
       });
-      let S = () => A(this, void 0, void 0, function* () {
+      let S = () => R(this, void 0, void 0, function* () {
         yield k.close();
       });
       v.once(le.Closing, S);
@@ -24363,7 +24363,7 @@ class nR {
     });
   }
   sendFile(e, t) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       const a = crypto.randomUUID();
       return yield this._sendFile(a, e, t), {
         id: a
@@ -24371,7 +24371,7 @@ class nR {
     });
   }
   _sendFile(e, t, a) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var r;
       const l = yield this.streamBytes({
         streamId: e,
@@ -24394,7 +24394,7 @@ class nR {
     });
   }
   streamBytes(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var t, a, r, l, u, d;
       const h = (t = e == null ? void 0 : e.streamId) !== null && t !== void 0 ? t : crypto.randomUUID(), f = e == null ? void 0 : e.destinationIdentities, g = {
         id: h,
@@ -24404,7 +24404,7 @@ class nR {
         attributes: e == null ? void 0 : e.attributes,
         size: e == null ? void 0 : e.totalSize,
         name: (l = e == null ? void 0 : e.name) !== null && l !== void 0 ? l : "unknown",
-        encryptionType: !((u = this.engine.e2eeManager) === null || u === void 0) && u.isDataChannelEncryptionEnabled ? bt.GCM : bt.NONE
+        encryptionType: !((u = this.engine.e2eeManager) === null || u === void 0) && u.isDataChannelEncryptionEnabled ? Tt.GCM : Tt.NONE
       }, v = new Xl({
         totalLength: Ea((d = g.size) !== null && d !== void 0 ? d : 0),
         mimeType: g.mimeType,
@@ -24418,23 +24418,23 @@ class nR {
             name: g.name
           })
         }
-      }), b = new Bt({
+      }), b = new Ft({
         destinationIdentities: f,
         value: {
           case: "streamHeader",
           value: v
         }
       });
-      yield this.engine.sendDataPacket(b, xe.RELIABLE);
+      yield this.engine.sendDataPacket(b, Me.RELIABLE);
       let S = 0;
-      const k = new Ft(), C = this.engine, R = this.log, E = new WritableStream({
+      const k = new zt(), C = this.engine, A = this.log, E = new WritableStream({
         write(O) {
-          return A(this, void 0, void 0, function* () {
+          return R(this, void 0, void 0, function* () {
             const _ = yield k.lock();
             let x = 0;
             try {
               for (; x < O.byteLength; ) {
-                const N = O.slice(x, x + O0), F = new Bt({
+                const N = O.slice(x, x + O0), z = new Ft({
                   destinationIdentities: f,
                   value: {
                     case: "streamChunk",
@@ -24445,7 +24445,7 @@ class nR {
                     })
                   }
                 });
-                yield C.sendDataPacket(F, xe.RELIABLE), S += 1, x += N.byteLength;
+                yield C.sendDataPacket(z, Me.RELIABLE), S += 1, x += N.byteLength;
               }
             } finally {
               _();
@@ -24453,28 +24453,28 @@ class nR {
           });
         },
         close() {
-          return A(this, void 0, void 0, function* () {
+          return R(this, void 0, void 0, function* () {
             const O = new Jl({
               streamId: h
-            }), _ = new Bt({
+            }), _ = new Ft({
               destinationIdentities: f,
               value: {
                 case: "streamTrailer",
                 value: O
               }
             });
-            yield C.sendDataPacket(_, xe.RELIABLE);
+            yield C.sendDataPacket(_, Me.RELIABLE);
           });
         },
         abort(O) {
-          R.error("Sink error:", O);
+          A.error("Sink error:", O);
         }
       });
       return new tR(E, g);
     });
   }
 }
-class tS extends $ {
+class tS extends W {
   constructor(e, t, a, r, l) {
     super(e, a, l), this.sid = t, this.receiver = r;
   }
@@ -24506,7 +24506,7 @@ class tS extends $ {
    * @returns Promise<RTCStatsReport> | undefined
    */
   getRTCStatsReport() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var e;
       return !((e = this.receiver) === null || e === void 0) && e.getStats ? yield this.receiver.getStats() : void 0;
     });
@@ -24556,7 +24556,7 @@ class tS extends $ {
 }
 class iR extends tS {
   constructor(e, t, a, r, l, u) {
-    super(e, t, $.Kind.Audio, a, u), this.monitorReceiver = () => A(this, void 0, void 0, function* () {
+    super(e, t, W.Kind.Audio, a, u), this.monitorReceiver = () => R(this, void 0, void 0, function* () {
       if (!this.receiver) {
         this._currentBitrate = 0;
         return;
@@ -24592,7 +24592,7 @@ class iR extends tS {
    * @param deviceId audio output device
    */
   setSinkId(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       this.sinkId = e, yield Promise.all(this.attachedElements.map((t) => {
         if (Ah(t))
           return t.setSinkId(e);
@@ -24640,7 +24640,7 @@ class iR extends tS {
     (e = this.gainNode) === null || e === void 0 || e.disconnect(), (t = this.sourceNode) === null || t === void 0 || t.disconnect(), this.gainNode = void 0, this.sourceNode = void 0;
   }
   getReceiverStats() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       if (!this.receiver || !this.receiver.getStats)
         return;
       const e = yield this.receiver.getStats();
@@ -24666,7 +24666,7 @@ class iR extends tS {
 const Wd = 100;
 class aR extends tS {
   constructor(e, t, a, r, l) {
-    super(e, t, $.Kind.Video, a, l), this.elementInfos = [], this.monitorReceiver = () => A(this, void 0, void 0, function* () {
+    super(e, t, W.Kind.Video, a, l), this.elementInfos = [], this.monitorReceiver = () => R(this, void 0, void 0, function* () {
       if (!this.receiver) {
         this._currentBitrate = 0;
         return;
@@ -24681,7 +24681,7 @@ class aR extends tS {
     return this.adaptiveStreamSettings !== void 0;
   }
   setStreamState(e) {
-    super.setStreamState(e), this.log.debug("setStreamState", e), this.isAdaptiveStream && e === $.StreamState.Active && this.updateVisibility();
+    super.setStreamState(e), this.log.debug("setStreamState", e), this.isAdaptiveStream && e === W.StreamState.Active && this.updateVisibility();
   }
   /**
    * Note: When using adaptiveStream, you need to use remoteVideoTrack.attach() to add the track to a HTMLVideoElement, otherwise your video tracks might never start
@@ -24744,7 +24744,7 @@ class aR extends tS {
     return (e = this.prevStats) === null || e === void 0 ? void 0 : e.decoderImplementation;
   }
   getReceiverStats() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       if (!this.receiver || !this.receiver.getStats)
         return;
       const e = yield this.receiver.getStats();
@@ -24782,7 +24782,7 @@ class aR extends tS {
         get: () => super.handleAppVisibilityChanged
       }
     });
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       yield e.handleAppVisibilityChanged.call(this), this.isAdaptiveStream && this.updateVisibility();
     });
   }
@@ -24791,7 +24791,7 @@ class aR extends tS {
     const r = this.elementInfos.reduce((h, f) => Math.max(h, f.visibilityChangedAt || 0), 0), l = !((a = (t = this.adaptiveStreamSettings) === null || t === void 0 ? void 0 : t.pauseVideoInBackground) !== null && a !== void 0) || a ? this.isInBackground : !1, u = this.elementInfos.some((h) => h.pictureInPicture), d = this.elementInfos.some((h) => h.visible) && !l || u;
     if (!(this.lastVisible === d && !e)) {
       if (!d && Date.now() - r < Wd) {
-        Dt.setTimeout(() => {
+        Ot.setTimeout(() => {
           this.updateVisibility();
         }, Wd);
         return;
@@ -24839,7 +24839,7 @@ class sR {
     }, this.onLeavePiP = () => {
       var a;
       this.isPiP = Ir(this.element), (a = this.handleVisibilityChanged) === null || a === void 0 || a.call(this);
-    }, this.element = e, this.isIntersecting = t ?? Nh(e), this.isPiP = Jt() && Ir(e), this.visibilityChangedAt = 0;
+    }, this.element = e, this.isIntersecting = t ?? Nh(e), this.isPiP = Zt() && Ir(e), this.visibilityChangedAt = 0;
   }
   width() {
     return this.element.clientWidth;
@@ -24878,11 +24878,11 @@ function Nh(i, e) {
 class ui extends Vn.EventEmitter {
   constructor(e, t, a, r) {
     var l;
-    super(), this.metadataMuted = !1, this.encryption = bt.NONE, this.log = Re, this.handleMuted = () => {
+    super(), this.metadataMuted = !1, this.encryption = Tt.NONE, this.log = we, this.handleMuted = () => {
       this.emit(re.Muted);
     }, this.handleUnmuted = () => {
       this.emit(re.Unmuted);
-    }, this.log = pi((l = r == null ? void 0 : r.loggerName) !== null && l !== void 0 ? l : Nn.Publication), this.loggerContextCb = this.loggerContextCb, this.setMaxListeners(100), this.kind = e, this.trackSid = t, this.trackName = a, this.source = $.Source.Unknown;
+    }, this.log = pi((l = r == null ? void 0 : r.loggerName) !== null && l !== void 0 ? l : Nn.Publication), this.loggerContextCb = this.loggerContextCb, this.setMaxListeners(100), this.kind = e, this.trackSid = t, this.trackName = a, this.source = W.Source.Unknown;
   }
   /** @internal */
   setTrack(e) {
@@ -24890,7 +24890,7 @@ class ui extends Vn.EventEmitter {
   }
   get logContext() {
     var e;
-    return Object.assign(Object.assign({}, (e = this.loggerContextCb) === null || e === void 0 ? void 0 : e.call(this)), Oe(this));
+    return Object.assign(Object.assign({}, (e = this.loggerContextCb) === null || e === void 0 ? void 0 : e.call(this)), Ne(this));
   }
   get isMuted() {
     return this.metadataMuted;
@@ -24902,7 +24902,7 @@ class ui extends Vn.EventEmitter {
     return this.track !== void 0;
   }
   get isEncrypted() {
-    return this.encryption !== bt.NONE;
+    return this.encryption !== Tt.NONE;
   }
   /**
    * an [AudioTrack] if this publication holds an audio track
@@ -24920,7 +24920,7 @@ class ui extends Vn.EventEmitter {
   }
   /** @internal */
   updateInfo(e) {
-    this.trackSid = e.sid, this.trackName = e.name, this.source = $.sourceFromProto(e.source), this.mimeType = e.mimeType, this.kind === $.Kind.Video && e.width > 0 && (this.dimensions = {
+    this.trackSid = e.sid, this.trackName = e.name, this.source = W.sourceFromProto(e.source), this.mimeType = e.mimeType, this.kind === W.Kind.Video && e.width > 0 && (this.dimensions = {
       width: e.width,
       height: e.height
     }, this.simulcasted = e.simulcast), this.encryption = e.encryption, this.trackInfo = e, this.log.debug("update publication info", Object.assign(Object.assign({}, this.logContext), {
@@ -24966,7 +24966,7 @@ class Ph extends ui {
    * Mute the track associated with this publication
    */
   mute() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var e;
       return (e = this.track) === null || e === void 0 ? void 0 : e.mute();
     });
@@ -24975,7 +24975,7 @@ class Ph extends ui {
    * Unmute track associated with this publication
    */
   unmute() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var e;
       return (e = this.track) === null || e === void 0 ? void 0 : e.unmute();
     });
@@ -24986,7 +24986,7 @@ class Ph extends ui {
    * Useful if you want to pause the stream without pausing the local media stream track
    */
   pauseUpstream() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var e;
       yield (e = this.track) === null || e === void 0 ? void 0 : e.pauseUpstream();
     });
@@ -24996,7 +24996,7 @@ class Ph extends ui {
    * and signals "unmuted" event to other participants (unless the track is explicitly muted)
    */
   resumeUpstream() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var e;
       yield (e = this.track) === null || e === void 0 ? void 0 : e.resumeUpstream();
     });
@@ -25005,12 +25005,12 @@ class Ph extends ui {
     var e;
     if (zn(this.track)) {
       const t = this.track.getSourceTrackSettings(), a = /* @__PURE__ */ new Set();
-      return t.autoGainControl && a.add(kt.TF_AUTO_GAIN_CONTROL), t.echoCancellation && a.add(kt.TF_ECHO_CANCELLATION), t.noiseSuppression && a.add(kt.TF_NOISE_SUPPRESSION), t.channelCount && t.channelCount > 1 && a.add(kt.TF_STEREO), !((e = this.options) === null || e === void 0) && e.dtx || a.add(kt.TF_NO_DTX), this.track.enhancedNoiseCancellation && a.add(kt.TF_ENHANCED_NOISE_CANCELLATION), Array.from(a.values());
+      return t.autoGainControl && a.add(_t.TF_AUTO_GAIN_CONTROL), t.echoCancellation && a.add(_t.TF_ECHO_CANCELLATION), t.noiseSuppression && a.add(_t.TF_NOISE_SUPPRESSION), t.channelCount && t.channelCount > 1 && a.add(_t.TF_STEREO), !((e = this.options) === null || e === void 0) && e.dtx || a.add(_t.TF_NO_DTX), this.track.enhancedNoiseCancellation && a.add(_t.TF_ENHANCED_NOISE_CANCELLATION), Array.from(a.values());
     } else return [];
   }
 }
 function fc(i, e) {
-  return A(this, void 0, void 0, function* () {
+  return R(this, void 0, void 0, function* () {
     i ?? (i = {});
     let t = !1;
     const {
@@ -25047,22 +25047,22 @@ function fc(i, e) {
       deviceId: "default"
     } : typeof l.video == "object" && !l.video.deviceId && (l.video.deviceId = "default");
     const h = Lb(l, Yb, Kb), f = af(h), g = navigator.mediaDevices.getUserMedia(f);
-    l.audio && (Et.userMediaPromiseMap.set("audioinput", g), g.catch(() => Et.userMediaPromiseMap.delete("audioinput"))), l.video && (Et.userMediaPromiseMap.set("videoinput", g), g.catch(() => Et.userMediaPromiseMap.delete("videoinput")));
+    l.audio && (Rt.userMediaPromiseMap.set("audioinput", g), g.catch(() => Rt.userMediaPromiseMap.delete("audioinput"))), l.video && (Rt.userMediaPromiseMap.set("videoinput", g), g.catch(() => Rt.userMediaPromiseMap.delete("videoinput")));
     try {
       const v = yield g;
-      return yield Promise.all(v.getTracks().map((b) => A(this, void 0, void 0, function* () {
+      return yield Promise.all(v.getTracks().map((b) => R(this, void 0, void 0, function* () {
         const S = b.kind === "audio";
         let k = S ? h.audio : h.video;
         (typeof k == "boolean" || !k) && (k = {});
         let C;
-        const R = S ? f.audio : f.video;
-        typeof R != "boolean" && (C = R);
+        const A = S ? f.audio : f.video;
+        typeof A != "boolean" && (C = A);
         const E = b.getSettings().deviceId;
         C != null && C.deviceId && Ji(C.deviceId) !== E ? C.deviceId = E : C || (C = {
           deviceId: E
         });
-        const B = N_(b, C, e);
-        return B.kind === $.Kind.Video ? B.source = $.Source.Camera : B.kind === $.Kind.Audio && (B.source = $.Source.Microphone), B.mediaStream = v, zn(B) && a ? yield B.setProcessor(a) : ea(B) && r && (yield B.setProcessor(r)), B;
+        const I = N_(b, C, e);
+        return I.kind === W.Kind.Video ? I.source = W.Source.Camera : I.kind === W.Kind.Audio && (I.source = W.Source.Microphone), I.mediaStream = v, zn(I) && a ? yield I.setProcessor(a) : ea(I) && r && (yield I.setProcessor(r)), I;
       })));
     } catch (v) {
       if (!t)
@@ -25075,7 +25075,7 @@ function fc(i, e) {
   });
 }
 function rR(i) {
-  return A(this, void 0, void 0, function* () {
+  return R(this, void 0, void 0, function* () {
     return (yield fc({
       audio: !1,
       video: !0
@@ -25083,7 +25083,7 @@ function rR(i) {
   });
 }
 function nS(i) {
-  return A(this, void 0, void 0, function* () {
+  return R(this, void 0, void 0, function* () {
     return (yield fc({
       audio: i ?? !0,
       video: !1
@@ -25135,7 +25135,7 @@ class iS extends Vn.EventEmitter {
   constructor(e, t, a, r, l, u) {
     let d = arguments.length > 6 && arguments[6] !== void 0 ? arguments[6] : Xr.STANDARD;
     var h;
-    super(), this.audioLevel = 0, this.isSpeaking = !1, this._connectionQuality = Ki.Unknown, this.log = Re, this.log = pi((h = u == null ? void 0 : u.loggerName) !== null && h !== void 0 ? h : Nn.Participant), this.loggerOptions = u, this.setMaxListeners(100), this.sid = e, this.identity = t, this.name = a, this.metadata = r, this.audioTrackPublications = /* @__PURE__ */ new Map(), this.videoTrackPublications = /* @__PURE__ */ new Map(), this.trackPublications = /* @__PURE__ */ new Map(), this._kind = d, this._attributes = l ?? {};
+    super(), this.audioLevel = 0, this.isSpeaking = !1, this._connectionQuality = Ki.Unknown, this.log = we, this.log = pi((h = u == null ? void 0 : u.loggerName) !== null && h !== void 0 ? h : Nn.Participant), this.loggerOptions = u, this.setMaxListeners(100), this.sid = e, this.identity = t, this.name = a, this.metadata = r, this.audioTrackPublications = /* @__PURE__ */ new Map(), this.videoTrackPublications = /* @__PURE__ */ new Map(), this.trackPublications = /* @__PURE__ */ new Map(), this._kind = d, this._attributes = l ?? {};
   }
   getTrackPublications() {
     return Array.from(this.trackPublications.values());
@@ -25172,16 +25172,16 @@ class iS extends Vn.EventEmitter {
   }
   get isCameraEnabled() {
     var e;
-    const t = this.getTrackPublication($.Source.Camera);
+    const t = this.getTrackPublication(W.Source.Camera);
     return !(!((e = t == null ? void 0 : t.isMuted) !== null && e !== void 0) || e);
   }
   get isMicrophoneEnabled() {
     var e;
-    const t = this.getTrackPublication($.Source.Microphone);
+    const t = this.getTrackPublication(W.Source.Microphone);
     return !(!((e = t == null ? void 0 : t.isMuted) !== null && e !== void 0) || e);
   }
   get isScreenShareEnabled() {
-    return !!this.getTrackPublication($.Source.ScreenShare);
+    return !!this.getTrackPublication(W.Source.ScreenShare);
   }
   get isLocal() {
     return !1;
@@ -25252,10 +25252,10 @@ class iS extends Vn.EventEmitter {
     });
     const t = e;
     switch (t.track && (t.track.sid = e.trackSid), this.trackPublications.set(e.trackSid, e), e.kind) {
-      case $.Kind.Audio:
+      case W.Kind.Audio:
         this.audioTrackPublications.set(e.trackSid, e);
         break;
-      case $.Kind.Video:
+      case W.Kind.Video:
         this.videoTrackPublications.set(e.trackSid, e);
         break;
     }
@@ -25278,7 +25278,7 @@ class cR extends iS {
     super(e, t, void 0, void 0, void 0, {
       loggerName: r.loggerName,
       loggerContextCb: () => this.engine.logContext
-    }), this.pendingPublishing = /* @__PURE__ */ new Set(), this.pendingPublishPromises = /* @__PURE__ */ new Map(), this.participantTrackPermissions = [], this.allParticipantsAllowedToSubscribe = !0, this.encryptionType = bt.NONE, this.enabledPublishVideoCodecs = [], this.pendingAcks = /* @__PURE__ */ new Map(), this.pendingResponses = /* @__PURE__ */ new Map(), this.handleReconnecting = () => {
+    }), this.pendingPublishing = /* @__PURE__ */ new Set(), this.pendingPublishPromises = /* @__PURE__ */ new Map(), this.participantTrackPermissions = [], this.allParticipantsAllowedToSubscribe = !0, this.encryptionType = Tt.NONE, this.enabledPublishVideoCodecs = [], this.pendingAcks = /* @__PURE__ */ new Map(), this.pendingResponses = /* @__PURE__ */ new Map(), this.handleReconnecting = () => {
       this.reconnectFuture || (this.reconnectFuture = new Cn());
     }, this.handleReconnected = () => {
       var d, h;
@@ -25316,14 +25316,14 @@ class cR extends iS {
       this.onTrackMuted(d, d.isUpstreamPaused);
     }, this.onTrackMuted = (d, h) => {
       if (h === void 0 && (h = !0), !d.sid) {
-        this.log.error("could not update mute status for unpublished track", Object.assign(Object.assign({}, this.logContext), Oe(d)));
+        this.log.error("could not update mute status for unpublished track", Object.assign(Object.assign({}, this.logContext), Ne(d)));
         return;
       }
       this.engine.updateMuteStatus(d.sid, h);
     }, this.onTrackUpstreamPaused = (d) => {
-      this.log.debug("upstream paused", Object.assign(Object.assign({}, this.logContext), Oe(d))), this.onTrackMuted(d, !0);
+      this.log.debug("upstream paused", Object.assign(Object.assign({}, this.logContext), Ne(d))), this.onTrackMuted(d, !0);
     }, this.onTrackUpstreamResumed = (d) => {
-      this.log.debug("upstream resumed", Object.assign(Object.assign({}, this.logContext), Oe(d))), this.onTrackMuted(d, d.isMuted);
+      this.log.debug("upstream resumed", Object.assign(Object.assign({}, this.logContext), Ne(d))), this.onTrackMuted(d, d.isMuted);
     }, this.onTrackFeatureUpdate = (d) => {
       const h = this.audioTrackPublications.get(d.sid);
       if (!h) {
@@ -25332,8 +25332,8 @@ class cR extends iS {
       }
       this.engine.client.sendUpdateLocalAudioTrack(h.trackSid, h.getTrackFeatures());
     }, this.onTrackCpuConstrained = (d, h) => {
-      this.log.debug("track cpu constrained", Object.assign(Object.assign({}, this.logContext), Oe(h))), this.emit(ce.LocalTrackCpuConstrained, d, h);
-    }, this.handleSubscribedQualityUpdate = (d) => A(this, void 0, void 0, function* () {
+      this.log.debug("track cpu constrained", Object.assign(Object.assign({}, this.logContext), Ne(h))), this.emit(ce.LocalTrackCpuConstrained, d, h);
+    }, this.handleSubscribedQualityUpdate = (d) => R(this, void 0, void 0, function* () {
       var h, f, g, v, b;
       if (!(!((b = this.roomOptions) === null || b === void 0) && b.dynacast))
         return;
@@ -25348,18 +25348,18 @@ class cR extends iS {
         return;
       const k = yield S.videoTrack.setPublishingCodecs(d.subscribedCodecs);
       try {
-        for (var C = !0, R = fi(k), E; E = yield R.next(), h = E.done, !h; C = !0) {
+        for (var C = !0, A = fi(k), E; E = yield A.next(), h = E.done, !h; C = !0) {
           v = E.value, C = !1;
-          const B = v;
-          CE(B) && (this.log.debug("publish ".concat(B, " for ").concat(S.videoTrack.sid), Object.assign(Object.assign({}, this.logContext), Oe(S))), yield this.publishAdditionalCodecForTrack(S.videoTrack, B, S.options));
+          const I = v;
+          CE(I) && (this.log.debug("publish ".concat(I, " for ").concat(S.videoTrack.sid), Object.assign(Object.assign({}, this.logContext), Ne(S))), yield this.publishAdditionalCodecForTrack(S.videoTrack, I, S.options));
         }
-      } catch (B) {
+      } catch (I) {
         f = {
-          error: B
+          error: I
         };
       } finally {
         try {
-          !C && !h && (g = R.return) && (yield g.call(R));
+          !C && !h && (g = A.return) && (yield g.call(A));
         } finally {
           if (f) throw f.error;
         }
@@ -25373,31 +25373,31 @@ class cR extends iS {
         return;
       }
       this.unpublishTrack(h.track);
-    }, this.handleTrackEnded = (d) => A(this, void 0, void 0, function* () {
-      if (d.source === $.Source.ScreenShare || d.source === $.Source.ScreenShareAudio)
-        this.log.debug("unpublishing local track due to TrackEnded", Object.assign(Object.assign({}, this.logContext), Oe(d))), this.unpublishTrack(d);
+    }, this.handleTrackEnded = (d) => R(this, void 0, void 0, function* () {
+      if (d.source === W.Source.ScreenShare || d.source === W.Source.ScreenShareAudio)
+        this.log.debug("unpublishing local track due to TrackEnded", Object.assign(Object.assign({}, this.logContext), Ne(d))), this.unpublishTrack(d);
       else if (d.isUserProvided)
         yield d.mute();
       else if (ci(d) || Hi(d))
         try {
-          if (Jt())
+          if (Zt())
             try {
               const h = yield navigator == null ? void 0 : navigator.permissions.query({
                 // the permission query for camera and microphone currently not supported in Safari and Firefox
                 // @ts-ignore
-                name: d.source === $.Source.Camera ? "camera" : "microphone"
+                name: d.source === W.Source.Camera ? "camera" : "microphone"
               });
               if (h && h.state === "denied")
-                throw this.log.warn("user has revoked access to ".concat(d.source), Object.assign(Object.assign({}, this.logContext), Oe(d))), h.onchange = () => {
+                throw this.log.warn("user has revoked access to ".concat(d.source), Object.assign(Object.assign({}, this.logContext), Ne(d))), h.onchange = () => {
                   h.state !== "denied" && (d.isMuted || d.restartTrack(), h.onchange = null);
                 }, new Error("GetUserMedia Permission denied");
             } catch {
             }
-          d.isMuted || (this.log.debug("track ended, attempting to use a different device", Object.assign(Object.assign({}, this.logContext), Oe(d))), ci(d) ? yield d.restartTrack({
+          d.isMuted || (this.log.debug("track ended, attempting to use a different device", Object.assign(Object.assign({}, this.logContext), Ne(d))), ci(d) ? yield d.restartTrack({
             deviceId: "default"
           }) : yield d.restartTrack());
         } catch {
-          this.log.warn("could not restart track, muting instead", Object.assign(Object.assign({}, this.logContext), Oe(d))), yield d.mute();
+          this.log.warn("could not restart track, muting instead", Object.assign(Object.assign({}, this.logContext), Ne(d))), yield d.mute();
         }
     }), this.audioTrackPublications = /* @__PURE__ */ new Map(), this.videoTrackPublications = /* @__PURE__ */ new Map(), this.trackPublications = /* @__PURE__ */ new Map(), this.engine = a, this.roomOptions = r, this.setupEngine(a), this.activeDeviceMap = /* @__PURE__ */ new Map([["audioinput", "default"], ["videoinput", "default"], ["audiooutput", "default"]]), this.pendingSignalRequests = /* @__PURE__ */ new Map(), this.rpcHandlers = l, this.roomOutgoingDataStreamManager = u;
   }
@@ -25408,7 +25408,7 @@ class cR extends iS {
     return this.microphoneError;
   }
   get isE2EEEnabled() {
-    return this.encryptionType !== bt.NONE;
+    return this.encryptionType !== Tt.NONE;
   }
   getTrackPublication(e) {
     const t = super.getTrackPublication(e);
@@ -25437,7 +25437,7 @@ class cR extends iS {
    * @param metadata
    */
   setMetadata(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       yield this.requestMetadataUpdate({
         metadata: e
       });
@@ -25450,7 +25450,7 @@ class cR extends iS {
    * @param metadata
    */
   setName(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       yield this.requestMetadataUpdate({
         name: e
       });
@@ -25463,14 +25463,14 @@ class cR extends iS {
    * @param attributes attributes to update
    */
   setAttributes(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       yield this.requestMetadataUpdate({
         attributes: e
       });
     });
   }
   requestMetadataUpdate(e) {
-    return A(this, arguments, void 0, function(t) {
+    return R(this, arguments, void 0, function(t) {
       var a = this;
       let {
         metadata: r,
@@ -25478,7 +25478,7 @@ class cR extends iS {
         attributes: u
       } = t;
       return (function* () {
-        return new Promise((d, h) => A(a, void 0, void 0, function* () {
+        return new Promise((d, h) => R(a, void 0, void 0, function* () {
           var f, g;
           try {
             let v = !1;
@@ -25495,13 +25495,13 @@ class cR extends iS {
               }
             }); performance.now() - S < 5e3 && !v; ) {
               if ((!l || this.name === l) && (!r || this.metadata === r) && (!u || Object.entries(u).every((k) => {
-                let [C, R] = k;
-                return this.attributes[C] === R || R === "" && !this.attributes[C];
+                let [C, A] = k;
+                return this.attributes[C] === A || A === "" && !this.attributes[C];
               }))) {
                 this.pendingSignalRequests.delete(b), d();
                 return;
               }
-              yield Ot(50);
+              yield Nt(50);
             }
             h(new t0("Request to update local metadata timed out", "TimeoutError"));
           } catch (v) {
@@ -25518,7 +25518,7 @@ class cR extends iS {
    * Resolves with a `LocalTrackPublication` instance if successful and `undefined` otherwise
    */
   setCameraEnabled(e, t, a) {
-    return this.setTrackEnabled($.Source.Camera, e, t, a);
+    return this.setTrackEnabled(W.Source.Camera, e, t, a);
   }
   /**
    * Enable or disable a participant's microphone track.
@@ -25527,23 +25527,23 @@ class cR extends iS {
    * Resolves with a `LocalTrackPublication` instance if successful and `undefined` otherwise
    */
   setMicrophoneEnabled(e, t, a) {
-    return this.setTrackEnabled($.Source.Microphone, e, t, a);
+    return this.setTrackEnabled(W.Source.Microphone, e, t, a);
   }
   /**
    * Start or stop sharing a participant's screen
    * Resolves with a `LocalTrackPublication` instance if successful and `undefined` otherwise
    */
   setScreenShareEnabled(e, t, a) {
-    return this.setTrackEnabled($.Source.ScreenShare, e, t, a);
+    return this.setTrackEnabled(W.Source.ScreenShare, e, t, a);
   }
   /** @internal */
   setE2EEEnabled(e) {
-    return A(this, void 0, void 0, function* () {
-      this.encryptionType = e ? bt.GCM : bt.NONE, yield this.republishAllTracks(void 0, !1);
+    return R(this, void 0, void 0, function* () {
+      this.encryptionType = e ? Tt.GCM : Tt.NONE, yield this.republishAllTracks(void 0, !1);
     });
   }
   setTrackEnabled(e, t, a, r) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var l, u;
       this.log.debug("setTrackEnabled", Object.assign(Object.assign({}, this.logContext), {
         source: e,
@@ -25564,17 +25564,17 @@ class cR extends iS {
           this.pendingPublishing.add(e);
           try {
             switch (e) {
-              case $.Source.Camera:
+              case W.Source.Camera:
                 h = yield this.createTracks({
                   video: (l = a) !== null && l !== void 0 ? l : !0
                 });
                 break;
-              case $.Source.Microphone:
+              case W.Source.Microphone:
                 h = yield this.createTracks({
                   audio: (u = a) !== null && u !== void 0 ? u : !0
                 });
                 break;
-              case $.Source.ScreenShare:
+              case W.Source.ScreenShare:
                 h = yield this.createScreenTracks(Object.assign({}, a));
                 break;
               default:
@@ -25587,12 +25587,12 @@ class cR extends iS {
           }
           for (const f of h) {
             const g = Object.assign(Object.assign({}, this.roomOptions.publishDefaults), a);
-            e === $.Source.Microphone && zn(f) && g.preConnectBuffer && (this.log.info("starting preconnect buffer for microphone", Object.assign({}, this.logContext)), f.startPreConnectBuffer());
+            e === W.Source.Microphone && zn(f) && g.preConnectBuffer && (this.log.info("starting preconnect buffer for microphone", Object.assign({}, this.logContext)), f.startPreConnectBuffer());
           }
           try {
             const f = [];
             for (const v of h)
-              this.log.info("publishing track", Object.assign(Object.assign({}, this.logContext), Oe(v))), f.push(this.publishTrack(v, r));
+              this.log.info("publishing track", Object.assign(Object.assign({}, this.logContext), Ne(v))), f.push(this.publishTrack(v, r));
             [d] = yield Promise.all(f);
           } catch (f) {
             throw h == null || h.forEach((g) => {
@@ -25605,9 +25605,9 @@ class cR extends iS {
       else if (!(d != null && d.track) && this.pendingPublishing.has(e) && (d = yield this.waitForPendingPublicationOfSource(e), d || this.log.info("waiting for pending publication promise timed out", Object.assign(Object.assign({}, this.logContext), {
         source: e
       }))), d && d.track)
-        if (e === $.Source.ScreenShare) {
+        if (e === W.Source.ScreenShare) {
           d = yield this.unpublishTrack(d.track);
-          const h = this.getTrackPublication($.Source.ScreenShareAudio);
+          const h = this.getTrackPublication(W.Source.ScreenShareAudio);
           h && h.track && this.unpublishTrack(h.track);
         } else
           yield d.mute();
@@ -25619,9 +25619,9 @@ class cR extends iS {
    * displaying a single Permission Dialog box to the end user.
    */
   enableCameraAndMicrophone() {
-    return A(this, void 0, void 0, function* () {
-      if (!(this.pendingPublishing.has($.Source.Camera) || this.pendingPublishing.has($.Source.Microphone))) {
-        this.pendingPublishing.add($.Source.Camera), this.pendingPublishing.add($.Source.Microphone);
+    return R(this, void 0, void 0, function* () {
+      if (!(this.pendingPublishing.has(W.Source.Camera) || this.pendingPublishing.has(W.Source.Microphone))) {
+        this.pendingPublishing.add(W.Source.Camera), this.pendingPublishing.add(W.Source.Microphone);
         try {
           const e = yield this.createTracks({
             audio: !0,
@@ -25629,7 +25629,7 @@ class cR extends iS {
           });
           yield Promise.all(e.map((t) => this.publishTrack(t)));
         } finally {
-          this.pendingPublishing.delete($.Source.Camera), this.pendingPublishing.delete($.Source.Microphone);
+          this.pendingPublishing.delete(W.Source.Camera), this.pendingPublishing.delete(W.Source.Microphone);
         }
       }
     });
@@ -25640,7 +25640,7 @@ class cR extends iS {
    * @returns
    */
   createTracks(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var t, a;
       e ?? (e = {});
       const r = Lb(e, (t = this.roomOptions) === null || t === void 0 ? void 0 : t.audioCaptureDefaults, (a = this.roomOptions) === null || a === void 0 ? void 0 : a.videoCaptureDefaults);
@@ -25648,7 +25648,7 @@ class cR extends iS {
         return (yield fc(r, {
           loggerName: this.roomOptions.loggerName,
           loggerContextCb: () => this.logContext
-        })).map((d) => (zn(d) && (this.microphoneError = void 0, d.setAudioContext(this.audioContext), d.source = $.Source.Microphone, this.emit(ce.AudioStreamAcquired)), ea(d) && (this.cameraError = void 0, d.source = $.Source.Camera), d));
+        })).map((d) => (zn(d) && (this.microphoneError = void 0, d.setAudioContext(this.audioContext), d.source = W.Source.Microphone, this.emit(ce.AudioStreamAcquired)), ea(d) && (this.cameraError = void 0, d.source = W.Source.Camera), d));
       } catch (l) {
         throw l instanceof Error && (e.audio && (this.microphoneError = l), e.video && (this.cameraError = l)), l;
       }
@@ -25660,7 +25660,7 @@ class cR extends iS {
    * If { audio: true }, and the browser supports audio capture, a LocalAudioTrack is also created.
    */
   createScreenTracks(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       if (e === void 0 && (e = {}), navigator.mediaDevices.getDisplayMedia === void 0)
         throw new tf("getDisplayMedia not supported");
       e.resolution === void 0 && !UE() && (e.resolution = nf.h1080fps30.resolution);
@@ -25671,7 +25671,7 @@ class cR extends iS {
         loggerName: this.roomOptions.loggerName,
         loggerContextCb: () => this.logContext
       });
-      l.source = $.Source.ScreenShare, e.contentHint && (l.mediaStreamTrack.contentHint = e.contentHint);
+      l.source = W.Source.ScreenShare, e.contentHint && (l.mediaStreamTrack.contentHint = e.contentHint);
       const u = [l];
       if (a.getAudioTracks().length > 0) {
         this.emit(ce.AudioStreamAcquired);
@@ -25679,7 +25679,7 @@ class cR extends iS {
           loggerName: this.roomOptions.loggerName,
           loggerContextCb: () => this.logContext
         });
-        d.source = $.Source.ScreenShareAudio, u.push(d);
+        d.source = W.Source.ScreenShareAudio, u.push(d);
       }
       return u;
     });
@@ -25690,12 +25690,12 @@ class cR extends iS {
    * @param options
    */
   publishTrack(e, t) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       return this.publishOrRepublishTrack(e, t);
     });
   }
   publishOrRepublishTrack(e, t) {
-    return A(this, arguments, void 0, function(a, r) {
+    return R(this, arguments, void 0, function(a, r) {
       var l = this;
       let u = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : !1;
       return (function* () {
@@ -25708,10 +25708,10 @@ class cR extends iS {
           v = a.constraints;
           let E;
           switch (a.source) {
-            case $.Source.Microphone:
+            case W.Source.Microphone:
               E = "audioinput";
               break;
-            case $.Source.Camera:
+            case W.Source.Camera:
               E = "videoinput";
           }
           E && l.activeDeviceMap.has(E) && (v = Object.assign(Object.assign({}, v), {
@@ -25744,19 +25744,19 @@ class cR extends iS {
         if (l.trackPublications.forEach((E) => {
           E.track && E.track === a && (b = E);
         }), b)
-          return l.log.warn("track has already been published, skipping", Object.assign(Object.assign({}, l.logContext), Oe(b))), b;
+          return l.log.warn("track has already been published, skipping", Object.assign(Object.assign({}, l.logContext), Ne(b))), b;
         const S = Object.assign(Object.assign({}, l.roomOptions.publishDefaults), r), k = "channelCount" in a.mediaStreamTrack.getSettings() && // @ts-ignore `channelCount` on getSettings() is currently only available for Safari, but is generally the best way to determine a stereo track https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackSettings/channelCount
         a.mediaStreamTrack.getSettings().channelCount === 2 || a.mediaStreamTrack.getConstraints().channelCount === 2, C = (h = S.forceStereo) !== null && h !== void 0 ? h : k;
-        C && (S.dtx === void 0 && l.log.info("Opus DTX will be disabled for stereo tracks by default. Enable them explicitly to make it work.", Object.assign(Object.assign({}, l.logContext), Oe(a))), S.red === void 0 && l.log.info("Opus RED will be disabled for stereo tracks by default. Enable them explicitly to make it work."), (f = S.dtx) !== null && f !== void 0 || (S.dtx = !1), (g = S.red) !== null && g !== void 0 || (S.red = !1)), !BE() && l.roomOptions.e2ee && (l.log.info("End-to-end encryption is set up, simulcast publishing will be disabled on Safari versions and iOS browsers running iOS < v17.2", Object.assign({}, l.logContext)), S.simulcast = !1), S.source && (a.source = S.source);
-        const R = new Promise((E, B) => A(l, void 0, void 0, function* () {
+        C && (S.dtx === void 0 && l.log.info("Opus DTX will be disabled for stereo tracks by default. Enable them explicitly to make it work.", Object.assign(Object.assign({}, l.logContext), Ne(a))), S.red === void 0 && l.log.info("Opus RED will be disabled for stereo tracks by default. Enable them explicitly to make it work."), (f = S.dtx) !== null && f !== void 0 || (S.dtx = !1), (g = S.red) !== null && g !== void 0 || (S.red = !1)), !BE() && l.roomOptions.e2ee && (l.log.info("End-to-end encryption is set up, simulcast publishing will be disabled on Safari versions and iOS browsers running iOS < v17.2", Object.assign({}, l.logContext)), S.simulcast = !1), S.source && (a.source = S.source);
+        const A = new Promise((E, I) => R(l, void 0, void 0, function* () {
           try {
             if (this.engine.client.currentState !== Ze.CONNECTED) {
               this.log.debug("deferring track publication until signal is connected", Object.assign(Object.assign({}, this.logContext), {
-                track: Oe(a)
+                track: Ne(a)
               }));
               let O = !1;
               const _ = setTimeout(() => {
-                O = !0, a.stop(), B(new e0("publishing rejected as engine not connected within timeout", 408));
+                O = !0, a.stop(), I(new e0("publishing rejected as engine not connected within timeout", 408));
               }, 15e3);
               if (yield this.waitUntilEngineConnected(), clearTimeout(_), O)
                 return;
@@ -25767,15 +25767,15 @@ class cR extends iS {
                 const O = yield this.publish(a, S, C);
                 E(O);
               } catch (O) {
-                B(O);
+                I(O);
               }
           } catch (O) {
-            B(O);
+            I(O);
           }
         }));
-        l.pendingPublishPromises.set(a, R);
+        l.pendingPublishPromises.set(a, A);
         try {
-          return yield R;
+          return yield A;
         } catch (E) {
           throw E;
         } finally {
@@ -25789,88 +25789,88 @@ class cR extends iS {
   }
   hasPermissionsToPublish(e) {
     if (!this.permissions)
-      return this.log.warn("no permissions present for publishing track", Object.assign(Object.assign({}, this.logContext), Oe(e))), !1;
+      return this.log.warn("no permissions present for publishing track", Object.assign(Object.assign({}, this.logContext), Ne(e))), !1;
     const {
       canPublish: t,
       canPublishSources: a
     } = this.permissions;
-    return t && (a.length === 0 || a.map((r) => wE(r)).includes(e.source)) ? !0 : (this.log.warn("insufficient permissions to publish", Object.assign(Object.assign({}, this.logContext), Oe(e))), !1);
+    return t && (a.length === 0 || a.map((r) => wE(r)).includes(e.source)) ? !0 : (this.log.warn("insufficient permissions to publish", Object.assign(Object.assign({}, this.logContext), Ne(e))), !1);
   }
   publish(e, t, a) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var r, l, u, d, h, f, g, v, b, S;
       if (!this.hasPermissionsToPublish(e))
         throw new e0("failed to publish track, insufficient permissions", 403);
-      Array.from(this.trackPublications.values()).find((Y) => Rs(e) && Y.source === e.source) && e.source !== $.Source.Unknown && this.log.info("publishing a second track with the same source: ".concat(e.source), Object.assign(Object.assign({}, this.logContext), Oe(e))), t.stopMicTrackOnMute && zn(e) && (e.stopOnMute = !0), e.source === $.Source.ScreenShare && wa() && (t.simulcast = !1), t.videoCodec === "av1" && !NE() && (t.videoCodec = void 0), t.videoCodec === "vp9" && !PE() && (t.videoCodec = void 0), t.videoCodec === void 0 && (t.videoCodec = Mh), this.enabledPublishVideoCodecs.length > 0 && (this.enabledPublishVideoCodecs.some((Y) => t.videoCodec === jr(Y.mime)) || (t.videoCodec = jr(this.enabledPublishVideoCodecs[0].mime)));
+      Array.from(this.trackPublications.values()).find((K) => Rs(e) && K.source === e.source) && e.source !== W.Source.Unknown && this.log.info("publishing a second track with the same source: ".concat(e.source), Object.assign(Object.assign({}, this.logContext), Ne(e))), t.stopMicTrackOnMute && zn(e) && (e.stopOnMute = !0), e.source === W.Source.ScreenShare && wa() && (t.simulcast = !1), t.videoCodec === "av1" && !NE() && (t.videoCodec = void 0), t.videoCodec === "vp9" && !PE() && (t.videoCodec = void 0), t.videoCodec === void 0 && (t.videoCodec = Mh), this.enabledPublishVideoCodecs.length > 0 && (this.enabledPublishVideoCodecs.some((K) => t.videoCodec === jr(K.mime)) || (t.videoCodec = jr(this.enabledPublishVideoCodecs[0].mime)));
       const C = t.videoCodec;
       e.on(re.Muted, this.onTrackMuted), e.on(re.Unmuted, this.onTrackUnmuted), e.on(re.Ended, this.handleTrackEnded), e.on(re.UpstreamPaused, this.onTrackUpstreamPaused), e.on(re.UpstreamResumed, this.onTrackUpstreamResumed), e.on(re.AudioTrackFeatureUpdate, this.onTrackFeatureUpdate);
-      const R = [], E = !(!((r = t.dtx) !== null && r !== void 0) || r), B = e.getSourceTrackSettings();
-      B.autoGainControl && R.push(kt.TF_AUTO_GAIN_CONTROL), B.echoCancellation && R.push(kt.TF_ECHO_CANCELLATION), B.noiseSuppression && R.push(kt.TF_NOISE_SUPPRESSION), B.channelCount && B.channelCount > 1 && R.push(kt.TF_STEREO), E && R.push(kt.TF_NO_DTX), ci(e) && e.hasPreConnectBuffer && R.push(kt.TF_PRECONNECT_BUFFER);
+      const A = [], E = !(!((r = t.dtx) !== null && r !== void 0) || r), I = e.getSourceTrackSettings();
+      I.autoGainControl && A.push(_t.TF_AUTO_GAIN_CONTROL), I.echoCancellation && A.push(_t.TF_ECHO_CANCELLATION), I.noiseSuppression && A.push(_t.TF_NOISE_SUPPRESSION), I.channelCount && I.channelCount > 1 && A.push(_t.TF_STEREO), E && A.push(_t.TF_NO_DTX), ci(e) && e.hasPreConnectBuffer && A.push(_t.TF_PRECONNECT_BUFFER);
       const O = new Qr({
         // get local track id for use during publishing
         cid: e.mediaStreamTrack.id,
         name: t.name,
-        type: $.kindToProto(e.kind),
+        type: W.kindToProto(e.kind),
         muted: e.isMuted,
-        source: $.sourceToProto(e.source),
+        source: W.sourceToProto(e.source),
         disableDtx: E,
         encryption: this.encryptionType,
         stereo: a,
         disableRed: this.isE2EEEnabled || !(!((l = t.red) !== null && l !== void 0) || l),
         stream: t == null ? void 0 : t.stream,
         backupCodecPolicy: t == null ? void 0 : t.backupCodecPolicy,
-        audioFeatures: R
+        audioFeatures: A
       });
       let _;
-      if (e.kind === $.Kind.Video) {
-        let Y = {
+      if (e.kind === W.Kind.Video) {
+        let K = {
           width: 0,
           height: 0
         };
         try {
-          Y = yield e.waitForDimensions();
+          K = yield e.waitForDimensions();
         } catch {
           const J = (d = (u = this.roomOptions.videoCaptureDefaults) === null || u === void 0 ? void 0 : u.resolution) !== null && d !== void 0 ? d : Jr.h720.resolution;
-          Y = {
+          K = {
             width: J.width,
             height: J.height
-          }, this.log.error("could not determine track dimensions, using defaults", Object.assign(Object.assign(Object.assign({}, this.logContext), Oe(e)), {
-            dims: Y
+          }, this.log.error("could not determine track dimensions, using defaults", Object.assign(Object.assign(Object.assign({}, this.logContext), Ne(e)), {
+            dims: K
           }));
         }
-        O.width = Y.width, O.height = Y.height, Hi(e) && (Mn(C) && (e.source === $.Source.ScreenShare && (t.scalabilityMode = "L1T3", "contentHint" in e.mediaStreamTrack && (e.mediaStreamTrack.contentHint = "motion", this.log.info("forcing contentHint to motion for screenshare with SVC codecs", Object.assign(Object.assign({}, this.logContext), Oe(e))))), t.scalabilityMode = (h = t.scalabilityMode) !== null && h !== void 0 ? h : "L3T3_KEY"), O.simulcastCodecs = [new hh({
+        O.width = K.width, O.height = K.height, Hi(e) && (Mn(C) && (e.source === W.Source.ScreenShare && (t.scalabilityMode = "L1T3", "contentHint" in e.mediaStreamTrack && (e.mediaStreamTrack.contentHint = "motion", this.log.info("forcing contentHint to motion for screenshare with SVC codecs", Object.assign(Object.assign({}, this.logContext), Ne(e))))), t.scalabilityMode = (h = t.scalabilityMode) !== null && h !== void 0 ? h : "L3T3_KEY"), O.simulcastCodecs = [new hh({
           codec: C,
           cid: e.mediaStreamTrack.id
         })], t.backupCodec === !0 && (t.backupCodec = {
           codec: Mh
         }), t.backupCodec && C !== t.backupCodec.codec && // TODO remove this once e2ee is supported for backup codecs
-        O.encryption === bt.NONE && (this.roomOptions.dynacast || (this.roomOptions.dynacast = !0), O.simulcastCodecs.push(new hh({
+        O.encryption === Tt.NONE && (this.roomOptions.dynacast || (this.roomOptions.dynacast = !0), O.simulcastCodecs.push(new hh({
           codec: t.backupCodec.codec,
           cid: ""
-        })))), _ = Oh(e.source === $.Source.ScreenShare, O.width, O.height, t), O.layers = w0(O.width, O.height, _, Mn(t.videoCodec));
-      } else e.kind === $.Kind.Audio && (_ = [{
+        })))), _ = Oh(e.source === W.Source.ScreenShare, O.width, O.height, t), O.layers = w0(O.width, O.height, _, Mn(t.videoCodec));
+      } else e.kind === W.Kind.Audio && (_ = [{
         maxBitrate: (f = t.audioPreset) === null || f === void 0 ? void 0 : f.maxBitrate,
         priority: (v = (g = t.audioPreset) === null || g === void 0 ? void 0 : g.priority) !== null && v !== void 0 ? v : "high",
         networkPriority: (S = (b = t.audioPreset) === null || b === void 0 ? void 0 : b.priority) !== null && S !== void 0 ? S : "high"
       }]);
       if (!this.engine || this.engine.isClosed)
-        throw new yt("cannot publish track when not connected");
-      const x = () => A(this, void 0, void 0, function* () {
-        var Y, H, J;
+        throw new St("cannot publish track when not connected");
+      const x = () => R(this, void 0, void 0, function* () {
+        var K, G, J;
         if (!this.engine.pcManager)
-          throw new yt("pcManager is not ready");
-        if (e.sender = yield this.engine.createSender(e, t, _), this.emit(ce.LocalSenderCreated, e.sender, e), Hi(e) && ((Y = t.degradationPreference) !== null && Y !== void 0 || (t.degradationPreference = V_(e)), e.setDegradationPreference(t.degradationPreference)), _)
-          if (wa() && e.kind === $.Kind.Audio) {
-            let ie;
-            for (const Z of this.engine.pcManager.publisher.getTransceivers())
-              if (Z.sender === e.sender) {
-                ie = Z;
+          throw new St("pcManager is not ready");
+        if (e.sender = yield this.engine.createSender(e, t, _), this.emit(ce.LocalSenderCreated, e.sender, e), Hi(e) && ((K = t.degradationPreference) !== null && K !== void 0 || (t.degradationPreference = V_(e)), e.setDegradationPreference(t.degradationPreference)), _)
+          if (wa() && e.kind === W.Kind.Audio) {
+            let ee;
+            for (const te of this.engine.pcManager.publisher.getTransceivers())
+              if (te.sender === e.sender) {
+                ee = te;
                 break;
               }
-            ie && this.engine.pcManager.publisher.setTrackCodecBitrate({
-              transceiver: ie,
+            ee && this.engine.pcManager.publisher.setTrackCodecBitrate({
+              transceiver: ee,
               codec: "opus",
-              maxbr: !((H = _[0]) === null || H === void 0) && H.maxBitrate ? _[0].maxBitrate / 1e3 : 0
+              maxbr: !((G = _[0]) === null || G === void 0) && G.maxBitrate ? _[0].maxBitrate / 1e3 : 0
             });
           } else e.codec && Mn(e.codec) && (!((J = _[0]) === null || J === void 0) && J.maxBitrate) && this.engine.pcManager.publisher.setTrackCodecBitrate({
             cid: O.cid,
@@ -25880,30 +25880,30 @@ class cR extends iS {
         yield this.engine.negotiate();
       });
       let N;
-      const F = new Promise((Y, H) => A(this, void 0, void 0, function* () {
+      const z = new Promise((K, G) => R(this, void 0, void 0, function* () {
         var J;
         try {
-          N = yield this.engine.addTrack(O), Y(N);
-        } catch (ie) {
-          e.sender && (!((J = this.engine.pcManager) === null || J === void 0) && J.publisher) && (this.engine.pcManager.publisher.removeTrack(e.sender), yield this.engine.negotiate().catch((Z) => {
-            this.log.error("failed to negotiate after removing track due to failed add track request", Object.assign(Object.assign(Object.assign({}, this.logContext), Oe(e)), {
-              error: Z
+          N = yield this.engine.addTrack(O), K(N);
+        } catch (ee) {
+          e.sender && (!((J = this.engine.pcManager) === null || J === void 0) && J.publisher) && (this.engine.pcManager.publisher.removeTrack(e.sender), yield this.engine.negotiate().catch((te) => {
+            this.log.error("failed to negotiate after removing track due to failed add track request", Object.assign(Object.assign(Object.assign({}, this.logContext), Ne(e)), {
+              error: te
             }));
-          })), H(ie);
+          })), G(ee);
         }
       }));
       if (this.enabledPublishVideoCodecs.length > 0)
-        N = (yield Promise.all([F, x()]))[0];
+        N = (yield Promise.all([z, x()]))[0];
       else {
-        N = yield F;
-        let Y;
-        if (N.codecs.forEach((H) => {
-          Y === void 0 && (Y = H.mimeType);
-        }), Y && e.kind === $.Kind.Video) {
-          const H = jr(Y);
-          H !== C && (this.log.debug("falling back to server selected codec", Object.assign(Object.assign(Object.assign({}, this.logContext), Oe(e)), {
-            codec: H
-          })), t.videoCodec = H, _ = Oh(e.source === $.Source.ScreenShare, O.width, O.height, t));
+        N = yield z;
+        let K;
+        if (N.codecs.forEach((G) => {
+          K === void 0 && (K = G.mimeType);
+        }), K && e.kind === W.Kind.Video) {
+          const G = jr(K);
+          G !== C && (this.log.debug("falling back to server selected codec", Object.assign(Object.assign(Object.assign({}, this.logContext), Ne(e)), {
+            codec: G
+          })), t.videoCodec = G, _ = Oh(e.source === W.Source.ScreenShare, O.width, O.height, t));
         }
         yield x();
       }
@@ -25911,64 +25911,64 @@ class cR extends iS {
         loggerName: this.roomOptions.loggerName,
         loggerContextCb: () => this.logContext
       });
-      if (Q.on(re.CpuConstrained, (Y) => this.onTrackCpuConstrained(Y, Q)), Q.options = t, e.sid = N.sid, this.log.debug("publishing ".concat(e.kind, " with encodings"), Object.assign(Object.assign({}, this.logContext), {
+      if (Q.on(re.CpuConstrained, (K) => this.onTrackCpuConstrained(K, Q)), Q.options = t, e.sid = N.sid, this.log.debug("publishing ".concat(e.kind, " with encodings"), Object.assign(Object.assign({}, this.logContext), {
         encodings: _,
         trackInfo: N
-      })), Hi(e) ? e.startMonitor(this.engine.client) : ci(e) && e.startMonitor(), this.addTrackPublication(Q), this.emit(ce.LocalTrackPublished, Q), ci(e) && N.audioFeatures.includes(kt.TF_PRECONNECT_BUFFER)) {
-        const Y = e.getPreConnectBuffer(), H = e.getPreConnectBufferMimeType();
+      })), Hi(e) ? e.startMonitor(this.engine.client) : ci(e) && e.startMonitor(), this.addTrackPublication(Q), this.emit(ce.LocalTrackPublished, Q), ci(e) && N.audioFeatures.includes(_t.TF_PRECONNECT_BUFFER)) {
+        const K = e.getPreConnectBuffer(), G = e.getPreConnectBufferMimeType();
         this.on(ce.LocalTrackSubscribed, (J) => {
           if (J.trackSid === N.sid) {
             if (!e.hasPreConnectBuffer) {
               this.log.warn("subscribe event came to late, buffer already closed", this.logContext);
               return;
             }
-            this.log.debug("finished recording preconnect buffer", Object.assign(Object.assign({}, this.logContext), Oe(e))), e.stopPreConnectBuffer();
+            this.log.debug("finished recording preconnect buffer", Object.assign(Object.assign({}, this.logContext), Ne(e))), e.stopPreConnectBuffer();
           }
-        }), Y && new Promise((ie, Z) => A(this, void 0, void 0, function* () {
-          var oe, Ae, q, ee, me, ge;
+        }), K && new Promise((ee, te) => R(this, void 0, void 0, function* () {
+          var ue, Ce, q, $, me, ye;
           try {
-            this.log.debug("waiting for agent", Object.assign(Object.assign({}, this.logContext), Oe(e)));
-            const ne = setTimeout(() => {
-              Z(new Error("agent not active within 10 seconds"));
+            this.log.debug("waiting for agent", Object.assign(Object.assign({}, this.logContext), Ne(e)));
+            const ae = setTimeout(() => {
+              te(new Error("agent not active within 10 seconds"));
             }, 1e4), se = yield this.waitUntilActiveAgentPresent();
-            clearTimeout(ne), this.log.debug("sending preconnect buffer", Object.assign(Object.assign({}, this.logContext), Oe(e)));
-            const de = yield this.streamBytes({
+            clearTimeout(ae), this.log.debug("sending preconnect buffer", Object.assign(Object.assign({}, this.logContext), Ne(e)));
+            const oe = yield this.streamBytes({
               name: "preconnect-buffer",
-              mimeType: H,
+              mimeType: G,
               topic: "lk.agent.pre-connect-audio-buffer",
               destinationIdentities: [se.identity],
               attributes: {
                 trackId: Q.trackSid,
-                sampleRate: String((me = B.sampleRate) !== null && me !== void 0 ? me : "48000"),
-                channels: String((ge = B.channelCount) !== null && ge !== void 0 ? ge : "1")
+                sampleRate: String((me = I.sampleRate) !== null && me !== void 0 ? me : "48000"),
+                channels: String((ye = I.channelCount) !== null && ye !== void 0 ? ye : "1")
               }
             });
             try {
-              for (var Ce = !0, M = fi(Y), V; V = yield M.next(), oe = V.done, !oe; Ce = !0) {
-                ee = V.value, Ce = !1;
-                const ye = ee;
-                yield de.write(ye);
+              for (var ke = !0, M = fi(K), V; V = yield M.next(), ue = V.done, !ue; ke = !0) {
+                $ = V.value, ke = !1;
+                const fe = $;
+                yield oe.write(fe);
               }
-            } catch (ye) {
-              Ae = {
-                error: ye
+            } catch (fe) {
+              Ce = {
+                error: fe
               };
             } finally {
               try {
-                !Ce && !oe && (q = M.return) && (yield q.call(M));
+                !ke && !ue && (q = M.return) && (yield q.call(M));
               } finally {
-                if (Ae) throw Ae.error;
+                if (Ce) throw Ce.error;
               }
             }
-            yield de.close(), ie();
-          } catch (ne) {
-            Z(ne);
+            yield oe.close(), ee();
+          } catch (ae) {
+            te(ae);
           }
         })).then(() => {
-          this.log.debug("preconnect buffer sent successfully", Object.assign(Object.assign({}, this.logContext), Oe(e)));
-        }).catch((ie) => {
-          this.log.error("error sending preconnect buffer", Object.assign(Object.assign(Object.assign({}, this.logContext), Oe(e)), {
-            error: ie
+          this.log.debug("preconnect buffer sent successfully", Object.assign(Object.assign({}, this.logContext), Ne(e)));
+        }).catch((ee) => {
+          this.log.error("error sending preconnect buffer", Object.assign(Object.assign(Object.assign({}, this.logContext), Ne(e)), {
+            error: ee
           }));
         });
       }
@@ -25982,9 +25982,9 @@ class cR extends iS {
    * publish additional codec to existing track
    */
   publishAdditionalCodecForTrack(e, t, a) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var r;
-      if (this.encryptionType !== bt.NONE)
+      if (this.encryptionType !== Tt.NONE)
         return;
       let l;
       if (this.trackPublications.forEach((S) => {
@@ -25995,7 +25995,7 @@ class cR extends iS {
         throw new mi("track is not a video track");
       const u = Object.assign(Object.assign({}, (r = this.roomOptions) === null || r === void 0 ? void 0 : r.publishDefaults), a), d = z_(e, t, u);
       if (!d) {
-        this.log.info("backup codec has been disabled, ignoring request to add additional codec for track", Object.assign(Object.assign({}, this.logContext), Oe(e)));
+        this.log.info("backup codec has been disabled, ignoring request to add additional codec for track", Object.assign(Object.assign({}, this.logContext), Ne(e)));
         return;
       }
       const h = e.addSimulcastTrack(t, d);
@@ -26003,9 +26003,9 @@ class cR extends iS {
         return;
       const f = new Qr({
         cid: h.mediaStreamTrack.id,
-        type: $.kindToProto(e.kind),
+        type: W.kindToProto(e.kind),
         muted: e.isMuted,
-        source: $.sourceToProto(e.source),
+        source: W.sourceToProto(e.source),
         sid: e.sid,
         simulcastCodecs: [{
           codec: u.videoCodec,
@@ -26013,8 +26013,8 @@ class cR extends iS {
         }]
       });
       if (f.layers = w0(f.width, f.height, d), !this.engine || this.engine.isClosed)
-        throw new yt("cannot publish track when not connected");
-      const g = () => A(this, void 0, void 0, function* () {
+        throw new St("cannot publish track when not connected");
+      const g = () => R(this, void 0, void 0, function* () {
         yield this.engine.createSimulcastSender(e, h, u, d), yield this.engine.negotiate();
       }), b = (yield Promise.all([this.engine.addTrack(f), g()]))[0];
       this.log.debug("published ".concat(t, " for track ").concat(e.sid), Object.assign(Object.assign({}, this.logContext), {
@@ -26024,13 +26024,13 @@ class cR extends iS {
     });
   }
   unpublishTrack(e, t) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var a, r;
       if (Rs(e)) {
         const f = this.pendingPublishPromises.get(e);
-        f && (this.log.info("awaiting publish promise before attempting to unpublish", Object.assign(Object.assign({}, this.logContext), Oe(e))), yield f);
+        f && (this.log.info("awaiting publish promise before attempting to unpublish", Object.assign(Object.assign({}, this.logContext), Ne(e))), yield f);
       }
-      const l = this.getPublicationForTrack(e), u = l ? Oe(l) : void 0;
+      const l = this.getPublicationForTrack(e), u = l ? Ne(l) : void 0;
       if (this.log.debug("unpublishing track", Object.assign(Object.assign({}, this.logContext), u)), !l || !l.track) {
         this.log.warn("track was not unpublished because no publication was found", Object.assign(Object.assign({}, this.logContext), u));
         return;
@@ -26053,10 +26053,10 @@ class cR extends iS {
           }));
         }
       switch (this.trackPublications.delete(l.trackSid), l.kind) {
-        case $.Kind.Audio:
+        case W.Kind.Audio:
           this.audioTrackPublications.delete(l.trackSid);
           break;
-        case $.Kind.Video:
+        case W.Kind.Video:
           this.videoTrackPublications.delete(l.trackSid);
           break;
       }
@@ -26064,23 +26064,23 @@ class cR extends iS {
     });
   }
   unpublishTracks(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       return (yield Promise.all(e.map((a) => this.unpublishTrack(a)))).filter((a) => !!a);
     });
   }
   republishAllTracks(e) {
-    return A(this, arguments, void 0, function(t) {
+    return R(this, arguments, void 0, function(t) {
       var a = this;
       let r = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : !0;
       return (function* () {
-        a.republishPromise && (yield a.republishPromise), a.republishPromise = new Promise((l, u) => A(a, void 0, void 0, function* () {
+        a.republishPromise && (yield a.republishPromise), a.republishPromise = new Promise((l, u) => R(a, void 0, void 0, function* () {
           try {
             const d = [];
             this.trackPublications.forEach((h) => {
               h.track && (t && (h.options = Object.assign(Object.assign({}, h.options), t)), d.push(h));
-            }), yield Promise.all(d.map((h) => A(this, void 0, void 0, function* () {
+            }), yield Promise.all(d.map((h) => R(this, void 0, void 0, function* () {
               const f = h.track;
-              yield this.unpublishTrack(f, !1), r && !f.isMuted && f.source !== $.Source.ScreenShare && f.source !== $.Source.ScreenShareAudio && (ci(f) || Hi(f)) && !f.isUserProvided && (this.log.debug("restarting existing track", Object.assign(Object.assign({}, this.logContext), {
+              yield this.unpublishTrack(f, !1), r && !f.isMuted && f.source !== W.Source.ScreenShare && f.source !== W.Source.ScreenShareAudio && (ci(f) || Hi(f)) && !f.isUserProvided && (this.log.debug("restarting existing track", Object.assign(Object.assign({}, this.logContext), {
                 track: h.trackSid
               })), yield f.restartTrack()), yield this.publishOrRepublishTrack(f, h.options, !0);
             }))), l();
@@ -26101,18 +26101,18 @@ class cR extends iS {
    * @param options optionally specify a `reliable`, `topic` and `destination`
    */
   publishData(e) {
-    return A(this, arguments, void 0, function(t) {
+    return R(this, arguments, void 0, function(t) {
       var a = this;
       let r = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
       return (function* () {
-        const l = r.reliable ? xe.RELIABLE : xe.LOSSY, u = r.destinationIdentities, d = r.topic;
+        const l = r.reliable ? Me.RELIABLE : Me.LOSSY, u = r.destinationIdentities, d = r.topic;
         let h = new Hh({
           participantIdentity: a.identity,
           payload: t,
           destinationIdentities: u,
           topic: d
         });
-        const f = new Bt({
+        const f = new Ft({
           kind: l,
           value: {
             case: "user",
@@ -26130,9 +26130,9 @@ class cR extends iS {
    * @param digit DTMF digit
    */
   publishDtmf(e, t) {
-    return A(this, void 0, void 0, function* () {
-      const a = new Bt({
-        kind: xe.RELIABLE,
+    return R(this, void 0, void 0, function* () {
+      const a = new Ft({
+        kind: Me.RELIABLE,
         value: {
           case: "sipDtmf",
           value: new By({
@@ -26141,18 +26141,18 @@ class cR extends iS {
           })
         }
       });
-      yield this.engine.sendDataPacket(a, xe.RELIABLE);
+      yield this.engine.sendDataPacket(a, Me.RELIABLE);
     });
   }
   /** @deprecated Consider migrating to {@link sendText} */
   sendChatMessage(e, t) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       const a = {
         id: crypto.randomUUID(),
         message: e,
         timestamp: Date.now(),
         attachedFiles: t == null ? void 0 : t.attachments
-      }, r = new Bt({
+      }, r = new Ft({
         value: {
           case: "chatMessage",
           value: new Kl(Object.assign(Object.assign({}, a), {
@@ -26160,16 +26160,16 @@ class cR extends iS {
           }))
         }
       });
-      return yield this.engine.sendDataPacket(r, xe.RELIABLE), this.emit(ce.ChatMessage, a), a;
+      return yield this.engine.sendDataPacket(r, Me.RELIABLE), this.emit(ce.ChatMessage, a), a;
     });
   }
   /** @deprecated Consider migrating to {@link sendText} */
   editChatMessage(e, t) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       const a = Object.assign(Object.assign({}, t), {
         message: e,
         editTimestamp: Date.now()
-      }), r = new Bt({
+      }), r = new Ft({
         value: {
           case: "chatMessage",
           value: new Kl(Object.assign(Object.assign({}, a), {
@@ -26178,7 +26178,7 @@ class cR extends iS {
           }))
         }
       });
-      return yield this.engine.sendDataPacket(r, xe.RELIABLE), this.emit(ce.ChatMessage, a), a;
+      return yield this.engine.sendDataPacket(r, Me.RELIABLE), this.emit(ce.ChatMessage, a), a;
     });
   }
   /**
@@ -26189,7 +26189,7 @@ class cR extends iS {
    * @param options.topic Topic identifier used to route the stream to appropriate handlers.
    */
   sendText(e, t) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       return this.roomOutgoingDataStreamManager.sendText(e, t);
     });
   }
@@ -26203,7 +26203,7 @@ class cR extends iS {
    * @experimental CAUTION, might get removed in a minor release
    */
   streamText(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       return this.roomOutgoingDataStreamManager.streamText(e);
     });
   }
@@ -26213,7 +26213,7 @@ class cR extends iS {
    * @param options.onProgress A callback function used to monitor the upload progress percentage.
    */
   sendFile(e, t) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       return this.roomOutgoingDataStreamManager.sendFile(e, t);
     });
   }
@@ -26224,7 +26224,7 @@ class cR extends iS {
    * @param options.topic Topic identifier used to route the stream to appropriate handlers.
    */
   streamBytes(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       return this.roomOutgoingDataStreamManager.streamBytes(e);
     });
   }
@@ -26235,7 +26235,7 @@ class cR extends iS {
    * @throws Error on failure. Details in `message`.
    */
   performRpc(e) {
-    return A(this, arguments, void 0, function(t) {
+    return R(this, arguments, void 0, function(t) {
       var a = this;
       let {
         destinationIdentity: r,
@@ -26244,7 +26244,7 @@ class cR extends iS {
         responseTimeout: d = 15e3
       } = t;
       return (function* () {
-        return new Promise((g, v) => A(a, void 0, void 0, function* () {
+        return new Promise((g, v) => R(a, void 0, void 0, function* () {
           var b, S, k, C;
           if (uf(u) > Qb) {
             v(ot.builtIn("REQUEST_PAYLOAD_TOO_LARGE"));
@@ -26254,14 +26254,14 @@ class cR extends iS {
             v(ot.builtIn("UNSUPPORTED_SERVER"));
             return;
           }
-          const R = Math.max(d, 8e3), E = crypto.randomUUID();
-          yield this.publishRpcRequest(r, E, l, u, R);
-          const B = setTimeout(() => {
+          const A = Math.max(d, 8e3), E = crypto.randomUUID();
+          yield this.publishRpcRequest(r, E, l, u, A);
+          const I = setTimeout(() => {
             this.pendingAcks.delete(E), v(ot.builtIn("CONNECTION_TIMEOUT")), this.pendingResponses.delete(E), clearTimeout(O);
           }, 7e3);
           this.pendingAcks.set(E, {
             resolve: () => {
-              clearTimeout(B);
+              clearTimeout(I);
             },
             participantIdentity: r
           });
@@ -26270,7 +26270,7 @@ class cR extends iS {
           }, d);
           this.pendingResponses.set(E, {
             resolve: (_, x) => {
-              clearTimeout(O), this.pendingAcks.has(E) && (this.log.warn("RPC response received before ack", E), this.pendingAcks.delete(E), clearTimeout(B)), x ? v(x) : g(_ ?? "");
+              clearTimeout(O), this.pendingAcks.has(E) && (this.log.warn("RPC response received before ack", E), this.pendingAcks.delete(E), clearTimeout(I)), x ? v(x) : g(_ ?? "");
             },
             participantIdentity: r
           });
@@ -26321,10 +26321,10 @@ class cR extends iS {
   }
   /** @internal */
   publishRpcRequest(e, t, a, r, l) {
-    return A(this, void 0, void 0, function* () {
-      const u = new Bt({
+    return R(this, void 0, void 0, function* () {
+      const u = new Ft({
         destinationIdentities: [e],
-        kind: xe.RELIABLE,
+        kind: Me.RELIABLE,
         value: {
           case: "rpcRequest",
           value: new Gh({
@@ -26336,7 +26336,7 @@ class cR extends iS {
           })
         }
       });
-      yield this.engine.sendDataPacket(u, xe.RELIABLE);
+      yield this.engine.sendDataPacket(u, Me.RELIABLE);
     });
   }
   /** @internal */
@@ -26362,7 +26362,7 @@ class cR extends iS {
       const l = this.trackPublications.get(t.sid);
       if (l) {
         const u = l.isMuted || ((r = (a = l.track) === null || a === void 0 ? void 0 : a.isUpstreamPaused) !== null && r !== void 0 ? r : !1);
-        u !== t.muted && (this.log.debug("updating server mute state after reconcile", Object.assign(Object.assign(Object.assign({}, this.logContext), Oe(l)), {
+        u !== t.muted && (this.log.debug("updating server mute state after reconcile", Object.assign(Object.assign(Object.assign({}, this.logContext), Ne(l)), {
           mutedOnServer: u
         })), this.engine.client.sendMuteTrack(t.sid, u));
       }
@@ -26384,7 +26384,7 @@ class cR extends iS {
     }), t;
   }
   waitForPendingPublicationOfSource(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       const a = Date.now();
       for (; Date.now() < a + 1e4; ) {
         const r = Array.from(this.pendingPublishPromises.entries()).find((l) => {
@@ -26393,7 +26393,7 @@ class cR extends iS {
         });
         if (r)
           return r[1];
-        yield Ot(20);
+        yield Nt(20);
       }
     });
   }
@@ -26526,7 +26526,7 @@ class uR extends ui {
       disabled: !this.isEnabled,
       fps: this.fps
     });
-    if (this.kind === $.Kind.Video) {
+    if (this.kind === W.Kind.Video) {
       let t = this.requestedVideoDimensions;
       if (this.videoDimensionsAdaptiveStream !== void 0)
         if (t)
@@ -26563,7 +26563,7 @@ class ec extends iS {
   }
   addTrackPublication(e) {
     super.addTrackPublication(e), e.on(re.UpdateSettings, (t) => {
-      this.log.debug("send update settings", Object.assign(Object.assign(Object.assign({}, this.logContext), Oe(e)), {
+      this.log.debug("send update settings", Object.assign(Object.assign(Object.assign({}, this.logContext), Ne(e)), {
         settings: t
       })), this.signalClient.sendUpdateTrackSettings(t);
     }), e.on(re.UpdateSubscription, (t) => {
@@ -26599,7 +26599,7 @@ class ec extends iS {
    * if no track exists the volume will be applied when the microphone track is added
    */
   setVolume(e) {
-    let t = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : $.Source.Microphone;
+    let t = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : W.Source.Microphone;
     this.volumeMap.set(t, e);
     const a = this.getTrackPublication(t);
     a && a.track && a.track.setVolume(e);
@@ -26608,7 +26608,7 @@ class ec extends iS {
    * gets the volume on the participant's microphone track
    */
   getVolume() {
-    let e = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : $.Source.Microphone;
+    let e = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : W.Source.Microphone;
     const t = this.getTrackPublication(e);
     return t && t.track ? t.track.getVolume() : this.volumeMap.get(e);
   }
@@ -26630,7 +26630,7 @@ class ec extends iS {
       return;
     }
     if (e.readyState === "ended") {
-      this.log.error("unable to subscribe because MediaStreamTrack is ended. Do not call MediaStreamTrack.stop()", Object.assign(Object.assign({}, this.logContext), Oe(d))), this.emit(ce.TrackSubscriptionFailed, t);
+      this.log.error("unable to subscribe because MediaStreamTrack is ended. Do not call MediaStreamTrack.stop()", Object.assign(Object.assign({}, this.logContext), Ne(d))), this.emit(ce.TrackSubscriptionFailed, t);
       return;
     }
     const h = e.kind === "video";
@@ -26658,7 +26658,7 @@ class ec extends iS {
       if (d)
         d.updateInfo(r);
       else {
-        const h = $.kindFromProto(r.type);
+        const h = W.kindFromProto(r.type);
         if (!h)
           return;
         d = new uR(h, r, (l = this.signalClient.connectOptions) === null || l === void 0 ? void 0 : l.autoSubscribe, {
@@ -26666,14 +26666,14 @@ class ec extends iS {
           loggerName: (u = this.loggerOptions) === null || u === void 0 ? void 0 : u.loggerName
         }), d.updateInfo(r), a.set(r.sid, d);
         const f = Array.from(this.trackPublications.values()).find((g) => g.source === (d == null ? void 0 : d.source));
-        f && d.source !== $.Source.Unknown && this.log.debug("received a second track publication for ".concat(this.identity, " with the same source: ").concat(d.source), Object.assign(Object.assign({}, this.logContext), {
-          oldTrack: Oe(f),
-          newTrack: Oe(d)
+        f && d.source !== W.Source.Unknown && this.log.debug("received a second track publication for ".concat(this.identity, " with the same source: ").concat(d.source), Object.assign(Object.assign({}, this.logContext), {
+          oldTrack: Ne(f),
+          newTrack: Ne(d)
         })), this.addTrackPublication(d);
       }
       t.set(r.sid, d);
     }), this.trackPublications.forEach((r) => {
-      t.has(r.trackSid) || (this.log.trace("detected removed track on remote participant, unpublishing", Object.assign(Object.assign({}, this.logContext), Oe(r))), this.unpublishTrack(r.trackSid, !0));
+      t.has(r.trackSid) || (this.log.trace("detected removed track on remote participant, unpublishing", Object.assign(Object.assign({}, this.logContext), Ne(r))), this.unpublishTrack(r.trackSid, !0));
     }), a.forEach((r) => {
       this.emit(ce.TrackPublished, r);
     }), !0;
@@ -26687,10 +26687,10 @@ class ec extends iS {
       track: r
     } = a;
     switch (r && (r.stop(), a.setTrack(void 0)), this.trackPublications.delete(e), a.kind) {
-      case $.Kind.Audio:
+      case W.Kind.Audio:
         this.audioTrackPublications.delete(e);
         break;
-      case $.Kind.Video:
+      case W.Kind.Video:
         this.videoTrackPublications.delete(e);
         break;
     }
@@ -26700,7 +26700,7 @@ class ec extends iS {
    * @internal
    */
   setAudioOutput(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       this.audioOutput = e;
       const t = [];
       this.audioTrackPublications.forEach((a) => {
@@ -26734,7 +26734,7 @@ class Os extends Vn.EventEmitter {
    */
   constructor(e) {
     var t, a, r, l;
-    if (super(), t = this, this.state = je.Disconnected, this.activeSpeakers = [], this.isE2EEEnabled = !1, this.audioEnabled = !0, this.isVideoPlaybackBlocked = !1, this.log = Re, this.bufferedEvents = [], this.isResuming = !1, this.rpcHandlers = /* @__PURE__ */ new Map(), this.connect = (u, d, h) => A(this, void 0, void 0, function* () {
+    if (super(), t = this, this.state = je.Disconnected, this.activeSpeakers = [], this.isE2EEEnabled = !1, this.audioEnabled = !0, this.isVideoPlaybackBlocked = !1, this.log = we, this.bufferedEvents = [], this.isResuming = !1, this.rpcHandlers = /* @__PURE__ */ new Map(), this.connect = (u, d, h) => R(this, void 0, void 0, function* () {
       var f;
       if (!IE())
         throw jn() ? Error("WebRTC isn't detected, have you called registerGlobals?") : Error("LiveKit doesn't seem to be supported on this browser. Try to update your browser and make sure no browser extensions are disabling webRTC.");
@@ -26751,20 +26751,20 @@ class Os extends Vn.EventEmitter {
           error: S
         }));
       }));
-      const v = (S, k, C) => A(this, void 0, void 0, function* () {
-        var R, E;
+      const v = (S, k, C) => R(this, void 0, void 0, function* () {
+        var A, E;
         this.abortController && this.abortController.abort();
-        const B = new AbortController();
-        this.abortController = B, g == null || g();
+        const I = new AbortController();
+        this.abortController = I, g == null || g();
         try {
-          if (yield As.getInstance().getBackOffPromise(u), B.signal.aborted)
+          if (yield As.getInstance().getBackOffPromise(u), I.signal.aborted)
             throw Te.cancelled("Connection attempt aborted");
-          yield this.attemptConnection(C ?? u, d, h, B), this.abortController = void 0, S();
+          yield this.attemptConnection(C ?? u, d, h, I), this.abortController = void 0, S();
         } catch (O) {
           if (this.regionUrlProvider && O instanceof Te && O.reason !== et.Cancelled && O.reason !== et.NotAllowed) {
             let _ = null;
             try {
-              this.log.debug("Fetching next region"), _ = yield this.regionUrlProvider.getNextBestRegionUrl((R = this.abortController) === null || R === void 0 ? void 0 : R.signal);
+              this.log.debug("Fetching next region"), _ = yield this.regionUrlProvider.getNextBestRegionUrl((A = this.abortController) === null || A === void 0 ? void 0 : A.signal);
             } catch (x) {
               if (x instanceof Te && (x.status === 401 || x.reason === et.Cancelled)) {
                 this.handleDisconnect(this.options.stopLocalTrackOnUnpublish), k(x);
@@ -26784,7 +26784,7 @@ class Os extends Vn.EventEmitter {
       }, () => {
         this.clearConnectionFutures();
       }), this.connectFuture.promise;
-    }), this.connectSignal = (u, d, h, f, g, v) => A(this, void 0, void 0, function* () {
+    }), this.connectSignal = (u, d, h, f, g, v) => R(this, void 0, void 0, function* () {
       var b, S, k;
       const C = yield h.join(u, d, {
         autoSubscribe: f.autoSubscribe,
@@ -26794,20 +26794,20 @@ class Os extends Vn.EventEmitter {
         websocketTimeout: f.websocketTimeout,
         singlePeerConnection: g.singlePeerConnection
       }, v.signal);
-      let R = C.serverInfo;
-      if (R || (R = {
+      let A = C.serverInfo;
+      if (A || (A = {
         version: C.serverVersion,
         region: C.serverRegion
-      }), this.serverInfo = R, this.log.debug("connected to Livekit Server ".concat(Object.entries(R).map((E) => {
-        let [B, O] = E;
-        return "".concat(B, ": ").concat(O);
+      }), this.serverInfo = A, this.log.debug("connected to Livekit Server ".concat(Object.entries(A).map((E) => {
+        let [I, O] = E;
+        return "".concat(I, ": ").concat(O);
       }).join(", ")), {
         room: (b = C.room) === null || b === void 0 ? void 0 : b.name,
         roomSid: (S = C.room) === null || S === void 0 ? void 0 : S.sid,
         identity: (k = C.participant) === null || k === void 0 ? void 0 : k.identity
-      }), !R.version)
+      }), !A.version)
         throw new vE("unknown server version");
-      return R.version === "0.15.1" && this.options.dynacast && (this.log.debug("disabling dynacast due to server version", this.logContext), g.dynacast = !1), C;
+      return A.version === "0.15.1" && this.options.dynacast && (this.log.debug("disabling dynacast due to server version", this.logContext), g.dynacast = !1), C;
     }), this.applyJoinResponse = (u) => {
       const d = u.participant;
       if (this.localParticipant.sid = d.sid, this.localParticipant.identity = d.identity, this.localParticipant.setEnabledPublishCodecs(u.enabledPublishCodecs), this.e2eeManager)
@@ -26819,12 +26819,12 @@ class Os extends Vn.EventEmitter {
           }));
         }
       this.handleParticipantUpdates([d, ...u.otherParticipants]), u.room && this.handleRoomUpdate(u.room);
-    }, this.attemptConnection = (u, d, h, f) => A(this, void 0, void 0, function* () {
+    }, this.attemptConnection = (u, d, h, f) => R(this, void 0, void 0, function* () {
       var g, v;
       this.state === je.Reconnecting || this.isResuming || !((g = this.engine) === null || g === void 0) && g.pendingReconnect ? (this.log.info("Reconnection attempt replaced by new connection attempt", this.logContext), this.recreateEngine()) : this.maybeCreateEngine(), !((v = this.regionUrlProvider) === null || v === void 0) && v.isCloud() && this.engine.setRegionUrlProvider(this.regionUrlProvider), this.acquireAudioContext(), this.connOptions = Object.assign(Object.assign({}, cf), h), this.connOptions.rtcConfig && (this.engine.rtcConfig = this.connOptions.rtcConfig), this.connOptions.peerConnectionTimeout && (this.engine.peerConnectionTimeout = this.connOptions.peerConnectionTimeout);
       try {
         const b = yield this.connectSignal(u, d, this.engine, this.connOptions, this.options, f);
-        this.applyJoinResponse(b), this.setupLocalParticipantEvents(), this.emit(ae.SignalConnected);
+        this.applyJoinResponse(b), this.setupLocalParticipantEvents(), this.emit(ie.SignalConnected);
       } catch (b) {
         yield this.engine.close(), this.recreateEngine();
         const S = f.signal.aborted ? Te.cancelled("Signal connection aborted") : Te.serverUnreachable("could not establish signal connection");
@@ -26839,11 +26839,11 @@ class Os extends Vn.EventEmitter {
       } catch (b) {
         throw yield this.engine.close(), this.recreateEngine(), b;
       }
-      Jt() && this.options.disconnectOnPageLeave && (window.addEventListener("pagehide", this.onPageLeave), window.addEventListener("beforeunload", this.onPageLeave)), Jt() && window.addEventListener("freeze", this.onPageLeave), this.setAndEmitConnectionState(je.Connected), this.emit(ae.Connected), As.getInstance().resetFailedConnectionAttempts(u), this.registerConnectionReconcile(), this.regionUrlProvider && this.regionUrlProvider.notifyConnected();
+      Zt() && this.options.disconnectOnPageLeave && (window.addEventListener("pagehide", this.onPageLeave), window.addEventListener("beforeunload", this.onPageLeave)), Zt() && window.addEventListener("freeze", this.onPageLeave), this.setAndEmitConnectionState(je.Connected), this.emit(ie.Connected), As.getInstance().resetFailedConnectionAttempts(u), this.registerConnectionReconcile(), this.regionUrlProvider && this.regionUrlProvider.notifyConnected();
     }), this.disconnect = function() {
       for (var u = arguments.length, d = new Array(u), h = 0; h < u; h++)
         d[h] = arguments[h];
-      return A(t, [...d], void 0, function() {
+      return R(t, [...d], void 0, function() {
         var f = this;
         let g = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : !0;
         return (function* () {
@@ -26864,10 +26864,10 @@ class Os extends Vn.EventEmitter {
           }
         })();
       });
-    }, this.onPageLeave = () => A(this, void 0, void 0, function* () {
+    }, this.onPageLeave = () => R(this, void 0, void 0, function* () {
       this.log.info("Page leave detected, disconnecting", this.logContext), yield this.disconnect();
-    }), this.startAudio = () => A(this, void 0, void 0, function* () {
-      const u = [], d = Zt();
+    }), this.startAudio = () => R(this, void 0, void 0, function* () {
+      const u = [], d = Wt();
       if (d && d.os === "iOS") {
         const h = "livekit-dummy-audio-el";
         let f = document.getElementById(h);
@@ -26878,7 +26878,7 @@ class Os extends Vn.EventEmitter {
           const v = new MediaStream([g]);
           f.srcObject = v, document.addEventListener("visibilitychange", () => {
             f && (f.srcObject = document.hidden ? null : v, document.hidden || (this.log.debug("page visible again, triggering startAudio to resume playback and update playback status", this.logContext), this.startAudio()));
-          }), document.body.append(f), this.once(ae.Disconnected, () => {
+          }), document.body.append(f), this.once(ie.Disconnected, () => {
             f == null || f.remove(), f = null;
           });
         }
@@ -26896,7 +26896,7 @@ class Os extends Vn.EventEmitter {
       } catch (h) {
         throw this.handleAudioPlaybackFailed(h), h;
       }
-    }), this.startVideo = () => A(this, void 0, void 0, function* () {
+    }), this.startVideo = () => R(this, void 0, void 0, function* () {
       const u = [];
       for (const d of this.remoteParticipants.values())
         d.videoTrackPublications.forEach((h) => {
@@ -26914,8 +26914,8 @@ class Os extends Vn.EventEmitter {
       this.clearConnectionReconcile(), this.isResuming = !1;
       for (const u of this.remoteParticipants.values())
         this.handleParticipantDisconnected(u.identity, u);
-      this.setAndEmitConnectionState(je.Reconnecting) && this.emit(ae.Reconnecting);
-    }, this.handleSignalRestarted = (u) => A(this, void 0, void 0, function* () {
+      this.setAndEmitConnectionState(je.Reconnecting) && this.emit(ie.Reconnecting);
+    }, this.handleSignalRestarted = (u) => R(this, void 0, void 0, function* () {
       this.log.debug("signal reconnected to server, region ".concat(u.serverRegion), Object.assign(Object.assign({}, this.logContext), {
         region: u.serverRegion
       })), this.bufferedEvents = [], this.applyJoinResponse(u);
@@ -26933,7 +26933,7 @@ class Os extends Vn.EventEmitter {
       } catch {
         return;
       }
-      this.setAndEmitConnectionState(je.Connected), this.emit(ae.Reconnected), this.registerConnectionReconcile(), this.emitBufferedEvents();
+      this.setAndEmitConnectionState(je.Connected), this.emit(ie.Reconnected), this.registerConnectionReconcile(), this.emitBufferedEvents();
     }), this.handleParticipantUpdates = (u) => {
       u.forEach((d) => {
         var h;
@@ -26956,7 +26956,7 @@ class Os extends Vn.EventEmitter {
         }
       }), h[this.localParticipant.sid] || (this.localParticipant.audioLevel = 0, this.localParticipant.setIsSpeaking(!1)), this.remoteParticipants.forEach((f) => {
         h[f.sid] || (f.audioLevel = 0, f.setIsSpeaking(!1));
-      }), this.activeSpeakers = d, this.emitWhenConnected(ae.ActiveSpeakersChanged, d);
+      }), this.activeSpeakers = d, this.emitWhenConnected(ie.ActiveSpeakersChanged, d);
     }, this.handleSpeakersChanged = (u) => {
       const d = /* @__PURE__ */ new Map();
       this.activeSpeakers.forEach((f) => {
@@ -26967,7 +26967,7 @@ class Os extends Vn.EventEmitter {
         f.sid === this.localParticipant.sid && (g = this.localParticipant), g && (g.audioLevel = f.level, g.setIsSpeaking(f.active), f.active ? d.set(f.sid, g) : d.delete(f.sid));
       });
       const h = Array.from(d.values());
-      h.sort((f, g) => g.audioLevel - f.audioLevel), this.activeSpeakers = h, this.emitWhenConnected(ae.ActiveSpeakersChanged, h);
+      h.sort((f, g) => g.audioLevel - f.audioLevel), this.activeSpeakers = h, this.emitWhenConnected(ie.ActiveSpeakersChanged, h);
     }, this.handleStreamStateUpdate = (u) => {
       u.streamStates.forEach((d) => {
         const h = this.getRemoteParticipantBySid(d.participantSid);
@@ -26976,8 +26976,8 @@ class Os extends Vn.EventEmitter {
         const f = h.getTrackPublicationBySid(d.trackSid);
         if (!f || !f.track)
           return;
-        const g = $.streamStateFromProto(d.state);
-        f.track.setStreamState(g), g !== f.track.streamState && (h.emit(ce.TrackStreamStateChanged, f, f.track.streamState), this.emitWhenConnected(ae.TrackStreamStateChanged, f, f.track.streamState, h));
+        const g = W.streamStateFromProto(d.state);
+        f.track.setStreamState(g), g !== f.track.streamState && (h.emit(ce.TrackStreamStateChanged, f, f.track.streamState), this.emitWhenConnected(ie.TrackStreamStateChanged, f, f.track.streamState, h));
       });
     }, this.handleSubscriptionPermissionUpdate = (u) => {
       const d = this.getRemoteParticipantBySid(u.participantSid);
@@ -27010,35 +27010,35 @@ class Os extends Vn.EventEmitter {
         this.handleIncomingRpcRequest(u.participantIdentity, f.id, f.method, f.payload, f.responseTimeoutMs, f.version);
       }
     }, this.handleUserPacket = (u, d, h, f) => {
-      this.emit(ae.DataReceived, d.payload, u, h, d.topic, f), u == null || u.emit(ce.DataReceived, d.payload, h, f);
+      this.emit(ie.DataReceived, d.payload, u, h, d.topic, f), u == null || u.emit(ce.DataReceived, d.payload, h, f);
     }, this.handleSipDtmf = (u, d) => {
-      this.emit(ae.SipDTMFReceived, d, u), u == null || u.emit(ce.SipDTMFReceived, d);
+      this.emit(ie.SipDTMFReceived, d, u), u == null || u.emit(ce.SipDTMFReceived, d);
     }, this.handleTranscription = (u, d) => {
       const h = d.transcribedParticipantIdentity === this.localParticipant.identity ? this.localParticipant : this.getParticipantByIdentity(d.transcribedParticipantIdentity), f = h == null ? void 0 : h.trackPublications.get(d.trackId), g = HE(d, this.transcriptionReceivedTimes);
-      f == null || f.emit(re.TranscriptionReceived, g), h == null || h.emit(ce.TranscriptionReceived, g, f), this.emit(ae.TranscriptionReceived, g, h, f);
+      f == null || f.emit(re.TranscriptionReceived, g), h == null || h.emit(ce.TranscriptionReceived, g, f), this.emit(ie.TranscriptionReceived, g, h, f);
     }, this.handleChatMessage = (u, d) => {
       const h = GE(d);
-      this.emit(ae.ChatMessage, h, u);
+      this.emit(ie.ChatMessage, h, u);
     }, this.handleMetrics = (u, d) => {
-      this.emit(ae.MetricsReceived, u, d);
+      this.emit(ie.MetricsReceived, u, d);
     }, this.handleDataStream = (u, d) => {
       this.incomingDataStreamManager.handleDataStreamPacket(u, d);
     }, this.bufferedSegments = /* @__PURE__ */ new Map(), this.handleAudioPlaybackStarted = () => {
-      this.canPlaybackAudio || (this.audioEnabled = !0, this.emit(ae.AudioPlaybackStatusChanged, !0));
+      this.canPlaybackAudio || (this.audioEnabled = !0, this.emit(ie.AudioPlaybackStatusChanged, !0));
     }, this.handleAudioPlaybackFailed = (u) => {
       this.log.warn("could not playback audio", Object.assign(Object.assign({}, this.logContext), {
         error: u
-      })), this.canPlaybackAudio && (this.audioEnabled = !1, this.emit(ae.AudioPlaybackStatusChanged, !1));
+      })), this.canPlaybackAudio && (this.audioEnabled = !1, this.emit(ie.AudioPlaybackStatusChanged, !1));
     }, this.handleVideoPlaybackStarted = () => {
-      this.isVideoPlaybackBlocked && (this.isVideoPlaybackBlocked = !1, this.emit(ae.VideoPlaybackStatusChanged, !0));
+      this.isVideoPlaybackBlocked && (this.isVideoPlaybackBlocked = !1, this.emit(ie.VideoPlaybackStatusChanged, !0));
     }, this.handleVideoPlaybackFailed = () => {
-      this.isVideoPlaybackBlocked || (this.isVideoPlaybackBlocked = !0, this.emit(ae.VideoPlaybackStatusChanged, !1));
-    }, this.handleDeviceChange = () => A(this, void 0, void 0, function* () {
+      this.isVideoPlaybackBlocked || (this.isVideoPlaybackBlocked = !0, this.emit(ie.VideoPlaybackStatusChanged, !1));
+    }, this.handleDeviceChange = () => R(this, void 0, void 0, function* () {
       var u;
-      ((u = Zt()) === null || u === void 0 ? void 0 : u.os) !== "iOS" && (yield this.selectDefaultDevices()), this.emit(ae.MediaDevicesChanged);
+      ((u = Wt()) === null || u === void 0 ? void 0 : u.os) !== "iOS" && (yield this.selectDefaultDevices()), this.emit(ie.MediaDevicesChanged);
     }), this.handleRoomUpdate = (u) => {
       const d = this.roomInfo;
-      this.roomInfo = u, d && d.metadata !== u.metadata && this.emitWhenConnected(ae.RoomMetadataChanged, u.metadata), (d == null ? void 0 : d.activeRecording) !== u.activeRecording && this.emitWhenConnected(ae.RecordingStatusChanged, u.activeRecording);
+      this.roomInfo = u, d && d.metadata !== u.metadata && this.emitWhenConnected(ie.RoomMetadataChanged, u.metadata), (d == null ? void 0 : d.activeRecording) !== u.activeRecording && this.emitWhenConnected(ie.RecordingStatusChanged, u.activeRecording);
     }, this.handleConnectionQualityUpdate = (u) => {
       u.updates.forEach((d) => {
         if (d.participantSid === this.localParticipant.sid) {
@@ -27049,38 +27049,38 @@ class Os extends Vn.EventEmitter {
         h && h.setConnectionQuality(d.quality);
       });
     }, this.onLocalParticipantMetadataChanged = (u) => {
-      this.emit(ae.ParticipantMetadataChanged, u, this.localParticipant);
+      this.emit(ie.ParticipantMetadataChanged, u, this.localParticipant);
     }, this.onLocalParticipantNameChanged = (u) => {
-      this.emit(ae.ParticipantNameChanged, u, this.localParticipant);
+      this.emit(ie.ParticipantNameChanged, u, this.localParticipant);
     }, this.onLocalAttributesChanged = (u) => {
-      this.emit(ae.ParticipantAttributesChanged, u, this.localParticipant);
+      this.emit(ie.ParticipantAttributesChanged, u, this.localParticipant);
     }, this.onLocalTrackMuted = (u) => {
-      this.emit(ae.TrackMuted, u, this.localParticipant);
+      this.emit(ie.TrackMuted, u, this.localParticipant);
     }, this.onLocalTrackUnmuted = (u) => {
-      this.emit(ae.TrackUnmuted, u, this.localParticipant);
+      this.emit(ie.TrackUnmuted, u, this.localParticipant);
     }, this.onTrackProcessorUpdate = (u) => {
       var d;
       (d = u == null ? void 0 : u.onPublish) === null || d === void 0 || d.call(u, this);
-    }, this.onLocalTrackPublished = (u) => A(this, void 0, void 0, function* () {
+    }, this.onLocalTrackPublished = (u) => R(this, void 0, void 0, function* () {
       var d, h, f, g, v, b;
-      (d = u.track) === null || d === void 0 || d.on(re.TrackProcessorUpdate, this.onTrackProcessorUpdate), (h = u.track) === null || h === void 0 || h.on(re.Restarted, this.onLocalTrackRestarted), (v = (g = (f = u.track) === null || f === void 0 ? void 0 : f.getProcessor()) === null || g === void 0 ? void 0 : g.onPublish) === null || v === void 0 || v.call(g, this), this.emit(ae.LocalTrackPublished, u, this.localParticipant), ci(u.track) && (yield u.track.checkForSilence()) && this.emit(ae.LocalAudioSilenceDetected, u);
+      (d = u.track) === null || d === void 0 || d.on(re.TrackProcessorUpdate, this.onTrackProcessorUpdate), (h = u.track) === null || h === void 0 || h.on(re.Restarted, this.onLocalTrackRestarted), (v = (g = (f = u.track) === null || f === void 0 ? void 0 : f.getProcessor()) === null || g === void 0 ? void 0 : g.onPublish) === null || v === void 0 || v.call(g, this), this.emit(ie.LocalTrackPublished, u, this.localParticipant), ci(u.track) && (yield u.track.checkForSilence()) && this.emit(ie.LocalAudioSilenceDetected, u);
       const S = yield (b = u.track) === null || b === void 0 ? void 0 : b.getDeviceId(!1), k = Eh(u.source);
-      k && S && S !== this.localParticipant.activeDeviceMap.get(k) && (this.localParticipant.activeDeviceMap.set(k, S), this.emit(ae.ActiveDeviceChanged, k, S));
+      k && S && S !== this.localParticipant.activeDeviceMap.get(k) && (this.localParticipant.activeDeviceMap.set(k, S), this.emit(ie.ActiveDeviceChanged, k, S));
     }), this.onLocalTrackUnpublished = (u) => {
       var d, h;
-      (d = u.track) === null || d === void 0 || d.off(re.TrackProcessorUpdate, this.onTrackProcessorUpdate), (h = u.track) === null || h === void 0 || h.off(re.Restarted, this.onLocalTrackRestarted), this.emit(ae.LocalTrackUnpublished, u, this.localParticipant);
-    }, this.onLocalTrackRestarted = (u) => A(this, void 0, void 0, function* () {
+      (d = u.track) === null || d === void 0 || d.off(re.TrackProcessorUpdate, this.onTrackProcessorUpdate), (h = u.track) === null || h === void 0 || h.off(re.Restarted, this.onLocalTrackRestarted), this.emit(ie.LocalTrackUnpublished, u, this.localParticipant);
+    }, this.onLocalTrackRestarted = (u) => R(this, void 0, void 0, function* () {
       const d = yield u.getDeviceId(!1), h = Eh(u.source);
-      h && d && d !== this.localParticipant.activeDeviceMap.get(h) && (this.log.debug("local track restarted, setting ".concat(h, " ").concat(d, " active"), this.logContext), this.localParticipant.activeDeviceMap.set(h, d), this.emit(ae.ActiveDeviceChanged, h, d));
+      h && d && d !== this.localParticipant.activeDeviceMap.get(h) && (this.log.debug("local track restarted, setting ".concat(h, " ").concat(d, " active"), this.logContext), this.localParticipant.activeDeviceMap.set(h, d), this.emit(ie.ActiveDeviceChanged, h, d));
     }), this.onLocalConnectionQualityChanged = (u) => {
-      this.emit(ae.ConnectionQualityChanged, u, this.localParticipant);
+      this.emit(ie.ConnectionQualityChanged, u, this.localParticipant);
     }, this.onMediaDevicesError = (u, d) => {
-      this.emit(ae.MediaDevicesError, u, d);
+      this.emit(ie.MediaDevicesError, u, d);
     }, this.onLocalParticipantPermissionsChanged = (u) => {
-      this.emit(ae.ParticipantPermissionsChanged, u, this.localParticipant);
+      this.emit(ie.ParticipantPermissionsChanged, u, this.localParticipant);
     }, this.onLocalChatMessageSent = (u) => {
-      this.emit(ae.ChatMessage, u, this.localParticipant);
-    }, this.setMaxListeners(100), this.remoteParticipants = /* @__PURE__ */ new Map(), this.sidToIdentity = /* @__PURE__ */ new Map(), this.options = Object.assign(Object.assign({}, k_), e), this.log = pi((a = this.options.loggerName) !== null && a !== void 0 ? a : Nn.Room), this.transcriptionReceivedTimes = /* @__PURE__ */ new Map(), this.options.audioCaptureDefaults = Object.assign(Object.assign({}, Yb), e == null ? void 0 : e.audioCaptureDefaults), this.options.videoCaptureDefaults = Object.assign(Object.assign({}, Kb), e == null ? void 0 : e.videoCaptureDefaults), this.options.publishDefaults = Object.assign(Object.assign({}, C_), e == null ? void 0 : e.publishDefaults), this.maybeCreateEngine(), this.incomingDataStreamManager = new $_(), this.outgoingDataStreamManager = new nR(this.engine, this.log), this.disconnectLock = new Ft(), this.localParticipant = new cR("", "", this.engine, this.options, this.rpcHandlers, this.outgoingDataStreamManager), (this.options.e2ee || this.options.encryption) && this.setupE2EE(), this.engine.e2eeManager = this.e2eeManager, this.options.videoCaptureDefaults.deviceId && this.localParticipant.activeDeviceMap.set("videoinput", Ji(this.options.videoCaptureDefaults.deviceId)), this.options.audioCaptureDefaults.deviceId && this.localParticipant.activeDeviceMap.set("audioinput", Ji(this.options.audioCaptureDefaults.deviceId)), !((r = this.options.audioOutput) === null || r === void 0) && r.deviceId && this.switchActiveDevice("audiooutput", Ji(this.options.audioOutput.deviceId)).catch((u) => this.log.warn("Could not set audio output: ".concat(u.message), this.logContext)), Jt()) {
+      this.emit(ie.ChatMessage, u, this.localParticipant);
+    }, this.setMaxListeners(100), this.remoteParticipants = /* @__PURE__ */ new Map(), this.sidToIdentity = /* @__PURE__ */ new Map(), this.options = Object.assign(Object.assign({}, k_), e), this.log = pi((a = this.options.loggerName) !== null && a !== void 0 ? a : Nn.Room), this.transcriptionReceivedTimes = /* @__PURE__ */ new Map(), this.options.audioCaptureDefaults = Object.assign(Object.assign({}, Yb), e == null ? void 0 : e.audioCaptureDefaults), this.options.videoCaptureDefaults = Object.assign(Object.assign({}, Kb), e == null ? void 0 : e.videoCaptureDefaults), this.options.publishDefaults = Object.assign(Object.assign({}, C_), e == null ? void 0 : e.publishDefaults), this.maybeCreateEngine(), this.incomingDataStreamManager = new $_(), this.outgoingDataStreamManager = new nR(this.engine, this.log), this.disconnectLock = new zt(), this.localParticipant = new cR("", "", this.engine, this.options, this.rpcHandlers, this.outgoingDataStreamManager), (this.options.e2ee || this.options.encryption) && this.setupE2EE(), this.engine.e2eeManager = this.e2eeManager, this.options.videoCaptureDefaults.deviceId && this.localParticipant.activeDeviceMap.set("videoinput", Ji(this.options.videoCaptureDefaults.deviceId)), this.options.audioCaptureDefaults.deviceId && this.localParticipant.activeDeviceMap.set("audioinput", Ji(this.options.audioCaptureDefaults.deviceId)), !((r = this.options.audioOutput) === null || r === void 0) && r.deviceId && this.switchActiveDevice("audiooutput", Ji(this.options.audioOutput.deviceId)).catch((u) => this.log.warn("Could not set audio output: ".concat(u.message), this.logContext)), Zt()) {
       const u = new AbortController();
       (l = navigator.mediaDevices) === null || l === void 0 || l.addEventListener("devicechange", this.handleDeviceChange, {
         signal: u.signal
@@ -27144,7 +27144,7 @@ class Os extends Vn.EventEmitter {
    * @experimental
    */
   setE2EEEnabled(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       if (this.e2eeManager)
         yield Promise.all([this.localParticipant.setE2EEEnabled(e)]), this.localParticipant.identity !== "" && this.e2eeManager.setParticipantCryptorEnabled(e, this.localParticipant.identity);
       else
@@ -27155,10 +27155,10 @@ class Os extends Vn.EventEmitter {
     var e;
     const t = !!this.options.encryption, a = this.options.encryption || this.options.e2ee;
     a && ("e2eeManager" in a ? (this.e2eeManager = a.e2eeManager, this.e2eeManager.isDataChannelEncryptionEnabled = t) : this.e2eeManager = new s_(a, t), this.e2eeManager.on(Xi.ParticipantEncryptionStatusChanged, (r, l) => {
-      KE(l) && (this.isE2EEEnabled = r), this.emit(ae.ParticipantEncryptionStatusChanged, r, l);
+      KE(l) && (this.isE2EEEnabled = r), this.emit(ie.ParticipantEncryptionStatusChanged, r, l);
     }), this.e2eeManager.on(Xi.EncryptionError, (r, l) => {
       const u = l ? this.getParticipantByIdentity(l) : void 0;
-      this.emit(ae.EncryptionError, r, u);
+      this.emit(ie.EncryptionError, r, u);
     }), (e = this.e2eeManager) === null || e === void 0 || e.setup(this));
   }
   get logContext() {
@@ -27182,12 +27182,12 @@ class Os extends Vn.EventEmitter {
    * returns once a sid has been issued by the server.
    */
   getSid() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       return this.state === je.Disconnected ? "" : this.roomInfo && this.roomInfo.sid !== "" ? this.roomInfo.sid : new Promise((e, t) => {
         const a = (r) => {
           r.sid !== "" && (this.engine.off(le.RoomUpdate, a), e(r.sid));
         };
-        this.engine.on(le.RoomUpdate, a), this.once(ae.Disconnected, () => {
+        this.engine.on(le.RoomUpdate, a), this.once(ie.Disconnected, () => {
           this.engine.off(le.RoomUpdate, a), t("Room disconnected before room server id was available");
         });
       });
@@ -27217,15 +27217,15 @@ class Os extends Vn.EventEmitter {
     }).on(le.Disconnected, (e) => {
       this.handleDisconnect(this.options.stopLocalTrackOnUnpublish, e);
     }).on(le.ActiveSpeakersUpdate, this.handleActiveSpeakersUpdate).on(le.DataPacketReceived, this.handleDataPacket).on(le.Resuming, () => {
-      this.clearConnectionReconcile(), this.isResuming = !0, this.log.info("Resuming signal connection", this.logContext), this.setAndEmitConnectionState(je.SignalReconnecting) && this.emit(ae.SignalReconnecting);
+      this.clearConnectionReconcile(), this.isResuming = !0, this.log.info("Resuming signal connection", this.logContext), this.setAndEmitConnectionState(je.SignalReconnecting) && this.emit(ie.SignalReconnecting);
     }).on(le.Resumed, () => {
-      this.registerConnectionReconcile(), this.isResuming = !1, this.log.info("Resumed signal connection", this.logContext), this.updateSubscriptions(), this.emitBufferedEvents(), this.setAndEmitConnectionState(je.Connected) && this.emit(ae.Reconnected);
+      this.registerConnectionReconcile(), this.isResuming = !1, this.log.info("Resumed signal connection", this.logContext), this.updateSubscriptions(), this.emitBufferedEvents(), this.setAndEmitConnectionState(je.Connected) && this.emit(ie.Reconnected);
     }).on(le.SignalResumed, () => {
       this.bufferedEvents = [], (this.state === je.Reconnecting || this.isResuming) && this.sendSyncState();
     }).on(le.Restarting, this.handleRestarting).on(le.SignalRestarted, this.handleSignalRestarted).on(le.Offline, () => {
-      this.setAndEmitConnectionState(je.Reconnecting) && this.emit(ae.Reconnecting);
+      this.setAndEmitConnectionState(je.Reconnecting) && this.emit(ie.Reconnecting);
     }).on(le.DCBufferStatusChanged, (e, t) => {
-      this.emit(ae.DCBufferStatusChanged, e, t);
+      this.emit(ie.DCBufferStatusChanged, e, t);
     }).on(le.LocalTrackSubscribed, (e) => {
       const t = this.localParticipant.getTrackPublications().find((a) => {
         let {
@@ -27237,11 +27237,11 @@ class Os extends Vn.EventEmitter {
         this.log.warn("could not find local track subscription for subscribed event", this.logContext);
         return;
       }
-      this.localParticipant.emit(ce.LocalTrackSubscribed, t), this.emitWhenConnected(ae.LocalTrackSubscribed, t, this.localParticipant);
+      this.localParticipant.emit(ce.LocalTrackSubscribed, t), this.emitWhenConnected(ie.LocalTrackSubscribed, t, this.localParticipant);
     }).on(le.RoomMoved, (e) => {
       this.log.debug("room moved", e), e.room && this.handleRoomUpdate(e.room), this.remoteParticipants.forEach((t, a) => {
         this.handleParticipantDisconnected(a, t);
-      }), this.emit(ae.Moved, e.room.name), e.participant ? this.handleParticipantUpdates([e.participant, ...e.otherParticipants]) : this.handleParticipantUpdates(e.otherParticipants);
+      }), this.emit(ie.Moved, e.room.name), e.participant ? this.handleParticipantUpdates([e.participant, ...e.otherParticipants]) : this.handleParticipantUpdates(e.otherParticipants);
     }), this.localParticipant && this.localParticipant.setupEngine(this.engine), this.e2eeManager && this.e2eeManager.setupEngine(this.engine), this.outgoingDataStreamManager && this.outgoingDataStreamManager.setupEngine(this.engine));
   }
   /**
@@ -27253,7 +27253,7 @@ class Os extends Vn.EventEmitter {
    */
   static getLocalDevices(e) {
     let t = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : !0;
-    return Et.getInstance().getDevices(e, t);
+    return Rt.getInstance().getDevices(e, t);
   }
   /**
    * prepareConnection should be called as soon as the page is loaded, in order
@@ -27265,7 +27265,7 @@ class Os extends Vn.EventEmitter {
    * the current client to connect to if a token is provided.
    */
   prepareConnection(e, t) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       if (this.state === je.Disconnected) {
         this.log.debug("prepareConnection to ".concat(e), this.logContext);
         try {
@@ -27302,8 +27302,8 @@ class Os extends Vn.EventEmitter {
    * @internal for testing
    */
   simulateScenario(e, t) {
-    return A(this, void 0, void 0, function* () {
-      let a = () => A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
+      let a = () => R(this, void 0, void 0, function* () {
       }), r;
       switch (e) {
         case "signal-reconnect":
@@ -27345,7 +27345,7 @@ class Os extends Vn.EventEmitter {
           this.engine.failNext(), yield this.engine.client.handleOnClose("simulate resume-disconnect");
           break;
         case "disconnect-signal-on-resume":
-          a = () => A(this, void 0, void 0, function* () {
+          a = () => R(this, void 0, void 0, function* () {
             yield this.engine.client.handleOnClose("simulate resume-disconnect");
           }), r = new Bn({
             scenario: {
@@ -27355,7 +27355,7 @@ class Os extends Vn.EventEmitter {
           });
           break;
         case "disconnect-signal-on-resume-no-messages":
-          a = () => A(this, void 0, void 0, function* () {
+          a = () => R(this, void 0, void 0, function* () {
             yield this.engine.client.handleOnClose("simulate resume-disconnect");
           }), r = new Bn({
             scenario: {
@@ -27374,7 +27374,7 @@ class Os extends Vn.EventEmitter {
               case: "switchCandidateProtocol",
               value: e === "force-tls" ? 2 : 1
             }
-          }), a = () => A(this, void 0, void 0, function* () {
+          }), a = () => R(this, void 0, void 0, function* () {
             const l = this.engine.client.onLeave;
             l && l(new uc({
               reason: Dn.CLIENT_INITIATED,
@@ -27429,29 +27429,29 @@ class Os extends Vn.EventEmitter {
    * @param deviceId
    */
   switchActiveDevice(e, t) {
-    return A(this, arguments, void 0, function(a, r) {
+    return R(this, arguments, void 0, function(a, r) {
       var l = this;
       let u = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : !0;
       return (function* () {
         var d, h, f, g, v, b, S;
         let k = !0, C = !1;
-        const R = u ? {
+        const A = u ? {
           exact: r
         } : r;
         if (a === "audioinput") {
           C = l.localParticipant.audioTrackPublications.size === 0;
           const E = (d = l.getActiveDevice(a)) !== null && d !== void 0 ? d : l.options.audioCaptureDefaults.deviceId;
-          l.options.audioCaptureDefaults.deviceId = R;
-          const B = Array.from(l.localParticipant.audioTrackPublications.values()).filter((_) => _.source === $.Source.Microphone);
+          l.options.audioCaptureDefaults.deviceId = A;
+          const I = Array.from(l.localParticipant.audioTrackPublications.values()).filter((_) => _.source === W.Source.Microphone);
           try {
-            k = (yield Promise.all(B.map((_) => {
+            k = (yield Promise.all(I.map((_) => {
               var x;
-              return (x = _.audioTrack) === null || x === void 0 ? void 0 : x.setDeviceId(R);
+              return (x = _.audioTrack) === null || x === void 0 ? void 0 : x.setDeviceId(A);
             }))).every((_) => _ === !0);
           } catch (_) {
             throw l.options.audioCaptureDefaults.deviceId = E, _;
           }
-          const O = B.some((_) => {
+          const O = I.some((_) => {
             var x, N;
             return (N = (x = _.track) === null || x === void 0 ? void 0 : x.isMuted) !== null && N !== void 0 ? N : !1;
           });
@@ -27459,17 +27459,17 @@ class Os extends Vn.EventEmitter {
         } else if (a === "videoinput") {
           C = l.localParticipant.videoTrackPublications.size === 0;
           const E = (h = l.getActiveDevice(a)) !== null && h !== void 0 ? h : l.options.videoCaptureDefaults.deviceId;
-          l.options.videoCaptureDefaults.deviceId = R;
-          const B = Array.from(l.localParticipant.videoTrackPublications.values()).filter((_) => _.source === $.Source.Camera);
+          l.options.videoCaptureDefaults.deviceId = A;
+          const I = Array.from(l.localParticipant.videoTrackPublications.values()).filter((_) => _.source === W.Source.Camera);
           try {
-            k = (yield Promise.all(B.map((_) => {
+            k = (yield Promise.all(I.map((_) => {
               var x;
-              return (x = _.videoTrack) === null || x === void 0 ? void 0 : x.setDeviceId(R);
+              return (x = _.videoTrack) === null || x === void 0 ? void 0 : x.setDeviceId(A);
             }))).every((_) => _ === !0);
           } catch (_) {
             throw l.options.videoCaptureDefaults.deviceId = E, _;
           }
-          const O = B.some((_) => {
+          const O = I.some((_) => {
             var x, N;
             return (N = (x = _.track) === null || x === void 0 ? void 0 : x.isMuted) !== null && N !== void 0 ? N : !1;
           });
@@ -27477,18 +27477,18 @@ class Os extends Vn.EventEmitter {
         } else if (a === "audiooutput") {
           if (C = !0, !Ah() && !l.options.webAudioMix || l.options.webAudioMix && l.audioContext && !("setSinkId" in l.audioContext))
             throw new Error("cannot switch audio output, the current browser does not support it");
-          l.options.webAudioMix && (r = (f = yield Et.getInstance().normalizeDeviceId("audiooutput", r)) !== null && f !== void 0 ? f : ""), (g = (S = l.options).audioOutput) !== null && g !== void 0 || (S.audioOutput = {});
+          l.options.webAudioMix && (r = (f = yield Rt.getInstance().normalizeDeviceId("audiooutput", r)) !== null && f !== void 0 ? f : ""), (g = (S = l.options).audioOutput) !== null && g !== void 0 || (S.audioOutput = {});
           const E = (v = l.getActiveDevice(a)) !== null && v !== void 0 ? v : l.options.audioOutput.deviceId;
           l.options.audioOutput.deviceId = r;
           try {
-            l.options.webAudioMix && ((b = l.audioContext) === null || b === void 0 || b.setSinkId(r)), yield Promise.all(Array.from(l.remoteParticipants.values()).map((B) => B.setAudioOutput({
+            l.options.webAudioMix && ((b = l.audioContext) === null || b === void 0 || b.setSinkId(r)), yield Promise.all(Array.from(l.remoteParticipants.values()).map((I) => I.setAudioOutput({
               deviceId: r
             })));
-          } catch (B) {
-            throw l.options.audioOutput.deviceId = E, B;
+          } catch (I) {
+            throw l.options.audioOutput.deviceId = E, I;
           }
         }
-        return C && (l.localParticipant.activeDeviceMap.set(a, r), l.emit(ae.ActiveDeviceChanged, a, r)), k;
+        return C && (l.localParticipant.activeDeviceMap.set(a, r), l.emit(ie.ActiveDeviceChanged, a, r)), k;
       })();
     });
   }
@@ -27508,9 +27508,9 @@ class Os extends Vn.EventEmitter {
           tracksInStream: t.getTracks().map((S) => S.id)
         }), this.onTrackAdded(e, t, a), b();
       }, b = () => {
-        this.off(ae.Reconnected, v), this.off(ae.Connected, v), this.off(ae.Disconnected, b);
+        this.off(ie.Reconnected, v), this.off(ie.Connected, v), this.off(ie.Disconnected, b);
       };
-      this.once(ae.Reconnected, v), this.once(ae.Connected, v), this.once(ae.Disconnected, b);
+      this.once(ie.Reconnected, v), this.once(ie.Connected, v), this.once(ie.Disconnected, b);
       return;
     }
     if (this.state === je.Disconnected) {
@@ -27548,7 +27548,7 @@ class Os extends Vn.EventEmitter {
     let f;
     this.options.adaptiveStream && (typeof this.options.adaptiveStream == "object" ? f = this.options.adaptiveStream : f = {});
     const g = h.addSubscribedMediaTrack(e, d, t, a, f);
-    g != null && g.isEncrypted && !this.e2eeManager && this.emit(ae.EncryptionError, new Error("Encrypted ".concat(g.source, " track received from participant ").concat(h.sid, ", but room does not have encryption enabled!")));
+    g != null && g.isEncrypted && !this.e2eeManager && this.emit(ie.EncryptionError, new Error("Encrypted ".concat(g.source, " track received from participant ").concat(h.sid, ", but room does not have encryption enabled!")));
   }
   handleDisconnect() {
     let e = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : !0, t = arguments.length > 1 ? arguments[1] : void 0;
@@ -27563,9 +27563,9 @@ class Os extends Vn.EventEmitter {
         }), this.localParticipant.trackPublications.forEach((r) => {
           var l, u, d;
           r.track && this.localParticipant.unpublishTrack(r.track, e), e ? ((l = r.track) === null || l === void 0 || l.detach(), (u = r.track) === null || u === void 0 || u.stop()) : (d = r.track) === null || d === void 0 || d.stopMonitor();
-        }), this.localParticipant.off(ce.ParticipantMetadataChanged, this.onLocalParticipantMetadataChanged).off(ce.ParticipantNameChanged, this.onLocalParticipantNameChanged).off(ce.AttributesChanged, this.onLocalAttributesChanged).off(ce.TrackMuted, this.onLocalTrackMuted).off(ce.TrackUnmuted, this.onLocalTrackUnmuted).off(ce.LocalTrackPublished, this.onLocalTrackPublished).off(ce.LocalTrackUnpublished, this.onLocalTrackUnpublished).off(ce.ConnectionQualityChanged, this.onLocalConnectionQualityChanged).off(ce.MediaDevicesError, this.onMediaDevicesError).off(ce.AudioStreamAcquired, this.startAudio).off(ce.ChatMessage, this.onLocalChatMessageSent).off(ce.ParticipantPermissionsChanged, this.onLocalParticipantPermissionsChanged), this.localParticipant.trackPublications.clear(), this.localParticipant.videoTrackPublications.clear(), this.localParticipant.audioTrackPublications.clear(), this.remoteParticipants.clear(), this.sidToIdentity.clear(), this.activeSpeakers = [], this.audioContext && typeof this.options.webAudioMix == "boolean" && (this.audioContext.close(), this.audioContext = void 0), Jt() && (window.removeEventListener("beforeunload", this.onPageLeave), window.removeEventListener("pagehide", this.onPageLeave), window.removeEventListener("freeze", this.onPageLeave), (a = navigator.mediaDevices) === null || a === void 0 || a.removeEventListener("devicechange", this.handleDeviceChange));
+        }), this.localParticipant.off(ce.ParticipantMetadataChanged, this.onLocalParticipantMetadataChanged).off(ce.ParticipantNameChanged, this.onLocalParticipantNameChanged).off(ce.AttributesChanged, this.onLocalAttributesChanged).off(ce.TrackMuted, this.onLocalTrackMuted).off(ce.TrackUnmuted, this.onLocalTrackUnmuted).off(ce.LocalTrackPublished, this.onLocalTrackPublished).off(ce.LocalTrackUnpublished, this.onLocalTrackUnpublished).off(ce.ConnectionQualityChanged, this.onLocalConnectionQualityChanged).off(ce.MediaDevicesError, this.onMediaDevicesError).off(ce.AudioStreamAcquired, this.startAudio).off(ce.ChatMessage, this.onLocalChatMessageSent).off(ce.ParticipantPermissionsChanged, this.onLocalParticipantPermissionsChanged), this.localParticipant.trackPublications.clear(), this.localParticipant.videoTrackPublications.clear(), this.localParticipant.audioTrackPublications.clear(), this.remoteParticipants.clear(), this.sidToIdentity.clear(), this.activeSpeakers = [], this.audioContext && typeof this.options.webAudioMix == "boolean" && (this.audioContext.close(), this.audioContext = void 0), Zt() && (window.removeEventListener("beforeunload", this.onPageLeave), window.removeEventListener("pagehide", this.onPageLeave), window.removeEventListener("freeze", this.onPageLeave), (a = navigator.mediaDevices) === null || a === void 0 || a.removeEventListener("devicechange", this.handleDeviceChange));
       } finally {
-        this.setAndEmitConnectionState(je.Disconnected), this.emit(ae.Disconnected, t);
+        this.setAndEmitConnectionState(je.Disconnected), this.emit(ie.Disconnected, t);
       }
     }
   }
@@ -27573,10 +27573,10 @@ class Os extends Vn.EventEmitter {
     var a;
     this.remoteParticipants.delete(e), t && (this.incomingDataStreamManager.validateParticipantHasNoActiveDataStreams(e), t.trackPublications.forEach((r) => {
       t.unpublishTrack(r.trackSid, !0);
-    }), this.emit(ae.ParticipantDisconnected, t), t.setDisconnected(), (a = this.localParticipant) === null || a === void 0 || a.handleParticipantDisconnected(t.identity));
+    }), this.emit(ie.ParticipantDisconnected, t), t.setDisconnected(), (a = this.localParticipant) === null || a === void 0 || a.handleParticipantDisconnected(t.identity));
   }
   handleIncomingRpcRequest(e, t, a, r, l, u) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       if (yield this.engine.publishRpcAck(e, t), u !== 1) {
         yield this.engine.publishRpcResponse(e, t, null, ot.builtIn("UNSUPPORTED_VERSION"));
         return;
@@ -27605,13 +27605,13 @@ class Os extends Vn.EventEmitter {
    * attempt to select the default devices if the previously selected devices are no longer available after a device change event
    */
   selectDefaultDevices() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var e, t, a;
-      const r = Et.getInstance().previousDevices, l = yield Et.getInstance().getDevices(void 0, !1), u = Zt();
+      const r = Rt.getInstance().previousDevices, l = yield Rt.getInstance().getDevices(void 0, !1), u = Wt();
       if ((u == null ? void 0 : u.name) === "Chrome" && u.os !== "iOS")
         for (let h of l) {
           const f = r.find((g) => g.deviceId === h.deviceId);
-          f && f.label !== "" && f.kind === h.kind && f.label !== h.label && this.getActiveDevice(h.kind) === "default" && this.emit(ae.ActiveDeviceChanged, h.kind, h.deviceId);
+          f && f.label !== "" && f.kind === h.kind && f.label !== h.label && this.getActiveDevice(h.kind) === "default" && this.emit(ie.ActiveDeviceChanged, h.kind, h.deviceId);
         }
       const d = ["audiooutput", "audioinput", "videoinput"];
       for (let h of d) {
@@ -27629,18 +27629,18 @@ class Os extends Vn.EventEmitter {
     });
   }
   acquireAudioContext() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var e, t;
       if (typeof this.options.webAudioMix != "boolean" && this.options.webAudioMix.audioContext ? this.audioContext = this.options.webAudioMix.audioContext : (!this.audioContext || this.audioContext.state === "closed") && (this.audioContext = (e = Fb()) !== null && e !== void 0 ? e : void 0), this.options.webAudioMix && this.remoteParticipants.forEach((r) => r.setAudioContext(this.audioContext)), this.localParticipant.setAudioContext(this.audioContext), this.audioContext && this.audioContext.state === "suspended")
         try {
-          yield Promise.race([this.audioContext.resume(), Ot(200)]);
+          yield Promise.race([this.audioContext.resume(), Nt(200)]);
         } catch (r) {
           this.log.warn("Could not resume audio context", Object.assign(Object.assign({}, this.logContext), {
             error: r
           }));
         }
       const a = ((t = this.audioContext) === null || t === void 0 ? void 0 : t.state) === "running";
-      a !== this.canPlaybackAudio && (this.audioEnabled = a, this.emit(ae.AudioPlaybackStatusChanged, a));
+      a !== this.canPlaybackAudio && (this.audioEnabled = a, this.emit(ie.AudioPlaybackStatusChanged, a));
     });
   }
   createParticipant(e, t) {
@@ -27660,36 +27660,36 @@ class Os extends Vn.EventEmitter {
       return t && r.updateInfo(t) && this.sidToIdentity.set(t.sid, t.identity), r;
     }
     const a = this.createParticipant(e, t);
-    return this.remoteParticipants.set(e, a), this.sidToIdentity.set(t.sid, t.identity), this.emitWhenConnected(ae.ParticipantConnected, a), a.on(ce.TrackPublished, (r) => {
-      this.emitWhenConnected(ae.TrackPublished, r, a);
+    return this.remoteParticipants.set(e, a), this.sidToIdentity.set(t.sid, t.identity), this.emitWhenConnected(ie.ParticipantConnected, a), a.on(ce.TrackPublished, (r) => {
+      this.emitWhenConnected(ie.TrackPublished, r, a);
     }).on(ce.TrackSubscribed, (r, l) => {
-      r.kind === $.Kind.Audio ? (r.on(re.AudioPlaybackStarted, this.handleAudioPlaybackStarted), r.on(re.AudioPlaybackFailed, this.handleAudioPlaybackFailed)) : r.kind === $.Kind.Video && (r.on(re.VideoPlaybackFailed, this.handleVideoPlaybackFailed), r.on(re.VideoPlaybackStarted, this.handleVideoPlaybackStarted)), this.emit(ae.TrackSubscribed, r, l, a);
+      r.kind === W.Kind.Audio ? (r.on(re.AudioPlaybackStarted, this.handleAudioPlaybackStarted), r.on(re.AudioPlaybackFailed, this.handleAudioPlaybackFailed)) : r.kind === W.Kind.Video && (r.on(re.VideoPlaybackFailed, this.handleVideoPlaybackFailed), r.on(re.VideoPlaybackStarted, this.handleVideoPlaybackStarted)), this.emit(ie.TrackSubscribed, r, l, a);
     }).on(ce.TrackUnpublished, (r) => {
-      this.emit(ae.TrackUnpublished, r, a);
+      this.emit(ie.TrackUnpublished, r, a);
     }).on(ce.TrackUnsubscribed, (r, l) => {
-      this.emit(ae.TrackUnsubscribed, r, l, a);
+      this.emit(ie.TrackUnsubscribed, r, l, a);
     }).on(ce.TrackMuted, (r) => {
-      this.emitWhenConnected(ae.TrackMuted, r, a);
+      this.emitWhenConnected(ie.TrackMuted, r, a);
     }).on(ce.TrackUnmuted, (r) => {
-      this.emitWhenConnected(ae.TrackUnmuted, r, a);
+      this.emitWhenConnected(ie.TrackUnmuted, r, a);
     }).on(ce.ParticipantMetadataChanged, (r) => {
-      this.emitWhenConnected(ae.ParticipantMetadataChanged, r, a);
+      this.emitWhenConnected(ie.ParticipantMetadataChanged, r, a);
     }).on(ce.ParticipantNameChanged, (r) => {
-      this.emitWhenConnected(ae.ParticipantNameChanged, r, a);
+      this.emitWhenConnected(ie.ParticipantNameChanged, r, a);
     }).on(ce.AttributesChanged, (r) => {
-      this.emitWhenConnected(ae.ParticipantAttributesChanged, r, a);
+      this.emitWhenConnected(ie.ParticipantAttributesChanged, r, a);
     }).on(ce.ConnectionQualityChanged, (r) => {
-      this.emitWhenConnected(ae.ConnectionQualityChanged, r, a);
+      this.emitWhenConnected(ie.ConnectionQualityChanged, r, a);
     }).on(ce.ParticipantPermissionsChanged, (r) => {
-      this.emitWhenConnected(ae.ParticipantPermissionsChanged, r, a);
+      this.emitWhenConnected(ie.ParticipantPermissionsChanged, r, a);
     }).on(ce.TrackSubscriptionStatusChanged, (r, l) => {
-      this.emitWhenConnected(ae.TrackSubscriptionStatusChanged, r, l, a);
+      this.emitWhenConnected(ie.TrackSubscriptionStatusChanged, r, l, a);
     }).on(ce.TrackSubscriptionFailed, (r, l) => {
-      this.emit(ae.TrackSubscriptionFailed, r, a, l);
+      this.emit(ie.TrackSubscriptionFailed, r, a, l);
     }).on(ce.TrackSubscriptionPermissionChanged, (r, l) => {
-      this.emitWhenConnected(ae.TrackSubscriptionPermissionChanged, r, l, a);
+      this.emitWhenConnected(ie.TrackSubscriptionPermissionChanged, r, l, a);
     }).on(ce.Active, () => {
-      this.emitWhenConnected(ae.ParticipantActive, a), a.kind === Xr.AGENT && this.localParticipant.setActiveAgent(a);
+      this.emitWhenConnected(ie.ParticipantActive, a), a.kind === Xr.AGENT && this.localParticipant.setActiveAgent(a);
     }), t && a.updateInfo(t), a;
   }
   sendSyncState() {
@@ -27713,7 +27713,7 @@ class Os extends Vn.EventEmitter {
   registerConnectionReconcile() {
     this.clearConnectionReconcile();
     let e = 0;
-    this.connectionReconcileInterval = Dt.setInterval(() => {
+    this.connectionReconcileInterval = Ot.setInterval(() => {
       // ensure we didn't tear it down
       !this.engine || // engine detected close, but Room missed it
       this.engine.isClosed || // transports failed without notifying engine
@@ -27727,10 +27727,10 @@ class Os extends Vn.EventEmitter {
     }, dR);
   }
   clearConnectionReconcile() {
-    this.connectionReconcileInterval && Dt.clearInterval(this.connectionReconcileInterval);
+    this.connectionReconcileInterval && Ot.clearInterval(this.connectionReconcileInterval);
   }
   setAndEmitConnectionState(e) {
-    return e === this.state ? !1 : (this.state = e, this.emit(ae.ConnectionStateChanged, this.state), !0);
+    return e === this.state ? !1 : (this.state = e, this.emit(ie.ConnectionStateChanged, this.state), !0);
   }
   emitBufferedEvents() {
     this.bufferedEvents.forEach((e) => {
@@ -27753,7 +27753,7 @@ class Os extends Vn.EventEmitter {
    * @experimental
    */
   simulateParticipants(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var t, a;
       const r = Object.assign({
         audio: !0,
@@ -27780,9 +27780,9 @@ class Os extends Vn.EventEmitter {
       }), this.localParticipant.updateInfo(new Aa({
         identity: "simulated-local",
         name: "local-name"
-      })), this.setupLocalParticipantEvents(), this.emit(ae.SignalConnected), this.emit(ae.Connected), this.setAndEmitConnectionState(je.Connected), r.video) {
-        const u = new Ph($.Kind.Video, new ys({
-          source: gt.CAMERA,
+      })), this.setupLocalParticipantEvents(), this.emit(ie.SignalConnected), this.emit(ie.Connected), this.setAndEmitConnectionState(je.Connected), r.video) {
+        const u = new Ph(W.Kind.Video, new ys({
+          source: vt.CAMERA,
           sid: Math.floor(Math.random() * 1e4).toString(),
           type: wn.AUDIO,
           name: "video-dummy"
@@ -27798,8 +27798,8 @@ class Os extends Vn.EventEmitter {
         this.localParticipant.addTrackPublication(u), this.localParticipant.emit(ce.LocalTrackPublished, u);
       }
       if (r.audio) {
-        const u = new Ph($.Kind.Audio, new ys({
-          source: gt.MICROPHONE,
+        const u = new Ph(W.Kind.Audio, new ys({
+          source: vt.MICROPHONE,
           sid: Math.floor(Math.random() * 1e4).toString(),
           type: wn.AUDIO
         }), new Wl(r.useRealTracks ? (yield navigator.mediaDevices.getUserMedia({
@@ -27824,7 +27824,7 @@ class Os extends Vn.EventEmitter {
         const h = this.getOrCreateParticipant(d.identity, d);
         if (l.video) {
           const f = c0(160 * ((a = l.aspectRatios[u % l.aspectRatios.length]) !== null && a !== void 0 ? a : 1), 160, !1, !0), g = new ys({
-            source: gt.CAMERA,
+            source: vt.CAMERA,
             sid: Math.floor(Math.random() * 1e4).toString(),
             type: wn.AUDIO
           });
@@ -27832,7 +27832,7 @@ class Os extends Vn.EventEmitter {
         }
         if (l.audio) {
           const f = Hd(), g = new ys({
-            source: gt.MICROPHONE,
+            source: vt.MICROPHONE,
             sid: Math.floor(Math.random() * 1e4).toString(),
             type: wn.AUDIO
           });
@@ -27846,9 +27846,9 @@ class Os extends Vn.EventEmitter {
   emit(e) {
     for (var t = arguments.length, a = new Array(t > 1 ? t - 1 : 0), r = 1; r < t; r++)
       a[r - 1] = arguments[r];
-    if (e !== ae.ActiveSpeakersChanged && e !== ae.TranscriptionReceived) {
+    if (e !== ie.ActiveSpeakersChanged && e !== ie.TranscriptionReceived) {
       const l = aS(a).filter((u) => u !== void 0);
-      (e === ae.TrackSubscribed || e === ae.TrackUnsubscribed) && this.log.trace("subscribe trace: ".concat(e), Object.assign(Object.assign({}, this.logContext), {
+      (e === ie.TrackSubscribed || e === ie.TrackUnsubscribed) && this.log.trace("subscribe trace: ".concat(e), Object.assign(Object.assign({}, this.logContext), {
         event: e,
         args: l
       })), this.log.debug("room event ".concat(e), Object.assign(Object.assign({}, this.logContext), {
@@ -27878,7 +27878,7 @@ class ta extends Vn.EventEmitter {
     super(), this.status = An.IDLE, this.logs = [], this.options = {}, this.url = e, this.token = t, this.name = this.constructor.name, this.room = new Os(a.roomOptions), this.connectOptions = a.connectOptions, this.options = a;
   }
   run(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       if (this.status !== An.IDLE)
         throw Error("check is running already");
       this.setStatus(An.RUNNING);
@@ -27894,12 +27894,12 @@ class ta extends Vn.EventEmitter {
     return !this.logs.some((e) => e.level === "error");
   }
   connect(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       return this.room.state === je.Connected ? this.room : (e || (e = this.url), yield this.room.connect(e, this.token, this.connectOptions), this.room);
     });
   }
   disconnect() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       this.room && this.room.state !== je.Disconnected && (yield this.room.disconnect(), yield new Promise((e) => setTimeout(e, 500)));
     });
   }
@@ -27907,11 +27907,11 @@ class ta extends Vn.EventEmitter {
     this.setStatus(An.SKIPPED);
   }
   switchProtocol(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       let t = !1, a = !1;
-      if (this.room.on(ae.Reconnecting, () => {
+      if (this.room.on(ie.Reconnecting, () => {
         t = !0;
-      }), this.room.once(ae.Reconnected, () => {
+      }), this.room.once(ie.Reconnected, () => {
         a = !0;
       }), this.room.simulateScenario("force-".concat(e)), yield new Promise((l) => setTimeout(l, 1e3)), !t)
         return;
@@ -27919,7 +27919,7 @@ class ta extends Vn.EventEmitter {
       for (; Date.now() < r; ) {
         if (a)
           return;
-        yield Ot(100);
+        yield Nt(100);
       }
       throw new Error("Could not reconnect using ".concat(e, " protocol after 10 seconds"));
     });
@@ -27963,7 +27963,7 @@ class hR extends ta {
     return "Cloud regions";
   }
   perform() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       const e = new Be(this.url, this.token);
       if (!e.isCloud()) {
         this.skip();
@@ -27990,7 +27990,7 @@ class hR extends ta {
     return e.data = this.bestStats, e;
   }
   checkCloudRegion(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var t, a;
       yield this.connect(e), this.options.protocol === "tcp" && (yield this.switchProtocol("tcp"));
       const r = (t = this.room.serverInfo) === null || t === void 0 ? void 0 : t.region;
@@ -28019,7 +28019,7 @@ class fR extends ta {
     return "Connection via UDP vs TCP";
   }
   perform() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       const e = yield this.checkConnectionProtocol("udp"), t = yield this.checkConnectionProtocol("tcp");
       this.bestStats = e, e.qualityLimitationDurations.bandwidth - t.qualityLimitationDurations.bandwidth > 0.5 || (e.packetsLost - t.packetsLost) / e.packetsSent > 0.01 ? (this.appendMessage("best connection quality via tcp"), this.bestStats = t) : this.appendMessage("best connection quality via udp");
       const a = this.bestStats;
@@ -28031,7 +28031,7 @@ class fR extends ta {
     return e.data = this.bestStats, e;
   }
   checkConnectionProtocol(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       yield this.connect(), e === "tcp" ? yield this.switchProtocol("tcp") : yield this.switchProtocol("udp");
       const t = document.createElement("canvas");
       t.width = 1280, t.height = 720;
@@ -28058,7 +28058,7 @@ class fR extends ta {
         jitterTotal: 0,
         bitrateTotal: 0,
         count: 0
-      }, v = setInterval(() => A(this, void 0, void 0, function* () {
+      }, v = setInterval(() => R(this, void 0, void 0, function* () {
         const b = yield f.getRTCStatsReport();
         b == null || b.forEach((S) => {
           S.type === "outbound-rtp" ? (g.packetsSent = S.packetsSent, g.qualityLimitationDurations = S.qualityLimitationDurations, g.bitrateTotal += S.targetBitrate, g.count++) : S.type === "remote-inbound-rtp" && (g.packetsLost = S.packetsLost, g.rttTotal += S.roundTripTime, g.jitterTotal += S.jitter);
@@ -28073,7 +28073,7 @@ class mR extends ta {
     return "Can publish audio";
   }
   perform() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var e;
       const t = yield this.connect(), a = yield nS();
       if (yield Bb(a, 1e3))
@@ -28096,7 +28096,7 @@ class pR extends ta {
     return "Can publish video";
   }
   perform() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var e;
       const t = yield this.connect(), a = yield rR();
       yield this.checkForVideo(a.mediaStreamTrack), t.localParticipant.publishTrack(a), yield new Promise((u) => setTimeout(u, 5e3));
@@ -28112,7 +28112,7 @@ class pR extends ta {
     });
   }
   checkForVideo(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       const t = new MediaStream();
       t.addTrack(e.clone());
       const a = document.createElement("video");
@@ -28125,13 +28125,13 @@ class pR extends ta {
             const S = f.getContext("2d");
             S.drawImage(a, 0, 0);
             const C = S.getImageData(0, 0, f.width, f.height).data;
-            let R = !0;
+            let A = !0;
             for (let E = 0; E < C.length; E += 4)
               if (C[E] !== 0 || C[E + 1] !== 0 || C[E + 2] !== 0) {
-                R = !1;
+                A = !1;
                 break;
               }
-            R ? this.appendError("camera appears to be producing only black frames") : this.appendMessage("received video frames"), r();
+            A ? this.appendError("camera appears to be producing only black frames") : this.appendMessage("received video frames"), r();
           }, 1e3);
         }, a.play();
       }), t.getTracks().forEach((r) => r.stop()), a.remove();
@@ -28143,7 +28143,7 @@ class gR extends ta {
     return "Resuming connection after interruption";
   }
   perform() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var e;
       const t = yield this.connect();
       let a = !1, r = !1, l;
@@ -28152,7 +28152,7 @@ class gR extends ta {
       }), d = () => {
         a = !0;
       };
-      t.on(ae.SignalReconnecting, d).on(ae.Reconnecting, d).on(ae.Reconnected, () => {
+      t.on(ie.SignalReconnecting, d).on(ie.Reconnecting, d).on(ie.Reconnected, () => {
         r = !0, l(!0);
       }), (e = t.engine.client.ws) === null || e === void 0 || e.close();
       const h = t.engine.client.onClose;
@@ -28168,7 +28168,7 @@ class vR extends ta {
     return "Can connect via TURN";
   }
   perform() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var e, t, a;
       Ds(new URL(this.url)) && (this.appendMessage("Using region specific url"), this.url = (e = yield new Be(this.url, this.token).getNextBestRegionUrl()) !== null && e !== void 0 ? e : this.url);
       const r = new sf(), l = yield r.join(this.url, this.token, {
@@ -28195,9 +28195,9 @@ class yR extends ta {
     return "Establishing WebRTC connection";
   }
   perform() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       let e = !1, t = !1;
-      this.room.on(ae.SignalConnected, () => {
+      this.room.on(ie.SignalConnected, () => {
         var a;
         const r = this.room.engine.client.onTrickle;
         this.room.engine.client.onTrickle = (l, u) => {
@@ -28212,7 +28212,7 @@ class yR extends ta {
         });
       });
       try {
-        yield this.connect(), Re.info("now the room is connected");
+        yield this.connect(), we.info("now the room is connected");
       } catch (a) {
         throw this.appendWarning("ports need to be open on firewall in order to connect."), a;
       }
@@ -28240,7 +28240,7 @@ class SR extends ta {
     return "Connecting to signal connection via WebSocket";
   }
   perform() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       var e, t, a;
       (this.url.startsWith("ws:") || this.url.startsWith("http:")) && this.appendWarning("Server is insecure, clients may block connections to it");
       let r = new sf(), l;
@@ -28293,7 +28293,7 @@ class Vx extends Vn.EventEmitter {
     return Array.from(this.checkResults.values());
   }
   createAndRunCheck(e) {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       const t = this.getNextCheckId(), a = new e(this.url, this.token, this.options), r = (u) => {
         this.updateCheck(t, u);
       };
@@ -28303,37 +28303,37 @@ class Vx extends Vn.EventEmitter {
     });
   }
   checkWebsocket() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       return this.createAndRunCheck(SR);
     });
   }
   checkWebRTC() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       return this.createAndRunCheck(yR);
     });
   }
   checkTURN() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       return this.createAndRunCheck(vR);
     });
   }
   checkReconnect() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       return this.createAndRunCheck(gR);
     });
   }
   checkPublishAudio() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       return this.createAndRunCheck(mR);
     });
   }
   checkPublishVideo() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       return this.createAndRunCheck(pR);
     });
   }
   checkConnectionProtocol() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       const e = yield this.createAndRunCheck(fR);
       if (e.data && "protocol" in e.data) {
         const t = e.data;
@@ -28343,12 +28343,12 @@ class Vx extends Vn.EventEmitter {
     });
   }
   checkCloudRegion() {
-    return A(this, void 0, void 0, function* () {
+    return R(this, void 0, void 0, function* () {
       return this.createAndRunCheck(hR);
     });
   }
 }
-function Ne(i, e, t) {
+function Pe(i, e, t) {
   return (e = CR(e)) in i ? Object.defineProperty(i, e, {
     value: t,
     enumerable: !0,
@@ -28372,14 +28372,14 @@ function CR(i) {
 }
 new TextEncoder();
 new TextDecoder();
-class zt extends Error {
+class jt extends Error {
   constructor(e, t) {
     var a;
-    super(e, t), Ne(this, "code", "ERR_JOSE_GENERIC"), this.name = this.constructor.name, (a = Error.captureStackTrace) === null || a === void 0 || a.call(Error, this, this.constructor);
+    super(e, t), Pe(this, "code", "ERR_JOSE_GENERIC"), this.name = this.constructor.name, (a = Error.captureStackTrace) === null || a === void 0 || a.call(Error, this, this.constructor);
   }
 }
-Ne(zt, "code", "ERR_JOSE_GENERIC");
-class kR extends zt {
+Pe(jt, "code", "ERR_JOSE_GENERIC");
+class kR extends jt {
   constructor(e, t) {
     let a = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : "unspecified", r = arguments.length > 3 && arguments[3] !== void 0 ? arguments[3] : "unspecified";
     super(e, {
@@ -28388,11 +28388,11 @@ class kR extends zt {
         reason: r,
         payload: t
       }
-    }), Ne(this, "code", "ERR_JWT_CLAIM_VALIDATION_FAILED"), Ne(this, "claim", void 0), Ne(this, "reason", void 0), Ne(this, "payload", void 0), this.claim = a, this.reason = r, this.payload = t;
+    }), Pe(this, "code", "ERR_JWT_CLAIM_VALIDATION_FAILED"), Pe(this, "claim", void 0), Pe(this, "reason", void 0), Pe(this, "payload", void 0), this.claim = a, this.reason = r, this.payload = t;
   }
 }
-Ne(kR, "code", "ERR_JWT_CLAIM_VALIDATION_FAILED");
-class ER extends zt {
+Pe(kR, "code", "ERR_JWT_CLAIM_VALIDATION_FAILED");
+class ER extends jt {
   constructor(e, t) {
     let a = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : "unspecified", r = arguments.length > 3 && arguments[3] !== void 0 ? arguments[3] : "unspecified";
     super(e, {
@@ -28401,87 +28401,87 @@ class ER extends zt {
         reason: r,
         payload: t
       }
-    }), Ne(this, "code", "ERR_JWT_EXPIRED"), Ne(this, "claim", void 0), Ne(this, "reason", void 0), Ne(this, "payload", void 0), this.claim = a, this.reason = r, this.payload = t;
+    }), Pe(this, "code", "ERR_JWT_EXPIRED"), Pe(this, "claim", void 0), Pe(this, "reason", void 0), Pe(this, "payload", void 0), this.claim = a, this.reason = r, this.payload = t;
   }
 }
-Ne(ER, "code", "ERR_JWT_EXPIRED");
-class _R extends zt {
+Pe(ER, "code", "ERR_JWT_EXPIRED");
+class _R extends jt {
   constructor() {
-    super(...arguments), Ne(this, "code", "ERR_JOSE_ALG_NOT_ALLOWED");
+    super(...arguments), Pe(this, "code", "ERR_JOSE_ALG_NOT_ALLOWED");
   }
 }
-Ne(_R, "code", "ERR_JOSE_ALG_NOT_ALLOWED");
-class RR extends zt {
+Pe(_R, "code", "ERR_JOSE_ALG_NOT_ALLOWED");
+class RR extends jt {
   constructor() {
-    super(...arguments), Ne(this, "code", "ERR_JOSE_NOT_SUPPORTED");
+    super(...arguments), Pe(this, "code", "ERR_JOSE_NOT_SUPPORTED");
   }
 }
-Ne(RR, "code", "ERR_JOSE_NOT_SUPPORTED");
-class AR extends zt {
+Pe(RR, "code", "ERR_JOSE_NOT_SUPPORTED");
+class AR extends jt {
   constructor() {
     let e = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : "decryption operation failed", t = arguments.length > 1 ? arguments[1] : void 0;
-    super(e, t), Ne(this, "code", "ERR_JWE_DECRYPTION_FAILED");
+    super(e, t), Pe(this, "code", "ERR_JWE_DECRYPTION_FAILED");
   }
 }
-Ne(AR, "code", "ERR_JWE_DECRYPTION_FAILED");
-class wR extends zt {
+Pe(AR, "code", "ERR_JWE_DECRYPTION_FAILED");
+class wR extends jt {
   constructor() {
-    super(...arguments), Ne(this, "code", "ERR_JWE_INVALID");
+    super(...arguments), Pe(this, "code", "ERR_JWE_INVALID");
   }
 }
-Ne(wR, "code", "ERR_JWE_INVALID");
-class xR extends zt {
+Pe(wR, "code", "ERR_JWE_INVALID");
+class xR extends jt {
   constructor() {
-    super(...arguments), Ne(this, "code", "ERR_JWS_INVALID");
+    super(...arguments), Pe(this, "code", "ERR_JWS_INVALID");
   }
 }
-Ne(xR, "code", "ERR_JWS_INVALID");
-class MR extends zt {
+Pe(xR, "code", "ERR_JWS_INVALID");
+class MR extends jt {
   constructor() {
-    super(...arguments), Ne(this, "code", "ERR_JWT_INVALID");
+    super(...arguments), Pe(this, "code", "ERR_JWT_INVALID");
   }
 }
-Ne(MR, "code", "ERR_JWT_INVALID");
-class DR extends zt {
+Pe(MR, "code", "ERR_JWT_INVALID");
+class DR extends jt {
   constructor() {
-    super(...arguments), Ne(this, "code", "ERR_JWK_INVALID");
+    super(...arguments), Pe(this, "code", "ERR_JWK_INVALID");
   }
 }
-Ne(DR, "code", "ERR_JWK_INVALID");
-class OR extends zt {
+Pe(DR, "code", "ERR_JWK_INVALID");
+class OR extends jt {
   constructor() {
-    super(...arguments), Ne(this, "code", "ERR_JWKS_INVALID");
+    super(...arguments), Pe(this, "code", "ERR_JWKS_INVALID");
   }
 }
-Ne(OR, "code", "ERR_JWKS_INVALID");
-class NR extends zt {
+Pe(OR, "code", "ERR_JWKS_INVALID");
+class NR extends jt {
   constructor() {
     let e = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : "no applicable key found in the JSON Web Key Set", t = arguments.length > 1 ? arguments[1] : void 0;
-    super(e, t), Ne(this, "code", "ERR_JWKS_NO_MATCHING_KEY");
+    super(e, t), Pe(this, "code", "ERR_JWKS_NO_MATCHING_KEY");
   }
 }
-Ne(NR, "code", "ERR_JWKS_NO_MATCHING_KEY");
-class PR extends zt {
+Pe(NR, "code", "ERR_JWKS_NO_MATCHING_KEY");
+class PR extends jt {
   constructor() {
     let e = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : "multiple matching keys found in the JSON Web Key Set", t = arguments.length > 1 ? arguments[1] : void 0;
-    super(e, t), Ne(this, Symbol.asyncIterator, void 0), Ne(this, "code", "ERR_JWKS_MULTIPLE_MATCHING_KEYS");
+    super(e, t), Pe(this, Symbol.asyncIterator, void 0), Pe(this, "code", "ERR_JWKS_MULTIPLE_MATCHING_KEYS");
   }
 }
-Ne(PR, "code", "ERR_JWKS_MULTIPLE_MATCHING_KEYS");
-class IR extends zt {
+Pe(PR, "code", "ERR_JWKS_MULTIPLE_MATCHING_KEYS");
+class IR extends jt {
   constructor() {
     let e = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : "request timed out", t = arguments.length > 1 ? arguments[1] : void 0;
-    super(e, t), Ne(this, "code", "ERR_JWKS_TIMEOUT");
+    super(e, t), Pe(this, "code", "ERR_JWKS_TIMEOUT");
   }
 }
-Ne(IR, "code", "ERR_JWKS_TIMEOUT");
-class UR extends zt {
+Pe(IR, "code", "ERR_JWKS_TIMEOUT");
+class UR extends jt {
   constructor() {
     let e = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : "signature verification failed", t = arguments.length > 1 ? arguments[1] : void 0;
-    super(e, t), Ne(this, "code", "ERR_JWS_SIGNATURE_VERIFICATION_FAILED");
+    super(e, t), Pe(this, "code", "ERR_JWS_SIGNATURE_VERIFICATION_FAILED");
   }
 }
-Ne(UR, "code", "ERR_JWS_SIGNATURE_VERIFICATION_FAILED");
+Pe(UR, "code", "ERR_JWS_SIGNATURE_VERIFICATION_FAILED");
 const sS = "conversation_initiation_client_data";
 function rS(i) {
   var t, a, r, l, u, d, h, f, g;
@@ -28549,22 +28549,22 @@ function GR(i) {
 class mc extends my {
   constructor(t, a, r, l, u = {}) {
     super(u);
-    ue(this, "conversationId");
-    ue(this, "inputFormat");
-    ue(this, "outputFormat");
-    ue(this, "room");
-    ue(this, "isConnected", !1);
-    ue(this, "audioEventId", 1);
-    ue(this, "outputDeviceId", null);
-    ue(this, "audioAdapter");
-    ue(this, "inputAnalyser");
-    ue(this, "inputVolumeProvider", El);
-    ue(this, "outputAnalyser");
-    ue(this, "outputVolumeProvider", El);
+    de(this, "conversationId");
+    de(this, "inputFormat");
+    de(this, "outputFormat");
+    de(this, "room");
+    de(this, "isConnected", !1);
+    de(this, "audioEventId", 1);
+    de(this, "outputDeviceId", null);
+    de(this, "audioAdapter");
+    de(this, "inputAnalyser");
+    de(this, "inputVolumeProvider", El);
+    de(this, "outputAnalyser");
+    de(this, "outputVolumeProvider", El);
     // InputController state
-    ue(this, "_isMuted", !1);
+    de(this, "_isMuted", !1);
     // InputController interface exposed as a property
-    ue(this, "input", {
+    de(this, "input", {
       close: async () => {
         if (this.isConnected)
           try {
@@ -28588,7 +28588,7 @@ class mc extends my {
           return;
         }
         this._isMuted = t;
-        const a = this.room.localParticipant.getTrackPublication($.Source.Microphone);
+        const a = this.room.localParticipant.getTrackPublication(W.Source.Microphone);
         if (a != null && a.track)
           try {
             t ? await a.track.mute() : await a.track.unmute();
@@ -28598,7 +28598,7 @@ class mc extends my {
         else
           await this.room.localParticipant.setMicrophoneEnabled(!t);
         if (!t) {
-          const l = (r = this.room.localParticipant.getTrackPublication($.Source.Microphone)) == null ? void 0 : r.track;
+          const l = (r = this.room.localParticipant.getTrackPublication(W.Source.Microphone)) == null ? void 0 : r.track;
           l && this.setupInputAnalyser(l.mediaStreamTrack);
         }
       },
@@ -28614,7 +28614,7 @@ class mc extends my {
       }
     });
     // OutputController interface exposed as a property
-    ue(this, "output", {
+    de(this, "output", {
       close: async () => {
       },
       setDevice: async (t) => {
@@ -28669,22 +28669,22 @@ class mc extends my {
       singlePeerConnection: !1
     });
     try {
-      const d = `room_${Date.now()}`, h = ql("pcm_48000"), f = ql("pcm_48000"), g = new mc(r, d, h, f, t), v = t.livekitUrl || qR, b = t.textOnly ? Promise.resolve() : new Promise((C, R) => {
-        r.once(ae.SignalConnected, () => {
-          r.localParticipant.setMicrophoneEnabled(!0).then(() => C()).catch(R);
+      const d = `room_${Date.now()}`, h = ql("pcm_48000"), f = ql("pcm_48000"), g = new mc(r, d, h, f, t), v = t.livekitUrl || qR, b = t.textOnly ? Promise.resolve() : new Promise((C, A) => {
+        r.once(ie.SignalConnected, () => {
+          r.localParticipant.setMicrophoneEnabled(!0).then(() => C()).catch(A);
         });
       });
       await r.connect(v, a), await new Promise((C) => {
         if (g.isConnected)
           C();
         else {
-          const R = () => {
-            r.off(ae.Connected, R), C();
+          const A = () => {
+            r.off(ie.Connected, A), C();
           };
-          r.on(ae.Connected, R);
+          r.on(ie.Connected, A);
         }
       }), await b;
-      const S = (l = r.localParticipant.getTrackPublication($.Source.Microphone)) == null ? void 0 : l.track;
+      const S = (l = r.localParticipant.getTrackPublication(W.Source.Microphone)) == null ? void 0 : l.track;
       S && g.setupInputAnalyser(S.mediaStreamTrack), r.name && (g.conversationId = ((u = r.name.match(/(conv_[a-zA-Z0-9]+)/)) == null ? void 0 : u[0]) || r.name);
       const k = rS(t);
       return g.debug({
@@ -28696,20 +28696,20 @@ class mc extends my {
     }
   }
   setupRoomEventListeners() {
-    this.room.on(ae.Connected, () => {
+    this.room.on(ie.Connected, () => {
       this.isConnected = !0;
-    }), this.room.on(ae.Disconnected, (t) => {
+    }), this.room.on(ie.Disconnected, (t) => {
       this.isConnected = !1, this.disconnect({
         reason: "agent",
         context: { type: "close", reason: t == null ? void 0 : t.toString() }
       });
-    }), this.room.on(ae.ConnectionStateChanged, (t) => {
+    }), this.room.on(ie.ConnectionStateChanged, (t) => {
       t === je.Disconnected && (this.isConnected = !1, this.disconnect({
         reason: "error",
         message: `LiveKit connection state changed to ${t}`,
         context: { type: "connection_state_changed" }
       }));
-    }), this.room.on(ae.DataReceived, (t, a) => {
+    }), this.room.on(ie.DataReceived, (t, a) => {
       try {
         const r = JSON.parse(new TextDecoder().decode(t));
         if (r.type === "audio") {
@@ -28720,15 +28720,15 @@ class mc extends my {
       } catch (r) {
         console.warn("Failed to parse incoming data message:", r), console.warn("Raw payload:", new TextDecoder().decode(t));
       }
-    }), this.room.on(ae.TrackSubscribed, async (t, a, r) => {
+    }), this.room.on(ie.TrackSubscribed, async (t, a, r) => {
       var l;
-      if (t.kind === $.Kind.Audio && r.identity.includes("agent")) {
+      if (t.kind === W.Kind.Audio && r.identity.includes("agent")) {
         const u = t;
         this.audioAdapter && (await this.audioAdapter.attachRemoteTrack(u, this.outputDeviceId), await this.setupAudioCapture(u), (l = this.onDebug) == null || l.call(this, { type: "audio_element_ready" }));
       }
-    }), this.room.on(ae.ActiveSpeakersChanged, async (t) => {
+    }), this.room.on(ie.ActiveSpeakersChanged, async (t) => {
       t.length > 0 ? this.updateMode(t[0].identity.startsWith("agent") ? "speaking" : "listening") : this.updateMode("listening");
-    }), this.room.on(ae.ParticipantDisconnected, (t) => {
+    }), this.room.on(ie.ParticipantDisconnected, (t) => {
       var a;
       (a = t.identity) != null && a.startsWith("agent") && this.disconnect({
         reason: "agent",
@@ -28825,7 +28825,7 @@ class mc extends my {
     if (!this.isConnected || !this.room.localParticipant)
       throw new Error("Cannot change input device: room not connected or no local participant");
     try {
-      const a = this.room.localParticipant.getTrackPublication($.Source.Microphone);
+      const a = this.room.localParticipant.getTrackPublication(W.Source.Microphone);
       a != null && a.track && (await a.track.stop(), await this.room.localParticipant.unpublishTrack(a.track));
       const r = await nS({
         deviceId: { exact: t },
@@ -28836,7 +28836,7 @@ class mc extends my {
       });
       await this.room.localParticipant.publishTrack(r, {
         name: "microphone",
-        source: $.Source.Microphone
+        source: W.Source.Microphone
       }), this.setupInputAnalyser(r.mediaStreamTrack);
     } catch (a) {
       console.error("Failed to change input device:", a);
@@ -28870,12 +28870,12 @@ const XR = "convai", QR = "wss://api.elevenlabs.io", JR = "/v1/convai/conversati
 class pc extends my {
   constructor(t, a, r, l) {
     super();
-    ue(this, "socket");
-    ue(this, "conversationId");
-    ue(this, "inputFormat");
-    ue(this, "outputFormat");
-    ue(this, "outputListeners", /* @__PURE__ */ new Set());
-    ue(this, "pendingAudioEvents", []);
+    de(this, "socket");
+    de(this, "conversationId");
+    de(this, "inputFormat");
+    de(this, "outputFormat");
+    de(this, "outputListeners", /* @__PURE__ */ new Set());
+    de(this, "pendingAudioEvents", []);
     this.socket = t, this.conversationId = a, this.inputFormat = r, this.outputFormat = l, this.socket.addEventListener("error", (u) => {
       setTimeout(() => this.disconnect({
         reason: "error",
@@ -28931,21 +28931,21 @@ class pc extends my {
       t.environment && (l += `&environment=${encodeURIComponent(t.environment)}`);
       const h = [XR];
       t.authorization && h.push(`bearer.${t.authorization}`), a = new WebSocket(l, h);
-      const f = await new Promise((C, R) => {
+      const f = await new Promise((C, A) => {
         a.addEventListener("open", () => {
           const E = rS(t);
           a == null || a.send(JSON.stringify(E));
         }, { once: !0 }), a.addEventListener("error", (E) => {
-          setTimeout(() => R(new _v("The connection was closed due to a socket error.")), 0);
+          setTimeout(() => A(new _v("The connection was closed due to a socket error.")), 0);
         }), a.addEventListener("close", (E) => {
-          const B = E.reason || (E.code === 1e3 ? "Connection closed normally before session could be established." : "Connection closed unexpectedly before session could be established.");
-          R(new _v(B, {
+          const I = E.reason || (E.code === 1e3 ? "Connection closed normally before session could be established." : "Connection closed unexpectedly before session could be established.");
+          A(new _v(I, {
             closeCode: E.code,
             closeReason: E.reason || void 0
           }));
         }), a.addEventListener("message", (E) => {
-          const B = JSON.parse(E.data);
-          Vl(B) && (B.type === "conversation_initiation_metadata" ? C(B.conversation_initiation_metadata_event) : console.warn("First received message is not conversation metadata."));
+          const I = JSON.parse(E.data);
+          Vl(I) && (I.type === "conversation_initiation_metadata" ? C(I.conversation_initiation_metadata_event) : console.warn("First received message is not conversation metadata."));
         }, { once: !0 });
       }), { conversation_id: g, agent_output_audio_format: v, user_input_audio_format: b } = f, S = ql(b ?? "pcm_16000"), k = ql(v);
       return new pc(a, g, S, k);
@@ -29188,15 +29188,15 @@ function iA({ sampleRate: i, format: e, worklet: t, audioElement: a }) {
 }
 class ff {
   constructor(e, t, a, r, l) {
-    ue(this, "context");
-    ue(this, "analyser");
-    ue(this, "gain");
-    ue(this, "worklet");
-    ue(this, "audioElement");
-    ue(this, "volume", 1);
-    ue(this, "interrupted", !1);
-    ue(this, "interruptTimeout", null);
-    ue(this, "volumeProvider");
+    de(this, "context");
+    de(this, "analyser");
+    de(this, "gain");
+    de(this, "worklet");
+    de(this, "audioElement");
+    de(this, "volume", 1);
+    de(this, "interrupted", !1);
+    de(this, "interruptTimeout", null);
+    de(this, "volumeProvider");
     this.context = e, this.analyser = t, this.gain = a, this.worklet = r, this.audioElement = l, this.worklet.port.start(), this.volumeProvider = tc(t, e.sampleRate);
   }
   static async create({ sampleRate: e, format: t, outputDeviceId: a, workletPaths: r, libsampleratePath: l, audioContext: u }) {
@@ -29392,17 +29392,17 @@ registerProcessor("rawAudioProcessor", RawAudioProcessor);
 };
 class Vr {
   constructor(e, t, a, r, l, u, d = console.error) {
-    ue(this, "context");
-    ue(this, "analyser");
-    ue(this, "worklet");
-    ue(this, "inputStream");
-    ue(this, "mediaStreamSource");
-    ue(this, "permissions");
-    ue(this, "onError");
-    ue(this, "muted", !1);
-    ue(this, "volumeProvider");
-    ue(this, "settingInput", !1);
-    ue(this, "handlePermissionsChange", () => {
+    de(this, "context");
+    de(this, "analyser");
+    de(this, "worklet");
+    de(this, "inputStream");
+    de(this, "mediaStreamSource");
+    de(this, "permissions");
+    de(this, "onError");
+    de(this, "muted", !1);
+    de(this, "volumeProvider");
+    de(this, "settingInput", !1);
+    de(this, "handlePermissionsChange", () => {
       if (this.permissions.state === "denied")
         this.onError("Microphone permission denied");
       else if (!this.settingInput) {
@@ -29438,17 +29438,17 @@ class Vr {
       g = await navigator.mediaDevices.getUserMedia({
         audio: k
       });
-      const C = f.createMediaStreamSource(g), R = new AudioWorkletNode(f, "rawAudioProcessor");
-      R.port.postMessage({
+      const C = f.createMediaStreamSource(g), A = new AudioWorkletNode(f, "rawAudioProcessor");
+      A.port.postMessage({
         type: "setFormat",
         format: t,
         sampleRate: e,
         chunkDurationMs: h
-      }), C.connect(S), S.connect(R), await f.resume();
+      }), C.connect(S), S.connect(A), await f.resume();
       const E = await navigator.permissions.query({
         name: "microphone"
       });
-      return new Vr(f, S, R, g, C, E, d);
+      return new Vr(f, S, A, g, C, E, d);
     } catch (v) {
       throw g == null || g.getTracks().forEach((b) => {
         b.stop();
@@ -29676,9 +29676,9 @@ async function vA(i) {
 YR(vA);
 class yA {
   constructor() {
-    ue(this, "audioElements", []);
-    ue(this, "inputAudioContext", null);
-    ue(this, "audioCaptureContext", null);
+    de(this, "audioElements", []);
+    de(this, "inputAudioContext", null);
+    de(this, "audioCaptureContext", null);
   }
   async attachRemoteTrack(e, t) {
     const a = e.attach();
@@ -29762,7 +29762,7 @@ const L0 = new Uint8Array(0);
 class mf extends jl {
   constructor() {
     super(...arguments);
-    ue(this, "type", "text");
+    de(this, "type", "text");
   }
   setVolume() {
     throw new Error("setVolume is not supported in text conversations");
@@ -29798,17 +29798,17 @@ class mf extends jl {
 const Ts = class Ts extends jl {
   constructor(t, a, r, l, u, d) {
     super(t, a);
-    ue(this, "input");
-    ue(this, "output");
-    ue(this, "playbackEventTarget");
-    ue(this, "cleanUp");
-    ue(this, "type", "voice");
-    ue(this, "inputFrequencyData");
-    ue(this, "outputFrequencyData");
-    ue(this, "handlePlaybackEvent", (t) => {
+    de(this, "input");
+    de(this, "output");
+    de(this, "playbackEventTarget");
+    de(this, "cleanUp");
+    de(this, "type", "voice");
+    de(this, "inputFrequencyData");
+    de(this, "outputFrequencyData");
+    de(this, "handlePlaybackEvent", (t) => {
       t.data.type === "process" && this.updateMode(t.data.finished ? "listening" : "speaking");
     });
-    ue(this, "setVolume", ({ volume: t }) => {
+    de(this, "setVolume", ({ volume: t }) => {
       const a = Number.isFinite(t) ? Math.min(1, Math.max(0, t)) : 1;
       this.volume = a, this.output.setVolume(a);
     });
@@ -29884,7 +29884,7 @@ const Ts = class Ts extends jl {
     }
   }
 };
-ue(Ts, "FREQUENCY_BIN_COUNT", 1024);
+de(Ts, "FREQUENCY_BIN_COUNT", 1024);
 let $r = Ts;
 var B0;
 (function(i) {
@@ -29905,25 +29905,25 @@ const SA = {
 };
 fA();
 zR(() => new yA());
-const Is = G.createContext(null);
+const Is = H.createContext(null);
 function pS() {
-  const i = G.useContext(Is);
+  const i = H.useContext(Is);
   return (i == null ? void 0 : i.conversation) ?? null;
 }
 function gS() {
-  const i = G.useContext(Is);
+  const i = H.useContext(Is);
   if (!i)
     throw new Error("useRawConversationRef must be used within a ConversationProvider");
   return i.conversationRef;
 }
 function to(i) {
-  const e = G.useContext(Is);
+  const e = H.useContext(Is);
   if (!e)
     throw new Error("useRegisterCallbacks must be used within a ConversationProvider");
-  const { registerCallbacks: t } = e, a = G.useRef(i), r = Object.keys(i).filter((l) => i[l] !== void 0).sort().join("|");
-  G.useLayoutEffect(() => {
+  const { registerCallbacks: t } = e, a = H.useRef(i), r = Object.keys(i).filter((l) => i[l] !== void 0).sort().join("|");
+  H.useLayoutEffect(() => {
     a.current = i;
-  }), G.useLayoutEffect(() => {
+  }), H.useLayoutEffect(() => {
     const l = r === "" ? [] : r.split("|"), u = Object.fromEntries(l.map((d) => [
       d,
       (...h) => {
@@ -29934,51 +29934,51 @@ function to(i) {
     return t(u);
   }, [t, r]);
 }
-const j0 = new Uint8Array(0), vS = G.createContext(null);
+const j0 = new Uint8Array(0), vS = H.createContext(null);
 function TA({ children: i }) {
-  const e = G.useContext(Is);
+  const e = H.useContext(Is);
   if (!e)
     throw new Error("ConversationControlsProvider must be rendered inside a ConversationProvider");
-  const { conversationRef: t } = e, a = G.useCallback(() => {
+  const { conversationRef: t } = e, a = H.useCallback(() => {
     const O = t.current;
     if (!O)
       throw new Error("No active conversation. Call startSession() first.");
     return O;
-  }, [t]), r = G.useCallback((O) => {
+  }, [t]), r = H.useCallback((O) => {
     a().sendUserMessage(O);
-  }, [a]), l = G.useCallback((O) => {
+  }, [a]), l = H.useCallback((O) => {
     a().sendMultimodalMessage(O);
-  }, [a]), u = G.useCallback((O) => a().uploadFile(O), [a]), d = G.useCallback((O, _) => {
+  }, [a]), u = H.useCallback((O) => a().uploadFile(O), [a]), d = H.useCallback((O, _) => {
     a().sendContextualUpdate(O, _);
-  }, [a]), h = G.useCallback(() => {
+  }, [a]), h = H.useCallback(() => {
     a().sendUserActivity();
-  }, [a]), f = G.useCallback((O, _) => {
+  }, [a]), f = H.useCallback((O, _) => {
     a().sendMCPToolApprovalResult(O, _);
-  }, [a]), g = G.useCallback((O) => {
+  }, [a]), g = H.useCallback((O) => {
     a().setVolume(O);
-  }, [a]), v = G.useCallback(async (O) => {
+  }, [a]), v = H.useCallback(async (O) => {
     const _ = a();
     if (_ instanceof $r)
       return await _.changeInputDevice(O);
     throw new Error("Device switching is only available for voice conversations");
-  }, [a]), b = G.useCallback(async (O) => {
+  }, [a]), b = H.useCallback(async (O) => {
     const _ = a();
     if (_ instanceof $r)
       return await _.changeOutputDevice(O);
     throw new Error("Device switching is only available for voice conversations");
-  }, [a]), S = G.useCallback(() => {
+  }, [a]), S = H.useCallback(() => {
     var O;
     return ((O = t.current) == null ? void 0 : O.getInputByteFrequencyData()) ?? j0;
-  }, [t]), k = G.useCallback(() => {
+  }, [t]), k = H.useCallback(() => {
     var O;
     return ((O = t.current) == null ? void 0 : O.getOutputByteFrequencyData()) ?? j0;
-  }, [t]), C = G.useCallback(() => {
+  }, [t]), C = H.useCallback(() => {
     var O;
     return ((O = t.current) == null ? void 0 : O.getInputVolume()) ?? 0;
-  }, [t]), R = G.useCallback(() => {
+  }, [t]), A = H.useCallback(() => {
     var O;
     return ((O = t.current) == null ? void 0 : O.getOutputVolume()) ?? 0;
-  }, [t]), E = G.useCallback(() => a().getId(), [a]), B = G.useMemo(() => ({
+  }, [t]), E = H.useCallback(() => a().getId(), [a]), I = H.useMemo(() => ({
     startSession: e.startSession,
     endSession: e.endSession,
     sendUserMessage: r,
@@ -29993,7 +29993,7 @@ function TA({ children: i }) {
     getInputByteFrequencyData: S,
     getOutputByteFrequencyData: k,
     getInputVolume: C,
-    getOutputVolume: R,
+    getOutputVolume: A,
     getId: E
   }), [
     e.startSession,
@@ -30010,20 +30010,20 @@ function TA({ children: i }) {
     S,
     k,
     C,
-    R,
+    A,
     E
   ]);
-  return he.jsx(vS.Provider, { value: B, children: i });
+  return he.jsx(vS.Provider, { value: I, children: i });
 }
 function CA() {
-  const i = G.useContext(vS);
+  const i = H.useContext(vS);
   if (!i)
     throw new Error("useConversationControls must be used within a ConversationProvider");
   return i;
 }
-const yS = G.createContext(null);
+const yS = H.createContext(null);
 function kA({ children: i }) {
-  const [e, t] = G.useState("disconnected"), [a, r] = G.useState(void 0);
+  const [e, t] = H.useState("disconnected"), [a, r] = H.useState(void 0);
   to({
     onStatusChange({ status: u }) {
       u !== "disconnecting" && (t(u), r(void 0));
@@ -30032,42 +30032,42 @@ function kA({ children: i }) {
       t("error"), r(u);
     }
   });
-  const l = G.useMemo(() => ({ status: e, message: a }), [e, a]);
+  const l = H.useMemo(() => ({ status: e, message: a }), [e, a]);
   return he.jsx(yS.Provider, { value: l, children: i });
 }
 function EA() {
-  const i = G.useContext(yS);
+  const i = H.useContext(yS);
   if (!i)
     throw new Error("useConversationStatus must be used within a ConversationProvider");
   return i;
 }
-const bS = G.createContext(null);
+const bS = H.createContext(null);
 function _A({ children: i, isMuted: e, onMutedChange: t }) {
-  const a = pS(), r = gS(), l = typeof e == "boolean", [u, d] = G.useState(!1), h = l ? e : u;
+  const a = pS(), r = gS(), l = typeof e == "boolean", [u, d] = H.useState(!1), h = l ? e : u;
   to({
     onDisconnect() {
       l || d(!1);
     }
-  }), G.useEffect(() => {
+  }), H.useEffect(() => {
     l && a && a.setMicMuted(e);
   }, [a, e, l]);
-  const f = G.useCallback((v) => {
+  const f = H.useCallback((v) => {
     const b = r.current;
     if (!b)
       throw new Error("No active conversation. Call startSession() first.");
     l || (b.setMicMuted(v), d(v)), t == null || t(v);
-  }, [r, l, t]), g = G.useMemo(() => ({ isMuted: h, setMuted: f }), [h, f]);
+  }, [r, l, t]), g = H.useMemo(() => ({ isMuted: h, setMuted: f }), [h, f]);
   return he.jsx(bS.Provider, { value: g, children: i });
 }
 function RA() {
-  const i = G.useContext(bS);
+  const i = H.useContext(bS);
   if (!i)
     throw new Error("useConversationInput must be used within a ConversationProvider");
   return i;
 }
-const SS = G.createContext(null);
+const SS = H.createContext(null);
 function AA({ children: i }) {
-  const [e, t] = G.useState("listening");
+  const [e, t] = H.useState("listening");
   to({
     onModeChange({ mode: r }) {
       t(r);
@@ -30076,7 +30076,7 @@ function AA({ children: i }) {
       t("listening");
     }
   });
-  const a = G.useMemo(() => ({
+  const a = H.useMemo(() => ({
     mode: e,
     isSpeaking: e === "speaking",
     isListening: e === "listening"
@@ -30084,14 +30084,14 @@ function AA({ children: i }) {
   return he.jsx(SS.Provider, { value: a, children: i });
 }
 function wA() {
-  const i = G.useContext(SS);
+  const i = H.useContext(SS);
   if (!i)
     throw new Error("useConversationMode must be used within a ConversationProvider");
   return i;
 }
-const TS = G.createContext(null);
+const TS = H.createContext(null);
 function xA({ children: i }) {
-  const e = gS(), [t, a] = G.useState(!1);
+  const e = gS(), [t, a] = H.useState(!1);
   to({
     onCanSendFeedbackChange({ canSendFeedback: u }) {
       a(u);
@@ -30100,17 +30100,17 @@ function xA({ children: i }) {
       a(!1);
     }
   });
-  const r = G.useCallback((u, d) => {
+  const r = H.useCallback((u, d) => {
     var h;
     (h = e.current) == null || h.sendFeedback(u, d);
-  }, [e]), l = G.useMemo(() => ({
+  }, [e]), l = H.useMemo(() => ({
     canSendFeedback: t,
     sendFeedback: r
   }), [t, r]);
   return he.jsx(TS.Provider, { value: l, children: i });
 }
 function MA() {
-  const i = G.useContext(TS);
+  const i = H.useContext(TS);
   if (!i)
     throw new Error("useConversationFeedback must be used within a ConversationProvider");
   return i;
@@ -30124,12 +30124,12 @@ function DA(i, e) {
   }
   return t;
 }
-const OA = G.createContext(null);
+const OA = H.createContext(null);
 function NA({ children: i }) {
-  const e = G.useContext(Is);
+  const e = H.useContext(Is);
   if (!e)
     throw new Error("ConversationClientToolsProvider must be rendered inside a ConversationProvider");
-  const { clientToolsRegistry: t, clientToolsRef: a } = e, r = G.useCallback((l, u) => {
+  const { clientToolsRegistry: t, clientToolsRef: a } = e, r = H.useCallback((l, u) => {
     if (t.has(l))
       throw new Error(`Client tool "${l}" is already registered by another hook. Each tool name must be unique.`);
     return t.set(l, u), a.current[l] = u, () => {
@@ -30140,7 +30140,7 @@ function NA({ children: i }) {
 }
 class PA {
   constructor() {
-    ue(this, "listeners", /* @__PURE__ */ new Set());
+    de(this, "listeners", /* @__PURE__ */ new Set());
   }
   add(e) {
     return this.listeners.add(e), () => {
@@ -30161,7 +30161,7 @@ function IA(i, e) {
 }
 class UA {
   constructor(e) {
-    ue(this, "sets", /* @__PURE__ */ new Map());
+    de(this, "sets", /* @__PURE__ */ new Map());
     for (const t of e)
       this.sets.set(t, new PA());
   }
@@ -30197,7 +30197,7 @@ class UA {
   }
 }
 function CS(i) {
-  const e = G.useRef({}), t = Gr.filter((l) => i[l] !== void 0), a = t.join("|"), r = G.useMemo(
+  const e = H.useRef({}), t = Gr.filter((l) => i[l] !== void 0), a = t.join("|"), r = H.useMemo(
     () => Object.fromEntries(t.map((l) => [
       l,
       (...u) => {
@@ -30220,93 +30220,93 @@ const LA = [
   NA
 ];
 function BA({ children: i, isMuted: e, onMutedChange: t, ...a }) {
-  const r = G.useRef(null), l = G.useRef(null), u = G.useRef(0), d = G.useRef(!1), [h] = G.useState(() => /* @__PURE__ */ new Map()), f = G.useRef({}), g = G.useRef(a);
+  const r = H.useRef(null), l = H.useRef(null), u = H.useRef(0), d = H.useRef(!1), [h] = H.useState(() => /* @__PURE__ */ new Map()), f = H.useRef({}), g = H.useRef(a);
   g.current = a;
-  const [v] = G.useState(() => new UA(Gr)), [b, S] = G.useState(null), k = CS(a), C = G.useCallback((_) => v.register(_), [v]);
-  G.useLayoutEffect(() => v.register({
+  const [v] = H.useState(() => new UA(Gr)), [b, S] = H.useState(null), k = CS(a), C = H.useCallback((_) => v.register(_), [v]);
+  H.useLayoutEffect(() => v.register({
     onDisconnect: () => {
       r.current = null, S(null);
     }
   }), [v]);
-  const R = G.useCallback((_) => {
+  const A = H.useCallback((_) => {
     if (r.current || l.current)
       return;
     d.current = !1;
-    const x = ++u.current, N = g.current, F = f1((_ == null ? void 0 : _.serverLocation) || (N == null ? void 0 : N.serverLocation)), Q = m1(F), Y = p1(F), H = { ...N };
-    for (const ge of Gr)
-      delete H[ge];
-    const J = h1({ livekitUrl: Y }, H, k, v.compose(), _ ?? {}, { origin: Q }), ie = DA(J.clientTools, h);
-    f.current = ie, J.clientTools = ie;
-    const Z = J.onConversationCreated, oe = () => x !== u.current, me = {
+    const x = ++u.current, N = g.current, z = f1((_ == null ? void 0 : _.serverLocation) || (N == null ? void 0 : N.serverLocation)), Q = m1(z), K = p1(z), G = { ...N };
+    for (const ye of Gr)
+      delete G[ye];
+    const J = h1({ livekitUrl: K }, G, k, v.compose(), _ ?? {}, { origin: Q }), ee = DA(J.clientTools, h);
+    f.current = ee, J.clientTools = ee;
+    const te = J.onConversationCreated, ue = () => x !== u.current, me = {
       ...J,
       ...{
-        onConversationCreated: (ge) => {
-          d.current || oe() || (r.current = ge, S(ge), Z == null || Z(ge));
+        onConversationCreated: (ye) => {
+          d.current || ue() || (r.current = ye, S(ye), te == null || te(ye));
         },
-        onConnect: (ge) => {
-          var Ce;
-          d.current || oe() || (l.current = null, (Ce = J.onConnect) == null || Ce.call(J, ge));
+        onConnect: (ye) => {
+          var ke;
+          d.current || ue() || (l.current = null, (ke = J.onConnect) == null || ke.call(J, ye));
         }
       }
     };
-    l.current = SA.startSession(me), l.current.then((ge) => {
-      if (!oe()) {
+    l.current = SA.startSession(me), l.current.then((ye) => {
+      if (!ue()) {
         if (d.current) {
-          ge.endSession(), l.current = null;
+          ye.endSession(), l.current = null;
           return;
         }
-        r.current !== ge && (r.current = ge, S(ge)), l.current = null;
+        r.current !== ye && (r.current = ye, S(ye)), l.current = null;
       }
-    }, (ge) => {
+    }, (ye) => {
       var M;
-      if (oe() || (r.current = null, S(null), l.current = null, d.current))
+      if (ue() || (r.current = null, S(null), l.current = null, d.current))
         return;
-      const Ce = ge instanceof Error ? ge.message : "Session failed to start";
-      (M = J.onError) == null || M.call(J, Ce, ge);
+      const ke = ye instanceof Error ? ye.message : "Session failed to start";
+      (M = J.onError) == null || M.call(J, ke, ye);
     });
-  }, [k, v, h, f]), E = G.useCallback(() => {
+  }, [k, v, h, f]), E = H.useCallback(() => {
     d.current = !0;
     const _ = l.current, x = r.current;
     r.current = null, S(null), _ ? _.then((N) => N.endSession(), () => {
     }) : x == null || x.endSession();
   }, []);
-  G.useEffect(() => () => {
+  H.useEffect(() => () => {
     var _;
     d.current = !0, l.current ? l.current.then((x) => x.endSession(), () => {
     }) : (_ = r.current) == null || _.endSession();
   }, []);
-  const B = G.useMemo(() => ({
+  const I = H.useMemo(() => ({
     conversation: b,
     conversationRef: r,
-    startSession: R,
+    startSession: A,
     endSession: E,
     registerCallbacks: C,
     clientToolsRegistry: h,
     clientToolsRef: f
-  }), [b, r, R, E, C, h, f]), O = LA.reduceRight((_, x) => he.jsx(x, { children: _ }), he.jsx(_A, { isMuted: e, onMutedChange: t, children: i }));
-  return he.jsx(Is.Provider, { value: B, children: O });
+  }), [b, r, A, E, C, h, f]), O = LA.reduceRight((_, x) => he.jsx(x, { children: _ }), he.jsx(_A, { isMuted: e, onMutedChange: t, children: i }));
+  return he.jsx(Is.Provider, { value: I, children: O });
 }
 function FA(i = {}) {
   const { micMuted: e, volume: t, ...a } = i, r = CS(a);
   to(r);
-  const l = G.useRef(a);
+  const l = H.useRef(a);
   l.current = a;
-  const u = CA(), { status: d, message: h } = EA(), { isMuted: f, setMuted: g } = RA(), { mode: v, isSpeaking: b, isListening: S } = wA(), { canSendFeedback: k, sendFeedback: C } = MA(), R = G.useCallback((B) => {
+  const u = CA(), { status: d, message: h } = EA(), { isMuted: f, setMuted: g } = RA(), { mode: v, isSpeaking: b, isListening: S } = wA(), { canSendFeedback: k, sendFeedback: C } = MA(), A = H.useCallback((I) => {
     const O = { ...l.current };
     for (const _ of Gr)
       delete O[_];
     u.startSession({
       ...O,
-      ...B
+      ...I
     });
   }, [u, l]), E = pS();
-  return G.useEffect(() => {
+  return H.useEffect(() => {
     e !== void 0 && E && g(e);
-  }, [e, E, g]), G.useEffect(() => {
+  }, [e, E, g]), H.useEffect(() => {
     t !== void 0 && E && E.setVolume({ volume: t });
   }, [t, E]), {
     ...u,
-    startSession: R,
+    startSession: A,
     status: d,
     message: h,
     isMuted: e ?? f,
@@ -30395,8 +30395,8 @@ function ZA(i, e, t) {
   return i[0] = a * t[0] + r * t[3] + l * t[6], i[1] = a * t[1] + r * t[4] + l * t[7], i[2] = a * t[2] + r * t[5] + l * t[8], i;
 }
 function WA(i, e, t) {
-  let a = e[0], r = e[1], l = e[2], u = t[0], d = t[1], h = t[2], f = t[3], g = d * l - h * r, v = h * a - u * l, b = u * r - d * a, S = d * b - h * v, k = h * g - u * b, C = u * v - d * g, R = f * 2;
-  return g *= R, v *= R, b *= R, S *= 2, k *= 2, C *= 2, i[0] = a + g + S, i[1] = r + v + k, i[2] = l + b + C, i;
+  let a = e[0], r = e[1], l = e[2], u = t[0], d = t[1], h = t[2], f = t[3], g = d * l - h * r, v = h * a - u * l, b = u * r - d * a, S = d * b - h * v, k = h * g - u * b, C = u * v - d * g, A = f * 2;
+  return g *= A, v *= A, b *= A, S *= 2, k *= 2, C *= 2, i[0] = a + g + S, i[1] = r + v + k, i[2] = l + b + C, i;
 }
 const $A = /* @__PURE__ */ (function() {
   const i = [0, 0, 0], e = [0, 0, 0];
@@ -30954,8 +30954,8 @@ function yw(i, e, t) {
   return i[0] = a * h + r * d, i[1] = r * h - a * d, i[2] = l * h + u * d, i[3] = u * h - l * d, i;
 }
 function bw(i, e, t, a) {
-  let r = e[0], l = e[1], u = e[2], d = e[3], h = t[0], f = t[1], g = t[2], v = t[3], b, S, k, C, R;
-  return S = r * h + l * f + u * g + d * v, S < 0 && (S = -S, h = -h, f = -f, g = -g, v = -v), 1 - S > 1e-6 ? (b = Math.acos(S), k = Math.sin(b), C = Math.sin((1 - a) * b) / k, R = Math.sin(a * b) / k) : (C = 1 - a, R = a), i[0] = C * r + R * h, i[1] = C * l + R * f, i[2] = C * u + R * g, i[3] = C * d + R * v, i;
+  let r = e[0], l = e[1], u = e[2], d = e[3], h = t[0], f = t[1], g = t[2], v = t[3], b, S, k, C, A;
+  return S = r * h + l * f + u * g + d * v, S < 0 && (S = -S, h = -h, f = -f, g = -g, v = -v), 1 - S > 1e-6 ? (b = Math.acos(S), k = Math.sin(b), C = Math.sin((1 - a) * b) / k, A = Math.sin(a * b) / k) : (C = 1 - a, A = a), i[0] = C * r + A * h, i[1] = C * l + A * f, i[2] = C * u + A * g, i[3] = C * d + A * v, i;
 }
 function Sw(i, e) {
   let t = e[0], a = e[1], r = e[2], l = e[3], u = t * t + a * a + r * r + l * l, d = u ? 1 / u : 0;
@@ -31073,35 +31073,35 @@ const xw = 1e-6;
 function Mw(i, e) {
   return i[0] = e[0], i[1] = e[1], i[2] = e[2], i[3] = e[3], i[4] = e[4], i[5] = e[5], i[6] = e[6], i[7] = e[7], i[8] = e[8], i[9] = e[9], i[10] = e[10], i[11] = e[11], i[12] = e[12], i[13] = e[13], i[14] = e[14], i[15] = e[15], i;
 }
-function Dw(i, e, t, a, r, l, u, d, h, f, g, v, b, S, k, C, R) {
-  return i[0] = e, i[1] = t, i[2] = a, i[3] = r, i[4] = l, i[5] = u, i[6] = d, i[7] = h, i[8] = f, i[9] = g, i[10] = v, i[11] = b, i[12] = S, i[13] = k, i[14] = C, i[15] = R, i;
+function Dw(i, e, t, a, r, l, u, d, h, f, g, v, b, S, k, C, A) {
+  return i[0] = e, i[1] = t, i[2] = a, i[3] = r, i[4] = l, i[5] = u, i[6] = d, i[7] = h, i[8] = f, i[9] = g, i[10] = v, i[11] = b, i[12] = S, i[13] = k, i[14] = C, i[15] = A, i;
 }
 function Ow(i) {
   return i[0] = 1, i[1] = 0, i[2] = 0, i[3] = 0, i[4] = 0, i[5] = 1, i[6] = 0, i[7] = 0, i[8] = 0, i[9] = 0, i[10] = 1, i[11] = 0, i[12] = 0, i[13] = 0, i[14] = 0, i[15] = 1, i;
 }
 function Nw(i, e) {
-  let t = e[0], a = e[1], r = e[2], l = e[3], u = e[4], d = e[5], h = e[6], f = e[7], g = e[8], v = e[9], b = e[10], S = e[11], k = e[12], C = e[13], R = e[14], E = e[15], B = t * d - a * u, O = t * h - r * u, _ = t * f - l * u, x = a * h - r * d, N = a * f - l * d, F = r * f - l * h, Q = g * C - v * k, Y = g * R - b * k, H = g * E - S * k, J = v * R - b * C, ie = v * E - S * C, Z = b * E - S * R, oe = B * Z - O * ie + _ * J + x * H - N * Y + F * Q;
-  return oe ? (oe = 1 / oe, i[0] = (d * Z - h * ie + f * J) * oe, i[1] = (r * ie - a * Z - l * J) * oe, i[2] = (C * F - R * N + E * x) * oe, i[3] = (b * N - v * F - S * x) * oe, i[4] = (h * H - u * Z - f * Y) * oe, i[5] = (t * Z - r * H + l * Y) * oe, i[6] = (R * _ - k * F - E * O) * oe, i[7] = (g * F - b * _ + S * O) * oe, i[8] = (u * ie - d * H + f * Q) * oe, i[9] = (a * H - t * ie - l * Q) * oe, i[10] = (k * N - C * _ + E * B) * oe, i[11] = (v * _ - g * N - S * B) * oe, i[12] = (d * Y - u * J - h * Q) * oe, i[13] = (t * J - a * Y + r * Q) * oe, i[14] = (C * O - k * x - R * B) * oe, i[15] = (g * x - v * O + b * B) * oe, i) : null;
+  let t = e[0], a = e[1], r = e[2], l = e[3], u = e[4], d = e[5], h = e[6], f = e[7], g = e[8], v = e[9], b = e[10], S = e[11], k = e[12], C = e[13], A = e[14], E = e[15], I = t * d - a * u, O = t * h - r * u, _ = t * f - l * u, x = a * h - r * d, N = a * f - l * d, z = r * f - l * h, Q = g * C - v * k, K = g * A - b * k, G = g * E - S * k, J = v * A - b * C, ee = v * E - S * C, te = b * E - S * A, ue = I * te - O * ee + _ * J + x * G - N * K + z * Q;
+  return ue ? (ue = 1 / ue, i[0] = (d * te - h * ee + f * J) * ue, i[1] = (r * ee - a * te - l * J) * ue, i[2] = (C * z - A * N + E * x) * ue, i[3] = (b * N - v * z - S * x) * ue, i[4] = (h * G - u * te - f * K) * ue, i[5] = (t * te - r * G + l * K) * ue, i[6] = (A * _ - k * z - E * O) * ue, i[7] = (g * z - b * _ + S * O) * ue, i[8] = (u * ee - d * G + f * Q) * ue, i[9] = (a * G - t * ee - l * Q) * ue, i[10] = (k * N - C * _ + E * I) * ue, i[11] = (v * _ - g * N - S * I) * ue, i[12] = (d * K - u * J - h * Q) * ue, i[13] = (t * J - a * K + r * Q) * ue, i[14] = (C * O - k * x - A * I) * ue, i[15] = (g * x - v * O + b * I) * ue, i) : null;
 }
 function _S(i) {
-  let e = i[0], t = i[1], a = i[2], r = i[3], l = i[4], u = i[5], d = i[6], h = i[7], f = i[8], g = i[9], v = i[10], b = i[11], S = i[12], k = i[13], C = i[14], R = i[15], E = e * u - t * l, B = e * d - a * l, O = e * h - r * l, _ = t * d - a * u, x = t * h - r * u, N = a * h - r * d, F = f * k - g * S, Q = f * C - v * S, Y = f * R - b * S, H = g * C - v * k, J = g * R - b * k, ie = v * R - b * C;
-  return E * ie - B * J + O * H + _ * Y - x * Q + N * F;
+  let e = i[0], t = i[1], a = i[2], r = i[3], l = i[4], u = i[5], d = i[6], h = i[7], f = i[8], g = i[9], v = i[10], b = i[11], S = i[12], k = i[13], C = i[14], A = i[15], E = e * u - t * l, I = e * d - a * l, O = e * h - r * l, _ = t * d - a * u, x = t * h - r * u, N = a * h - r * d, z = f * k - g * S, Q = f * C - v * S, K = f * A - b * S, G = g * C - v * k, J = g * A - b * k, ee = v * A - b * C;
+  return E * ee - I * J + O * G + _ * K - x * Q + N * z;
 }
 function W0(i, e, t) {
-  let a = e[0], r = e[1], l = e[2], u = e[3], d = e[4], h = e[5], f = e[6], g = e[7], v = e[8], b = e[9], S = e[10], k = e[11], C = e[12], R = e[13], E = e[14], B = e[15], O = t[0], _ = t[1], x = t[2], N = t[3];
-  return i[0] = O * a + _ * d + x * v + N * C, i[1] = O * r + _ * h + x * b + N * R, i[2] = O * l + _ * f + x * S + N * E, i[3] = O * u + _ * g + x * k + N * B, O = t[4], _ = t[5], x = t[6], N = t[7], i[4] = O * a + _ * d + x * v + N * C, i[5] = O * r + _ * h + x * b + N * R, i[6] = O * l + _ * f + x * S + N * E, i[7] = O * u + _ * g + x * k + N * B, O = t[8], _ = t[9], x = t[10], N = t[11], i[8] = O * a + _ * d + x * v + N * C, i[9] = O * r + _ * h + x * b + N * R, i[10] = O * l + _ * f + x * S + N * E, i[11] = O * u + _ * g + x * k + N * B, O = t[12], _ = t[13], x = t[14], N = t[15], i[12] = O * a + _ * d + x * v + N * C, i[13] = O * r + _ * h + x * b + N * R, i[14] = O * l + _ * f + x * S + N * E, i[15] = O * u + _ * g + x * k + N * B, i;
+  let a = e[0], r = e[1], l = e[2], u = e[3], d = e[4], h = e[5], f = e[6], g = e[7], v = e[8], b = e[9], S = e[10], k = e[11], C = e[12], A = e[13], E = e[14], I = e[15], O = t[0], _ = t[1], x = t[2], N = t[3];
+  return i[0] = O * a + _ * d + x * v + N * C, i[1] = O * r + _ * h + x * b + N * A, i[2] = O * l + _ * f + x * S + N * E, i[3] = O * u + _ * g + x * k + N * I, O = t[4], _ = t[5], x = t[6], N = t[7], i[4] = O * a + _ * d + x * v + N * C, i[5] = O * r + _ * h + x * b + N * A, i[6] = O * l + _ * f + x * S + N * E, i[7] = O * u + _ * g + x * k + N * I, O = t[8], _ = t[9], x = t[10], N = t[11], i[8] = O * a + _ * d + x * v + N * C, i[9] = O * r + _ * h + x * b + N * A, i[10] = O * l + _ * f + x * S + N * E, i[11] = O * u + _ * g + x * k + N * I, O = t[12], _ = t[13], x = t[14], N = t[15], i[12] = O * a + _ * d + x * v + N * C, i[13] = O * r + _ * h + x * b + N * A, i[14] = O * l + _ * f + x * S + N * E, i[15] = O * u + _ * g + x * k + N * I, i;
 }
 function Pw(i, e, t) {
-  let a = t[0], r = t[1], l = t[2], u, d, h, f, g, v, b, S, k, C, R, E;
-  return e === i ? (i[12] = e[0] * a + e[4] * r + e[8] * l + e[12], i[13] = e[1] * a + e[5] * r + e[9] * l + e[13], i[14] = e[2] * a + e[6] * r + e[10] * l + e[14], i[15] = e[3] * a + e[7] * r + e[11] * l + e[15]) : (u = e[0], d = e[1], h = e[2], f = e[3], g = e[4], v = e[5], b = e[6], S = e[7], k = e[8], C = e[9], R = e[10], E = e[11], i[0] = u, i[1] = d, i[2] = h, i[3] = f, i[4] = g, i[5] = v, i[6] = b, i[7] = S, i[8] = k, i[9] = C, i[10] = R, i[11] = E, i[12] = u * a + g * r + k * l + e[12], i[13] = d * a + v * r + C * l + e[13], i[14] = h * a + b * r + R * l + e[14], i[15] = f * a + S * r + E * l + e[15]), i;
+  let a = t[0], r = t[1], l = t[2], u, d, h, f, g, v, b, S, k, C, A, E;
+  return e === i ? (i[12] = e[0] * a + e[4] * r + e[8] * l + e[12], i[13] = e[1] * a + e[5] * r + e[9] * l + e[13], i[14] = e[2] * a + e[6] * r + e[10] * l + e[14], i[15] = e[3] * a + e[7] * r + e[11] * l + e[15]) : (u = e[0], d = e[1], h = e[2], f = e[3], g = e[4], v = e[5], b = e[6], S = e[7], k = e[8], C = e[9], A = e[10], E = e[11], i[0] = u, i[1] = d, i[2] = h, i[3] = f, i[4] = g, i[5] = v, i[6] = b, i[7] = S, i[8] = k, i[9] = C, i[10] = A, i[11] = E, i[12] = u * a + g * r + k * l + e[12], i[13] = d * a + v * r + C * l + e[13], i[14] = h * a + b * r + A * l + e[14], i[15] = f * a + S * r + E * l + e[15]), i;
 }
 function Iw(i, e, t) {
   let a = t[0], r = t[1], l = t[2];
   return i[0] = e[0] * a, i[1] = e[1] * a, i[2] = e[2] * a, i[3] = e[3] * a, i[4] = e[4] * r, i[5] = e[5] * r, i[6] = e[6] * r, i[7] = e[7] * r, i[8] = e[8] * l, i[9] = e[9] * l, i[10] = e[10] * l, i[11] = e[11] * l, i[12] = e[12], i[13] = e[13], i[14] = e[14], i[15] = e[15], i;
 }
 function Uw(i, e, t, a) {
-  let r = a[0], l = a[1], u = a[2], d = Math.hypot(r, l, u), h, f, g, v, b, S, k, C, R, E, B, O, _, x, N, F, Q, Y, H, J, ie, Z, oe, Ae;
-  return Math.abs(d) < xw ? null : (d = 1 / d, r *= d, l *= d, u *= d, h = Math.sin(t), f = Math.cos(t), g = 1 - f, v = e[0], b = e[1], S = e[2], k = e[3], C = e[4], R = e[5], E = e[6], B = e[7], O = e[8], _ = e[9], x = e[10], N = e[11], F = r * r * g + f, Q = l * r * g + u * h, Y = u * r * g - l * h, H = r * l * g - u * h, J = l * l * g + f, ie = u * l * g + r * h, Z = r * u * g + l * h, oe = l * u * g - r * h, Ae = u * u * g + f, i[0] = v * F + C * Q + O * Y, i[1] = b * F + R * Q + _ * Y, i[2] = S * F + E * Q + x * Y, i[3] = k * F + B * Q + N * Y, i[4] = v * H + C * J + O * ie, i[5] = b * H + R * J + _ * ie, i[6] = S * H + E * J + x * ie, i[7] = k * H + B * J + N * ie, i[8] = v * Z + C * oe + O * Ae, i[9] = b * Z + R * oe + _ * Ae, i[10] = S * Z + E * oe + x * Ae, i[11] = k * Z + B * oe + N * Ae, e !== i && (i[12] = e[12], i[13] = e[13], i[14] = e[14], i[15] = e[15]), i);
+  let r = a[0], l = a[1], u = a[2], d = Math.hypot(r, l, u), h, f, g, v, b, S, k, C, A, E, I, O, _, x, N, z, Q, K, G, J, ee, te, ue, Ce;
+  return Math.abs(d) < xw ? null : (d = 1 / d, r *= d, l *= d, u *= d, h = Math.sin(t), f = Math.cos(t), g = 1 - f, v = e[0], b = e[1], S = e[2], k = e[3], C = e[4], A = e[5], E = e[6], I = e[7], O = e[8], _ = e[9], x = e[10], N = e[11], z = r * r * g + f, Q = l * r * g + u * h, K = u * r * g - l * h, G = r * l * g - u * h, J = l * l * g + f, ee = u * l * g + r * h, te = r * u * g + l * h, ue = l * u * g - r * h, Ce = u * u * g + f, i[0] = v * z + C * Q + O * K, i[1] = b * z + A * Q + _ * K, i[2] = S * z + E * Q + x * K, i[3] = k * z + I * Q + N * K, i[4] = v * G + C * J + O * ee, i[5] = b * G + A * J + _ * ee, i[6] = S * G + E * J + x * ee, i[7] = k * G + I * J + N * ee, i[8] = v * te + C * ue + O * Ce, i[9] = b * te + A * ue + _ * Ce, i[10] = S * te + E * ue + x * Ce, i[11] = k * te + I * ue + N * Ce, e !== i && (i[12] = e[12], i[13] = e[13], i[14] = e[14], i[15] = e[15]), i);
 }
 function Lw(i, e) {
   return i[0] = e[12], i[1] = e[13], i[2] = e[14], i;
@@ -31120,8 +31120,8 @@ const AS = /* @__PURE__ */ (function() {
   return function(e, t) {
     let a = i;
     RS(a, t);
-    let r = 1 / a[0], l = 1 / a[1], u = 1 / a[2], d = t[0] * r, h = t[1] * l, f = t[2] * u, g = t[4] * r, v = t[5] * l, b = t[6] * u, S = t[8] * r, k = t[9] * l, C = t[10] * u, R = d + v + C, E = 0;
-    return R > 0 ? (E = Math.sqrt(R + 1) * 2, e[3] = 0.25 * E, e[0] = (b - k) / E, e[1] = (S - f) / E, e[2] = (h - g) / E) : d > v && d > C ? (E = Math.sqrt(1 + d - v - C) * 2, e[3] = (b - k) / E, e[0] = 0.25 * E, e[1] = (h + g) / E, e[2] = (S + f) / E) : v > C ? (E = Math.sqrt(1 + v - d - C) * 2, e[3] = (S - f) / E, e[0] = (h + g) / E, e[1] = 0.25 * E, e[2] = (b + k) / E) : (E = Math.sqrt(1 + C - d - v) * 2, e[3] = (h - g) / E, e[0] = (S + f) / E, e[1] = (b + k) / E, e[2] = 0.25 * E), e;
+    let r = 1 / a[0], l = 1 / a[1], u = 1 / a[2], d = t[0] * r, h = t[1] * l, f = t[2] * u, g = t[4] * r, v = t[5] * l, b = t[6] * u, S = t[8] * r, k = t[9] * l, C = t[10] * u, A = d + v + C, E = 0;
+    return A > 0 ? (E = Math.sqrt(A + 1) * 2, e[3] = 0.25 * E, e[0] = (b - k) / E, e[1] = (S - f) / E, e[2] = (h - g) / E) : d > v && d > C ? (E = Math.sqrt(1 + d - v - C) * 2, e[3] = (b - k) / E, e[0] = 0.25 * E, e[1] = (h + g) / E, e[2] = (S + f) / E) : v > C ? (E = Math.sqrt(1 + v - d - C) * 2, e[3] = (S - f) / E, e[0] = (h + g) / E, e[1] = 0.25 * E, e[2] = (b + k) / E) : (E = Math.sqrt(1 + C - d - v) * 2, e[3] = (h - g) / E, e[0] = (S + f) / E, e[1] = (b + k) / E, e[2] = 0.25 * E), e;
   };
 })();
 function Fw(i, e, t, a) {
@@ -31132,12 +31132,12 @@ function Fw(i, e, t, a) {
   h[0] *= f, h[1] *= f, h[2] *= f, h[4] *= g, h[5] *= g, h[6] *= g, h[8] *= v, h[9] *= v, h[10] *= v, AS(e, h), a[0] = r, a[1] = l, a[2] = u;
 }
 function zw(i, e, t, a) {
-  const r = i, l = e[0], u = e[1], d = e[2], h = e[3], f = l + l, g = u + u, v = d + d, b = l * f, S = l * g, k = l * v, C = u * g, R = u * v, E = d * v, B = h * f, O = h * g, _ = h * v, x = a[0], N = a[1], F = a[2];
-  return r[0] = (1 - (C + E)) * x, r[1] = (S + _) * x, r[2] = (k - O) * x, r[3] = 0, r[4] = (S - _) * N, r[5] = (1 - (b + E)) * N, r[6] = (R + B) * N, r[7] = 0, r[8] = (k + O) * F, r[9] = (R - B) * F, r[10] = (1 - (b + C)) * F, r[11] = 0, r[12] = t[0], r[13] = t[1], r[14] = t[2], r[15] = 1, r;
+  const r = i, l = e[0], u = e[1], d = e[2], h = e[3], f = l + l, g = u + u, v = d + d, b = l * f, S = l * g, k = l * v, C = u * g, A = u * v, E = d * v, I = h * f, O = h * g, _ = h * v, x = a[0], N = a[1], z = a[2];
+  return r[0] = (1 - (C + E)) * x, r[1] = (S + _) * x, r[2] = (k - O) * x, r[3] = 0, r[4] = (S - _) * N, r[5] = (1 - (b + E)) * N, r[6] = (A + I) * N, r[7] = 0, r[8] = (k + O) * z, r[9] = (A - I) * z, r[10] = (1 - (b + C)) * z, r[11] = 0, r[12] = t[0], r[13] = t[1], r[14] = t[2], r[15] = 1, r;
 }
 function jw(i, e) {
-  let t = e[0], a = e[1], r = e[2], l = e[3], u = t + t, d = a + a, h = r + r, f = t * u, g = a * u, v = a * d, b = r * u, S = r * d, k = r * h, C = l * u, R = l * d, E = l * h;
-  return i[0] = 1 - v - k, i[1] = g + E, i[2] = b - R, i[3] = 0, i[4] = g - E, i[5] = 1 - f - k, i[6] = S + C, i[7] = 0, i[8] = b + R, i[9] = S - C, i[10] = 1 - f - v, i[11] = 0, i[12] = 0, i[13] = 0, i[14] = 0, i[15] = 1, i;
+  let t = e[0], a = e[1], r = e[2], l = e[3], u = t + t, d = a + a, h = r + r, f = t * u, g = a * u, v = a * d, b = r * u, S = r * d, k = r * h, C = l * u, A = l * d, E = l * h;
+  return i[0] = 1 - v - k, i[1] = g + E, i[2] = b - A, i[3] = 0, i[4] = g - E, i[5] = 1 - f - k, i[6] = S + C, i[7] = 0, i[8] = b + A, i[9] = S - C, i[10] = 1 - f - v, i[11] = 0, i[12] = 0, i[13] = 0, i[14] = 0, i[15] = 1, i;
 }
 function qw(i, e, t, a, r) {
   let l = 1 / Math.tan(e / 2), u = 1 / (a - r);
@@ -31150,8 +31150,8 @@ function Vw(i, e, t, a, r, l, u) {
 function Hw(i, e, t, a) {
   let r = e[0], l = e[1], u = e[2], d = a[0], h = a[1], f = a[2], g = r - t[0], v = l - t[1], b = u - t[2], S = g * g + v * v + b * b;
   S === 0 ? b = 1 : (S = 1 / Math.sqrt(S), g *= S, v *= S, b *= S);
-  let k = h * b - f * v, C = f * g - d * b, R = d * v - h * g;
-  return S = k * k + C * C + R * R, S === 0 && (f ? d += 1e-6 : h ? f += 1e-6 : h += 1e-6, k = h * b - f * v, C = f * g - d * b, R = d * v - h * g, S = k * k + C * C + R * R), S = 1 / Math.sqrt(S), k *= S, C *= S, R *= S, i[0] = k, i[1] = C, i[2] = R, i[3] = 0, i[4] = v * R - b * C, i[5] = b * k - g * R, i[6] = g * C - v * k, i[7] = 0, i[8] = g, i[9] = v, i[10] = b, i[11] = 0, i[12] = r, i[13] = l, i[14] = u, i[15] = 1, i;
+  let k = h * b - f * v, C = f * g - d * b, A = d * v - h * g;
+  return S = k * k + C * C + A * A, S === 0 && (f ? d += 1e-6 : h ? f += 1e-6 : h += 1e-6, k = h * b - f * v, C = f * g - d * b, A = d * v - h * g, S = k * k + C * C + A * A), S = 1 / Math.sqrt(S), k *= S, C *= S, A *= S, i[0] = k, i[1] = C, i[2] = A, i[3] = 0, i[4] = v * A - b * C, i[5] = b * k - g * A, i[6] = g * C - v * k, i[7] = 0, i[8] = g, i[9] = v, i[10] = b, i[11] = 0, i[12] = r, i[13] = l, i[14] = u, i[15] = 1, i;
 }
 function $0(i, e, t) {
   return i[0] = e[0] + t[0], i[1] = e[1] + t[1], i[2] = e[2] + t[2], i[3] = e[3] + t[3], i[4] = e[4] + t[4], i[5] = e[5] + t[5], i[6] = e[6] + t[6], i[7] = e[7] + t[7], i[8] = e[8] + t[8], i[9] = e[9] + t[9], i[10] = e[10] + t[10], i[11] = e[11] + t[11], i[12] = e[12] + t[12], i[13] = e[13] + t[13], i[14] = e[14] + t[14], i[15] = e[15] + t[15], i;
@@ -31163,8 +31163,8 @@ function Gw(i, e, t) {
   return i[0] = e[0] * t, i[1] = e[1] * t, i[2] = e[2] * t, i[3] = e[3] * t, i[4] = e[4] * t, i[5] = e[5] * t, i[6] = e[6] * t, i[7] = e[7] * t, i[8] = e[8] * t, i[9] = e[9] * t, i[10] = e[10] * t, i[11] = e[11] * t, i[12] = e[12] * t, i[13] = e[13] * t, i[14] = e[14] * t, i[15] = e[15] * t, i;
 }
 class nc extends Array {
-  constructor(e = 1, t = 0, a = 0, r = 0, l = 0, u = 1, d = 0, h = 0, f = 0, g = 0, v = 1, b = 0, S = 0, k = 0, C = 0, R = 1) {
-    return super(e, t, a, r, l, u, d, h, f, g, v, b, S, k, C, R), this;
+  constructor(e = 1, t = 0, a = 0, r = 0, l = 0, u = 1, d = 0, h = 0, f = 0, g = 0, v = 1, b = 0, S = 0, k = 0, C = 0, A = 1) {
+    return super(e, t, a, r, l, u, d, h, f, g, v, b, S, k, C, A), this;
   }
   get x() {
     return this[12];
@@ -31190,8 +31190,8 @@ class nc extends Array {
   set w(e) {
     this[15] = e;
   }
-  set(e, t, a, r, l, u, d, h, f, g, v, b, S, k, C, R) {
-    return e.length ? this.copy(e) : (Dw(this, e, t, a, r, l, u, d, h, f, g, v, b, S, k, C, R), this);
+  set(e, t, a, r, l, u, d, h, f, g, v, b, S, k, C, A) {
+    return e.length ? this.copy(e) : (Dw(this, e, t, a, r, l, u, d, h, f, g, v, b, S, k, C, A), this);
   }
   translate(e, t = this) {
     return Pw(this, t, e), this;
@@ -31356,8 +31356,8 @@ function Qw(i, e) {
   return i[0] = e[0], i[1] = e[1], i[2] = e[2], i[3] = e[4], i[4] = e[5], i[5] = e[6], i[6] = e[8], i[7] = e[9], i[8] = e[10], i;
 }
 function Jw(i, e) {
-  let t = e[0], a = e[1], r = e[2], l = e[3], u = t + t, d = a + a, h = r + r, f = t * u, g = a * u, v = a * d, b = r * u, S = r * d, k = r * h, C = l * u, R = l * d, E = l * h;
-  return i[0] = 1 - v - k, i[3] = g - E, i[6] = b + R, i[1] = g + E, i[4] = 1 - f - k, i[7] = S - C, i[2] = b - R, i[5] = S + C, i[8] = 1 - f - v, i;
+  let t = e[0], a = e[1], r = e[2], l = e[3], u = t + t, d = a + a, h = r + r, f = t * u, g = a * u, v = a * d, b = r * u, S = r * d, k = r * h, C = l * u, A = l * d, E = l * h;
+  return i[0] = 1 - v - k, i[3] = g - E, i[6] = b + A, i[1] = g + E, i[4] = 1 - f - k, i[7] = S - C, i[2] = b - A, i[5] = S + C, i[8] = 1 - f - v, i;
 }
 function Zw(i, e) {
   return i[0] = e[0], i[1] = e[1], i[2] = e[2], i[3] = e[3], i[4] = e[4], i[5] = e[5], i[6] = e[6], i[7] = e[7], i[8] = e[8], i;
@@ -31373,8 +31373,8 @@ function ex(i, e) {
   return k ? (k = 1 / k, i[0] = v * k, i[1] = (-g * a + r * f) * k, i[2] = (d * a - r * u) * k, i[3] = b * k, i[4] = (g * t - r * h) * k, i[5] = (-d * t + r * l) * k, i[6] = S * k, i[7] = (-f * t + a * h) * k, i[8] = (u * t - a * l) * k, i) : null;
 }
 function ny(i, e, t) {
-  let a = e[0], r = e[1], l = e[2], u = e[3], d = e[4], h = e[5], f = e[6], g = e[7], v = e[8], b = t[0], S = t[1], k = t[2], C = t[3], R = t[4], E = t[5], B = t[6], O = t[7], _ = t[8];
-  return i[0] = b * a + S * u + k * f, i[1] = b * r + S * d + k * g, i[2] = b * l + S * h + k * v, i[3] = C * a + R * u + E * f, i[4] = C * r + R * d + E * g, i[5] = C * l + R * h + E * v, i[6] = B * a + O * u + _ * f, i[7] = B * r + O * d + _ * g, i[8] = B * l + O * h + _ * v, i;
+  let a = e[0], r = e[1], l = e[2], u = e[3], d = e[4], h = e[5], f = e[6], g = e[7], v = e[8], b = t[0], S = t[1], k = t[2], C = t[3], A = t[4], E = t[5], I = t[6], O = t[7], _ = t[8];
+  return i[0] = b * a + S * u + k * f, i[1] = b * r + S * d + k * g, i[2] = b * l + S * h + k * v, i[3] = C * a + A * u + E * f, i[4] = C * r + A * d + E * g, i[5] = C * l + A * h + E * v, i[6] = I * a + O * u + _ * f, i[7] = I * r + O * d + _ * g, i[8] = I * l + O * h + _ * v, i;
 }
 function tx(i, e, t) {
   let a = e[0], r = e[1], l = e[2], u = e[3], d = e[4], h = e[5], f = e[6], g = e[7], v = e[8], b = t[0], S = t[1];
@@ -31389,8 +31389,8 @@ function ix(i, e, t) {
   return i[0] = a * e[0], i[1] = a * e[1], i[2] = a * e[2], i[3] = r * e[3], i[4] = r * e[4], i[5] = r * e[5], i[6] = e[6], i[7] = e[7], i[8] = e[8], i;
 }
 function ax(i, e) {
-  let t = e[0], a = e[1], r = e[2], l = e[3], u = e[4], d = e[5], h = e[6], f = e[7], g = e[8], v = e[9], b = e[10], S = e[11], k = e[12], C = e[13], R = e[14], E = e[15], B = t * d - a * u, O = t * h - r * u, _ = t * f - l * u, x = a * h - r * d, N = a * f - l * d, F = r * f - l * h, Q = g * C - v * k, Y = g * R - b * k, H = g * E - S * k, J = v * R - b * C, ie = v * E - S * C, Z = b * E - S * R, oe = B * Z - O * ie + _ * J + x * H - N * Y + F * Q;
-  return oe ? (oe = 1 / oe, i[0] = (d * Z - h * ie + f * J) * oe, i[1] = (h * H - u * Z - f * Y) * oe, i[2] = (u * ie - d * H + f * Q) * oe, i[3] = (r * ie - a * Z - l * J) * oe, i[4] = (t * Z - r * H + l * Y) * oe, i[5] = (a * H - t * ie - l * Q) * oe, i[6] = (C * F - R * N + E * x) * oe, i[7] = (R * _ - k * F - E * O) * oe, i[8] = (k * N - C * _ + E * B) * oe, i) : null;
+  let t = e[0], a = e[1], r = e[2], l = e[3], u = e[4], d = e[5], h = e[6], f = e[7], g = e[8], v = e[9], b = e[10], S = e[11], k = e[12], C = e[13], A = e[14], E = e[15], I = t * d - a * u, O = t * h - r * u, _ = t * f - l * u, x = a * h - r * d, N = a * f - l * d, z = r * f - l * h, Q = g * C - v * k, K = g * A - b * k, G = g * E - S * k, J = v * A - b * C, ee = v * E - S * C, te = b * E - S * A, ue = I * te - O * ee + _ * J + x * G - N * K + z * Q;
+  return ue ? (ue = 1 / ue, i[0] = (d * te - h * ee + f * J) * ue, i[1] = (h * G - u * te - f * K) * ue, i[2] = (u * ee - d * G + f * Q) * ue, i[3] = (r * ee - a * te - l * J) * ue, i[4] = (t * te - r * G + l * K) * ue, i[5] = (a * G - t * ee - l * Q) * ue, i[6] = (C * z - A * N + E * x) * ue, i[7] = (A * _ - k * z - E * O) * ue, i[8] = (k * N - C * _ + E * I) * ue, i) : null;
 }
 class sx extends Array {
   constructor(e = 1, t = 0, a = 0, r = 0, l = 1, u = 0, d = 0, h = 0, f = 1) {
@@ -31478,14 +31478,14 @@ class ic {
     premultiplyAlpha: S = !1,
     unpackAlignment: k = 4,
     flipY: C = a == (e.TEXTURE_2D || e.TEXTURE_3D),
-    anisotropy: R = 0,
+    anisotropy: A = 0,
     level: E = 0,
-    width: B,
+    width: I,
     // used for RenderTargets or Data Textures
-    height: O = B,
+    height: O = I,
     length: _ = 1
   } = {}) {
-    this.gl = e, this.id = ox++, this.image = t, this.target = a, this.type = r, this.format = l, this.internalFormat = u, this.minFilter = v, this.magFilter = b, this.wrapS = d, this.wrapT = h, this.wrapR = f, this.generateMipmaps = g, this.premultiplyAlpha = S, this.unpackAlignment = k, this.flipY = C, this.anisotropy = Math.min(R, this.gl.renderer.parameters.maxAnisotropy), this.level = E, this.width = B, this.height = O, this.length = _, this.texture = this.gl.createTexture(), this.store = {
+    this.gl = e, this.id = ox++, this.image = t, this.target = a, this.type = r, this.format = l, this.internalFormat = u, this.minFilter = v, this.magFilter = b, this.wrapS = d, this.wrapT = h, this.wrapR = f, this.generateMipmaps = g, this.premultiplyAlpha = S, this.unpackAlignment = k, this.flipY = C, this.anisotropy = Math.min(A, this.gl.renderer.parameters.maxAnisotropy), this.level = E, this.width = I, this.height = O, this.length = _, this.texture = this.gl.createTexture(), this.store = {
       image: null
     }, this.glState = this.gl.renderer.state, this.state = {}, this.state.minFilter = this.gl.NEAREST_MIPMAP_LINEAR, this.state.magFilter = this.gl.LINEAR, this.state.wrapS = this.gl.REPEAT, this.state.wrapT = this.gl.REPEAT, this.state.anisotropy = 0;
   }
@@ -31532,9 +31532,9 @@ class lx {
     magFilter: S = b,
     type: k = e.UNSIGNED_BYTE,
     format: C = e.RGBA,
-    internalFormat: R = C,
+    internalFormat: A = C,
     unpackAlignment: E,
-    premultiplyAlpha: B
+    premultiplyAlpha: I
   } = {}) {
     this.gl = e, this.width = t, this.height = a, this.depth = u, this.stencil = d, this.buffer = this.gl.createFramebuffer(), this.target = r, this.gl.renderer.bindFramebuffer(this), this.textures = [];
     const O = [];
@@ -31550,9 +31550,9 @@ class lx {
           magFilter: S,
           type: k,
           format: C,
-          internalFormat: R,
+          internalFormat: A,
           unpackAlignment: E,
-          premultiplyAlpha: B,
+          premultiplyAlpha: I,
           flipY: !1,
           generateMipmaps: !1
         })
@@ -31884,15 +31884,15 @@ function dx(i, e = pf) {
   const { core: t, mid: a, outer: r, edge: l, iridescence: u } = i, d = new Uint8Array(e * e * 4), h = [0.32, 0.42, 0.86], f = Math.hypot(h[0], h[1], h[2]), g = h[0] / f, v = h[1] / f, b = h[2] / f;
   for (let S = 0; S < e; S++)
     for (let k = 0; k < e; k++) {
-      const C = (k + 0.5) / e * 2 - 1, R = (S + 0.5) / e * 2 - 1, E = Math.min(Math.hypot(C, R), 1), B = Math.sqrt(Math.max(0, 1 - E * E)), O = C * g + R * v + B * b, _ = Math.max(0, O * 0.5 + 0.5), x = 0.12 + 0.96 * Math.pow(_, 1.65), N = Math.sin(C * 2.1 + R * 1.4 + 0.6), F = Math.sin(R * 2.6 - C * 1.1 - 0.5), Q = Math.min(1, Math.max(0, 0.5 + 0.2 * N + 0.16 * F));
-      let Y = Rl(t, a, ah(0.25, 0.66, Q));
-      Y = Rl(Y, r, ah(0.66, 0.98, Q)), Y = [Y[0] * x, Y[1] * x, Y[2] * x];
-      const H = ah(0.62, 1.02, E);
-      Y = Rl(Y, l, H);
-      const J = Math.pow(Math.min(1, E), 3) * (1 - H);
-      Y = Rl(Y, r, J * u);
-      const ie = (ux(k, S) - 0.5) / 255, Z = (S * e + k) * 4;
-      d[Z + 0] = sh((Y[0] + ie) * 255), d[Z + 1] = sh((Y[1] + ie) * 255), d[Z + 2] = sh((Y[2] + ie) * 255), d[Z + 3] = 255;
+      const C = (k + 0.5) / e * 2 - 1, A = (S + 0.5) / e * 2 - 1, E = Math.min(Math.hypot(C, A), 1), I = Math.sqrt(Math.max(0, 1 - E * E)), O = C * g + A * v + I * b, _ = Math.max(0, O * 0.5 + 0.5), x = 0.12 + 0.96 * Math.pow(_, 1.65), N = Math.sin(C * 2.1 + A * 1.4 + 0.6), z = Math.sin(A * 2.6 - C * 1.1 - 0.5), Q = Math.min(1, Math.max(0, 0.5 + 0.2 * N + 0.16 * z));
+      let K = Rl(t, a, ah(0.25, 0.66, Q));
+      K = Rl(K, r, ah(0.66, 0.98, Q)), K = [K[0] * x, K[1] * x, K[2] * x];
+      const G = ah(0.62, 1.02, E);
+      K = Rl(K, l, G);
+      const J = Math.pow(Math.min(1, E), 3) * (1 - G);
+      K = Rl(K, r, J * u);
+      const ee = (ux(k, S) - 0.5) / 255, te = (S * e + k) * 4;
+      d[te + 0] = sh((K[0] + ee) * 255), d[te + 1] = sh((K[1] + ee) * 255), d[te + 2] = sh((K[2] + ee) * 255), d[te + 3] = 255;
     }
   return d;
 }
@@ -32291,13 +32291,13 @@ function kx(i) {
     audioRef: f,
     onFrameRef: g,
     onError: v
-  } = i, b = G.useRef(r), S = G.useRef(l), k = G.useRef(u), C = G.useRef(d), R = G.useRef(void 0), E = `${Sx(a)}|${t}`, B = G.useRef(a);
-  B.current = a;
-  const O = G.useRef(t);
+  } = i, b = H.useRef(r), S = H.useRef(l), k = H.useRef(u), C = H.useRef(d), A = H.useRef(void 0), E = `${Sx(a)}|${t}`, I = H.useRef(a);
+  I.current = a;
+  const O = H.useRef(t);
   O.current = t;
-  const _ = G.useRef(v);
-  _.current = v, G.useEffect(() => {
-    var jt, Nt;
+  const _ = H.useRef(v);
+  _.current = v, H.useEffect(() => {
+    var qt, Pt;
     const x = e.current;
     if (!x) return;
     let N;
@@ -32312,109 +32312,109 @@ function kx(i) {
         powerPreference: "high-performance"
       });
     } catch {
-      (jt = _.current) == null || jt.call(_);
+      (qt = _.current) == null || qt.call(_);
       return;
     }
-    const F = N.gl;
+    const z = N.gl;
     if (!N.isWebgl2) {
-      (Nt = _.current) == null || Nt.call(_);
+      (Pt = _.current) == null || Pt.call(_);
       return;
     }
-    const Q = F.canvas;
-    Q.style.position = "absolute", Q.style.inset = "0", Q.style.width = "100%", Q.style.height = "100%", Q.style.display = "block", x.appendChild(Q), F.clearColor(0, 0, 0, 0);
-    const Y = hx(F, B.current), H = Cx(F), J = px(N, 128), ie = h.current ?? eo, Z = {
+    const Q = z.canvas;
+    Q.style.position = "absolute", Q.style.inset = "0", Q.style.width = "100%", Q.style.height = "100%", Q.style.display = "block", x.appendChild(Q), z.clearColor(0, 0, 0, 0);
+    const K = hx(z, I.current), G = Cx(z), J = px(N, 128), ee = h.current ?? eo, te = {
       uTime: { value: 0 },
       uResolution: { value: [1, 1] },
       uTextureResolution: { value: [sy, sy] },
-      uAlpha: { value: ie.alpha },
+      uAlpha: { value: ee.alpha },
       uFadeInDuration: { value: 0.8 },
-      uTexture: { value: Y },
-      uFluidSimTexture: { value: H },
-      uSphereScale: { value: ie.sphereScale },
-      uSpherePower: { value: ie.spherePower },
-      uMaskRadius: { value: ie.maskRadius },
-      uMaskSoftness: { value: ie.maskSoftness },
-      uExposure: { value: ie.exposure },
-      uContrast: { value: ie.contrast },
-      uSaturation: { value: ie.saturation },
-      uGrainOpacity: { value: ie.grainOpacity },
-      uFbmScale: { value: ie.fbmScale },
-      uFbmPower: { value: ie.fbmPower },
-      uFbmAmplitude: { value: ie.fbmAmplitude },
-      uFbmSpeed: { value: ie.fbmSpeed },
-      uNoiseScale: { value: ie.noiseScale },
-      uNoiseAmplitude: { value: ie.noiseAmplitude },
-      uNoiseSpeed: { value: ie.noiseSpeed },
-      uDriftSpeed: { value: ie.driftSpeed },
-      uFluidColor: { value: [...B.current.fluid] },
-      uFluidDisplacement: { value: ie.fluidDisplacement },
-      uFluidColorOpacity: { value: ie.fluidColorOpacity },
-      uRingColorOpacity: { value: ie.ringColorOpacity },
-      uInnerLightShift: { value: ie.innerLightShift },
-      uIdleRingSpin: { value: ie.idleRingSpin },
+      uTexture: { value: K },
+      uFluidSimTexture: { value: G },
+      uSphereScale: { value: ee.sphereScale },
+      uSpherePower: { value: ee.spherePower },
+      uMaskRadius: { value: ee.maskRadius },
+      uMaskSoftness: { value: ee.maskSoftness },
+      uExposure: { value: ee.exposure },
+      uContrast: { value: ee.contrast },
+      uSaturation: { value: ee.saturation },
+      uGrainOpacity: { value: ee.grainOpacity },
+      uFbmScale: { value: ee.fbmScale },
+      uFbmPower: { value: ee.fbmPower },
+      uFbmAmplitude: { value: ee.fbmAmplitude },
+      uFbmSpeed: { value: ee.fbmSpeed },
+      uNoiseScale: { value: ee.noiseScale },
+      uNoiseAmplitude: { value: ee.noiseAmplitude },
+      uNoiseSpeed: { value: ee.noiseSpeed },
+      uDriftSpeed: { value: ee.driftSpeed },
+      uFluidColor: { value: [...I.current.fluid] },
+      uFluidDisplacement: { value: ee.fluidDisplacement },
+      uFluidColorOpacity: { value: ee.fluidColorOpacity },
+      uRingColorOpacity: { value: ee.ringColorOpacity },
+      uInnerLightShift: { value: ee.innerLightShift },
+      uIdleRingSpin: { value: ee.idleRingSpin },
       uAudioAverage: { value: [0, 0, 0, 0] },
       uAudioAverageInput: { value: [0, 0, 0, 0] },
       uCumulativeAudio: { value: [0, 0, 0, 0] }
-    }, oe = new xS(F), Ae = new ES(F, {
+    }, ue = new xS(z), Ce = new ES(z, {
       vertex: MS,
       fragment: DS(cx),
-      uniforms: Z,
+      uniforms: te,
       transparent: !0,
       depthTest: !1,
       depthWrite: !1
     });
-    Ae.setBlendFunc(F.ONE, F.ONE_MINUS_SRC_ALPHA);
-    const q = new wS(F, { geometry: oe, program: Ae }), ee = { ...h.current }, me = () => {
-      const Qe = Math.max(1, Math.round(x.clientWidth)), St = Math.max(1, Math.round(x.clientHeight));
-      N.dpr = Math.min(O.current, window.devicePixelRatio || 1), N.setSize(Qe, St), Z.uResolution.value[0] = N.width * N.dpr, Z.uResolution.value[1] = N.height * N.dpr;
+    Ce.setBlendFunc(z.ONE, z.ONE_MINUS_SRC_ALPHA);
+    const q = new wS(z, { geometry: ue, program: Ce }), $ = { ...h.current }, me = () => {
+      const Qe = Math.max(1, Math.round(x.clientWidth)), Ct = Math.max(1, Math.round(x.clientHeight));
+      N.dpr = Math.min(O.current, window.devicePixelRatio || 1), N.setSize(Qe, Ct), te.uResolution.value[0] = N.width * N.dpr, te.uResolution.value[1] = N.height * N.dpr;
     };
     me();
-    const ge = new ResizeObserver(me);
-    ge.observe(x);
-    let Ce = !0;
+    const ye = new ResizeObserver(me);
+    ye.observe(x);
+    let ke = !0;
     const M = new IntersectionObserver(
       (Qe) => {
-        Ce = Qe.some((St) => St.isIntersecting), _t();
+        ke = Qe.some((Ct) => Ct.isIntersecting), ht();
       },
       { threshold: 0 }
     );
     M.observe(x);
-    let V = 0, ne = !1, se = 0, de = 0, ye = 0, ve = 0;
-    const we = (Qe) => {
-      var Pt;
-      V = requestAnimationFrame(we);
-      const St = Math.min((Qe - se) / 1e3, 0.05);
+    let V = 0, ae = !1, se = 0, oe = 0, fe = 0, ge = 0;
+    const xe = (Qe) => {
+      var It;
+      V = requestAnimationFrame(xe);
+      const Ct = Math.min((Qe - se) / 1e3, 0.05);
       se = Qe;
       const na = S.current, no = na ? 0.3 : 1, gi = na ? 0.4 : 1;
-      de += St * no;
-      const Da = h.current, ia = k.current ? void 0 : vx[C.current], gc = 1 - Math.exp(-St / yx);
+      oe += Ct * no;
+      const Da = h.current, ia = k.current ? void 0 : vx[C.current], gc = 1 - Math.exp(-Ct / yx);
       for (const vi of Tx) {
         const io = ia && vi in ia ? ia[vi] ?? Da[vi] : Da[vi];
-        ee[vi] += (io - ee[vi]) * gc;
+        $[vi] += (io - $[vi]) * gc;
       }
       const aa = f.current;
-      Z.uTime.value = de, Z.uAlpha.value = ee.alpha, Z.uSphereScale.value = ee.sphereScale, Z.uSpherePower.value = ee.spherePower, Z.uMaskRadius.value = ee.maskRadius, Z.uMaskSoftness.value = ee.maskSoftness, Z.uExposure.value = ee.exposure, Z.uContrast.value = ee.contrast, Z.uSaturation.value = ee.saturation, Z.uGrainOpacity.value = ee.grainOpacity, Z.uFbmScale.value = ee.fbmScale, Z.uFbmPower.value = ee.fbmPower, Z.uFbmAmplitude.value = ee.fbmAmplitude * gi, Z.uFbmSpeed.value = ee.fbmSpeed, Z.uNoiseScale.value = ee.noiseScale, Z.uNoiseAmplitude.value = ee.noiseAmplitude * gi, Z.uNoiseSpeed.value = ee.noiseSpeed, Z.uDriftSpeed.value = ee.driftSpeed, Z.uFluidDisplacement.value = ee.fluidDisplacement * gi, Z.uFluidColorOpacity.value = ee.fluidColorOpacity, Z.uRingColorOpacity.value = ee.ringColorOpacity * gi, Z.uInnerLightShift.value = ee.innerLightShift, Z.uIdleRingSpin.value = ee.idleRingSpin, rh(Z.uAudioAverage.value, aa.average), rh(Z.uAudioAverageInput.value, aa.input), rh(Z.uCumulativeAudio.value, aa.cumulative), J && (Z.uFluidSimTexture.value = J.update(St, de, aa, ee)), N.render({ scene: q }), ve++, ye += St, ye >= 0.1 && ((Pt = g.current) == null || Pt.call(g, {
-        fps: ve / ye,
+      te.uTime.value = oe, te.uAlpha.value = $.alpha, te.uSphereScale.value = $.sphereScale, te.uSpherePower.value = $.spherePower, te.uMaskRadius.value = $.maskRadius, te.uMaskSoftness.value = $.maskSoftness, te.uExposure.value = $.exposure, te.uContrast.value = $.contrast, te.uSaturation.value = $.saturation, te.uGrainOpacity.value = $.grainOpacity, te.uFbmScale.value = $.fbmScale, te.uFbmPower.value = $.fbmPower, te.uFbmAmplitude.value = $.fbmAmplitude * gi, te.uFbmSpeed.value = $.fbmSpeed, te.uNoiseScale.value = $.noiseScale, te.uNoiseAmplitude.value = $.noiseAmplitude * gi, te.uNoiseSpeed.value = $.noiseSpeed, te.uDriftSpeed.value = $.driftSpeed, te.uFluidDisplacement.value = $.fluidDisplacement * gi, te.uFluidColorOpacity.value = $.fluidColorOpacity, te.uRingColorOpacity.value = $.ringColorOpacity * gi, te.uInnerLightShift.value = $.innerLightShift, te.uIdleRingSpin.value = $.idleRingSpin, rh(te.uAudioAverage.value, aa.average), rh(te.uAudioAverageInput.value, aa.input), rh(te.uCumulativeAudio.value, aa.cumulative), J && (te.uFluidSimTexture.value = J.update(Ct, oe, aa, $)), N.render({ scene: q }), ge++, fe += Ct, fe >= 0.1 && ((It = g.current) == null || It.call(g, {
+        fps: ge / fe,
         audio: aa,
         state: C.current
-      }), ve = 0, ye = 0);
-    }, Pe = () => {
-      ne || (ne = !0, se = performance.now(), V = requestAnimationFrame(we));
+      }), ge = 0, fe = 0);
+    }, Re = () => {
+      ae || (ae = !0, se = performance.now(), V = requestAnimationFrame(xe));
     }, lt = () => {
-      ne = !1, cancelAnimationFrame(V);
-    }, _t = () => {
-      !b.current && !document.hidden && Ce ? Pe() : lt();
+      ae = !1, cancelAnimationFrame(V);
+    }, ht = () => {
+      !b.current && !document.hidden && ke ? Re() : lt();
     };
-    R.current = _t;
-    const Wt = () => _t();
-    return document.addEventListener("visibilitychange", Wt), _t(), () => {
+    A.current = ht;
+    const yt = () => ht();
+    return document.addEventListener("visibilitychange", yt), ht(), () => {
       var Qe;
-      lt(), R.current = void 0, document.removeEventListener("visibilitychange", Wt), ge.disconnect(), M.disconnect(), J == null || J.dispose(), oe.remove(), Ae.remove(), F.deleteTexture(Y.texture), F.deleteTexture(H.texture), Q.parentNode && Q.parentNode.removeChild(Q), (Qe = F.getExtension("WEBGL_lose_context")) == null || Qe.loseContext();
+      lt(), A.current = void 0, document.removeEventListener("visibilitychange", yt), ye.disconnect(), M.disconnect(), J == null || J.dispose(), ue.remove(), Ce.remove(), z.deleteTexture(K.texture), z.deleteTexture(G.texture), Q.parentNode && Q.parentNode.removeChild(Q), (Qe = z.getExtension("WEBGL_lose_context")) == null || Qe.loseContext();
     };
-  }, [E]), G.useEffect(() => {
+  }, [E]), H.useEffect(() => {
     var x;
-    b.current = r, S.current = l, k.current = u, (x = R.current) == null || x.call(R);
-  }, [r, l, u]), G.useEffect(() => {
+    b.current = r, S.current = l, k.current = u, (x = A.current) == null || x.call(A);
+  }, [r, l, u]), H.useEffect(() => {
     C.current = d;
   }, [d]);
 }
@@ -32445,16 +32445,16 @@ function Rx(i, e) {
   };
 }
 function Ax(i) {
-  const e = G.useRef(oy()), t = G.useRef(oy()), a = G.useRef({ ...ac, ...i.params });
+  const e = H.useRef(oy()), t = H.useRef(oy()), a = H.useRef({ ...ac, ...i.params });
   i.paramsRef || (a.current = { ...ac, ...i.params });
-  const r = i.paramsRef ?? a, l = G.useRef(!!i.paused);
+  const r = i.paramsRef ?? a, l = H.useRef(!!i.paused);
   l.current = !!i.paused;
-  const u = G.useRef(i.simulate ?? null), d = G.useRef(null), h = G.useRef(i.getFrequencyData ?? null);
+  const u = H.useRef(i.simulate ?? null), d = H.useRef(null), h = H.useRef(i.getFrequencyData ?? null);
   h.current = i.getFrequencyData ?? null;
-  const f = G.useRef(0);
-  return G.useEffect(() => {
+  const f = H.useRef(0);
+  return H.useEffect(() => {
     i.simulate !== u.current && (f.current = 0), u.current = i.simulate ?? null;
-  }, [i.simulate]), G.useEffect(() => {
+  }, [i.simulate]), H.useEffect(() => {
     const g = i.source ?? null;
     if (!g) {
       d.current = null;
@@ -32490,84 +32490,84 @@ function Ax(i) {
       var C;
       (C = d.current) == null || C.cleanup(), d.current = null;
     };
-  }, [i.source]), G.useEffect(() => {
+  }, [i.source]), H.useEffect(() => {
     let g = 0, v = performance.now();
     const b = new Float32Array(4096);
-    let S = 0, k = 0, C = 0, R = 0, E = 0, B = 0, O = 0, _ = 0, x = 0;
-    const N = (Q, Y, H, J) => {
-      const ie = Math.max(0, Math.floor(H / Y)), Z = Math.min(Q.length - 1, Math.ceil(J / Y));
-      if (Z < ie) return 0;
-      let oe = 0;
-      for (let Ae = ie; Ae <= Z; Ae++) oe += Q[Ae];
-      return oe / (Z - ie + 1) / 255;
-    }, F = (Q) => {
-      var ye;
-      g = requestAnimationFrame(F);
-      const Y = Math.min((Q - v) / 1e3, 0.05);
+    let S = 0, k = 0, C = 0, A = 0, E = 0, I = 0, O = 0, _ = 0, x = 0;
+    const N = (Q, K, G, J) => {
+      const ee = Math.max(0, Math.floor(G / K)), te = Math.min(Q.length - 1, Math.ceil(J / K));
+      if (te < ee) return 0;
+      let ue = 0;
+      for (let Ce = ee; Ce <= te; Ce++) ue += Q[Ce];
+      return ue / (te - ee + 1) / 255;
+    }, z = (Q) => {
+      var fe;
+      g = requestAnimationFrame(z);
+      const K = Math.min((Q - v) / 1e3, 0.05);
       if (v = Q, l.current) return;
-      const H = r.current, J = u.current, ie = d.current;
-      let Z;
-      const oe = u.current ? null : ((ye = h.current) == null ? void 0 : ye.call(h)) ?? null;
+      const G = r.current, J = u.current, ee = d.current;
+      let te;
+      const ue = u.current ? null : ((fe = h.current) == null ? void 0 : fe.call(h)) ?? null;
       if (J)
-        f.current += Y, Z = Rx(f.current, J);
-      else if (oe && oe.length) {
-        const ve = oe.length, we = 8e3 / ve;
-        let Pe = 0, lt = 0;
-        for (let jt = 0; jt < ve; jt++) {
-          const Nt = oe[jt] / 255;
-          Pe += Nt;
-          const Qe = Nt - b[jt];
-          Qe > 0 && (lt += Qe), b[jt] = Nt;
+        f.current += K, te = Rx(f.current, J);
+      else if (ue && ue.length) {
+        const ge = ue.length, xe = 8e3 / ge;
+        let Re = 0, lt = 0;
+        for (let qt = 0; qt < ge; qt++) {
+          const Pt = ue[qt] / 255;
+          Re += Pt;
+          const Qe = Pt - b[qt];
+          Qe > 0 && (lt += Qe), b[qt] = Pt;
         }
-        const _t = Pe / ve, Wt = Math.min(1, Math.max(0, _t - S) * 6);
-        S = _t, Z = {
-          rms: _t,
-          low: N(oe, we, H.low[0], H.low[1]),
-          mid: N(oe, we, H.mid[0], H.mid[1]),
-          high: N(oe, we, H.high[0], H.high[1]),
-          rawAmp: _t,
-          transient: Wt,
-          flux: Math.min(1, lt / (ve * 0.1))
+        const ht = Re / ge, yt = Math.min(1, Math.max(0, ht - S) * 6);
+        S = ht, te = {
+          rms: ht,
+          low: N(ue, xe, G.low[0], G.low[1]),
+          mid: N(ue, xe, G.mid[0], G.mid[1]),
+          high: N(ue, xe, G.high[0], G.high[1]),
+          rawAmp: ht,
+          transient: yt,
+          flux: Math.min(1, lt / (ge * 0.1))
         };
-      } else if (ie) {
-        const { analyser: ve, freq: we, time: Pe, binHz: lt } = ie;
-        ve.getByteFrequencyData(we), ve.getByteTimeDomainData(Pe);
-        let _t = 0;
-        for (let Qe = 0; Qe < Pe.length; Qe++) {
-          const St = (Pe[Qe] - 128) / 128;
-          _t += St * St;
+      } else if (ee) {
+        const { analyser: ge, freq: xe, time: Re, binHz: lt } = ee;
+        ge.getByteFrequencyData(xe), ge.getByteTimeDomainData(Re);
+        let ht = 0;
+        for (let Qe = 0; Qe < Re.length; Qe++) {
+          const Ct = (Re[Qe] - 128) / 128;
+          ht += Ct * Ct;
         }
-        const Wt = Math.sqrt(_t / Pe.length);
-        let jt = 0;
-        for (let Qe = 0; Qe < we.length; Qe++) {
-          const St = we[Qe] / 255, na = St - b[Qe];
-          na > 0 && (jt += na), b[Qe] = St;
+        const yt = Math.sqrt(ht / Re.length);
+        let qt = 0;
+        for (let Qe = 0; Qe < xe.length; Qe++) {
+          const Ct = xe[Qe] / 255, na = Ct - b[Qe];
+          na > 0 && (qt += na), b[Qe] = Ct;
         }
-        const Nt = Math.min(1, Math.max(0, Wt - S) * 6);
-        S = Wt, Z = {
-          rms: Wt,
-          low: N(we, lt, H.low[0], H.low[1]),
-          mid: N(we, lt, H.mid[0], H.mid[1]),
-          high: N(we, lt, H.high[0], H.high[1]),
-          rawAmp: Wt,
-          transient: Nt,
-          flux: Math.min(1, jt / (we.length * 0.1))
+        const Pt = Math.min(1, Math.max(0, yt - S) * 6);
+        S = yt, te = {
+          rms: yt,
+          low: N(xe, lt, G.low[0], G.low[1]),
+          mid: N(xe, lt, G.mid[0], G.mid[1]),
+          high: N(xe, lt, G.high[0], G.high[1]),
+          rawAmp: yt,
+          transient: Pt,
+          flux: Math.min(1, qt / (xe.length * 0.1))
         };
       } else
-        Z = _x;
-      const Ae = H.noiseFloor, q = H.gain, ee = (ve) => J ? ve : Math.min(1, Math.max(0, ve - Ae) / (1 - Ae) * q), me = ee(Z.rms), ge = ee(Z.low), Ce = ee(Z.mid), M = ee(Z.high), V = (ve, we) => {
-        const Pe = we > ve ? H.attack : H.release;
-        return ve + (we - ve) * (1 - Math.exp(-Y / Pe));
+        te = _x;
+      const Ce = G.noiseFloor, q = G.gain, $ = (ge) => J ? ge : Math.min(1, Math.max(0, ge - Ce) / (1 - Ce) * q), me = $(te.rms), ye = $(te.low), ke = $(te.mid), M = $(te.high), V = (ge, xe) => {
+        const Re = xe > ge ? G.attack : G.release;
+        return ge + (xe - ge) * (1 - Math.exp(-K / Re));
       };
-      k = V(k, me), C = V(C, ge), R = V(R, Ce), E = V(E, M), B = V(B, me > 0.02 ? 1 : 0);
-      const ne = (C + R + E) / 3;
-      ne > 0.01 && (O += ne * Y * 0.7, _ += ne * Y * 0.9, x += ne * Y * 0.5);
+      k = V(k, me), C = V(C, ye), A = V(A, ke), E = V(E, M), I = V(I, me > 0.02 ? 1 : 0);
+      const ae = (C + A + E) / 3;
+      ae > 0.01 && (O += ae * K * 0.7, _ += ae * K * 0.9, x += ae * K * 0.5);
       const se = e.current;
-      se.average[0] = k, se.average[1] = C, se.average[2] = R, se.average[3] = E, se.input[0] = Z.rawAmp, se.input[1] = Z.transient, se.input[2] = Z.flux, se.input[3] = B, se.cumulative[0] = O, se.cumulative[1] = 0, se.cumulative[2] = _, se.cumulative[3] = x;
-      const de = t.current;
-      de.average[0] = Z.rms, de.average[1] = Z.low, de.average[2] = Z.mid, de.average[3] = Z.high, de.input[0] = Z.rawAmp, de.input[1] = Z.transient, de.input[2] = Z.flux, de.input[3] = B, de.cumulative[0] = O, de.cumulative[2] = _, de.cumulative[3] = x;
+      se.average[0] = k, se.average[1] = C, se.average[2] = A, se.average[3] = E, se.input[0] = te.rawAmp, se.input[1] = te.transient, se.input[2] = te.flux, se.input[3] = I, se.cumulative[0] = O, se.cumulative[1] = 0, se.cumulative[2] = _, se.cumulative[3] = x;
+      const oe = t.current;
+      oe.average[0] = te.rms, oe.average[1] = te.low, oe.average[2] = te.mid, oe.average[3] = te.high, oe.input[0] = te.rawAmp, oe.input[1] = te.transient, oe.input[2] = te.flux, oe.input[3] = I, oe.cumulative[0] = O, oe.cumulative[2] = _, oe.cumulative[3] = x;
     };
-    return g = requestAnimationFrame(F), () => cancelAnimationFrame(g);
+    return g = requestAnimationFrame(z), () => cancelAnimationFrame(g);
   }, []), { audioRef: e, metersRef: t };
 }
 var wx = uy();
@@ -32613,28 +32613,28 @@ function Dx({
   metersRef: t,
   telemetryRef: a
 }) {
-  const [r, l] = G.useState({ ...i.current }), [u, d] = G.useState({
+  const [r, l] = H.useState({ ...i.current }), [u, d] = H.useState({
     attack: e.current.attack,
     release: e.current.release,
     noiseFloor: e.current.noiseFloor,
     gain: e.current.gain
-  }), [, h] = G.useState(0), f = G.useRef(0);
-  G.useEffect(() => {
-    let R = 0, E = performance.now();
-    const B = (O) => {
-      f.current = requestAnimationFrame(B), R += O - E, E = O, R >= 80 && (R = 0, h((_) => _ + 1));
+  }), [, h] = H.useState(0), f = H.useRef(0);
+  H.useEffect(() => {
+    let A = 0, E = performance.now();
+    const I = (O) => {
+      f.current = requestAnimationFrame(I), A += O - E, E = O, A >= 80 && (A = 0, h((_) => _ + 1));
     };
-    return f.current = requestAnimationFrame(B), () => cancelAnimationFrame(f.current);
+    return f.current = requestAnimationFrame(I), () => cancelAnimationFrame(f.current);
   }, []);
-  const g = (R, E) => {
-    i.current[R] = E, l((B) => ({ ...B, [R]: E }));
-  }, v = (R, E) => {
-    e.current[R] = E, d((B) => ({ ...B, [R]: E }));
+  const g = (A, E) => {
+    i.current[A] = E, l((I) => ({ ...I, [A]: E }));
+  }, v = (A, E) => {
+    e.current[A] = E, d((I) => ({ ...I, [A]: E }));
   }, b = () => {
     Object.assign(i.current, eo), l({ ...eo });
   }, S = () => {
-    var R;
-    (R = navigator.clipboard) == null || R.writeText(JSON.stringify(r, null, 2)).catch(() => {
+    var A;
+    (A = navigator.clipboard) == null || A.writeText(JSON.stringify(r, null, 2)).catch(() => {
     });
   }, k = a.current, C = t.current;
   return wx.createPortal(
@@ -32655,9 +32655,9 @@ function Dx({
         /* @__PURE__ */ he.jsx(Gi, { label: "cum·fbm", value: C.cumulative[0] % 1 })
       ] }),
       /* @__PURE__ */ he.jsxs("div", { className: "orbdbg-scroll", children: [
-        xx.map((R) => /* @__PURE__ */ he.jsxs("div", { className: "orbdbg-group", children: [
-          /* @__PURE__ */ he.jsx("div", { className: "orbdbg-group-title", children: R }),
-          OS.filter((E) => E.group === R).map((E) => /* @__PURE__ */ he.jsxs("label", { className: "orbdbg-row", children: [
+        xx.map((A) => /* @__PURE__ */ he.jsxs("div", { className: "orbdbg-group", children: [
+          /* @__PURE__ */ he.jsx("div", { className: "orbdbg-group-title", children: A }),
+          OS.filter((E) => E.group === A).map((E) => /* @__PURE__ */ he.jsxs("label", { className: "orbdbg-row", children: [
             /* @__PURE__ */ he.jsx("span", { className: "orbdbg-key", children: E.key }),
             /* @__PURE__ */ he.jsx(
               "input",
@@ -32667,29 +32667,29 @@ function Dx({
                 max: E.max,
                 step: E.step,
                 value: r[E.key],
-                onChange: (B) => g(E.key, parseFloat(B.target.value))
+                onChange: (I) => g(E.key, parseFloat(I.target.value))
               }
             ),
             /* @__PURE__ */ he.jsx("span", { className: "orbdbg-num", children: r[E.key].toFixed(3) })
           ] }, E.key))
-        ] }, R)),
+        ] }, A)),
         /* @__PURE__ */ he.jsxs("div", { className: "orbdbg-group", children: [
           /* @__PURE__ */ he.jsx("div", { className: "orbdbg-group-title", children: "Audio smoothing" }),
-          Mx.map((R) => /* @__PURE__ */ he.jsxs("label", { className: "orbdbg-row", children: [
-            /* @__PURE__ */ he.jsx("span", { className: "orbdbg-key", children: R.key }),
+          Mx.map((A) => /* @__PURE__ */ he.jsxs("label", { className: "orbdbg-row", children: [
+            /* @__PURE__ */ he.jsx("span", { className: "orbdbg-key", children: A.key }),
             /* @__PURE__ */ he.jsx(
               "input",
               {
                 type: "range",
-                min: R.min,
-                max: R.max,
-                step: R.step,
-                value: u[R.key],
-                onChange: (E) => v(R.key, parseFloat(E.target.value))
+                min: A.min,
+                max: A.max,
+                step: A.step,
+                value: u[A.key],
+                onChange: (E) => v(A.key, parseFloat(E.target.value))
               }
             ),
-            /* @__PURE__ */ he.jsx("span", { className: "orbdbg-num", children: u[R.key].toFixed(3) })
-          ] }, R.key))
+            /* @__PURE__ */ he.jsx("span", { className: "orbdbg-num", children: u[A.key].toFixed(3) })
+          ] }, A.key))
         ] })
       ] }),
       /* @__PURE__ */ he.jsxs("div", { className: "orbdbg-actions", children: [
@@ -32736,10 +32736,10 @@ const Ox = `
 .orbdbg-actions button:hover { background:rgba(255,255,255,0.12); }
 `;
 function Nx() {
-  const [i, e] = G.useState(
+  const [i, e] = H.useState(
     () => typeof window < "u" && typeof window.matchMedia == "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
-  return G.useEffect(() => {
+  return H.useEffect(() => {
     if (typeof window.matchMedia != "function") return;
     const t = window.matchMedia("(prefers-reduced-motion: reduce)"), a = () => e(t.matches);
     return t.addEventListener("change", a), () => t.removeEventListener("change", a);
@@ -32780,19 +32780,19 @@ function gf({
   getFrequencyData: v,
   onFrame: b
 }) {
-  const S = G.useRef(null), [k, C] = G.useState(!1), R = JSON.stringify(u ?? {}), E = G.useMemo(() => bx(u), [R]), B = G.useRef({ ...eo, ...d }), O = G.useRef({ ...ac, ...g }), _ = JSON.stringify(g ?? {});
-  G.useEffect(() => {
+  const S = H.useRef(null), [k, C] = H.useState(!1), A = JSON.stringify(u ?? {}), E = H.useMemo(() => bx(u), [A]), I = H.useRef({ ...eo, ...d }), O = H.useRef({ ...ac, ...g }), _ = JSON.stringify(g ?? {});
+  H.useEffect(() => {
     Object.assign(O.current, ac, g);
   }, [_]);
-  const x = Nx(), { audioRef: N, metersRef: F } = Ax({
+  const x = Nx(), { audioRef: N, metersRef: z } = Ax({
     source: e,
     simulate: f,
     paused: r,
     paramsRef: O,
     getFrequencyData: v
-  }), Q = G.useRef(null), Y = G.useRef(void 0);
-  return Y.current = (H) => {
-    Q.current = H, b == null || b(H);
+  }), Q = H.useRef(null), K = H.useRef(void 0);
+  return K.current = (G) => {
+    Q.current = G, b == null || b(G);
   }, kx({
     containerRef: S,
     maxDpr: h,
@@ -32801,9 +32801,9 @@ function gf({
     reducedMotion: x,
     debug: l,
     state: i,
-    paramsRef: B,
+    paramsRef: I,
     audioRef: N,
-    onFrameRef: Y,
+    onFrameRef: K,
     onError: () => C(!0)
   }), /* @__PURE__ */ he.jsxs(
     "div",
@@ -32823,9 +32823,9 @@ function gf({
         l && !k && /* @__PURE__ */ he.jsx(
           Dx,
           {
-            paramsRef: B,
+            paramsRef: I,
             audioParamsRef: O,
-            metersRef: F,
+            metersRef: z,
             telemetryRef: Q
           }
         )
@@ -32835,87 +32835,88 @@ function gf({
 }
 const Ix = "agent_6001ky3xa8eded1r959raw2w6jth";
 function Ux({ palette: i = "ember", size: e = 188, ui: t = !0, debug: a = !1, onState: r, controls: l }) {
-  const [u, d] = G.useState(!1), [h, f] = G.useState(!1), [g, v] = G.useState(!1), [b, S] = G.useState(null), k = G.useRef(0), C = FA({
+  const [u, d] = H.useState(!1), [h, f] = H.useState(!1), [g, v] = H.useState(!1), [b, S] = H.useState(null), k = H.useRef(0), [C, A] = H.useState(!1), E = FA({
+    micMuted: C,
     onConnect: () => S(null),
-    onError: (ne) => S(ne || "Connection error"),
+    onError: (oe) => S(oe || "Connection error"),
     // Safety net for the open_scheduler client tool: small models often
     // NARRATE the action ("let me get that scheduled") instead of calling
     // the tool. If the agent's own words ask for an email, show the field
     // anyway. showScheduler() no-ops when it's already up, so this and a
     // real tool call can both fire — whichever lands first wins.
-    onMessage: ({ message: ne, source: se }) => {
-      var Pe;
-      if (!ne) return;
-      const de = ne.toLowerCase();
-      if (se === "user") {
-        (/\b(schedul\w*|book\w*|meeting|meet\b|calendar|(set|hop) (something |it |that )?up|call with)\b/.test(de) || /\b(talk|call|chat) (to|with) (bhanu|him|the real)/.test(de)) && (k.current = Date.now());
+    onMessage: ({ message: oe, source: fe }) => {
+      var ht;
+      if (!oe) return;
+      const ge = oe.toLowerCase();
+      if (fe === "user") {
+        (/\b(schedul\w*|book\w*|meeting|meet\b|calendar|(set|hop) (something |it |that )?up|call with)\b/.test(ge) || /\b(talk|call|chat) (to|with) (bhanu|him|the real)/.test(ge)) && (k.current = Date.now());
         return;
       }
-      const ye = /\byour e-?mail( address)?\b/.test(de), ve = /\b(schedul\w*|book\w*|set (that|it|this) up|calendar|meeting|call)\b/.test(de), we = /\b(below|field|box|card|type|enter|drop|pop)\b/.test(de);
-      if (ye && (ve || we)) {
-        const lt = window.BhanuTalk;
-        (Pe = lt == null ? void 0 : lt.showScheduler) == null || Pe.call(lt);
+      const xe = /\byour e-?mail( address)?\b/.test(ge), Re = /\b(schedul\w*|book\w*|set (that|it|this) up|calendar|meeting|call)\b/.test(ge), lt = /\b(below|field|box|card|type|enter|drop|pop)\b/.test(ge);
+      if (xe && (Re || lt)) {
+        const yt = window.BhanuTalk;
+        (ht = yt == null ? void 0 : yt.showScheduler) == null || ht.call(yt);
       }
     }
   }), {
-    status: R,
-    isSpeaking: E,
-    startSession: B,
-    endSession: O,
-    sendContextualUpdate: _,
-    getOutputByteFrequencyData: x,
-    getInputVolume: N
-  } = C, F = G.useRef(E);
-  F.current = E;
-  const Q = G.useRef(R);
-  Q.current = R;
-  const Y = G.useRef(!1), H = G.useRef(!1), J = G.useRef(0), ie = G.useCallback(() => {
-    if (Q.current !== "connected") return null;
+    status: I,
+    isSpeaking: O,
+    startSession: _,
+    endSession: x,
+    sendContextualUpdate: N,
+    getOutputByteFrequencyData: z,
+    getInputVolume: Q
+  } = E, K = H.useRef(O);
+  K.current = O;
+  const G = H.useRef(I);
+  G.current = I;
+  const J = H.useRef(!1), ee = H.useRef(!1), te = H.useRef(0), ue = H.useCallback(() => {
+    if (G.current !== "connected") return null;
     try {
-      return F.current ? x() : null;
+      return K.current ? z() : null;
     } catch {
       return null;
     }
-  }, [x]);
-  G.useEffect(() => {
-    if (R !== "connected") {
-      Y.current = !1, H.current = !1, d(!1), f(!1);
+  }, [z]);
+  H.useEffect(() => {
+    if (I !== "connected") {
+      J.current = !1, ee.current = !1, d(!1), f(!1);
       return;
     }
-    let ne = 0;
-    const se = () => {
-      ne = requestAnimationFrame(se);
-      let de = 0;
+    let oe = 0;
+    const fe = () => {
+      oe = requestAnimationFrame(fe);
+      let ge = 0;
       try {
-        de = N();
+        ge = Q();
       } catch {
-        de = 0;
+        ge = 0;
       }
-      if (F.current) {
-        Y.current && (Y.current = !1, d(!1)), H.current && (H.current = !1, f(!1)), J.current = 0;
+      if (K.current) {
+        J.current && (J.current = !1, d(!1)), ee.current && (ee.current = !1, f(!1)), te.current = 0;
         return;
       }
-      const ye = Y.current, ve = ye ? de > 0.05 : de > 0.12;
-      ve !== ye && (Y.current = ve, d(ve), ye && !ve && (J.current = performance.now()));
-      const we = !ve && J.current > 0 && performance.now() - J.current < 7e3;
-      we !== H.current && (H.current = we, f(we));
+      const xe = J.current, Re = xe ? ge > 0.05 : ge > 0.12;
+      Re !== xe && (J.current = Re, d(Re), xe && !Re && (te.current = performance.now()));
+      const lt = !Re && te.current > 0 && performance.now() - te.current < 7e3;
+      lt !== ee.current && (ee.current = lt, f(lt));
     };
-    return ne = requestAnimationFrame(se), () => cancelAnimationFrame(ne);
-  }, [R, N]);
-  const Z = R === "connecting" ? "connecting" : R === "error" || b ? "error" : R === "connected" ? E ? "assistant-speaking" : u ? "user-speaking" : h ? "thinking" : "listening" : g ? "mic-denied" : "idle", oe = G.useRef(r);
-  oe.current = r, G.useEffect(() => {
-    var ne;
-    (ne = oe.current) == null || ne.call(oe, Z);
-  }, [Z]);
-  const Ae = G.useCallback(async () => {
+    return oe = requestAnimationFrame(fe), () => cancelAnimationFrame(oe);
+  }, [I, Q]);
+  const Ce = I === "connecting" ? "connecting" : I === "error" || b ? "error" : I === "connected" ? O ? "assistant-speaking" : u ? "user-speaking" : h ? "thinking" : "listening" : g ? "mic-denied" : "idle", q = H.useRef(r);
+  q.current = r, H.useEffect(() => {
+    var oe;
+    (oe = q.current) == null || oe.call(q, Ce);
+  }, [Ce]);
+  const $ = H.useCallback(async () => {
     v(!1), S(null);
     try {
-      (await navigator.mediaDevices.getUserMedia({ audio: !0 })).getTracks().forEach((se) => se.stop());
+      (await navigator.mediaDevices.getUserMedia({ audio: !0 })).getTracks().forEach((fe) => fe.stop());
     } catch {
       v(!0);
       return;
     }
-    B({
+    _({
       agentId: Ix,
       connectionType: "webrtc",
       // Client tools the agent can call mid-conversation. The host page
@@ -32923,70 +32924,72 @@ function Ux({ palette: i = "ember", size: e = 188, ui: t = !0, debug: a = !1, on
       // tool with the same name for the model to invoke it.
       clientTools: {
         open_scheduler: () => {
-          var de;
+          var ge;
           if (!(Date.now() - k.current < 12e4))
             return "Do NOT schedule yet — the visitor has not asked to book a meeting. Continue the conversation normally, and only call open_scheduler after they explicitly ask to schedule a call or meeting.";
-          const se = window.BhanuTalk;
-          return (de = se == null ? void 0 : se.showScheduler) == null || de.call(se), "Scheduler shown — ask the visitor to type their email in the field below the orb.";
+          const fe = window.BhanuTalk;
+          return (ge = fe == null ? void 0 : fe.showScheduler) == null || ge.call(fe), "Scheduler shown — ask the visitor to type their email in the field below the orb.";
         }
       }
     });
-  }, [B]), q = G.useRef(l);
-  q.current = l, G.useEffect(() => {
-    var ne;
-    (ne = q.current) == null || ne.call(q, {
+  }, [_]), me = H.useRef(l);
+  me.current = l, H.useEffect(() => {
+    var oe;
+    (oe = me.current) == null || oe.call(me, {
       start: () => {
-        Ae();
+        $();
       },
       end: () => {
         try {
-          O();
+          x();
         } catch {
         }
       },
       // Lets the host whisper facts to the agent mid-call without taking a
       // turn — e.g. "the visitor just submitted their email", so the agent
       // acknowledges instead of asking again.
-      sendContext: (se) => {
+      sendContext: (fe) => {
         try {
-          _(se);
+          N(fe);
         } catch {
         }
-      }
+      },
+      // Host mute toggle: the mic stays open but sends silence while muted.
+      setMuted: (fe) => A(!!fe)
     });
-  }, [Ae, O, _]);
-  const ee = Z === "connecting" ? "connecting" : Z === "error" || Z === "mic-denied" ? "error" : Z === "assistant-speaking" ? "assistant-speaking" : Z === "user-speaking" ? "listening" : Z === "thinking" ? "connecting" : Z === "listening" ? "listening" : "idle", me = /* @__PURE__ */ he.jsx(
+  }, [$, x, N]);
+  const ye = Ce === "connecting" ? "connecting" : Ce === "error" || Ce === "mic-denied" ? "error" : Ce === "assistant-speaking" ? "assistant-speaking" : Ce === "user-speaking" ? "listening" : Ce === "thinking" ? "connecting" : Ce === "listening" ? "listening" : "idle", ke = /* @__PURE__ */ he.jsx(
     gf,
     {
-      state: ee,
-      getFrequencyData: ie,
+      state: ye,
+      getFrequencyData: ue,
       palette: Ps[i],
       size: e,
       debug: a,
       audioParams: { gain: 2.6, noiseFloor: 0.02, attack: 0.05, release: 0.28 }
     }
   );
-  if (!t) return me;
-  const ge = R === "connected", Ce = R === "connecting", M = () => {
-    Ce || (ge ? O() : Ae());
+  if (!t) return ke;
+  const M = I === "connected", V = I === "connecting", ae = () => {
+    V || (M ? x() : $());
   };
-  let V;
-  return g ? V = "Enable microphone access, then tap again" : b && !ge ? V = b + " — tap to retry" : Ce ? V = "Connecting…" : Z === "assistant-speaking" ? V = "Speaking… (tap to end)" : ge ? V = "Listening — go ahead (tap to end)" : V = "Tap to talk", /* @__PURE__ */ he.jsxs("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }, children: [
+  let se;
+  return g ? se = "Enable microphone access, then tap again" : b && !M ? se = b + " — tap to retry" : V ? se = "Connecting…" : Ce === "assistant-speaking" ? se = "Speaking… (tap to end)" : M ? se = "Listening — go ahead (tap to end)" : se = "Tap to talk", /* @__PURE__ */ he.jsxs("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }, children: [
     /* @__PURE__ */ he.jsx(
       "div",
       {
         role: "button",
         tabIndex: 0,
-        "aria-label": ge ? "End conversation" : "Talk to Bhanu AI",
-        onClick: M,
-        onKeyDown: (ne) => {
-          (ne.key === "Enter" || ne.key === " ") && (ne.preventDefault(), M());
+        "aria-label": M ? "End conversation" : "Talk to Bhanu AI",
+        onClick: ae,
+        onKeyDown: (oe) => {
+          (oe.key === "Enter" || oe.key === " ") && (oe.preventDefault(), ae());
         },
-        style: { cursor: Ce ? "progress" : "pointer", lineHeight: 0, borderRadius: "50%", outline: "none" },
-        children: me
+        style: { cursor: V ? "progress" : "pointer", lineHeight: 0, borderRadius: "50%", outline: "none" },
+        children: ke
       }
     ),
-    /* @__PURE__ */ he.jsx("span", { style: { fontSize: 12.5, letterSpacing: "0.04em", opacity: 0.7 }, children: V })
+    /* @__PURE__ */ he.jsx("span", { style: { fontSize: 12.5, letterSpacing: "0.04em", opacity: 0.7 }, children: se })
   ] });
 }
 function NS(i, e = {}) {
@@ -33019,8 +33022,8 @@ const Bx = [
   "error"
 ];
 function Fx({ size: i = 320, presets: e, panel: t = !0 }) {
-  var C, R;
-  const [a, r] = G.useState(0), [l, u] = G.useState("idle"), [d, h] = G.useState(((C = e == null ? void 0 : e[0]) == null ? void 0 : C.palette) ?? "arctic"), [f, g] = G.useState(null), v = (E) => ({
+  var C, A;
+  const [a, r] = H.useState(0), [l, u] = H.useState("idle"), [d, h] = H.useState(((C = e == null ? void 0 : e[0]) == null ? void 0 : C.palette) ?? "arctic"), [f, g] = H.useState(null), v = (E) => ({
     padding: "5px 10px",
     borderRadius: 999,
     cursor: "pointer",
@@ -33050,7 +33053,7 @@ function Fx({ size: i = 320, presets: e, panel: t = !0 }) {
         state: l,
         simulate: f,
         palette: Ps[d],
-        params: (R = e == null ? void 0 : e[a]) == null ? void 0 : R.params,
+        params: (A = e == null ? void 0 : e[a]) == null ? void 0 : A.params,
         size: i,
         debug: t
       },
@@ -33059,7 +33062,7 @@ function Fx({ size: i = 320, presets: e, panel: t = !0 }) {
     /* @__PURE__ */ he.jsxs("div", { style: { display: "flex", flexDirection: "column", gap: 10 }, children: [
       e && e.length > 0 && /* @__PURE__ */ he.jsxs("div", { style: b, children: [
         /* @__PURE__ */ he.jsx("span", { style: S, children: "variation" }),
-        e.map((E, B) => /* @__PURE__ */ he.jsx("button", { style: v(a === B), onClick: () => k(B), children: E.name }, E.name))
+        e.map((E, I) => /* @__PURE__ */ he.jsx("button", { style: v(a === I), onClick: () => k(I), children: E.name }, E.name))
       ] }),
       /* @__PURE__ */ he.jsxs("div", { style: b, children: [
         /* @__PURE__ */ he.jsx("span", { style: S, children: "state" }),
@@ -33073,7 +33076,7 @@ function Fx({ size: i = 320, presets: e, panel: t = !0 }) {
           "button",
           {
             style: v(f === E),
-            onClick: () => g((B) => B === E ? null : E),
+            onClick: () => g((I) => I === E ? null : E),
             children: E
           },
           E
