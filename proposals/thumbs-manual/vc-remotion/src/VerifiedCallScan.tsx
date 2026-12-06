@@ -1,261 +1,345 @@
-import { AbsoluteFill, Easing, Img, interpolate, interpolateColors, staticFile, useCurrentFrame } from "remotion";
-import { loadFont } from "@remotion/fonts";
-import { BADGE_FILL, BADGE_RIM } from "./vc-badge-paths";
+import { AbsoluteFill, continueRender, delayRender, Easing, Img, interpolate, interpolateColors, spring, staticFile, useCurrentFrame } from "remotion";
 
-loadFont({ family: "Zalando Sans", url: staticFile("zalando.woff2"), weight: "200 900" });
+// Verified Call thumbnail, in the grammar of a single product tile: one calm light canvas, one object.
+// "Alex Chen" + a pixel-art shield badge. A click springs a pixel-cornered white card out of the badge.
+// The card says "Verified Call · Scanning for" and cycles Real camera -> Face match -> Hidden AI help,
+// each with a pixel icon that visibly does its scan (whole-cell moves, stepped timing) on its own soft tint,
+// then lands on a green "Verified". A second click folds it back into the badge.
 
-// Verified Call, told in three beats inside the label that grows out of the badge:
-// the camera is checked, the face is matched, other windows are searched for hidden AI help. Then: Verified.
-// Colour follows the product's rule: monochrome while working, and one green that only ever means verified.
+// Inter is not in public/, so it is loaded from Google Fonts at render time (same URL the case study uses).
+if (typeof document !== "undefined") {
+  const h = delayRender("Inter");
+  const done = () => continueRender(h);
+  const l = document.createElement("link");
+  l.rel = "stylesheet";
+  l.href = "https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..500&display=swap";
+  l.onload = () => Promise.all([document.fonts.load('500 56px "Inter"'), document.fonts.load('400 30px "Inter"')]).then(done, done);
+  l.onerror = done;
+  document.head.appendChild(l);
+}
+
 const out = Easing.bezier(0.16, 1, 0.3, 1);
-const inOut = Easing.bezier(0.65, 0, 0.35, 1);
 const easeIn = Easing.bezier(0.5, 0, 0.75, 0);
-const pop = Easing.bezier(0.34, 1.56, 0.64, 1);
 const c = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const GREEN = "#16845e", INK = "#1f1f1f", GREY = "#5f6368", TRACK = "#e6e8ea";
-const FONT = "Zalando Sans";
+const FPS = 30;
+const INK = "#181715";
+const FONT = '"Inter", "Helvetica Neue", Helvetica, Arial, sans-serif';
 export const VCS_DUR = 300;
 
-const H0 = 128, H1 = 198;          // badge height at rest / while the checks play
-const NAME_W = 262, GAP = 38;      // "Alex Chen" + gap to the badge
-const LWS = [804, 814, 878];       // label width per beat (hugs each title)
-const LW_DONE = 292;
-const IC = 150;                    // icon stage
-const T = {
-  cursorIn: [4, 26], press: [28, 34], cursorOut: [34, 47],
-  open: [32, 54], beats: [[42, 104], [104, 166], [166, 226]] as [number, number][],
-  done: [226, 242], close: [279, 294],
-};
-const BEATS = [
-  { title: "Checking the camera", sub: "A real camera, not camera software" },
-  { title: "Matching the face", sub: "Same face on camera and in the call" },
-  { title: "Looking for hidden AI help", sub: "No copilots in other windows" },
+// ---- pixel icons: 16 x 16, crisp squares, ink + one tint (+ a light), same family as the pixel head
+const SHIELD = [
+  "................",
+  "..gggggggggggg..",
+  ".gGGGGGGGGGGGGG.",
+  ".gGGGGGGGGGGGGG.",
+  ".gGGGGGGGGGWWGG.",
+  ".gGGGGGGGGWWGGG.",
+  ".gGGGGGGGWWGGGG.",
+  ".gGWWGGGWWGGGGG.",
+  ".gGGWWGWWGGGGGD.",
+  "..GGGWWWGGGGGD..",
+  "..GGGGWGGGGGGD..",
+  "...GGGGGGGGGD...",
+  "....GGGGGGGD....",
+  ".....GGGGGD.....",
+  "......GGGD......",
+  ".......GD.......",
 ];
+const WEBCAM = [
+  "................",
+  "....KKKKKKKK....",
+  "...KTTTTTTTTK...",
+  "..KTTTTTTTTTTK..",
+  "..KTTTKKKKTTTK..",
+  "..KTTKLLLLKTTK..",
+  "..KTTKLKKLKTTK..",
+  "..KTTKLKKLKTTK..",
+  "..KTTKLLLLKTTK..",
+  "..KTTTKKKKTTTK..",
+  "..KTTTTTTTTTTK..",
+  "...KTTTTTTTTK...",
+  "....KKKKKKKK....",
+  "......KKKK......",
+  "....KKKKKKKK....",
+  "................",
+];
+const FACE = [
+  "................",
+  "....KKKKKKKK....",
+  "...KTTTTTTTTK...",
+  "..KTTTTTTTTTTK..",
+  "..KTTTTTTTTTTK..",
+  "..KTKKTTTTKKTK..",
+  "..KTKKTTTTKKTK..",
+  "..KTTTTTTTTTTK..",
+  "..KTTTTLLTTTTK..",
+  "..KTTTTTTTTTTK..",
+  "..KTTKTTTTKTTK..",
+  "..KTTTKKKKTTTK..",
+  "...KTTTTTTTTK...",
+  "....KTTTTTTK....",
+  ".....KKKKKK.....",
+  "................",
+];
+const WINDOWS = [
+  "................",
+  ".KKKKKKKKKKK....",
+  ".KTTTTTTTTTK....",
+  ".KKKKKKKKKKK....",
+  ".KLLLLLLLLLK....",
+  ".KLLLKKKKKKKKKK.",
+  ".KLLLKTTTTTTTTK.",
+  ".KLLLKKKKKKKKKK.",
+  ".KLLLKWWWWWWWWK.",
+  ".KKKKKWWKKKKWWK.",
+  ".....KWWWWWWWWK.",
+  ".....KWWKKWWWWK.",
+  ".....KWWWWWWWWK.",
+  ".....KKKKKKKKKK.",
+  "................",
+  "................",
+];
+const FACE_FILL = [
+  "................",
+  "................",
+  "....TTTTTTTT....",
+  "...TTTTTTTTTT...",
+  "...TTTTTTTTTT...",
+  "...TLLTTTTLLT...",
+  "...TLLTTTTLLT...",
+  "...TTTTTTTTTT...",
+  "...TTTTLLTTTT...",
+  "...TTTTTTTTTT...",
+  "...TTLTTTTLTT...",
+  "...TTTLLLLTTT...",
+  "....TTTTTTTT....",
+  ".....TTTTTT.....",
+  "................",
+  "................",
+];
+const FACE_OUT = FACE.map((r) => r.replace(/[TL]/g, "."));
+const LENS = [
+  ".MMM...",
+  "MWWWM..",
+  "MWWWM..",
+  "MWWWM..",
+  ".MMM...",
+  "....MM.",
+  ".....MM",
+];
+const TICK = [
+  "....V",
+  "...V.",
+  "V.V..",
+  ".V...",
+];
+type Pal = Record<string, string>;
+const VC_GREEN = "#1F7A4D";
+const GREEN: Pal = { G: VC_GREEN, g: "#3F9A6C", D: "#17603C", W: "#FFFFFF", V: VC_GREEN };
+const BLUE: Pal = { K: INK, T: "#8CB0E0", L: "#DCE8F7", S: "#1E4F96", V: VC_GREEN };
+const LILAC: Pal = { K: INK, T: "#BBA8E6", L: "#8D72CF", F: "#EFE9FB", V: VC_GREEN };
+const SAND: Pal = { K: INK, T: "#DDB95E", L: "#F2E6BE", W: "#FFFFFF", M: "#B5541B", V: VC_GREEN };
 
-// the product's own badge: a grey outline at rest. Each check that lands raises the fill by a third (still pale),
-// and on Verified it turns full green with its silver rim and the tick drawn in.
-const Shield = ({ size, level, strength, tick }: { size: number; level: number; strength: number; tick: number }) => (
-  <svg width={size} height={size} viewBox="0 0 20 20" style={{ overflow: "visible" }}>
-    <defs>
-      <linearGradient id="vr" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stopColor="#f4f5f6" /><stop offset="0.55" stopColor="#aeb3b8" /><stop offset="1" stopColor="#f4f5f6" /></linearGradient>
-      <radialGradient id="vf" cx="0.5" cy="0.44" r="0.55"><stop offset="0" stopColor="#2b9a76" /><stop offset="0.6" stopColor="#16845e" /><stop offset="1" stopColor="#0d5c41" /></radialGradient>
-      <clipPath id="vfill"><rect x="-1" y={19.6 - 19.4 * level} width="22" height="22" /></clipPath>
-    </defs>
-    <path d={BADGE_RIM} fill="none" stroke="#c6cace" strokeWidth="1.25" strokeLinejoin="round" opacity={1 - strength} style={{ scale: "0.94", transformOrigin: "10px 10px" }} />
-    <g clipPath="url(#vfill)">
-      <path d={BADGE_FILL} fill="url(#vf)" opacity={0.42 + 0.58 * strength} style={{ scale: String(0.9 + 0.1 * strength), transformOrigin: "10px 10px" }} />
-    </g>
-    <g opacity={strength}>
-      <path d={BADGE_RIM} fill="url(#vr)" />
-      <path d={BADGE_FILL} fill="url(#vf)" />
-    </g>
-    <path d="M6.3 9.26 L8.94 11.9 L13.92 6.19" fill="none" stroke="#f1f3f5" strokeWidth="2.27"
-      pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - tick} opacity={tick > 0.001 ? 1 : 0} />
+// ---- pixel sheets: every animation below edits whole cells on a sheet, on stepped time
+type Sheet = string[][];
+const sheet = (w: number): Sheet => Array.from({ length: 16 }, () => Array<string>(w).fill("."));
+const stamp = (dst: Sheet, src: string[], ox: number, oy: number, map?: (ch: string) => string) => {
+  src.forEach((row, y) => row.split("").forEach((ch, x) => {
+    const X = x + ox, Y = y + oy;
+    if (ch === "." || Y < 0 || Y >= dst.length || X < 0 || X >= dst[0].length) return;
+    dst[Y][X] = map ? map(ch) : ch;
+  }));
+  return dst;
+};
+// each scan ends on a tiny pixel tick beside the icon: short stroke first, then the long one
+const tickOn = (dst: Sheet, ox: number, tt: number) => (tt < 0 ? dst : stamp(dst, tt < 3 ? TICK.map((r) => r.slice(0, 2) + "...") : TICK, ox, 11));
+
+// Real camera: a 1-cell scan line steps down the camera while the lens iris-steps and blinks
+const webcamSheet = (t: number, tt: number): Sheet => {
+  const d = stamp(sheet(22), WEBCAM, 0, 0);
+  const step = Math.floor((t - 8) / 3);
+  if (t >= 8 && tt < 0) {
+    const k = step % 8;
+    if (k === 3) for (let y = 5; y <= 8; y++) for (let x = 6; x <= 9; x++) d[y][x] = x === 6 && y === 5 ? "L" : "K";   // iris wide
+    if (k === 6) for (let y = 5; y <= 8; y++) for (let x = 6; x <= 9; x++) d[y][x] = y === 7 ? "K" : "T";              // blink
+    const y = 1 + (step % 12);
+    for (let x = 1; x <= 14; x++) d[y][x] = "S";
+  }
+  return tickOn(d, 17, tt);
+};
+// Face match: an outlined face and a filled face step toward each other until they sit exactly on top, then flash
+const faceSheet = (t: number, tt: number): Sheet => {
+  const d = sheet(32);
+  const n = Math.max(0, Math.min(5, Math.floor((t - 6) / 4)));
+  const ta = t - 27;
+  const flash = ta >= 0 && ta < 12 && Math.floor(ta / 3) % 2 === 0;
+  stamp(d, FACE_FILL, 10 - n, 0, (ch) => (flash && ch === "T" ? "F" : ch));
+  stamp(d, FACE_OUT, n, 0);
+  return tickOn(d, 22, tt);
+};
+// Hidden AI help: a magnifier hops from window to window
+const HOPS = [[0, 0], [8, 4], [1, 6], [9, 8]];
+const windowsSheet = (t: number, tt: number): Sheet => {
+  const d = stamp(sheet(22), WINDOWS, 0, 0);
+  if (t >= 6 && tt < 0) {
+    const k = Math.min(HOPS.length - 1, Math.floor((t - 6) / 9)), into = (t - 6) % 9;
+    let [x, y] = HOPS[k];
+    if (k > 0 && into < 2 && Math.floor((t - 6) / 9) < HOPS.length) { x = Math.round((HOPS[k - 1][0] + x) / 2); y = Math.round((HOPS[k - 1][1] + y) / 2) - 2; }   // mid-hop
+    [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy]) => stamp(d, LENS, x + dx, y + dy, () => "W"));   // a 1-cell white halo keeps it readable over the windows
+    stamp(d, LENS, x, y);
+  }
+  return tickOn(d, 17, tt);
+};
+// Verified: the shield's outline appears, fills one row per step, then the tick pixels pop one by one
+const TICK_CELLS = SHIELD.flatMap((row, y) => row.split("").map((ch, x) => (ch === "W" ? [x, y] : null)).filter((v): v is number[] => !!v)).sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+const edge = (x: number, y: number) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => (SHIELD[y + dy]?.[x + dx] ?? ".") === ".");
+const shieldSheet = (t: number): Sheet => {
+  const d = sheet(16);
+  SHIELD.forEach((row, y) => row.split("").forEach((ch, x) => {
+    if (ch === ".") return;
+    if (edge(x, y) ? t >= y * 0.3 : t - 3 >= y) d[y][x] = ch === "W" ? "G" : ch;
+  }));
+  TICK_CELLS.forEach(([x, y], i) => { if (t - 19 >= i * 0.5) d[y][x] = "W"; });
+  return d;
+};
+const FULL_SHIELD: Sheet = SHIELD.map((r) => r.split(""));
+
+const hash = (x: number, y: number) => { const s = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453; return s - Math.floor(s); };
+
+// cells are drawn whole. build: rows switch on top to bottom with a little scatter; leave: rows switch off bottom to top
+const Pixels = ({ cells, pal, cell, tIn, tOut }: { cells: Sheet; pal: Pal; cell: number; tIn: number; tOut: number }) => (
+  <svg width={cells[0].length * cell} height={16 * cell} viewBox={`0 0 ${cells[0].length} 16`} shapeRendering="crispEdges" style={{ display: "block", overflow: "visible" }}>
+    {cells.flatMap((row, y) => row.map((k, x) => {
+      const col = pal[k];
+      if (!col) return null;
+      if (tIn < y * 0.4 + hash(x, y) * 2.2) return null;
+      if (tOut >= (15 - y) * 0.25 + hash(y, x) * 1.2) return null;
+      return <rect key={`${x}-${y}`} x={x} y={y} width={1.03} height={1.03} fill={col} />;
+    }))}
   </svg>
 );
 
-// ---- one icon family: 48 grid, 2.5 stroke, round caps and joins. Grey while working, ink for the moving part, green when done.
-const SW = 2.5;
-const line = (col: string) => ({ fill: "none", stroke: col, strokeWidth: SW, strokeLinecap: "round", strokeLinejoin: "round" } as const);
-const draw = (t: number) => (t > 0.999 ? {} : { pathLength: 1, strokeDasharray: "1 1", strokeDashoffset: 1 - t, opacity: t > 0.001 ? 1 : 0 });
-const tone = (d: number) => interpolateColors(d, [0, 1], [GREY, GREEN]);
-
-const Tick = ({ d }: { d: number }) => {
-  const s = interpolate(d, [0, 0.7], [0, 1], { ...c, easing: pop });
-  const t = interpolate(d, [0.35, 1], [0, 1], { ...c, easing: out });
-  return (
-    <g style={{ scale: String(s), transformOrigin: "38.5px 38.5px" }}>
-      <circle cx="38.5" cy="38.5" r="8.4" fill={GREEN} stroke="#fff" strokeWidth="2.6" />
-      <path d="M34.6 38.7 L37.4 41.3 L42.4 35.9" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" {...draw(t)} />
-    </g>
-  );
+// ---- the film
+const T = {
+  cursorIn: [6, 26], press: 28, cursorOut: [33, 46],
+  open: 31,
+  states: [31, 96, 160, 220],               // Real camera, Face match, Hidden AI help, Verified
+  cursorBack: [250, 264], press2: 266, close: 269, cursorLeave: [273, 292],
 };
-
-const IconCamera = ({ p, d }: { p: number; d: number }) => {
-  const col = tone(d);
-  const body = interpolate(p, [0, 0.26], [0, 1], { ...c, easing: inOut });
-  const wedge = interpolate(p, [0.14, 0.34], [0, 1], { ...c, easing: out });
-  const lens = interpolate(p, [0.2, 0.42], [0, 1], { ...c, easing: out });
-  // the scan line crosses the body and comes back
-  const s = interpolate(p, [0.3, 0.64, 0.98], [0, 1, 0], { ...c, easing: [inOut, inOut] });
-  const dir = p < 0.64 ? 1 : -1;
-  const sx = 5 + 27 * s;
-  const on = interpolate(p, [0.28, 0.34], [0, 1], c) * (1 - interpolate(d, [0, 0.4], [0, 1], c));
-  return (
-    <svg width={IC} height={IC} viewBox="4 4 40 40" style={{ overflow: "visible" }}>
-      <defs>
-        <clipPath id="camb"><rect x="5" y="12.5" width="27" height="23" rx="5.5" /></clipPath>
-        <linearGradient id="beamR" x1="0" x2="1"><stop offset="0" stopColor={INK} stopOpacity="0" /><stop offset="1" stopColor={INK} stopOpacity="0.22" /></linearGradient>
-        <linearGradient id="beamL" x1="1" x2="0"><stop offset="0" stopColor={INK} stopOpacity="0" /><stop offset="1" stopColor={INK} stopOpacity="0.22" /></linearGradient>
-      </defs>
-      <g clipPath="url(#camb)" opacity={on}>
-        <rect x={dir > 0 ? sx - 11 : sx} y="12" width="11" height="24" fill={dir > 0 ? "url(#beamR)" : "url(#beamL)"} />
-      </g>
-      <rect x="5" y="12.5" width="27" height="23" rx="5.5" {...line(col)} {...draw(body)} />
-      <path d="M32 21 L42 15.5 V32.5 L32 27" {...line(col)} {...draw(wedge)} />
-      <circle cx="18.5" cy="24" r="4.6" {...line(col)} {...draw(lens)} style={{ rotate: "-90deg", transformOrigin: "18.5px 24px" }} />
-      <line x1={sx} y1="9" x2={sx} y2="39" stroke={INK} strokeWidth={SW} strokeLinecap="round" opacity={on} />
-      <Tick d={d} />
-    </svg>
-  );
-};
-
-const IconFace = ({ p, d }: { p: number; d: number }) => {
-  const col = tone(d);
-  const head = interpolate(p, [0, 0.3], [0, 1], { ...c, easing: inOut });
-  // a second, dotted outline slides in until it sits exactly on the first
-  const match = interpolate(p, [0.3, 0.84], [0, 1], { ...c, easing: inOut });
-  const ghostIn = interpolate(p, [0.2, 0.34], [0, 1], c) * (1 - interpolate(p, [0.84, 0.96], [0, 1], c));
-  const dot = (k: number) => interpolate(p, [0.2 + k * 0.09, 0.36 + k * 0.09], [0, 1], { ...c, easing: pop });
-  const mesh = interpolate(p, [0.5, 0.9], [0, 1], { ...c, easing: inOut });
-  // landmarks: eyes and mouth, and the triangle measured between them
-  const pts: [number, number][] = [[18, 21], [30, 21], [24, 32.5]];
-  return (
-    <svg width={IC} height={IC} viewBox="4 4 40 40" style={{ overflow: "visible" }}>
-      <ellipse cx="24" cy="24.5" rx="14" ry="17" fill="none" stroke={INK} strokeWidth="2.2" strokeLinecap="round" strokeDasharray="0.1 5.2"
-        opacity={ghostIn} style={{ translate: `${8 * (1 - match)}px ${-4 * (1 - match)}px` }} />
-      <ellipse cx="24" cy="24.5" rx="14" ry="17" {...line(col)} {...draw(head)} style={{ rotate: "-90deg", transformOrigin: "24px 24.5px" }} />
-      <path d="M18 21 L30 21 L24 32.5 Z" fill="none"
-        stroke={interpolateColors(d, [0, 1], [INK, GREEN])} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...draw(mesh)} opacity={mesh > 0.001 ? 0.8 - 0.2 * d : 0} />
-      {pts.map(([x, y], k) => <circle key={k} cx={x} cy={y} r="2.7" fill={col} style={{ scale: String(dot(k)), transformOrigin: `${x}px ${y}px` }} />)}
-      <Tick d={d} />
-    </svg>
-  );
-};
-
-const IconWindows = ({ p, d }: { p: number; d: number }) => {
-  const col = tone(d);
-  const body = interpolate(p, [0, 0.22], [0, 1], { ...c, easing: inOut });
-  // one window turns out to be three, stacked behind each other
-  const fan = interpolate(p, [0.12, 0.36, 0.84, 1], [0, 1, 1, 0], { ...c, easing: [out, Easing.linear, inOut] });
-  // the lens visits each window in turn
-  const r = interpolate(p, [0.3, 0.42, 0.54, 0.66, 0.78], [0, 0, 1, 1, 2], { ...c, easing: [Easing.linear, inOut, Easing.linear, inOut] });
-  const ringIn = interpolate(p, [0.22, 0.34], [0, 1], { ...c, easing: pop }) * (1 - interpolate(p, [0.84, 0.94], [0, 1], { ...c, easing: easeIn }));
-  const rx = 15.5 + 8.5 * r, ry = 20.5 + 5.5 * r - 2.5 * Math.sin((r % 1) * Math.PI);
-  const win = (k: number) => {
-    const on = k === 0 ? 1 : Math.min(1, fan * 5);
-    return (
-      <g key={k} style={{ translate: `${k * 8.5 * fan}px ${k * 5.5 * fan}px` }}>
-        <rect x="12.5" y="16" width="23" height="18" rx="4.2" fill="#fff" stroke={col} strokeWidth={SW} strokeLinejoin="round" {...draw(k === 0 ? body : 1)} opacity={on} />
-        <line x1="13" y1="21.6" x2="35" y2="21.6" stroke={col} strokeWidth="2" strokeLinecap="round" {...draw(k === 0 ? body : 1)} opacity={k === 0 ? (body > 0.001 ? 1 : 0) : on} />
-      </g>
-    );
-  };
-  return (
-    <svg width={IC} height={IC} viewBox="4 4 40 40" style={{ overflow: "visible" }}>
-      {[-1, 0, 1].map(win)}
-      <g style={{ scale: String(ringIn), transformOrigin: `${rx}px ${ry}px` }}>
-        <circle cx={rx} cy={ry} r="6.6" fill="rgba(255,255,255,0.78)" stroke={INK} strokeWidth={SW} />
-        <line x1={rx + 5} y1={ry + 5} x2={rx + 9.2} y2={ry + 9.2} stroke={INK} strokeWidth={SW + 0.5} strokeLinecap="round" />
-      </g>
-      <Tick d={d} />
-    </svg>
-  );
-};
-const ICONS = [IconCamera, IconFace, IconWindows];
+const STATES: { bg: string; w: number; h: number; pal: Pal; title: string; ox: number }[] = [
+  { bg: "#E1EAF4", w: 560, h: 330, pal: BLUE, title: "Real camera", ox: 0 },
+  { bg: "#ECE6F4", w: 560, h: 330, pal: LILAC, title: "Face match", ox: 5 },       // the two faces meet 5 cells in
+  { bg: "#F3EEDF", w: 560, h: 330, pal: SAND, title: "Hidden AI help", ox: 0 },
+  { bg: "#E3EFE7", w: 480, h: 330, pal: GREEN, title: "Verified", ox: 0 },
+];
+const REST_BG = "#F5F4F1";
+// everything on the canvas is laid out at 1x and scaled up together, so the card fills about half the frame.
+// 5/3 keeps the pixel art on whole pixels: 12px cells in the card, 8px cells in the badge.
+const ZOOM = 5 / 3;
+const CELL = 7.2, CELL_BADGE = 4.8, PAD = 40, STEP = 6;
+const BADGE = CELL_BADGE * 16;
+const NAME_VIS = 262, NAME_W = 320, GAP = 22;
+const REST_X = 960 + (NAME_VIS + GAP + BADGE) / 2 - BADGE, REST_Y = 600 - BADGE / 2;    // the badge's top-left at rest
 
 export const VerifiedCallScan = () => {
   const f = useCurrentFrame();
-  const B = T.beats;
+  const S = T.states;
+  const sp = (from: number, cfg: { damping: number; stiffness: number; mass: number }) => spring({ frame: f - from, fps: FPS, config: cfg });
 
-  const labelW = interpolate(f,
-    [T.open[0], T.open[1], B[1][0] - 8, B[1][0] + 8, B[2][0] - 8, B[2][0] + 8, T.done[0] - 4, T.done[1], T.close[0], T.close[1]],
-    [0, LWS[0], LWS[0], LWS[1], LWS[1], LWS[2], LWS[2], LW_DONE, LW_DONE, 0],
-    { ...c, easing: [out, Easing.linear, inOut, Easing.linear, inOut, Easing.linear, inOut, Easing.linear, inOut] });
-  const H = interpolate(f, [T.open[0], T.open[1], T.done[0] - 4, T.done[1]], [H0, H1, H1, H0], { ...c, easing: [out, Easing.linear, inOut] });
-  const openness = (H - H0) / (H1 - H0);
+  // badge <-> card: springs open with a little overshoot, folds back critically damped so the loop lands still
+  const openS = sp(T.open, { damping: 15, stiffness: 170, mass: 0.9 });
+  const closeS = sp(T.close, { damping: 24, stiffness: 230, mass: 0.9 });
+  const m = f >= 297 ? 0 : openS * (1 - closeS);
+  const mc = Math.min(1, Math.max(0, m));
 
-  // progress: each beat adds a third, and the third completes as that beat's tick lands
-  const progress = B.reduce((a, [s, e]) => a + interpolate(f, [s + 5, e - 14], [0, 1], { ...c, easing: inOut }) / 3, 0);
-  // the shield fills a third as each tick lands
-  const thirds = B.reduce((a, [, e]) => a + interpolate(f, [e - 22, e - 8], [0, 1], { ...c, easing: out }) / 3, 0);
-  const done = interpolate(f, T.done, [0, 1], c);
-  const closing = interpolate(f, [T.close[0] + 2, T.close[1] + 3], [0, 1], { ...c, easing: inOut });
-  const strength = interpolate(f, [T.done[0], T.done[0] + 10], [0, 1], { ...c, easing: out }) * (1 - interpolate(f, [T.close[0] + 2, T.close[0] + 10], [0, 1], c));
-  const level = thirds * (1 - closing);
-  const tick = interpolate(f, [T.done[0] + 6, T.done[0] + 17], [0, 1], { ...c, easing: out }) * (1 - interpolate(f, [T.close[0], T.close[0] + 8], [0, 1], c));
-  const bump = 1 + 0.08 * interpolate(f, [T.done[0], T.done[0] + 7, T.done[0] + 20], [0, 1, 0], { ...c, easing: [out, inOut] });
-  const press = interpolate(f, [T.press[0], T.press[0] + 3, T.press[1] + 4], [1, 0.93, 1], { ...c, easing: [Easing.linear, pop] });
-  const barVis = interpolate(f, [B[0][0] + 2, B[0][0] + 12], [0, 1], c) * (1 - interpolate(f, [T.done[0] - 6, T.done[0]], [0, 1], c));
-  const verifiedIn = interpolate(f, [T.done[0], T.done[0] + 15], [0, 1], { ...c, easing: out });
-  const glow = interpolate(f, [T.done[0] + 2, T.done[1] + 10, T.close[0], T.close[1] + 5], [0, 1, 1, 0], { ...c, easing: [out, Easing.linear, inOut] });
+  let cw = STATES[0].w, ch = STATES[0].h;
+  for (let i = 1; i < STATES.length; i++) {
+    const k = sp(S[i], { damping: 16, stiffness: 180, mass: 0.8 });
+    cw += (STATES[i].w - STATES[i - 1].w) * k;
+    ch += (STATES[i].h - STATES[i - 1].h) * k;
+  }
+  const press2 = interpolate(f, [T.press2, T.press2 + 3, T.press2 + 8], [1, 0.975, 1], { ...c, easing: [Easing.linear, out] });
+  const w = Math.max(0, cw * m), h = Math.max(0, ch * m);
+  const cx = REST_X + BADGE / 2 + (960 - REST_X - BADGE / 2) * mc, cy = 600;
+  const left = cx - w / 2, top = cy - h / 2;
+  // pixel-stepped corners (10px steps on screen)
+  const u = Math.min(STEP, w / 8, h / 8);
+  const corner = `polygon(0 ${3 * u}px, ${u}px ${3 * u}px, ${u}px ${u}px, ${3 * u}px ${u}px, ${3 * u}px 0, ${w - 3 * u}px 0, ${w - 3 * u}px ${u}px, ${w - u}px ${u}px, ${w - u}px ${3 * u}px, ${w}px ${3 * u}px, ${w}px ${h - 3 * u}px, ${w - u}px ${h - 3 * u}px, ${w - u}px ${h - u}px, ${w - 3 * u}px ${h - u}px, ${w - 3 * u}px ${h}px, ${3 * u}px ${h}px, ${3 * u}px ${h - u}px, ${u}px ${h - u}px, ${u}px ${h - 3 * u}px, 0 ${h - 3 * u}px)`;
 
-  const unitW = NAME_W + GAP + H + labelW;       // name + gap + badge + label, kept centred as one unit
-  const left = (1920 - unitW) / 2, top = 600 - H / 2;
-  const restLeft = (1920 - (NAME_W + GAP + H0)) / 2;
-  const badgeCx = restLeft + NAME_W + GAP + H0 / 2 + 12, badgeCy = 600 + 20;
-  const cx = interpolate(f, [T.cursorIn[0], T.cursorIn[1], T.cursorOut[0], T.cursorOut[1]], [1500, badgeCx, badgeCx, 1640], { ...c, easing: [out, Easing.linear, easeIn] });
-  const cy = interpolate(f, [T.cursorIn[0], T.cursorIn[1], T.cursorOut[0], T.cursorOut[1]], [1260, badgeCy, badgeCy, 1300], { ...c, easing: [out, Easing.linear, easeIn] });
+  // one soft full-bleed tint per state, eased over ~10 frames
+  let bg = interpolateColors(f, [T.open, T.open + 10], [REST_BG, STATES[0].bg]);
+  for (let i = 1; i < STATES.length; i++) bg = interpolateColors(f, [S[i], S[i] + 10], [bg, STATES[i].bg]);
+  bg = interpolateColors(f, [T.close, T.close + 12], [bg, REST_BG]);
+
+  // icon slot: the badge's place at rest, the card's top-left when open. A click nudges the badge down one cell.
+  const cell = CELL_BADGE + (CELL - CELL_BADGE) * mc;
+  const nudge = f >= T.press && f < T.press + 3 ? CELL_BADGE : 0;
+  const slotX = REST_X + (left + PAD - REST_X) * mc;
+  const slotY = REST_Y + nudge + (top + PAD - REST_Y) * mc;
+
+  const cur = (a: number[], b: number[], t: number) => a.map((v, i) => v + (b[i] - v) * t);
+  const OFF_A = [1300, 1000], BADGE_PT = [REST_X + BADGE / 2 + 8, 600 + 12], OFF_B = [1390, 1010], CARD_PT = [960 + 150, 600 + 30];
+  let cp = OFF_A;
+  if (f <= T.cursorIn[1]) cp = cur(OFF_A, BADGE_PT, interpolate(f, T.cursorIn, [0, 1], { ...c, easing: out }));
+  else if (f < T.cursorBack[0]) cp = cur(BADGE_PT, OFF_B, interpolate(f, T.cursorOut, [0, 1], { ...c, easing: easeIn }));
+  else if (f <= T.cursorLeave[0]) cp = cur(OFF_B, CARD_PT, interpolate(f, T.cursorBack, [0, 1], { ...c, easing: out }));
+  else cp = cur(CARD_PT, OFF_A, interpolate(f, T.cursorLeave, [0, 1], { ...c, easing: easeIn }));
   const CUR = 92;
+  const curPress = interpolate(f, [T.press, T.press + 3, T.press + 7], [1, 0.88, 1], c) * interpolate(f, [T.press2, T.press2 + 3, T.press2 + 7], [1, 0.88, 1], c);
 
-  // while the camera is checked, one soft band of light crosses the call grid behind
-  const scan = interpolate(f, [B[0][0] + 6, B[0][1] - 8], [-260, 1300], { ...c, easing: inOut });
-  const scanVis = interpolate(f, [B[0][0] + 6, B[0][0] + 16, B[0][1] - 16, B[0][1] - 8], [0, 1, 1, 0], c);
-  const rr = interpolate(labelW, [0, 44], [34, 12], c);
+  const textIn = interpolate(f, [T.open + 7, T.open + 16], [0, 1], { ...c, easing: out });
+  const textOut = interpolate(f, [T.close - 2, T.close + 2], [0, 1], c);
+  const scanning = 1 - interpolate(f, [S[3], S[3] + 5], [0, 1], c);
+
+  // which pixel sheets are on stage (one at a time, plus the badge shield on its way out / back in)
+  const icons: { key: string; cells: Sheet; pal: Pal; ox: number; tIn: number; tOut: number }[] = [];
+  if (f < T.open + 14) icons.push({ key: "badge", cells: FULL_SHIELD, pal: GREEN, ox: 0, tIn: 99, tOut: f - (T.open + 4) });
+  STATES.forEach((s, i) => {
+    const start = i === 0 ? T.open + 9 : i === 3 ? S[i] + 3 : S[i] + 5;
+    const end = i < 3 ? S[i + 1] : 9999;
+    if (f < start || f > end + 6) return;
+    const t = f - start, tt = i < 3 ? f - (S[i + 1] - 13) : -1;
+    const cells = i === 0 ? webcamSheet(t, tt) : i === 1 ? faceSheet(t, tt) : i === 2 ? windowsSheet(t, tt) : shieldSheet(t);
+    icons.push({ key: s.title, cells, pal: s.pal, ox: s.ox, tIn: i === 3 ? 99 : t, tOut: f - end });
+  });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#16171a", fontFamily: FONT }}>
-      <AbsoluteFill style={{ filter: "blur(38px)", scale: String(1.06 + 0.01 * Math.sin((f / VCS_DUR) * Math.PI * 2)) }}>
-        {[[90, 70], [990, 70], [90, 630], [990, 630]].map(([x, y], i) => (
-          <div key={i} style={{ position: "absolute", left: x, top: y, width: 840, height: 500, borderRadius: 40,
-            background: ["linear-gradient(160deg,#3a3f47,#24272c)", "linear-gradient(200deg,#34383f,#212327)", "linear-gradient(20deg,#2e3238,#1f2125)", "linear-gradient(340deg,#3b3a40,#232327)"][i] }}>
-            <div style={{ position: "absolute", left: "50%", top: "44%", width: 220, height: 220, marginLeft: -110, marginTop: -110, borderRadius: "50%", background: "rgba(255,255,255,0.05)" }} />
-          </div>
-        ))}
-        <div style={{ position: "absolute", left: 0, right: 0, top: scan, height: 200, opacity: scanVis, background: "linear-gradient(rgba(255,255,255,0), rgba(255,255,255,0.13), rgba(255,255,255,0))" }} />
-      </AbsoluteFill>
-      {/* light pool behind the badge: neutral while checking, green once verified */}
-      <div style={{ position: "absolute", left: 960 - 760, top: 600 - 520, width: 1520, height: 1040, borderRadius: "50%",
-        background: `radial-gradient(closest-side, rgba(${Math.round(120 - 98 * glow)},${Math.round(130 + 30 * glow)},${Math.round(140 - 46 * glow)},${0.14 + 0.3 * glow}), rgba(0,0,0,0))` }} />
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 70% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)" }} />
+    <AbsoluteFill style={{ backgroundColor: bg, fontFamily: FONT, fontWeight: 500, color: INK }}>
+     <AbsoluteFill style={{ scale: String(ZOOM), transformOrigin: "960px 600px" }}>
+      {/* the name rides on the card's left edge and gives it the stage */}
+      <div style={{ position: "absolute", left: REST_X + (left - REST_X) * mc - GAP - NAME_W, top: 600 - 40, width: NAME_W, height: 80, lineHeight: "80px", textAlign: "right",
+        fontSize: 56, letterSpacing: "-0.025em", whiteSpace: "nowrap", opacity: 1 - interpolate(mc, [0, 0.4], [0, 1], c) }}>Alex Chen</div>
 
-      <div style={{ position: "absolute", left, top, height: H, display: "flex", alignItems: "center", gap: GAP }}>
-        <div style={{ width: NAME_W, textAlign: "right", fontWeight: 460, fontSize: 58, color: "#fff", letterSpacing: "-0.02em", whiteSpace: "nowrap" }}>Alex Chen</div>
-        <div style={{ display: "flex", height: H, scale: String(press), transformOrigin: `${H / 2}px 50%` }}>
-          <div style={{ position: "relative", display: "flex", height: H, width: H + labelW, overflow: "hidden", backgroundColor: "#fff",
-            borderTopLeftRadius: 34, borderBottomLeftRadius: 34, borderTopRightRadius: rr, borderBottomRightRadius: rr }}>
-            <div style={{ width: H, height: H, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", scale: String(bump) }}>
-              <Shield size={86 + 18 * openness} level={level} strength={strength} tick={tick} />
-            </div>
-            <div style={{ width: labelW, height: H, flexShrink: 0, overflow: "hidden", position: "relative" }}>
-              <div style={{ position: "absolute", left: 0, top: "22%", bottom: "22%", width: 2, backgroundColor: "rgba(0,0,0,0.09)" }} />
-              {BEATS.map((b, i) => {
-                const [s, e] = B[i];
-                const d = interpolate(f, [e - 24, e - 12], [0, 1], c);
-                const p = interpolate(f, [s + 5, e - 23], [0, 1], c);
-                const Icon = ICONS[i];
-                // a clean vertical roll: the finished beat leaves upwards and is gone before the next one rises
-                const part = (k: number) => {
-                  const a = interpolate(f, [s + k * 2, s + 14 + k * 2], [0, 1], { ...c, easing: out });
-                  const z = interpolate(f, [e - 9, e - 1], [0, 1], { ...c, easing: easeIn });
-                  return { opacity: interpolate(a, [0, 0.5], [0, 1], c) * (1 - interpolate(z, [0.4, 1], [0, 1], c)), translate: `0px ${(1 - a) * 96 - z * 96}px` };
-                };
-                if (f < s || f >= e) return null;
-                return (
-                  <div key={i} style={{ position: "absolute", left: 34, top: 0, height: H1, display: "flex", alignItems: "center", gap: 34, whiteSpace: "nowrap" }}>
-                    <div style={{ width: IC, height: IC, ...part(0) }}><Icon p={p} d={d} /></div>
-                    <div>
-                      <div style={{ fontWeight: 560, fontSize: 52, color: INK, letterSpacing: "-0.022em", lineHeight: "60px", ...part(1) }}>{b.title}</div>
-                      <div style={{ fontWeight: 440, fontSize: 33, color: interpolateColors(d, [0.3, 1], [GREY, GREEN]), letterSpacing: "-0.005em", lineHeight: "42px", marginTop: 2, ...part(2) }}>{b.sub}</div>
-                    </div>
-                  </div>
-                );
-              })}
-              <div style={{ position: "absolute", left: 30, top: 0, height: H, display: "flex", alignItems: "center", whiteSpace: "nowrap",
-                fontWeight: 620, fontSize: 60, color: GREEN, letterSpacing: "-0.02em", opacity: interpolate(verifiedIn, [0, 0.5], [0, 1], c), translate: `0px ${96 * (1 - verifiedIn)}px` }}>Verified</div>
-              {/* progress: one hairline that fills across the three checks, ink until the result is in */}
-              <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 6, backgroundColor: TRACK, opacity: barVis }}>
-                <div style={{ width: `${progress * 100}%`, height: "100%", backgroundColor: interpolateColors(done, [0, 0.4], [INK, GREEN]) }} />
-              </div>
-            </div>
+      <div style={{ position: "absolute", left, top, width: w, height: h, backgroundColor: "#fff", clipPath: corner, scale: String(press2) }}>
+        <div style={{ position: "absolute", left: PAD, bottom: 34, whiteSpace: "nowrap", opacity: textIn * (1 - textOut) }}>
+          {/* the header stays put while the states change */}
+          <div style={{ fontSize: 24, lineHeight: "32px", letterSpacing: "-0.01em", color: "rgba(24,23,21,0.55)", marginBottom: 2, translate: `0px ${(1 - textIn) * 14}px` }}>
+            Verified Call<span style={{ opacity: scanning }}> · Scanning for</span>
+          </div>
+          <div style={{ position: "relative", height: 64 }}>
+            {STATES.map((s, i) => {
+              const start = i === 0 ? T.open + 7 : S[i] + 6;
+              const a = interpolate(f, [start, start + 9], [0, 1], { ...c, easing: out });
+              const z = i < 3 ? interpolate(f, [S[i + 1], S[i + 1] + 5], [0, 1], { ...c, easing: easeIn }) : 0;
+              if (a <= 0 || z >= 1) return null;
+              return (
+                <div key={i} style={{ position: "absolute", left: 0, top: 0, fontSize: 56, lineHeight: "64px", letterSpacing: "-0.028em",
+                  color: i === 3 ? VC_GREEN : INK, opacity: a * (1 - z), translate: `0px ${(1 - a) * 22 - z * 18}px` }}>{s.title}</div>
+              );
+            })}
           </div>
         </div>
       </div>
 
-      <Img src={staticFile("cursor.png")} style={{
-        position: "absolute", width: CUR, height: CUR, left: cx - CUR * 0.2, top: cy - CUR * 0.1,
-        scale: String(interpolate(f, [T.press[0], T.press[0] + 3, T.press[1]], [1, 0.88, 1], c)), transformOrigin: "20% 10%",
-      }} />
+      {icons.map((ic) => (
+        <div key={ic.key} style={{ position: "absolute", left: slotX - ic.ox * cell * mc, top: slotY }}>
+          <Pixels cells={ic.cells} pal={ic.pal} cell={cell} tIn={ic.tIn} tOut={ic.tOut} />
+        </div>
+      ))}
+
+      <Img src={staticFile("cursor.png")} style={{ position: "absolute", width: CUR, height: CUR, left: cp[0] - CUR * 0.2, top: cp[1] - CUR * 0.1,
+        scale: String(curPress), transformOrigin: "20% 10%" }} />
+     </AbsoluteFill>
     </AbsoluteFill>
   );
 };
