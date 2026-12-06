@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://bhanu.build/images/og/cs-verified-call.jpg">
 <link rel="preload" href="fonts/zalandosans/zalandosans-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
 :root{--field-dearly:#4F93E6;--field-analytics:#E4ECE6;
   --font-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; --font-code:ui-monospace,SFMono-Regular,Menlo,monospace; /* system only, for the one code block; nothing loaded */
@@ -309,6 +309,9 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .runs{flex-wrap:nowrap;max-width:none}.runs i{width:2px;flex:none}
 .scroll{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
 @media (max-width:767px){.bscroll{overflow-x:auto}.bscroll .shot{width:640px;max-width:none}}
+/* 12-06: type matches the home page: Libre Baskerville for display, Inter for everything else */
+:root{--font-display:'Libre Baskerville',Georgia,serif}
+h1,h2{font-weight:400}
 /* 12-06: paper grain over the whole page (as on rachelchen.tech): static fractal noise, multiplied in, never catches the pointer */
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.3;mix-blend-mode:multiply;background-size:240px auto;background-repeat:repeat;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -328,9 +331,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 <header class="hero" data-eval="hero">
   <article class="card" data-eval="card">
     <div class="media" data-eval="media">
-      <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="/loops/posters/verified-call.jpg"
+      <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="/loops/posters/verified-call.jpg?v=4"
              aria-label="Verified Call: clicking the badge next to Alex Chen opens five checks that turn Verified one by one">
-        <source src="/loops/verified-call.mp4" type="video/mp4">
+        <source src="/loops/verified-call.mp4?v=4" type="video/mp4">
       </video>
     </div>
   </article>
