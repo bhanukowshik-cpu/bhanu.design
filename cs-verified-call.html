@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://bhanu.build/images/og/cs-verified-call.jpg">
 <link rel="preload" href="fonts/zalandosans/zalandosans-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
 :root{--field-dearly:#4F93E6;--field-analytics:#E4ECE6;
   --font-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; --font-code:ui-monospace,SFMono-Regular,Menlo,monospace; /* system only, for the one code block; nothing loaded */
@@ -309,6 +309,14 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .runs{flex-wrap:nowrap;max-width:none}.runs i{width:2px;flex:none}
 .scroll{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
 @media (max-width:767px){.bscroll{overflow-x:auto}.bscroll .shot{width:640px;max-width:none}}
+.facts .ext{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}.facts .ext:hover{text-decoration-color:var(--ink)}
+.gtmstats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:32px 0 8px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gtmstats dt{font-family:var(--font-display);font-size:clamp(28px,3vw,40px);line-height:1.1;color:var(--ink);letter-spacing:-.02em}
+.gtmstats dd{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--ink-3)}
+@media (max-width:767px){.gtmstats{grid-template-columns:1fr 1fr;row-gap:28px}}
+/* 12-06: type matches the home page: Libre Baskerville for display, Inter for everything else */
+:root{--font-display:'Libre Baskerville',Georgia,serif}
+h1,h2{font-weight:400}
 /* 12-06: paper grain over the whole page (as on rachelchen.tech): static fractal noise, multiplied in, never catches the pointer */
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.3;mix-blend-mode:multiply;background-size:240px auto;background-repeat:repeat;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -328,23 +336,24 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 <header class="hero" data-eval="hero">
   <article class="card" data-eval="card">
     <div class="media" data-eval="media">
-      <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="/loops/posters/verified-call.jpg"
+      <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="/loops/posters/verified-call.jpg?v=4"
              aria-label="Verified Call: clicking the badge next to Alex Chen opens five checks that turn Verified one by one">
-        <source src="/loops/verified-call.mp4" type="video/mp4">
+        <source src="/loops/verified-call.mp4?v=4" type="video/mp4">
       </video>
     </div>
   </article>
   <div class="title">
     <h1>A trust layer for remote hiring, inside the call itself</h1>
     <dl class="facts">
-      <div><dt class="meta">Role</dt><dd>Designer and builder</dd></div>
+      <div><dt class="meta">Role</dt><dd>Founder: product, design, engineering, go-to-market</dd></div>
       <div><dt class="meta">Built with</dt><dd>AI coding agents</dd></div>
       <div><dt class="meta">Timeline</dt><dd>Sep–Nov 2026</dd></div>
-      <div><dt class="meta">Status</dt><dd>Closed beta, still building</dd></div>
+      <div><dt class="meta">Status</dt><dd>Shipped (closed beta)<br><a class="ext" href="https://verifiedcall.app/" target="_blank" rel="noopener">verifiedcall.app <span aria-hidden="true">↗</span></a></dd></div>
     </dl>
     <div class="short">
       <span class="meta">In short</span>
       <ul>
+        <li>I’m the founder, and I built it end to end: the product, the design, the engineering with AI agents, and the go-to-market.</li>
         <li>A native probe on the candidate's computer reads where the camera feed really comes from, checks that the face on camera is the face in the call, and finds AI copilots hiding in other windows. The interviewer sees one badge in Google Meet, and no bot joins the call.</li>
         <li>Each check was tested before release against the attack it exists for, and a separate verifier marked every result.</li>
         <li>I attacked my own build too. Of 15 attacks, 7 still get through, in 6 kinds, and they are listed below.</li>
@@ -395,8 +404,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 
 <section class="block" aria-labelledby="s-role">
   <span class="meta label">My role</span>
-  <h2 id="s-role">I set the rules the system was built under, and made every product call</h2>
-  <p>I own the product, the design system, the evaluation design and the engineering direction. The first working version took 3 weeks. AI agents wrote most of the code, to my specs. I split the AI agents into roles: one wrote each test before it ran, others built only against development data, and a separate agent that never saw the code marked every result.</p>
+  <h2 id="s-role">I’m the founder, so I built the whole system, end to end</h2>
+  <p>Verified Call is my company. I own the product, the design system, the evaluation design, the engineering direction and the go-to-market. The first working version took 3 weeks. AI agents wrote most of the code, to my specs. I split the AI agents into roles: one wrote each test before it ran, others built only against development data, and a separate agent that never saw the code marked every result.</p>
 
   <figure class="wide" data-eval="media" aria-labelledby="f2">
     <span class="meta">Figure 2</span>
@@ -620,6 +629,29 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     <div><h3>The evaluation tools are open source</h3>
       <p>Exact confidence bounds, rules pinned before results, and a check that fails the build when the copy claims more than the tests show. <a class="inline" href="https://github.com/bhanukowshik-cpu/verified-call-eval-kit">The evaluation kit on GitHub</a>.</p></div>
   </div>
+</section>
+
+<section class="block" aria-labelledby="s-gtm">
+  <span class="meta label">Go-to-market</span>
+  <h2 id="s-gtm">I sold it myself, and the first channel I tried didn't work</h2>
+  <p>Building it was half the job. From October I ran sales on my own: cold email, LinkedIn, warm intros and posts, all logged in one pipeline that moves from Contacted to Replied, Demo, Pilot and Paid.</p>
+  <dl class="gtmstats">
+    <div><dt>≈220</dt><dd>cold emails, close to zero replies</dd></div>
+    <div><dt>113</dt><dd>LinkedIn conversations, read for who actually answers</dd></div>
+    <div><dt>7–9</dt><dd>discovery and demo calls, Nov 20 to Dec 4</dd></div>
+    <div><dt>1</dt><dd>pilot agreed verbally, starting in January</dd></div>
+  </dl>
+  <div class="eng">
+    <div><h3>Cold email didn't work. Conversations did.</h3>
+      <p>About half of the first cold emails landed in spam, so I moved sending to a warmed look-alike domain with a plain-text first email. Even then, cold outreach to executives got almost nothing. Commenting first and warm intros produced the real calls.</p></div>
+    <div><h3>The buyer was smaller than I thought</h3>
+      <p>I started with talent leaders at large companies. The people who replied, and could say yes on the call, were owners of 20 to 150 person nearshore and staff-augmentation firms that place developers with US clients.</p></div>
+    <div><h3>Trust, not catching cheaters</h3>
+      <p>"Building trust in hiring" got warmer replies than "catching candidates who use AI." The product's copy follows the same line.</p></div>
+    <div><h3>I built the sales tools too</h3>
+      <p>An agent chain reads every message from the buyer's side before I send it, a lookup and domain check cleans each lead list, and every prospect gets a page of their own on verifiedcall.app. No paid sales tools.</p></div>
+  </div>
+  <p>A post on Google moving interviews back in person reached about 44,000 impressions in three hours, and two podcasts invited me on. Where it stands: one pilot agreed verbally, one turned down on price, prices tested at $350, $500 and $1,000, and no paid customers yet.</p>
 </section>
 
 <section class="block" aria-labelledby="s-refl">
