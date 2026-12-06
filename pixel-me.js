@@ -62,8 +62,9 @@
   function wake() { if (!live) { live = true; requestAnimationFrame(tick); } }
   function at(e) { var b = canvas.getBoundingClientRect(); return { x: (e.clientX - b.left) / unit, y: (e.clientY - b.top) / unit }; }
   if (!still) {
-    canvas.addEventListener('pointermove', function (e) { cursor = at(e); wake(); });
-    canvas.addEventListener('pointerleave', function () { cursor = null; wake(); });
+    /* 12-06: no hover scatter (Bhanu: off) */
+    if (0)     canvas.addEventListener('pointermove', function (e) { cursor = at(e); wake(); });
+    if (0)     canvas.addEventListener('pointerleave', function () { cursor = null; wake(); });
   }
   // blink: lids (a darker skin tone) cover both lenses for ~140 ms every 2.5–6 s, sometimes twice
   var LID = '#7d5238';
