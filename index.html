@@ -6,7 +6,7 @@
 <title>Bhanu Kowshik · AI product designer who builds</title>
 <meta name="description" content="Bhanu Kowshik designs AI products and builds them too: Verified Call, EverTutor, Stressie and Dearly.">
 <link rel="canonical" href="https://bhanu.build/">
-<link rel="icon" type="image/svg+xml" href="/favicon-dots.svg?v=5">
+<link rel="icon" type="image/svg+xml" href="/favicon-dots.svg?v=6">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/px/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/images/px/favicon-192.png">
 <link rel="apple-touch-icon" href="/images/px/favicon-180.png">
@@ -308,7 +308,7 @@ body{font-size:15px;line-height:1.7;letter-spacing:0}
 .nav li a,.cp,.links a,.links button,.muted,.mtext p{font-size:15px}
 @media (min-width:1024px){.h1{font-size:clamp(30px,.25rem + 2.2vw,50px)}}
 /* 12-06: pixel portrait replaces the hero orb; Talk to me is a pill CTA under the headline */
-.top .portrait{display:block;width:180px;image-rendering:pixelated;justify-self:end;align-self:center;cursor:crosshair;touch-action:pan-y}
+.top .portrait{display:block;width:180px;image-rendering:pixelated;justify-self:end;align-self:center;cursor:default;touch-action:pan-y}
 .tcta{justify-self:start;margin-top:22px;margin-bottom:4px;cursor:pointer;color:var(--ink);font-family:var(--font-sans);font-size:15px;font-weight:500}
 .tcta{gap:10px;padding:0 18px 0 8px}.tcta .orbm{width:26px;height:26px;flex:none;display:inline-block;border-radius:50%}
 @media (max-width:1023px){.talk.tcta .orbm{width:26px;height:26px}}
@@ -358,6 +358,38 @@ body{font-size:16px;line-height:1.6;letter-spacing:-.006em}
 /* Talk to me: bigger, no shadow, bigger live orb */
 .tpill.tcta{min-height:56px;padding:0 26px 0 9px;gap:14px;font-size:17px;box-shadow:none;margin-top:30px}
 .tcta .orbm,.talk.tcta .orbm{width:40px;height:40px}
+/* Stressie: the phone UI sits small in its loop; zoom the film so the screen reads at tile size */
+.card[href="cs-stressie.html"] .media video{transform:scale(1.22);transform-origin:50% 42%}
+/* 12-06c: the call is a right-hand panel. On wide screens it pushes the page left; on smaller ones it slides over. The page stays usable. */
+.call{inset:0 0 0 auto;width:clamp(360px,30vw,440px);padding:20px 28px 22px;background:#FEFDFC;-webkit-backdrop-filter:none;backdrop-filter:none;border-left:1px solid var(--line);
+  opacity:1;transform:translateX(100%);transition:transform .55s var(--ease-out),visibility 0s linear .55s}
+.call.open{transform:none;transition:transform .55s var(--ease-out),visibility 0s}
+body{transition:padding-right .55s var(--ease-out)}
+@media (min-width:1100px){html.calling body{padding-right:clamp(360px,30vw,440px)}html.calling .nav{transition:none}}
+@media (max-width:1099px){.call{box-shadow:none}.call.open{border-left-color:var(--line-strong)}}
+@media (max-width:600px){.call{width:100%;border-left:0;padding:16px 20px 18px}}
+.chead .who{font-size:14px}
+.x{width:36px;height:36px}
+.corb{width:200px;height:200px}
+@media (max-width:767px){.corb{width:200px;height:200px}}
+.spill{margin-top:22px;gap:8px}
+.spill .timer{display:none;min-width:0;font-size:13px;font-weight:400;color:var(--ink-3);padding-left:9px;margin-left:1px;border-left:1px solid var(--line)}
+.call.live .spill .timer{display:inline-block}
+.ccap{font-size:16px;max-width:28ch}
+.cctl{margin-top:26px;gap:10px;min-height:48px}
+.end{width:auto;height:48px;border-radius:var(--radius-pill);display:inline-flex;align-items:center;gap:8px;padding:0 22px 0 16px;font:500 15px/1 var(--font-sans);background:#E5484D}
+.end:hover{scale:1}
+.end svg{width:20px;height:20px}
+.btn{min-height:48px}
+.mute{height:48px;display:inline-flex;align-items:center;gap:8px;padding:0 18px 0 14px;border-radius:var(--radius-pill);border:1px solid var(--line-strong);background:#fff;color:var(--ink);font:500 15px/1 var(--font-sans);cursor:pointer;transition:background .2s,border-color .2s}
+.mute svg{width:18px;height:18px}.mute .slash{display:none}
+.mute[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}.mute[aria-pressed="true"] .slash{display:inline}
+.call.muted .spill i{background:var(--ink-4)!important;animation:none!important}
+html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a8be0 35%,#0b3f9c 70%,#06265f 100%);opacity:.5}
+.mute,.end{width:52px;height:52px;padding:0;justify-content:center;gap:0;border-radius:50%}
+.end svg{width:22px;height:22px}.mute svg{width:20px;height:20px}
+.cctl{gap:14px}
+.cfoot{font-size:12px;line-height:1.45;max-width:30ch;margin-inline:auto}
 /* cursor: a small square that turns into a caret over text and says what a tile does */
 .cur-dot{display:none}
 @media (hover:hover) and (pointer:fine){
@@ -575,14 +607,14 @@ body{font-size:16px;line-height:1.6;letter-spacing:-.006em}
 
 </div></div>
 
-<div class="call" id="call" role="dialog" aria-modal="true" aria-labelledby="callWho" data-s="connecting">
+<div class="call" id="call" role="dialog" aria-modal="false" aria-labelledby="callWho" data-s="connecting">
   <header class="chead">
     <p class="who" id="callWho">Bhanu <span>· AI, in my voice</span></p>
     <button type="button" class="x" id="callClose" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
   </header>
   <div class="cbody">
     <div class="corb" id="callOrb" aria-hidden="true"></div>
-    <p class="spill"><i aria-hidden="true"></i><span id="sLabel" aria-live="polite">Connecting</span></p>
+    <p class="spill"><i aria-hidden="true"></i><span id="sLabel" aria-live="polite">Connecting</span><span class="timer" id="timer" data-when="live">0:00</span></p>
     <p class="ccap" id="sCap" aria-live="polite">Waking up my voice…</p>
     <form class="sched" id="sched" novalidate>
       <label for="schedEmail">Your email</label>
@@ -592,9 +624,8 @@ body{font-size:16px;line-height:1.6;letter-spacing:-.006em}
       </div>
     </form>
     <div class="cctl">
-      <span class="timer" id="timer" data-when="live">0:00</span>
-      <button type="button" class="end" id="endCall" data-when="live" aria-label="End call"><svg viewBox="-3.5 -3.5 31 31" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11z" transform="rotate(135 12 12)"/></svg></button>
-      <span class="timer" aria-hidden="true" data-when="live" style="visibility:hidden">0:00</span>
+      <button type="button" class="mute" id="muteCall" data-when="live" aria-pressed="false" aria-label="Mute microphone" title="Mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/><path class="slash" d="M4 4l16 16"/></svg></button>
+      <button type="button" class="end" id="endCall" data-when="live" aria-label="End call" title="End call" ><svg viewBox="-3.5 -3.5 31 31" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11z" transform="rotate(135 12 12)"/></svg></button>
       <button type="button" class="btn primary" id="again" data-when="over">Talk again</button>
       <button type="button" class="btn" id="done" data-when="over">Close</button>
     </div>
@@ -602,8 +633,8 @@ body{font-size:16px;line-height:1.6;letter-spacing:-.006em}
   <p class="cfoot">Voice cloned with ElevenLabs. It can be wrong; the case studies are the record.</p>
 </div>
 
-<script type="module" src="/orb/bhanu-orb.js?v=15"></script>
-<script src="/pixel-me.js?v=3" defer></script>
+<script type="module" src="/orb/bhanu-orb.js?v=17"></script>
+<script src="/pixel-me.js?v=5" defer></script>
 <script>
 /* ── Talk to me ─────────────────────────────────────────────────────────────
    Hero: decorative orb (mountVisual, idle). Click: the call room opens, the orb flies from the hero to the
@@ -642,7 +673,8 @@ body{font-size:16px;line-height:1.6;letter-spacing:-.006em}
 
   /* the orb flies from the hero to the centre */
   function fly(){
-    var a = heroEl.getBoundingClientRect(), b = callEl.getBoundingClientRect();
+    var a = heroEl.getBoundingClientRect(), b = callEl.getBoundingClientRect(), off = new DOMMatrixReadOnly(getComputedStyle(call).transform).m41;
+    b = { left: b.left - off, top: b.top, width: b.width, height: b.height };
     var k = a.width / b.width, dx = (a.left + a.width/2) - (b.left + b.width/2), dy = (a.top + a.height/2) - (b.top + b.height/2);
     /* WAAPI, not a double-rAF transition: the resting state is the element's own (centred), so it can never stick mid-flight */
     callEl.style.transform = '';
@@ -652,8 +684,7 @@ body{font-size:16px;line-height:1.6;letter-spacing:-.006em}
 
   function openCall(){
     if (call.classList.contains('open')) return;
-    call.classList.add('open'); document.documentElement.style.overflow = 'clip';
-    [].forEach.call(document.body.children, function(el){ if (el !== call && el.tagName !== 'SCRIPT') el.inert = true; });
+    call.classList.add('open'); document.documentElement.classList.add('calling');
     unmount(heroRoot); heroRoot = null; heroEl.innerHTML = '';
     setState('connecting');
     whenOrb(function(){
@@ -668,11 +699,14 @@ body{font-size:16px;line-height:1.6;letter-spacing:-.006em}
     });
     setTimeout(function(){ document.getElementById('callClose').focus(); }, 400);
   }
+  var muted = false, muteBtn = document.getElementById('muteCall');
+  function setMute(m){ muted = m; muteBtn.setAttribute('aria-pressed', m ? 'true' : 'false'); muteBtn.setAttribute('aria-label', m ? 'Unmute microphone' : 'Mute microphone'); muteBtn.title = m ? 'Unmute' : 'Mute'; call.classList.toggle('muted', m); if (api && api.setMuted) api.setMuted(m); }
+  muteBtn.addEventListener('click', function(){ setMute(!muted); });
   function closeCall(){
+    setMute(false);
     if (api){ try { api.end(); } catch(e){} }
     clearInterval(iv); iv = null; state = 'idle';
-    call.classList.remove('open'); document.documentElement.style.overflow = '';
-    [].forEach.call(document.body.children, function(el){ el.inert = false; });
+    call.classList.remove('open'); document.documentElement.classList.remove('calling');
     setTimeout(function(){ unmount(liveRoot); liveRoot = null; api = null; callEl.innerHTML = ''; if (!call.classList.contains('open')) mountHero(); }, 460);
     talk.focus();
   }
@@ -687,7 +721,7 @@ body{font-size:16px;line-height:1.6;letter-spacing:-.006em}
   document.getElementById('callClose').addEventListener('click', closeCall);
   document.getElementById('done').addEventListener('click', closeCall);
   document.getElementById('endCall').addEventListener('click', function(){ if (api){ try { api.end(); } catch(e){} } setState('ended'); });
-  document.getElementById('again').addEventListener('click', function(){ if (api){ setState('connecting'); api.start(); } });
+  document.getElementById('again').addEventListener('click', function(){ setMute(false); if (api){ setState('connecting'); api.start(); } });
   addEventListener('keydown', function(e){ if (e.key === 'Escape' && call.classList.contains('open')) closeCall(); });
 
   /* the agent's open_scheduler client tool calls this (orb/bhanu-orb.js) */

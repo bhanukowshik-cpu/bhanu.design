@@ -141,7 +141,7 @@ export const STATE_PRESETS: Record<VoiceOrbState, Partial<OrbParams>> = {
     ringColorOpacity: 0.5,
     exposure: 0.72,
     driftSpeed: 0.11,
-    innerLightShift: 1.0,
+    innerLightShift: 0.0, // 12-06: no hue cycle (it read as a lime-green core on white)
     idleRingSpin: 0.0,
   },
   // A little FBM + fluid reintroduced so speech visibly moves the surface.

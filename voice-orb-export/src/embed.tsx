@@ -34,6 +34,7 @@ interface LiveOrbProps {
     start: () => void;
     end: () => void;
     sendContext?: (text: string) => void;
+    setMuted?: (muted: boolean) => void;
   }) => void;
 }
 
@@ -45,7 +46,9 @@ function LiveOrb({ palette = 'ember', size = 188, ui = true, debug = false, onSt
   // when did the VISITOR last express booking intent (their transcript)
   const bookingIntentAtRef = useRef(0);
 
+  const [micMuted, setMicMutedState] = useState(false);
   const conversation = useConversation({
+    micMuted,
     onConnect: () => setErrorMsg(null),
     onError: (message: string) => setErrorMsg(message || 'Connection error'),
     // Safety net for the open_scheduler client tool: small models often
@@ -202,6 +205,8 @@ function LiveOrb({ palette = 'ember', size = 188, ui = true, debug = false, onSt
       // turn — e.g. "the visitor just submitted their email", so the agent
       // acknowledges instead of asking again.
       sendContext: (text: string) => { try { sendContextualUpdate(text); } catch { /* noop */ } },
+      // Host mute toggle: the mic stays open but sends silence while muted.
+      setMuted: (m: boolean) => setMicMutedState(!!m),
     });
   }, [start, endSession, sendContextualUpdate]);
 

@@ -18,7 +18,7 @@
     '...BBBBBBBBBB...',
     '.....BBBBBB.....'
   ];
-  var COL = { K:'#181715', C:'#2c2b29', R:'#3d3a37', h:'#181715', b:'#1f1a17', S:'#9a6a4b', s:'#7d5238', n:'#84573c',
+  var COL = { K:'#181715', C:'#2c2b29', R:'#3d3a37', h:'#181715', b:'#1f1a17', S:'#b8896a', s:'#9c6f52', n:'#a37657',
               F:'#181715', L:'#c9a184', E:'#5a3a29', M:'#6b3a2a', B:'#2a211c' };
   var canvas = document.getElementById('portrait'); if (!canvas) return;
   var ctx = canvas.getContext('2d');
@@ -62,11 +62,12 @@
   function wake() { if (!live) { live = true; requestAnimationFrame(tick); } }
   function at(e) { var b = canvas.getBoundingClientRect(); return { x: (e.clientX - b.left) / unit, y: (e.clientY - b.top) / unit }; }
   if (!still) {
-    canvas.addEventListener('pointermove', function (e) { cursor = at(e); wake(); });
-    canvas.addEventListener('pointerleave', function () { cursor = null; wake(); });
+    /* 12-06: no hover scatter (Bhanu: off) */
+    if (0)     canvas.addEventListener('pointermove', function (e) { cursor = at(e); wake(); });
+    if (0)     canvas.addEventListener('pointerleave', function () { cursor = null; wake(); });
   }
   // blink: lids (a darker skin tone) cover both lenses for ~140 ms every 2.5–6 s, sometimes twice
-  var LID = '#7d5238';
+  var LID = '#9c6f52';
   function lids(shut) { px.forEach(function (p) { if (p.eye) p.c = shut ? LID : p.c0; }); if (!live) paint(); }
   function blink(twice) {
     lids(true);
