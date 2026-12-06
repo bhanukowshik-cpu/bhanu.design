@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://bhanu.build/images/og/home.jpg">
 <link rel="preload" href="fonts/zalandosans/zalandosans-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
 :root{
   --font-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -333,9 +333,10 @@ body{font-size:16px;line-height:1.6;letter-spacing:-.006em}
 /* nav: name and links sit left; on wide screens they become a rail at the page edge */
 .nav{justify-content:flex-start;gap:clamp(16px,4vw,48px)}
 .nav li a[aria-current="true"]{color:var(--ink);font-weight:500}
+.nav .name{font-weight:300;letter-spacing:-.01em}
 @media (max-width:1299px){.nav li a[aria-current="true"]::before{content:"";width:6px;height:6px;margin-right:7px;background:var(--accent);flex:none}}
 @media (min-width:1300px){
-  .c{max-width:940px}
+  .c{max-width:clamp(940px,68vw,1120px)}
   .nav{position:fixed;top:0;left:0;z-index:20;flex-direction:column;align-items:flex-start;gap:0;padding:20px 0 0 32px;min-height:0}
   .nav ul{flex-direction:column;gap:0;margin-top:clamp(120px,22vh,210px)}
   .nav li a{position:relative;min-height:30px;padding:0}
