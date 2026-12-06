@@ -27,7 +27,7 @@
   canvas.style.aspectRatio = cols + ' / ' + rows;
   var px = [];
   GRID.forEach(function (row, y) { row.split('').forEach(function (k, x) {
-    if (COL[k]) px.push({ hx: x + PAD, hy: y + PAD, x: x + PAD, y: y + PAD, vx: 0, vy: 0, c: COL[k], ph: Math.random() * 6.28 });
+    if (COL[k]) px.push({ hx: x + PAD, hy: y + PAD, x: x + PAD, y: y + PAD, vx: 0, vy: 0, c: COL[k], c0: COL[k], eye: k === 'L' || k === 'E', ph: Math.random() * 6.28 });
   }); });
   var unit = 1, ratio = 1;
   function fit() {
@@ -65,6 +65,14 @@
     canvas.addEventListener('pointermove', function (e) { cursor = at(e); wake(); });
     canvas.addEventListener('pointerleave', function () { cursor = null; wake(); });
   }
+  // blink: lids (a darker skin tone) cover both lenses for ~140 ms every 2.5–6 s, sometimes twice
+  var LID = '#7d5238';
+  function lids(shut) { px.forEach(function (p) { if (p.eye) p.c = shut ? LID : p.c0; }); if (!live) paint(); }
+  function blink(twice) {
+    lids(true);
+    setTimeout(function () { lids(false); if (twice) setTimeout(function () { blink(false); }, 180); }, 140);
+  }
+  (function loop() { setTimeout(function () { if (!document.hidden) blink(Math.random() < 0.25); loop(); }, 2500 + Math.random() * 3500); })();
   addEventListener('resize', fit); fit();
-  window.PIXEL_ME = { GRID: GRID, COL: COL };
+  window.PIXEL_ME = { GRID: GRID, COL: COL, lids: lids };
 })();

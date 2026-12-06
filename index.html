@@ -310,7 +310,8 @@ body{font-size:15px;line-height:1.7;letter-spacing:0}
 /* 12-06: pixel portrait replaces the hero orb; Talk to me is a pill CTA under the headline */
 .top .portrait{display:block;width:180px;image-rendering:pixelated;justify-self:end;align-self:center;cursor:crosshair;touch-action:pan-y}
 .tcta{justify-self:start;margin-top:22px;margin-bottom:4px;cursor:pointer;color:var(--ink);font-family:var(--font-sans);font-size:15px;font-weight:500}
-.tcta .orbm{width:0;height:14px;overflow:hidden;display:inline-block}
+.tcta{gap:10px;padding:0 18px 0 8px}.tcta .orbm{width:26px;height:26px;flex:none;display:inline-block;border-radius:50%}
+@media (max-width:1023px){.talk.tcta .orbm{width:26px;height:26px}}
 .tcta:hover{translate:0 -2px}
 .tcta:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media (max-width:1023px){.top .portrait{order:-1;justify-self:start;width:120px}.tcta{order:0;grid-template-columns:none;margin-top:20px}}
@@ -347,14 +348,14 @@ body{font-size:15px;line-height:1.7;letter-spacing:0}
       <div>
         <h1 class="h1" id="h1">I design AI products and then refuse to stop until they work.</h1>
         <button type="button" class="talk tpill tcta" id="talk" aria-haspopup="dialog" aria-label="Talk to me: a voice call with my AI, in my voice">
-          <span class="orbm" id="heroOrb" aria-hidden="true"></span><span class="twave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Talk to me
+          <span class="orbm" id="heroOrb" aria-hidden="true"></span>Talk to me
         </button>
         <dl class="cp">
           <dt>Currently</dt><dd>Building <a href="cs-verified-call.html">Verified Call</a></dd>
           <dt>Previously</dt><dd>Founding product designer, <a href="cs-stressie.html">Stressie</a> · Sole product designer, <a href="cs-evertutor.html">EverTutor</a></dd>
         </dl>
       </div>
-      <canvas class="portrait" id="portrait" role="img" aria-label="Bhanu Kowshik, drawn in dots"></canvas>
+      <canvas class="portrait" id="portrait" role="img" aria-label="Bhanu Kowshik, drawn in pixels"></canvas>
     </section>
 
     <section class="work" id="work" aria-labelledby="wh">
@@ -539,7 +540,7 @@ body{font-size:15px;line-height:1.7;letter-spacing:0}
 </div>
 
 <script type="module" src="/orb/bhanu-orb.js?v=15"></script>
-<script src="/pixel-me.js?v=2" defer></script>
+<script src="/pixel-me.js?v=3" defer></script>
 <script>
 /* ── Talk to me ─────────────────────────────────────────────────────────────
    Hero: decorative orb (mountVisual, idle). Click: the call room opens, the orb flies from the hero to the
@@ -561,8 +562,8 @@ body{font-size:15px;line-height:1.7;letter-spacing:0}
   var heroRoot = null, liveRoot = null, api = null, t0 = 0, iv = null, state = 'idle', demo = new URLSearchParams(location.search).get('talk');
 
   function whenOrb(fn){ if (window.BhanuOrb && window.BhanuOrb.mount) fn(); else setTimeout(function(){ whenOrb(fn); }, 80); }
-  function heroSize(){ return innerWidth <= 1023 ? 96 : 200; }
-  function mountHero(){ return; /* 12-06: hero orb replaced by the pixel portrait; the call orb grows from the CTA */ whenOrb(function(){ if (heroRoot || call.classList.contains('open')) return; heroRoot = window.BhanuOrb.mountVisual(heroEl, { palette:'arctic', size: heroSize(), state:'idle' }); }); }
+  function heroSize(){ return 26; /* 12-06: a small live orb inside the Talk to me pill */ }
+  function mountHero(){ whenOrb(function(){ if (heroRoot || call.classList.contains('open')) return; heroRoot = window.BhanuOrb.mountVisual(heroEl, { palette:'arctic', size: heroSize(), state:'idle' }); }); }
   function unmount(r){ try { r && r.unmount(); } catch(e){} }
   function clock(ms){ var s = Math.floor(ms/1000); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
 
