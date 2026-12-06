@@ -6,10 +6,10 @@
 <title>Bhanu Kowshik · AI product designer who builds</title>
 <meta name="description" content="Bhanu Kowshik designs AI products and builds them too: Verified Call, EverTutor, Stressie and Dearly.">
 <link rel="canonical" href="https://bhanu.build/">
-<link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=2">
-<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=2">
-<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png?v=2">
-<link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
+<link rel="icon" type="image/svg+xml" href="/favicon-dots.svg?v=5">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/px/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/px/favicon-192.png">
+<link rel="apple-touch-icon" href="/images/px/favicon-180.png">
 <meta name="theme-color" content="#FEFDFC">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bhanu Kowshik">
@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://bhanu.build/images/og/home.jpg">
 <link rel="preload" href="fonts/zalandosans/zalandosans-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..500&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
   --font-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -291,6 +291,33 @@ h1,h2,.h1{text-wrap:balance}
   .card:hover .media video,.card:focus-visible .media video{scale:1.06}
   .card:focus-visible .go{opacity:1;scale:1}
 }
+/* 12-06: smaller hero so the first row of work shows above the fold */
+@media (min-width:1024px){
+  .top{padding-top:40px;align-items:center}
+  .h1{font-size:clamp(36px,.5rem + 2.6vw,60px);max-width:none;line-height:1.05}
+  .cp{margin-top:24px}
+  .talk .orbm{width:150px;height:150px}
+  .work{margin-top:64px}
+  .whead{margin-bottom:28px}
+}
+/* 12-06: IBM Plex Mono across the page (type from felixlee.dev, our layout) */
+:root{--font-sans:'IBM Plex Mono',ui-monospace,Menlo,monospace;--font-display:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+body{font-size:15px;line-height:1.7;letter-spacing:0}
+.h1{letter-spacing:-.03em;font-weight:400;line-height:1.18 !important}
+.whead h2,.fun h2,.films h2,.foot h2,.cap b,.flist .fn,.mtext .mlead,.foot .close,.hov .hn,.ggnote h3{letter-spacing:-.02em}
+.nav li a,.cp,.links a,.links button,.muted,.mtext p{font-size:15px}
+@media (min-width:1024px){.h1{font-size:clamp(30px,.25rem + 2.2vw,50px)}}
+/* 12-06: pixel portrait replaces the hero orb; Talk to me is a pill CTA under the headline */
+.top .portrait{display:block;width:180px;image-rendering:pixelated;justify-self:end;align-self:center;cursor:crosshair;touch-action:pan-y}
+.tcta{justify-self:start;margin-top:22px;margin-bottom:4px;cursor:pointer;color:var(--ink);font-family:var(--font-sans);font-size:15px;font-weight:500}
+.tcta .orbm{width:0;height:14px;overflow:hidden;display:inline-block}
+.tcta:hover{translate:0 -2px}
+.tcta:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (max-width:1023px){.top .portrait{order:-1;justify-self:start;width:120px}.tcta{order:0;grid-template-columns:none;margin-top:20px}}
+/* 12-06: tablet + phone keep the headline to ~3 lines so work still shows early */
+@media (max-width:1023px){.h1{font-size:clamp(26px,.6rem + 3.4vw,38px);max-width:22ch}.top .portrait{width:96px}.work{margin-top:72px}}
+@media (max-width:767px){.h1{font-size:clamp(22px,.55rem + 4vw,28px)}.top .portrait{width:76px}.nav{gap:12px}.nav .name{font-size:15px}.work{margin-top:56px}}
+@media (max-width:420px){.nav li a{font-size:14px;padding:0 5px}}
 </style>
 <script type="text/javascript">
   (function(c,l,a,r,i,t,y){
@@ -318,15 +345,16 @@ h1,h2,.h1{text-wrap:balance}
   <main id="top">
     <section class="top" aria-labelledby="h1">
       <div>
-        <h1 class="h1" id="h1">I design AI products, and I build them too.</h1>
+        <h1 class="h1" id="h1">I design AI products and then refuse to stop until they work.</h1>
+        <button type="button" class="talk tpill tcta" id="talk" aria-haspopup="dialog" aria-label="Talk to me: a voice call with my AI, in my voice">
+          <span class="orbm" id="heroOrb" aria-hidden="true"></span><span class="twave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Talk to me
+        </button>
         <dl class="cp">
           <dt>Currently</dt><dd>Building <a href="cs-verified-call.html">Verified Call</a></dd>
           <dt>Previously</dt><dd>Founding product designer, <a href="cs-stressie.html">Stressie</a> · Sole product designer, <a href="cs-evertutor.html">EverTutor</a></dd>
         </dl>
       </div>
-      <button type="button" class="talk" id="talk" aria-haspopup="dialog" aria-label="Talk to me: a voice call with my AI, in my voice">
-        <span class="orbm" id="heroOrb" aria-hidden="true"></span>
-      </button>
+      <canvas class="portrait" id="portrait" role="img" aria-label="Bhanu Kowshik, drawn in dots"></canvas>
     </section>
 
     <section class="work" id="work" aria-labelledby="wh">
@@ -511,6 +539,7 @@ h1,h2,.h1{text-wrap:balance}
 </div>
 
 <script type="module" src="/orb/bhanu-orb.js?v=15"></script>
+<script src="/pixel-me.js?v=2" defer></script>
 <script>
 /* ── Talk to me ─────────────────────────────────────────────────────────────
    Hero: decorative orb (mountVisual, idle). Click: the call room opens, the orb flies from the hero to the
@@ -533,7 +562,7 @@ h1,h2,.h1{text-wrap:balance}
 
   function whenOrb(fn){ if (window.BhanuOrb && window.BhanuOrb.mount) fn(); else setTimeout(function(){ whenOrb(fn); }, 80); }
   function heroSize(){ return innerWidth <= 1023 ? 96 : 200; }
-  function mountHero(){ whenOrb(function(){ if (heroRoot || call.classList.contains('open')) return; heroRoot = window.BhanuOrb.mountVisual(heroEl, { palette:'arctic', size: heroSize(), state:'idle' }); }); }
+  function mountHero(){ return; /* 12-06: hero orb replaced by the pixel portrait; the call orb grows from the CTA */ whenOrb(function(){ if (heroRoot || call.classList.contains('open')) return; heroRoot = window.BhanuOrb.mountVisual(heroEl, { palette:'arctic', size: heroSize(), state:'idle' }); }); }
   function unmount(r){ try { r && r.unmount(); } catch(e){} }
   function clock(ms){ var s = Math.floor(ms/1000); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
 
