@@ -32212,7 +32212,8 @@ const Ps = {
     ringColorOpacity: 0.5,
     exposure: 0.72,
     driftSpeed: 0.11,
-    innerLightShift: 1,
+    innerLightShift: 0,
+    // 12-06: no hue cycle (it read as a lime-green core on white)
     idleRingSpin: 0
   },
   // A little FBM + fluid reintroduced so speech visibly moves the surface.

@@ -386,6 +386,9 @@ body{transition:padding-right .55s var(--ease-out)}
 .mute[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}.mute[aria-pressed="true"] .slash{display:inline}
 .call.muted .spill i{background:var(--ink-4)!important;animation:none!important}
 html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a8be0 35%,#0b3f9c 70%,#06265f 100%);opacity:.5}
+.mute,.end{width:52px;height:52px;padding:0;justify-content:center;gap:0;border-radius:50%}
+.end svg{width:22px;height:22px}.mute svg{width:20px;height:20px}
+.cctl{gap:14px}
 .cfoot{font-size:12px;line-height:1.45;max-width:30ch;margin-inline:auto}
 /* cursor: a small square that turns into a caret over text and says what a tile does */
 .cur-dot{display:none}
@@ -621,8 +624,8 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
       </div>
     </form>
     <div class="cctl">
-      <button type="button" class="mute" id="muteCall" data-when="live" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/><path class="slash" d="M4 4l16 16"/></svg><span>Mute</span></button>
-      <button type="button" class="end" id="endCall" data-when="live" ><svg viewBox="-3.5 -3.5 31 31" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11z" transform="rotate(135 12 12)"/></svg>End call</button>
+      <button type="button" class="mute" id="muteCall" data-when="live" aria-pressed="false" aria-label="Mute microphone" title="Mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/><path class="slash" d="M4 4l16 16"/></svg></button>
+      <button type="button" class="end" id="endCall" data-when="live" aria-label="End call" title="End call" ><svg viewBox="-3.5 -3.5 31 31" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11z" transform="rotate(135 12 12)"/></svg></button>
       <button type="button" class="btn primary" id="again" data-when="over">Talk again</button>
       <button type="button" class="btn" id="done" data-when="over">Close</button>
     </div>
@@ -630,7 +633,7 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
   <p class="cfoot">Voice cloned with ElevenLabs. It can be wrong; the case studies are the record.</p>
 </div>
 
-<script type="module" src="/orb/bhanu-orb.js?v=16"></script>
+<script type="module" src="/orb/bhanu-orb.js?v=17"></script>
 <script src="/pixel-me.js?v=4" defer></script>
 <script>
 /* ── Talk to me ─────────────────────────────────────────────────────────────
@@ -697,7 +700,7 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
     setTimeout(function(){ document.getElementById('callClose').focus(); }, 400);
   }
   var muted = false, muteBtn = document.getElementById('muteCall');
-  function setMute(m){ muted = m; muteBtn.setAttribute('aria-pressed', m ? 'true' : 'false'); muteBtn.querySelector('span').textContent = m ? 'Unmute' : 'Mute'; call.classList.toggle('muted', m); if (api && api.setMuted) api.setMuted(m); }
+  function setMute(m){ muted = m; muteBtn.setAttribute('aria-pressed', m ? 'true' : 'false'); muteBtn.setAttribute('aria-label', m ? 'Unmute microphone' : 'Mute microphone'); muteBtn.title = m ? 'Unmute' : 'Mute'; call.classList.toggle('muted', m); if (api && api.setMuted) api.setMuted(m); }
   muteBtn.addEventListener('click', function(){ setMute(!muted); });
   function closeCall(){
     setMute(false);
