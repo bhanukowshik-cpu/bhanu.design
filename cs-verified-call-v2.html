@@ -375,6 +375,30 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 @media (min-width:768px){section.block .eng{grid-template-columns:1fr 1fr;column-gap:40px}}
 @media (max-width:900px){.meet{grid-template-columns:1fr}.ext{grid-template-columns:1fr 1fr}.ext .cal{grid-column:1 / -1}.bets{grid-template-columns:1fr}.bets li{flex-direction:row}.bets img{width:72px;height:72px;flex:none}}
 @media (max-width:600px){.stats{grid-template-columns:1fr}.strip.s4,.strip.s2{grid-template-columns:1fr}}
+
+/* 12-06e: less text, more picture */
+.one{font-size:19px;color:var(--ink);max-width:44ch}
+.bets li{gap:14px}.bets h3{font-size:22px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+.fc{background:var(--bg-alt);border-radius:var(--radius-card);padding:24px}
+.fc.wide2{margin-top:12px}
+.fc h3{font-size:20px;line-height:1.25;margin-top:12px}
+.fc p{margin-top:6px;font-size:16px;color:var(--ink-3)}
+.fc .trio,.fc .sq{margin-top:18px}
+.tag{display:inline-block;padding:3px 10px;border-radius:var(--radius-pill);background:var(--bg);font-size:13px;font-weight:500;color:var(--ink-2)}
+.funnel{margin-top:36px;display:grid;gap:10px}
+.fn{position:relative;display:grid;grid-template-columns:minmax(90px,140px) 1fr auto;align-items:baseline;gap:16px;padding:18px 20px;border-radius:var(--radius-control);overflow:hidden;background:var(--bg-alt)}
+.fn i{position:absolute;inset:0 auto 0 0;width:var(--w);background:#E3EFE7;z-index:0}
+.fn > *:not(i){position:relative;z-index:1}
+.fn b{font-family:var(--font-display);font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1;color:var(--ink)}
+.fn span{font-size:17px;color:var(--ink)}
+.fn em{font-style:normal;font-size:14px;color:var(--ink-3);text-align:right}
+.learn{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px}
+.learn p{margin-top:6px;font-size:16px;color:var(--ink-2)}
+.lessons{list-style:none;padding:0;margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lessons li{background:var(--bg-alt);border-radius:var(--radius-card);padding:22px 24px;font-size:16px;color:var(--ink-3)}
+.lessons b{display:block;font-family:var(--font-display);font-weight:400;font-size:20px;line-height:1.25;color:var(--ink);margin-bottom:4px}
+@media (max-width:767px){.fgrid,.learn,.lessons{grid-template-columns:1fr}.fn{grid-template-columns:70px 1fr}.fn em{grid-column:2;text-align:left;margin-top:-10px}}
 </style>
 <script type="text/javascript">
   (function(c,l,a,r,i,t,y){
@@ -408,10 +432,10 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     <div class="short">
       <span class="meta">In short</span>
       <ul>
-        <li><b>Problem:</b> remote interviews can no longer prove the person on camera is real and unaided. Gartner expects 1 in 4 candidate profiles could be fake by 2028.</li>
-        <li><b>What I built:</b> a desktop app for the candidate, a Chrome extension for the recruiter, and one badge in Google Meet for the interviewer. No bot joins the call.</li>
-        <li><b>Result:</b> 0 of 3,990 mismatched faces marked Verified, 99.2% of real people cleared, and 7 of 15 attacks on my own build still open and published.</li>
-        <li><b>My part:</b> founder, end to end. Product, design, engineering with AI agents, and selling it, with one pilot agreed so far.</li>
+        <li><b>Problem:</b> interviewers can’t tell if the person on the call is real and unaided.</li>
+        <li><b>Built:</b> a candidate app, a recruiter extension, and one badge in Google Meet.</li>
+        <li><b>Result:</b> 0 of 3,990 mismatched faces passed; 99.2% of real people cleared.</li>
+        <li><b>My part:</b> founder, end to end: product, design, engineering, sales.</li>
       </ul>
     </div>
   </div>
@@ -421,48 +445,41 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 <main>
 <section class="block" aria-labelledby="s-problem">
   <span class="meta label">The problem</span>
-  <h2 id="s-problem">Hiring teams can no longer trust that the person on the call is the person they’re hiring</h2>
-  <p>Remote hiring runs on video calls. In 2025 and 2026 that stopped being safe. Candidates started joining with a stand-in, a borrowed face or an AI copilot whispering answers. The people who hire know it, and they don’t feel able to catch it.</p>
+  <h2 id="s-problem">Hiring teams can’t trust that the person on the call is the person they’re hiring</h2>
   <ul class="stats">
-    <li><b>1 in 4</b><span>candidate profiles worldwide could be fake by 2028</span><cite>Gartner prediction, July 2025, via HR Dive</cite></li>
-    <li><b>40%</b><span>of US hiring managers say they interviewed someone later found to be using a fake identity, up from 31% the year before</span><cite>Checkr survey of 3,000 managers, Oct 2026</cite></li>
-    <li><b>86%</b><span>of recruiters and hiring managers changed their hiring process because of fake or AI-made applications</span><cite>Greenhouse 2026 employer report, about 1,350 respondents</cite></li>
-    <li><b>100+</b><span>US companies unknowingly hired North Korean IT workers who posed as remote candidates</span><cite>US Department of Justice, June 2025</cite></li>
+    <li><b>1 in 4</b><span>candidate profiles could be fake by 2028</span><cite>Gartner forecast, 2025</cite></li>
+    <li><b>40%</b><span>of hiring managers interviewed someone using a fake identity</span><cite>Checkr, 3,000 managers, 2026</cite></li>
+    <li><b>86%</b><span>of recruiters changed how they hire because of fake applicants</span><cite>Greenhouse, 2026</cite></li>
+    <li><b>100+</b><span>US companies hired North Korean workers posing as remote candidates</span><cite>US Department of Justice, 2025</cite></li>
   </ul>
-  <p>The fallout hits honest people too. In the same Greenhouse report, 90% of US employers believe they may have turned down real candidates because they looked suspicious. In Checkr’s survey, only 23% of managers are extremely confident they’d catch a fake. Some companies, Google among them, have started moving interviews back into the office. That’s slow, expensive and closes the door on remote talent.</p>
-  <p class="src">Survey numbers come from vendors who sell into hiring, and Gartner’s is a forecast, not a count. Sources: <a class="inline" href="https://www.hrdive.com/news/fake-job-candidates-ai/757126/" target="_blank" rel="noopener">HR Dive on Gartner</a>, <a class="inline" href="https://www.justice.gov/opa/pr/justice-department-announces-coordinated-nationwide-actions-combat-north-korean-remote" target="_blank" rel="noopener">DOJ</a>, Checkr and Greenhouse reports as covered by HR Dive.</p>
+  <p class="src">Survey figures are from vendors in hiring; Gartner’s is a forecast. <a class="inline" href="https://www.hrdive.com/news/fake-job-candidates-ai/757126/" target="_blank" rel="noopener">Gartner via HR Dive</a> · <a class="inline" href="https://www.justice.gov/opa/pr/justice-department-announces-coordinated-nationwide-actions-combat-north-korean-remote" target="_blank" rel="noopener">DOJ</a></p>
 </section>
 
 <section class="block" aria-labelledby="s-why">
   <span class="meta label">Why I picked it</span>
   <h2 id="s-why">Every tool checks the application. Nobody checks the call.</h2>
-  <p>When I mapped the hiring path, the checks all sat at the front of it. Greenhouse added ID-and-selfie matching through CLEAR in June 2025. Ashby added fraud checks when someone applies in September 2025. Those prove a real person applied. They don’t prove that person is the one who shows up on the interview call, live, with no help on another screen. That gap is where the fraud happens, so that’s where I built.</p>
   <figure class="wide gfx" data-eval="media">
     <img src="/images/vc/where-checks-happen.svg?v=1" width="1200" height="520" alt="The hiring path in three steps: Apply, Screen, Interview call. Apply and Screen are already checked with application signals and ID plus selfie. The interview call was unchecked until now; Verified Call checks there, inside the live call." loading="lazy">
   </figure>
-  <p>It also suited me as a founder. The buyer feels the pain every week, the problem is getting worse each month, and the hard part is a mix of design and systems work that I can do myself with AI agents.</p>
+  <p class="one">Greenhouse and Ashby check who applies. The fraud happens later, live on the call.</p>
 </section>
 
 <section class="block" aria-labelledby="s-approach">
   <span class="meta label">My approach</span>
-  <h2 id="s-approach">Three bets that shaped every decision</h2>
+  <h2 id="s-approach">Three bets</h2>
   <ol class="bets">
-    <li><img src="/images/vc/bet-in-call.svg?v=1" width="160" height="160" alt="" loading="lazy">
-      <div><h3>Check inside the call, with no bot in it</h3><p>Interview tools that add a bot to the call make candidates nervous and interviewers awkward. A small app on the candidate’s computer reads what the browser can’t: where the camera feed really comes from and which windows are hidden.</p></div></li>
-    <li><img src="/images/vc/bet-advise.svg?v=1" width="160" height="160" alt="" loading="lazy">
-      <div><h3>Advise the interviewer, never accuse the candidate</h3><p>A false alarm about a real person costs more than a missed fake. So the product never blocks anyone and never says “fraud”. It shows one badge with three calm states, and says plainly what it saw.</p></div></li>
-    <li><img src="/images/vc/bet-proof.svg?v=1" width="160" height="160" alt="" loading="lazy">
-      <div><h3>Prove each check against its attack before it ships</h3><p>Trust products live or die on their numbers. Every check was tested against the attack it exists for, with the test written before it ran and a separate AI agent marking each result. A check that wasn’t tested stayed off.</p></div></li>
+    <li><img src="/images/vc/bet-in-call.svg?v=1" width="160" height="160" alt="" loading="lazy"><h3>Check inside the call, with no bot in it</h3></li>
+    <li><img src="/images/vc/bet-advise.svg?v=1" width="160" height="160" alt="" loading="lazy"><h3>Advise the interviewer, never accuse the candidate</h3></li>
+    <li><img src="/images/vc/bet-proof.svg?v=1" width="160" height="160" alt="" loading="lazy"><h3>Prove each check against its attack before it ships</h3></li>
   </ol>
 </section>
 
 <section class="block" aria-labelledby="s-built">
   <span class="meta label">What I built</span>
-  <h2 id="s-built">Three surfaces, one badge: the candidate's app, the recruiter's extension, and Google Meet</h2>
-  <p>Built in October and November 2026, from first sketch to closed beta. I designed every surface and state; AI coding agents wrote most of the code to my specs.</p>
+  <h2 id="s-built">Three surfaces, one badge</h2>
 
   <figure class="wide surf" data-eval="media">
-    <div class="shead"><span class="meta">01 · Desktop app</span><h3>The candidate: a link, a 30-second check, then join</h3></div>
+    <div class="shead"><span class="meta">01 · Desktop app</span><h3>Candidate: a 30-second check, then join</h3></div>
     <div class="strip s4">
       <div><img class="shot" src="/verified-call/screens/a2/cand-voice-m.webp" width="1100" height="720" alt="Read this aloud: the candidate reads a sentence while the app watches the mouth" loading="lazy"><span class="meta">Read a line aloud</span></div>
       <div><img class="shot" src="/verified-call/screens/a2/cand-hands-m.webp" width="1100" height="720" alt="Turn your head to the left, move 2 of 4" loading="lazy"><span class="meta">Guided head moves</span></div>
@@ -476,7 +493,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
   </figure>
 
   <figure class="wide surf" data-eval="media">
-    <div class="shead"><span class="meta">02 · Chrome extension</span><h3>The recruiter: switch it on in Calendar, watch guests verify</h3></div>
+    <div class="shead"><span class="meta">02 · Chrome extension</span><h3>Recruiter: one switch, then watch guests verify</h3></div>
     <div class="ext">
       <div class="cal"><img class="shot" src="cs/vc-calendar-switch.webp" width="640" height="220" alt="Google Calendar event with a Verify attendees switch turned on: 2 guests will get a link" loading="lazy"><span class="meta">In Google Calendar</span></div>
       <div><img class="shot" src="/verified-call/screens/a2/ext-calls.webp" width="600" height="947" alt="Upcoming: product designer interview in 4 minutes, 1 of 3 verified, one verifying, one checking" loading="lazy"><span class="meta">Before the call: 1 of 3 verified</span></div>
@@ -485,7 +502,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
   </figure>
 
   <figure class="wide surf" data-eval="media">
-    <div class="shead"><span class="meta">03 · Google Meet</span><h3>The interviewer: one badge on the guest's tile, three calm states</h3></div>
+    <div class="shead"><span class="meta">03 · Google Meet</span><h3>Interviewer: one badge, three calm states</h3></div>
     <div class="meet">
       <div class="mp"><div class="mh"><i class="dot wait" aria-hidden="true"></i><b>Checking</b><span>first seconds</span></div>
         <ul class="panel"><li class="ck"><i class="spin" aria-hidden="true"></i><b>Real camera</b><em class="g">Checking</em></li><li class="ck"><i class="spin" aria-hidden="true"></i><b>Face match</b><em class="g">Checking</em></li><li class="ck"><i class="spin" aria-hidden="true"></i><b>No hidden apps</b><em class="g">Checking</em></li></ul></div>
@@ -494,83 +511,67 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
       <div class="mp"><div class="mh"><i class="dot look" aria-hidden="true"></i><b class="l">Needs a look</b><span>says what it saw</span></div>
         <ul class="panel"><li><i class="tick" aria-hidden="true"></i><b>Real camera</b><em>Verified</em></li><li><i class="tick" aria-hidden="true"></i><b>Face match</b><em>Verified</em></li><li><i class="warn" aria-hidden="true"></i><b>Open apps</b><em class="a">Needs a look</em><small>ChatGPT used the microphone at 9:07 PM. Ask them to close other apps.</small></li></ul></div>
     </div>
-    <figcaption><p>Redrawn from the product's Meet panel. No bot joins the call; the badge only advises the interviewer.</p></figcaption>
   </figure>
 </section>
 
 <section class="block" aria-labelledby="s-worked">
   <span class="meta label">What worked</span>
-  <h2 id="s-worked">The checks held up against the attacks they were built for</h2>
+  <h2 id="s-worked">Each check held against the attack it was built for</h2>
   <ul class="stats">
-    <li><b>0 of 3,990</b><span>sessions with a face that didn’t match the camera were marked Verified</span><cite>Sealed public data, 70 people, 1 Oct 2026</cite></li>
-    <li><b>99.2%</b><span>of sessions with the real person were cleared, 962 of 970</span><cite>Same test set</cite></li>
-    <li><b>29 of 29</b><span>runs caught for each of 9 kinds of camera software, while 7 real cameras were left alone</span><cite>Sealed test, 30 Sep 2026</cite></li>
-    <li><b>30 of 30</b><span>runs found each of 4 hidden AI interview tools, with no false alarms in 60 normal runs</span><cite>One Windows laptop, 4 Oct 2026</cite></li>
+    <li><b>0 of 3,990</b><span>mismatched faces marked Verified</span><cite>70 people, sealed public data</cite></li>
+    <li><b>99.2%</b><span>of real people cleared</span><cite>962 of 970 sessions</cite></li>
+    <li><b>29 of 29</b><span>runs caught, for each of 9 kinds of camera software</span><cite>Sealed test</cite></li>
+    <li><b>30 of 30</b><span>runs caught, for each of 4 hidden AI interview tools</span><cite>0 false alarms in 60 normal runs</cite></li>
   </ul>
-  <div class="eng">
-    <div><h3>Ask the computer, not the video</h3>
-      <p>A fake camera can call itself “FaceTime HD Camera”, so the check never trusts a camera’s name. It asks the operating system what is really behind each camera. My first rule caught 14 of 17. The rewrite caught 29 of 29 for each kind, using about 1% of one CPU core.</p></div>
-    <div><h3>Calm language made people trust it</h3>
-      <p>Early versions said “Can’t confirm” with no reason, and testers read it as the product failing. Naming what it saw, like “ChatGPT used the microphone at 9:07 PM”, with one next step, turned the same result into something an interviewer could act on.</p></div>
-  </div>
-  <p>Every number, with its sample size, date and false alarms, is public on <a class="inline" href="https://verifiedcall.app/research" target="_blank" rel="noopener">verifiedcall.app/research</a>, and the evaluation tools are <a class="inline" href="https://github.com/bhanukowshik-cpu/verified-call-eval-kit" target="_blank" rel="noopener">open source on GitHub</a>.</p>
+  <p class="src">Every number, with its misses: <a class="inline" href="https://verifiedcall.app/research" target="_blank" rel="noopener">verifiedcall.app/research</a> · <a class="inline" href="https://github.com/bhanukowshik-cpu/verified-call-eval-kit" target="_blank" rel="noopener">eval kit on GitHub</a></p>
 </section>
 
 <section class="block" aria-labelledby="s-didnt">
   <span class="meta label">What didn’t</span>
-  <h2 id="s-didnt">What I dropped, what I changed, and what still gets through</h2>
-  <ol class="fails">
-    <li><span class="meta">Dropped</span><h3>Checking the video in the browser</h3>
-      <p>My first check asked the candidate to follow colours and a moving ball on screen. But a browser only sees the video after it has been changed, so altered video looks normal to it. I moved the check into a small app that reads the computer itself.</p></li>
-    <li><span class="meta">Dropped</span><h3>Watching the mouth for the whole call</h3>
-      <p>It used about half a Mac processor core and didn’t run on Windows. Short face checks during the call do the same job for a fraction of the cost.</p></li>
-    <li><span class="meta">Changed</span><h3>A warning that blocked the candidate</h3>
-      <p>The first version stopped candidates until they closed apps like OBS. It punished honest people and could be dodged by never clicking. Now the candidate sees one note and joins, and the interviewer sees Needs a look.</p>
-      <div class="trio" aria-label="Three versions of the same warning">
-        <div class="no"><span class="meta">First · block</span>OBS is open<span>Please close OBS to continue.</span></div>
-        <div class="no"><span class="meta">Then · choice</span>OBS is open<span class="btn">Close OBS</span><span class="btn">Continue anyway</span></div>
-        <div><span class="meta">Final · notice</span>Ready<span class="amber">Your host has been told that OBS is using your camera.</span><span class="btn">Join the call</span></div>
-      </div></li>
-    <li><span class="meta">Still open</span><h3>I attacked my own build, and 7 of 15 attacks got through</h3>
-      <p>I ran 15 attacks I wrote down in advance. 4 were caught as built, 4 more are caught once a check that is still switched off is turned on, and 7 got through. They include a capture card that copies a real camera, a second computer beside the first, and joining with the camera off. They’re listed on the research page, and they set what I build next.</p>
-      <div class="sq" role="img" aria-label="15 squares: 4 caught as built, 4 caught once a switched-off check is on, 7 got through"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="gap"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="gap"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div>
-      <div class="sqkey" aria-hidden="true"><span><i class="c"></i>Caught</span><span><i class="s"></i>Caught once switched on</span><span><i class="o"></i>Got through</span></div></li>
-  </ol>
+  <h2 id="s-didnt">What I dropped, changed, and haven’t solved yet</h2>
+  <div class="fgrid">
+    <div class="fc"><span class="tag">Dropped</span><h3>Checking video in the browser</h3><p>It only sees video after it’s been altered.</p></div>
+    <div class="fc"><span class="tag">Dropped</span><h3>Watching the mouth all call</h3><p>Half a CPU core, and no Windows.</p></div>
+  </div>
+  <div class="fc wide2"><span class="tag">Changed</span><h3>A warning that blocked honest candidates</h3>
+    <div class="trio" aria-label="Three versions of the same warning">
+      <div class="no"><span class="meta">First · block</span>OBS is open<span>Please close OBS to continue.</span></div>
+      <div class="no"><span class="meta">Then · choice</span>OBS is open<span class="btn">Close OBS</span><span class="btn">Continue anyway</span></div>
+      <div><span class="meta">Final · notice</span>Ready<span class="amber">Your host has been told that OBS is using your camera.</span><span class="btn">Join the call</span></div>
+    </div></div>
+  <div class="fc wide2"><span class="tag">Still open</span><h3>I attacked my own build: 7 of 15 got through</h3>
+    <div class="sq" role="img" aria-label="15 squares: 4 caught as built, 4 caught once a switched-off check is on, 7 got through"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="gap"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="gap"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div>
+    <div class="sqkey" aria-hidden="true"><span><i class="c"></i>Caught</span><span><i class="s"></i>Caught once a check is switched on</span><span><i class="o"></i>Got through</span></div></div>
 </section>
 
 <section class="block" aria-labelledby="s-gtm">
   <span class="meta label">Go-to-market</span>
-  <h2 id="s-gtm">I sold it myself, and the first channel I tried didn't work</h2>
-  <p>Building it was half the job. Alongside the build I ran sales on my own: cold email, LinkedIn, warm intros and posts, all logged in one pipeline that moves from Contacted to Replied, Demo, Pilot and Paid.</p>
-  <dl class="gtmstats">
-    <div><dt>≈220</dt><dd>cold emails, close to zero replies</dd></div>
-    <div><dt>113</dt><dd>LinkedIn conversations, read for who actually answers</dd></div>
-    <div><dt>7–9</dt><dd>discovery and demo calls, Nov 20 to Dec 4</dd></div>
-    <div><dt>1</dt><dd>pilot agreed verbally, starting in January</dd></div>
-  </dl>
-  <div class="eng">
-    <div><h3>Cold email didn't work. Conversations did.</h3>
-      <p>About half of the first cold emails landed in spam, so I moved sending to a warmed look-alike domain with a plain-text first email. Even then, cold outreach to executives got almost nothing. Commenting first and warm intros produced the real calls.</p></div>
-    <div><h3>The buyer was smaller than I thought</h3>
-      <p>I started with talent leaders at large companies. The people who replied, and could say yes on the call, were owners of 20 to 150 person nearshore and staff-augmentation firms that place developers with US clients.</p></div>
-    <div><h3>Trust, not catching cheaters</h3>
-      <p>"Building trust in hiring" got warmer replies than "catching candidates who use AI." The product's copy follows the same line.</p></div>
-    <div><h3>I built the sales tools too</h3>
-      <p>An agent chain reads every message from the buyer's side before I send it, a lookup and domain check cleans each lead list, and every prospect gets a page of their own on verifiedcall.app. No paid sales tools.</p></div>
+  <h2 id="s-gtm">I sold it myself. Cold email failed; conversations worked.</h2>
+  <figure class="wide funnel" data-eval="media" aria-label="Sales funnel: about 220 cold emails and 113 LinkedIn conversations, 7 to 9 demo calls, 1 verbal pilot, 0 paid so far">
+    <div class="fn"><b>≈220</b><span>cold emails</span><em>≈0 replies</em><i style="--w:100%"></i></div>
+    <div class="fn"><b>113</b><span>LinkedIn conversations</span><em>where replies came from</em><i style="--w:51%"></i></div>
+    <div class="fn"><b>7–9</b><span>demo calls</span><em>Nov 20 – Dec 4</em><i style="--w:3.6%"></i></div>
+    <div class="fn"><b>1</b><span>pilot, agreed verbally</span><em>starts January</em><i style="--w:1%"></i></div>
+    <div class="fn"><b>0</b><span>paid, so far</span><em>tested $350, $500, $1,000</em><i style="--w:0%"></i></div>
+  </figure>
+  <div class="learn">
+    <div><span class="meta">Buyer</span><p>Not big-company talent leaders. Owners of 20–150 person staffing firms.</p></div>
+    <div><span class="meta">Message</span><p>“Building trust in hiring” beat “catching cheaters”.</p></div>
+    <div><span class="meta">Tools</span><p>Built my own: an agent that reviews every message, list cleaning, a page per prospect.</p></div>
   </div>
-  <p>A post on Google moving interviews back in person reached about 44,000 impressions in three hours, and two podcasts invited me on. Where it stands: one pilot agreed verbally, one turned down on price, prices tested at $350, $500 and $1,000, and no paid customers yet.</p>
 </section>
 
 <section class="block" aria-labelledby="s-refl">
   <span class="meta label">What I learned</span>
   <h2 id="s-refl">What I’d tell another founder</h2>
-  <div class="refl">
-    <div><h3>Calm is a feature</h3><p>In a trust product, the panel got better each time it said less. Interviewers want one clear signal, not a dashboard.</p></div>
-    <div><h3>A check that waits on a click isn’t a check</h3><p>Anything the candidate can skip by not clicking will be skipped. The checks run on their own, and only the interviewer decides.</p></div>
-    <div><h3>Publish the misses</h3><p>Listing the 7 attacks that still get through is what makes the other numbers believable.</p></div>
-    <div><h3>Sell while you build</h3><p>The buyer I found on calls, small staffing firms, wasn’t the one I designed for. I’d start the conversations in week one.</p></div>
-  </div>
+  <ol class="lessons">
+    <li><b>Calm is a feature.</b> The panel got better each time it said less.</li>
+    <li><b>A check that waits on a click isn’t a check.</b></li>
+    <li><b>Publish the misses.</b> They make the other numbers believable.</li>
+    <li><b>Sell while you build.</b> The real buyer showed up on calls, not in my plan.</li>
+  </ol>
 </section>
+
 <section class="more" aria-labelledby="s-more">
   <span class="meta" id="s-more" role="heading" aria-level="2">More work</span>
   <div class="cards">
