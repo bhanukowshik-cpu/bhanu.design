@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Talk to me — CTA styles</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&family=Libre+Baskerville&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#F4F3F0;font-family:Inter,system-ui,sans-serif;color:#181715;padding:56px 64px}
+h1{font:400 26px/1.2 'Libre Baskerville',serif;color:#2B3644;margin-bottom:40px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.c{background:#FEFDFC;border:1px solid #E3E3E1;padding:28px 28px 22px;display:grid;gap:26px;min-height:210px;align-content:space-between}
+.c small{font-size:13px;color:#686764}.c small b{color:#181715;font-weight:600;margin-right:6px}
+.o{width:40px;height:40px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a8be0 35%,#0b3f9c 70%,#06265f 100%)}
+.o.s{width:28px;height:28px}
+button{font:inherit;border:0;background:none;cursor:pointer;color:inherit;display:inline-flex;align-items:center;justify-self:start}
+/* A current */
+.a{gap:14px;min-height:56px;padding:0 26px 0 9px;border-radius:999px;background:rgb(255 255 255/.72);border:1px solid rgb(24 23 21/.08);font-size:17px;font-weight:500}
+/* B ink pill */
+.b{gap:14px;min-height:56px;padding:0 26px 0 9px;border-radius:999px;background:#181715;color:#fff;font-size:17px;font-weight:500}
+/* C square ink, matches square tiles */
+.cc{gap:14px;min-height:56px;padding:0 24px 0 10px;background:#181715;color:#fff;font-size:17px;font-weight:500}
+/* D quiet text link */
+.d{gap:12px;font-size:18px;font-weight:500;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.d span{margin-left:2px}
+/* E pixel-stepped edges, same family as the pixel head */
+.e{gap:14px;min-height:56px;padding:0 24px 0 10px;background:#fff;background-clip:padding-box;font-size:17px;font-weight:500;border:3px solid #181715;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%23181715' d='M3 0h3v3H3zM0 3h3v3H0zM6 3h3v3H6zM3 6h3v3H3z'/%3E%3C/svg%3E") 3 / 3px stretch}
+/* F live card: orb + two lines, square */
+.f{gap:16px;padding:12px 22px 12px 12px;border:1px solid #181715;text-align:left;align-items:center}
+.f .t{display:grid;gap:2px}.f .t b{font-size:17px;font-weight:500}.f .t i{font-style:normal;font-size:13px;color:#686764}
+.f .o{width:48px;height:48px}
+</style></head><body>
+<h1>Talk to me: six styles</h1>
+<div class="g">
+<div class="c"><button class="a"><span class="o"></span>Talk to me</button><small><b>A</b>Current. Frosted white pill, live orb.</small></div>
+<div class="c"><button class="b"><span class="o"></span>Talk to me</button><small><b>B</b>Ink pill. Highest contrast, reads as the one action.</small></div>
+<div class="c"><button class="cc"><span class="o"></span>Talk to me</button><small><b>C</b>Ink square. Matches the square project tiles.</small></div>
+<div class="c"><button class="d"><span class="o s"></span>Talk to me<span>→</span></button><small><b>D</b>Quiet link. Orb + underline, Rachel-level restraint.</small></div>
+<div class="c"><button class="e"><span class="o"></span>Talk to me</button><small><b>E</b>Pixel edges. Stepped corners in the pixel-head family.</small></div>
+<div class="c"><button class="f"><span class="o"></span><span class="t"><b>Talk to me</b><i>A voice call with my AI, in my voice</i></span></button><small><b>F</b>Call card. Square outline, says what happens.</small></div>
+</div>
+<p style="margin-top:28px;font-size:13px;color:#686764">The orb here is a still stand-in; on the site it's the live orb.</p>
+</body></html>
