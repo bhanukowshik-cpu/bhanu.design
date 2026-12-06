@@ -332,7 +332,8 @@ body{font-size:16px;line-height:1.6;letter-spacing:-.006em}
 .film .fcap b,.foot .addr,.ggnote .ggs b{font-family:var(--font-sans);font-weight:500}
 /* nav: name and links sit left; on wide screens they become a rail at the page edge */
 .nav{justify-content:flex-start;gap:clamp(16px,4vw,48px)}
-.nav li a[aria-current="true"]{color:var(--ink)}
+.nav li a[aria-current="true"]{color:var(--ink);font-weight:500}
+@media (max-width:1299px){.nav li a[aria-current="true"]::before{content:"";width:6px;height:6px;margin-right:7px;background:var(--accent);flex:none}}
 @media (min-width:1300px){
   .c{max-width:940px}
   .nav{position:fixed;top:0;left:0;z-index:20;flex-direction:column;align-items:flex-start;gap:0;padding:20px 0 0 32px;min-height:0}
@@ -345,7 +346,8 @@ body{font-size:16px;line-height:1.6;letter-spacing:-.006em}
 /* work: two columns of different heights (bento), square tiles, a sentence and a status under each */
 .grid{grid-template-columns:1fr 1fr;column-gap:16px;row-gap:0;align-items:start}
 .grid .col{display:grid;gap:40px;align-content:start}
-.card.tall .media{aspect-ratio:4/3}
+.grid .col{display:contents}.grid .col>*{order:var(--o)}.grid{row-gap:44px}
+.ggnote .ggs li{grid-template-columns:118px 1fr}
 .media::after{box-shadow:inset 0 0 0 1px rgb(0 0 0 / .05)}
 .line{margin-top:12px;font-size:15px;line-height:1.45;color:var(--ink)}
 .line span{color:var(--ink-4);white-space:nowrap}
@@ -417,7 +419,7 @@ body{font-size:16px;line-height:1.6;letter-spacing:-.006em}
               <source src="/loops/verified-call.mp4" type="video/mp4"></video>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
-          <p class="line" aria-hidden="true">A trust layer for remote hiring <span>/ In progress 2026</span></p>
+          <p class="line" aria-hidden="true">A trust layer for remote hiring <span>/ Shipped 2026</span></p>
           <div class="cap"><b>Verified Call</b><span class="role">Designer and builder</span><span class="proof">First build in 3 weeks · 0 of 3,990 mismatched faces passed</span><p>The trust layer for remote hiring, answered in one badge inside Google Meet.</p></div>
         </a>
 
@@ -447,7 +449,7 @@ body{font-size:16px;line-height:1.6;letter-spacing:-.006em}
               <source src="/loops/golden-gate.mp4" type="video/mp4"></video>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
-          <p class="line" aria-hidden="true">The Golden Gate, built again at true scale <span>/ Side project 2026</span></p>
+          <p class="line" aria-hidden="true">The Golden Gate, built again at true scale <span>/ Shipped 2026</span></p>
           <div class="cap"><b>Golden Gate, 1:1</b><span class="role">Designer and builder</span><span class="proof">13 chapters · true scale · live water and sound</span><p>The bridge at true scale in WebGL, built again from the first blast in 1933 to opening day, with live water and sound.</p></div>
         </a>
       </div>
@@ -469,7 +471,7 @@ body{font-size:16px;line-height:1.6;letter-spacing:-.006em}
               <source src="/loops/dearly.mp4" type="video/mp4"></video>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
-          <p class="line" aria-hidden="true">Letters in my own drawn handwriting <span>/ Live 2026</span></p>
+          <p class="line" aria-hidden="true">Letters in my own drawn handwriting <span>/ Shipped 2026</span></p>
           <div class="cap"><b>Dearly</b><span class="role">Designer and builder</span><span class="proof">Live in 48 hours · 140+ letters sent</span><p>Letters in my own drawn handwriting, with a voice note and a photo.</p></div>
         </a>
 
@@ -489,6 +491,7 @@ body{font-size:16px;line-height:1.6;letter-spacing:-.006em}
             <li><b>~2,000</b> learners on EverTutor</li>
             <li><b>17.4%</b> retention after Stressie V2</li>
             <li><b>140+</b> letters sent on Dearly</li>
+            <li><b>0 of 3,990</b> mismatched faces passed on Verified Call</li>
           </ul>
           <a class="ggl" href="#me">How I work<span aria-hidden="true">→</span></a>
         </div>
@@ -745,7 +748,7 @@ body{font-size:16px;line-height:1.6;letter-spacing:-.006em}
 (function(){
   var links=[].slice.call(document.querySelectorAll('.nav li a[href^="#"]'));
   var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
-  function spy(){var y=innerHeight*.35,on=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=y)on=i;});links.forEach(function(a,i){if(i===on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});}
+  function spy(){var y=innerHeight*.35,on=0,best=-1e9;secs.forEach(function(s,i){if(!s)return;var t=s.getBoundingClientRect().top;if(t<=y&&t>best){best=t;on=i;}});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)on=secs.length-1;links.forEach(function(a,i){if(i===on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});}
   addEventListener('scroll',spy,{passive:true});spy();
   if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
   var d=document.createElement('div');d.className='cur-dot';d.setAttribute('aria-hidden','true');d.innerHTML='<i></i><b>View project</b>';document.body.appendChild(d);
