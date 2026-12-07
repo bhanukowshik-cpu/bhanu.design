@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orb states · Bhanu Kowshik</title>
+<meta name="description" content="The voice orb behind my site’s call, live in its five states, with how it was built step by step and what it runs on.">
+<link rel="canonical" href="https://bhanu.build/orb-states.html">
+<link rel="icon" type="image/svg+xml" href="/favicon-dots.svg?v=7">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/px/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/px/favicon-192.png">
+<link rel="apple-touch-icon" href="/images/px/favicon-180.png">
+<meta name="theme-color" content="#FEFDFC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bhanu Kowshik">
+<meta property="og:url" content="https://bhanu.build/orb-states.html">
+<meta property="og:title" content="Orb states · Bhanu Kowshik">
+<meta property="og:description" content="The voice orb behind my site’s call, live in its five states, with how it was built step by step and what it runs on.">
+<meta property="og:image" content="https://bhanu.build/images/og/home.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bhanu Kowshik share card">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Orb states · Bhanu Kowshik">
+<meta name="twitter:description" content="The voice orb behind my site’s call, live in its five states, with how it was built step by step and what it runs on.">
+<meta name="twitter:image" content="https://bhanu.build/images/og/home.jpg?v=2">
+<link rel="preload" href="/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/libre-baskerville/lb-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* fonts hosted here (OFL): Inter + Libre Baskerville */
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/inter/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/inter/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/libre-baskerville/lb-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/libre-baskerville/lb-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Libre Baskerville';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/libre-baskerville/lb-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Libre Baskerville';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/libre-baskerville/lb-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+</style>
+<style>
+:root{--ink-4:#9F9E9C;--font-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--font-display:'Libre Baskerville',Georgia,serif;
+  --bg:#FEFDFC;--bg-alt:#F6F6F4;--line:#E3E3E1;--ink:#181715;--ink-2:#3E3D3A;--ink-3:#686764;--ease-out:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink-2);font-family:var(--font-sans);font-size:17px;line-height:1.55;letter-spacing:-.006em;-webkit-font-smoothing:antialiased}
+body{position:relative}body::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.3;mix-blend-mode:multiply;background-size:240px auto;background-repeat:repeat;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+a{color:inherit}
+.wrap{width:min(1100px,100% - 48px);margin:0 auto}
+nav{display:flex;justify-content:space-between;align-items:center;width:min(1400px,100% - 48px);margin:0 auto;padding:12px 0}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--ink);font-size:17px}
+nav .nr{display:flex;gap:24px}
+.hero{padding:56px 0 8px}
+.k{font-size:14px;color:var(--ink-3)}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,4.2vw,56px);line-height:1.08;letter-spacing:-.03em;color:var(--ink);margin-top:10px;max-width:18ch;text-wrap:balance}
+.lede{margin-top:18px;max-width:56ch;color:var(--ink-3);font-size:18px}
+.stage{margin-top:44px;background:var(--bg-alt);border-radius:4px;display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:560px;overflow:hidden}
+.orbwrap{display:grid;place-items:center;padding:40px}
+#orb{width:min(440px,70vw);aspect-ratio:1}
+.panel{border-left:1px solid var(--line);padding:32px 28px;display:flex;flex-direction:column;gap:6px}
+.panel .k{margin-bottom:10px}
+.st{all:unset;cursor:pointer;display:block;padding:12px 14px;border-radius:4px;transition:background .25s var(--ease-out)}
+.st b{display:block;font-weight:500;color:var(--ink);font-size:16px}
+.st span{display:block;color:var(--ink-3);font-size:14.5px;line-height:1.45;margin-top:2px;max-height:0;opacity:0;overflow:hidden;transition:max-height .4s var(--ease-out),opacity .35s var(--ease-out)}
+.st[aria-pressed="true"]{background:#fff;outline:1px solid var(--line)}
+.st[aria-pressed="true"] span{max-height:90px;opacity:1}
+.st:focus-visible{outline:2px solid var(--ink)}
+.prog{height:1px;background:var(--line);margin-top:auto;position:relative;overflow:hidden}
+.prog i{position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
+.auto{font-size:13px;color:var(--ink-3);margin-top:10px}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.025em;color:var(--ink);line-height:1.15}
+section{padding-top:88px}
+.steps{list-style:none;padding:0;margin-top:28px;display:grid;gap:0;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:140px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.steps time{color:var(--ink-3);font-size:15px;font-variant-numeric:tabular-nums}
+.steps b{display:block;font-weight:500;color:var(--ink)}
+.steps p{color:var(--ink-3);font-size:16px;margin-top:2px;max-width:62ch}
+.tech{list-style:none;padding:0;margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tech li{background:var(--bg-alt);border-radius:4px;padding:18px 18px 20px}
+.tech b{display:block;font-weight:500;color:var(--ink)}
+.tech span{display:block;color:var(--ink-3);font-size:15px;margin-top:4px;line-height:1.45}
+.end{padding:88px 0 96px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--ink-3);font-size:15px}
+.end a{color:var(--ink)}
+@media (max-width:900px){.stage{grid-template-columns:1fr}.panel{border-left:0;border-top:1px solid var(--line)}.tech{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.steps li{grid-template-columns:1fr;gap:4px}.tech{grid-template-columns:1fr}.orbwrap{padding:28px}}
+</style>
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      /* clarity after load */addEventListener('load',function(){if(navigator.webdriver||/HeadlessChrome|Lighthouse|PageSpeed|bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)||!/^(www\.)?bhanu\.build$|^bhanukowshik\.netlify\.app$/.test(location.hostname))return;var E=["pointermove","scroll","keydown","touchstart"],h=function(){c[a]("set","human","yes");E.forEach(function(e){removeEventListener(e,h,true)})};E.forEach(function(e){addEventListener(e,h,{capture:true,passive:true})});setTimeout(function(){t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);},1200)});
+  })(window, document, "clarity", "script", "xt8r81h0gs");
+</script>
+</head>
+<body>
+<nav aria-label="Site"><a href="/">Bhanu Kowshik</a><span class="nr"><a href="/#work">All work</a><a href="/Bhanu-Kowshik-AI-Native-Designer.pdf" target="_blank" rel="noopener">Résumé</a></span></nav>
+<main class="wrap">
+  <header class="hero">
+    <p class="k">Design project · the voice of the homepage call</p>
+    <h1>Orb states: a voice you can see</h1>
+    <p class="lede">The orb was the face of “Talk to me”, the voice call with my AI on this site. A visitor can’t see the AI think or listen, so every state of the call needed its own look. This is the real orb, running live in your browser.</p>
+  </header>
+
+  <div class="stage">
+    <div class="orbwrap"><div id="orb" role="img" aria-label="The voice orb, live"></div></div>
+    <div class="panel" role="group" aria-label="Orb states">
+      <p class="k">States</p>
+      <button class="st" data-s="idle" aria-pressed="true"><b>Idle</b><span>Resting. A slow ring orbits, so it never looks switched off.</span></button>
+      <button class="st" data-s="connecting" aria-pressed="false"><b>Connecting · thinking</b><span>Waiting. The drift speeds up, so the pause reads as work, not a freeze.</span></button>
+      <button class="st" data-s="listening" aria-pressed="false"><b>Listening</b><span>Your turn. It stays calm and blue, and your voice doesn’t stir it, so it never seems to talk over you.</span></button>
+      <button class="st" data-s="assistant-speaking" aria-pressed="false"><b>Speaking</b><span>My turn. The surface moves with the loudness and pitch of the voice. (Simulated here, no sound.)</span></button>
+      <button class="st" data-s="error" aria-pressed="false"><b>Line dropped</b><span>Something broke. It dims, slows and loses colour, without alarm red.</span></button>
+      <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+      <p class="auto" id="auto">Playing through the states. Pick one to hold it.</p>
+    </div>
+  </div>
+
+  <section aria-labelledby="h-steps">
+    <h2 id="h-steps">How it was built</h2>
+    <ol class="steps">
+      <li><time>14 Jul 2026</time><div><b>A first voice orb and a hands-free loop</b><p>A WebGL orb that reacts to speech, plus a lab with four experimental personalities to compare against the original.</p></div></li>
+      <li><time>14–21 Jul</time><div><b>A detour into liquid glass</b><p>Explored a glass shell in React Three Fiber and a plain Three.js port. It taught what the final orb should not be: heavy and photographic.</p></div></li>
+      <li><time>21 Jul</time><div><b>Taking the reference apart</b><p>Studied the ElevenLabs voice orb in the browser: its fragment shader, its uniforms and their live values. Wrote it up as a handoff (shader, motion, audio, uniforms) and rebuilt the orb as my own code, not a copy.</p></div></li>
+      <li><time>26 Jul</time><div><b>Tuning, in the open</b><p>A tuning panel on any mount, four variations, and three baselines in a day. The sphere filled out, a ring started orbiting at rest, and the rim went.</p></div></li>
+      <li><time>26–27 Jul</time><div><b>Listening learns to stay still</b><p>The visitor’s mic stopped stirring the orb, so listening and speaking could never be confused.</p></div></li>
+      <li><time>27 Jul</time><div><b>Wired to a real agent</b><p>Connected to an ElevenLabs voice agent in my voice, with a booking flow the agent can open mid-call.</p></div></li>
+      <li><time>6 Dec 2026</time><div><b>Lighter and calmer</b><p>The call moved into a side panel, the voice code now loads only on the first call, and listening stays blue with no hue cycling.</p></div></li>
+      <li><time>6 Dec 2026</time><div><b>Handed over to a pixel head</b><p>On the homepage, a talking pixel portrait now fronts the call. The orb’s audio analysis drives its mouth.</p></div></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-tech">
+    <h2 id="h-tech">What it’s made of</h2>
+    <ul class="tech">
+      <li><b>WebGL via OGL</b><span>A small WebGL library. One full-screen triangle, no 3D scene.</span></li>
+      <li><b>GLSL shaders</b><span>A sphere shader with noise, a light ring and a colour ramp, sampled from a gradient texture.</span></li>
+      <li><b>Fluid simulation</b><span>A ping-pong simulation on half-float render targets that pushes the surface. It switches off cleanly on devices without float buffers.</span></li>
+      <li><b>Web Audio analysis</b><span>Loudness, three frequency bands, transients and drift, smoothed per frame with no React re-renders.</span></li>
+      <li><b>State crossfade</b><span>States never rebuild the renderer; they move targets the loop eases toward in about half a second.</span></li>
+      <li><b>React 19 · TypeScript · Vite</b><span>Built as one embed script; the conversation code loads only when a call starts.</span></li>
+      <li><b>ElevenLabs agents</b><span>The live voice, the turn-taking and the call’s client tools, through the ElevenLabs React SDK.</span></li>
+      <li><b>Netlify</b><span>Hosting, headers and redirects for the site the orb lives on.</span></li>
+      <li><b>Built with AI coding agents</b><span>Designed and directed by me, with Claude Code doing much of the implementation.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-refs">
+    <h2 id="h-refs">References</h2>
+    <ul class="tech">
+      <li><b>The ElevenLabs voice orb</b><span>The quality bar. Its shader showed the parts: a sphere drawn per pixel, layered noise, a fluid texture, a colour ramp and a light ring.</span></li>
+      <li><b>My own handoff notes</b><span>Shader analysis, uniform reference, motion and audio notes, and a checklist each version was recorded and compared against.</span></li>
+      <li><b>A tuning room</b><span>A page of its own with 21 sliders (sphere, noise, fluid, ring, grade), opened on any orb with ?orbdebug. Every baseline came out of it.</span></li>
+    </ul>
+  </section>
+
+  <div class="end"><span>Bhanu Kowshik · designer and builder</span><a href="/#work">Back to all work</a></div>
+</main>
+<script type="module" src="/orb/bhanu-orb.js?v=20"></script>
+<script>
+(function(){
+  var el=document.getElementById('orb'),btns=[].slice.call(document.querySelectorAll('.st')),prog=document.getElementById('prog'),auto=document.getElementById('auto');
+  var ORDER=['idle','connecting','listening','assistant-speaking','error'],HOLD=4200,i=0,root=null,timer=null,t0=0,held=false;
+  function opts(s){return {state:s,simulate:s==='assistant-speaking'?'assistant':null};}
+  function show(s){btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===s?'true':'false');});if(root&&root.update)root.update(opts(s));}
+  function tick(){if(held)return;var p=Math.min(1,(performance.now()-t0)/HOLD);prog.style.transform='scaleX('+p+')';if(p>=1){i=(i+1)%ORDER.length;show(ORDER[i]);t0=performance.now();}timer=requestAnimationFrame(tick);}
+  function when(fn){if(window.BhanuOrb&&window.BhanuOrb.mountVisual)fn();else setTimeout(function(){when(fn);},80);}
+  when(function(){root=window.BhanuOrb.mountVisual(el,Object.assign({palette:'arctic',size:el.offsetWidth},opts('idle')));t0=performance.now();timer=requestAnimationFrame(tick);});
+  btns.forEach(function(b){b.addEventListener('click',function(){held=true;cancelAnimationFrame(timer);prog.style.transform='scaleX(0)';i=ORDER.indexOf(b.dataset.s);show(b.dataset.s);auto.textContent='Holding “'+b.querySelector('b').textContent+'”. Pick another state any time.';});});
+})();
+</script>
+</body>
+</html>
