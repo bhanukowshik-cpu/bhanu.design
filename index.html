@@ -483,6 +483,7 @@ html.calling .nav .llm{visibility:hidden}
       E.forEach(function(e){addEventListener(e,hi,{capture:true,passive:true})});l.addEventListener("visibilitychange",vis);vis();});
   })(window, document, "clarity", "script", "xt8r81h0gs");
 </script>
+<link rel="stylesheet" href="/agents.css?v=2">
 </head>
 <body>
 <a class="sr" href="#work">Skip to work</a>
@@ -605,6 +606,55 @@ html.calling .nav .llm{visibility:hidden}
       </div>
     </section>
 
+      <section class="agents" id="agents" aria-labelledby="agh">
+      <div class="whead"><h2 id="agh">How I build with agents</h2><span>Verified Call · Sep – Dec 2026</span></div>
+      <p class="ag-lead">I write the spec and make the design calls. Agents build, a separate agent checks, and no claim ships without the evidence.</p>
+
+      <dl class="ag-stats">
+        <div><dt><b data-n="1448">1,448</b></dt><dd>commits, 1,316 of them co‑written with Claude</dd></div>
+        <div><dt><b data-n="7322">7,322</b></dt><dd>sub-agent runs, up to 42 at once</dd></div>
+        <div><dt><b data-n="276">276</b></dt><dd>pass rules written before any result</dd></div>
+        <div><dt><b>7 of 15</b></dt><dd>attacks on my own build got through, and stay published</dd></div>
+      </dl>
+      <p class="ag-note">Counted from git and session logs on 7 Dec 2026. From late November the same repo also holds a sister product, a CV claim check.</p>
+
+      <div class="ag-loop" id="agLoop">
+        <ol class="ag-track" role="tablist" aria-label="The build loop">
+          <li><button type="button" role="tab" data-i="0" aria-selected="true"><span class="ag-k">01</span>Research<em>Opus planner</em></button></li>
+          <li><button type="button" role="tab" data-i="1" aria-selected="false"><span class="ag-k">02</span>Rules, pinned<em>before any data</em></button></li>
+          <li><button type="button" role="tab" data-i="2" aria-selected="false"><span class="ag-k">03</span>Builders<em>Opus, one lane each</em></button></li>
+          <li><button type="button" role="tab" data-i="3" aria-selected="false"><span class="ag-k">04</span>Verifier<em>a fresh Sonnet</em></button></li>
+          <li><button type="button" role="tab" data-i="4" aria-selected="false"><span class="ag-k">05</span>Ledger<em>append-only</em></button></li>
+          <li><button type="button" role="tab" data-i="5" aria-selected="false"><span class="ag-k">06</span>Copy guard<em>tests and a reviewer</em></button></li>
+        </ol>
+        <div class="ag-rail" aria-hidden="true"><i class="ag-dot" id="agDot"></i><span class="ag-verdict" id="agVerdict"></span></div>
+        <div class="ag-panes">
+          <figure class="ag-pane on" role="tabpanel"><blockquote>A browser cannot prove where camera video comes from.</blockquote><figcaption>So the build moved to a desktop app, and the ledger restarted at 0%. <code>docs/HANDOFF-2026-09-27.md:40</code></figcaption></figure>
+          <figure class="ag-pane" role="tabpanel"><blockquote>Done means: &lt;measurable conditions&gt; … If you cannot meet it: &lt;what to report instead; never stretch rules to pass&gt;</blockquote><figcaption>Every agent brief carries these two lines. 154 rule files are pinned by sha256 before any data. <code>BRIEF-TEMPLATE.md:13</code></figcaption></figure>
+          <figure class="ag-pane" role="tabpanel"><blockquote>No rung is claimed here; the verifier decides.</blockquote><figcaption>A builder’s first report. 76 builder branches, 350 lanes. <code>LEDGER.md, round 1</code></figcaption></figure>
+          <figure class="ag-pane" role="tabpanel"><blockquote>Rung 10%: not yet. Gate 3 fails.</blockquote><figcaption>The verifier rebuilt the binary, matched the hash, and still failed the step: three “live states” were one. It passed in round 2. <code>LEDGER.md:65–74</code></figcaption></figure>
+          <figure class="ag-pane" role="tabpanel"><blockquote>Numbers here must link to a JSON record or report under this folder.</blockquote><figcaption>Builder writes “Built and measured”, verifier writes “Audit”, planner writes “Decision”. <code>LEDGER.md:3–4</code></figcaption></figure>
+          <figure class="ag-pane" role="tabpanel"><blockquote>“No hidden AI or helper apps are on their screen.” overclaims (… browser tabs, phones). Replace with “No AI helper apps found on their computer.”</blockquote><figcaption>A reviewer agent, on the product’s own copy. A test fails the build on words like “fake” or “cheat”. <code>FLAGS/SPEC.md:365</code></figcaption></figure>
+        </div>
+      </div>
+
+      <div class="ag-ask" id="agAsk">
+        <div class="ag-askhead"><h3>Ask the build log</h3><p>Answers come only from the log, and each one cites the file it came from.</p></div>
+        <form class="ag-form" id="agForm">
+          <label class="sr" for="agQ">Your question about how Verified Call was built</label>
+          <input id="agQ" type="text" maxlength="300" autocomplete="off" placeholder="What did the verifier reject?">
+          <button type="submit" id="agGo">Ask</button>
+        </form>
+        <div class="ag-chips" id="agChips">
+          <button type="button">How many agents worked on it?</button>
+          <button type="button">What failed?</button>
+          <button type="button">How do you stop agents from overclaiming?</button>
+          <button type="button">Did you use RAG?</button>
+        </div>
+        <div class="ag-out" id="agOut" aria-live="polite" hidden><p class="ag-ans" id="agAns"></p><ol class="ag-src" id="agSrc"></ol></div>
+      </div>
+    </section>
+
       <section class="me" id="me" aria-labelledby="meh">
       <div class="whead"><h2 id="meh">About</h2></div>
       <div class="mgrid">
@@ -706,6 +756,7 @@ html.calling .nav .llm{visibility:hidden}
 </div>
 
 <script src="/pixel-head.js?v=3"></script>
+<script src="/agents.js?v=1" defer></script>
 <link rel="stylesheet" href="/llm.css?v=2">
 <script src="/ask-ai.js?v=2" defer></script>
 <link rel="modulepreload" href="/orb/embed-DtKR1mHZ.js">
