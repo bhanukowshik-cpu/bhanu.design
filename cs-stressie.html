@@ -16,14 +16,14 @@
 <meta property="og:url" content="https://bhanu.build/cs-stressie.html">
 <meta property="og:title" content="Stressie · Bhanu Kowshik">
 <meta property="og:description" content="Case study: Stressie V4, an iOS stress check-in that earns coins you spend after work. Designed in Figma and built in SwiftUI by Bhanu Kowshik. A working prototype with no backend and no usage data yet.">
-<meta property="og:image" content="https://bhanu.build/images/og/cs-stressie.jpg">
+<meta property="og:image" content="https://bhanu.build/images/og/cs-stressie.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Stressie · share card with the project film still">
+<meta property="og:image:alt" content="Stressie share card: headline A stress check-in that pays for your evening, beside the How are you feeling check-in screen">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Stressie · Bhanu Kowshik">
 <meta name="twitter:description" content="Case study: Stressie V4, an iOS stress check-in that earns coins you spend after work. Designed in Figma and built in SwiftUI by Bhanu Kowshik. A working prototype with no backend and no usage data yet.">
-<meta name="twitter:image" content="https://bhanu.build/images/og/cs-stressie.jpg">
+<meta name="twitter:image" content="https://bhanu.build/images/og/cs-stressie.jpg?v=2">
 <link rel="preload" href="/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/libre-baskerville/lb-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>/* fonts hosted here (OFL): Inter + Libre Baskerville */
@@ -41,7 +41,7 @@
   --ink:#181715; --ink-2:#3E3D3A; --ink-3:#686764;
   --accent:var(--ink);
   /* project fields: ds/fields.py output, 4 Dec 17:00 (media only, never chrome) */
-  --field-vc:#0E0E10; --field-stressie:#D9CFEE; --field-live:#020705; --field-studio:#01704B;
+  --field-vc:#F5F4F2; --field-stressie:#D9CFEE; --field-live:#020705; --field-studio:#01704B;
   --radius-card:20px; --radius-control:10px; --radius-pill:999px;
   --ease-out:cubic-bezier(.23,1,.32,1);
   --measure:50ch;
@@ -228,9 +228,9 @@ p,li{text-wrap:pretty}
 <header class="hero" data-eval="hero">
   <article class="card" data-eval="card">
     <div class="media" data-eval="media" style="background:var(--field-stressie)">
-        <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="/loops/posters/stressie-v2.jpg"
+        <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="/loops/posters/stressie-v2.webp?v=5"
                aria-label="Stressie's check-in: a cursor drags the slider and the app's circles and words change with the answer">
-          <source src="/loops/stressie-v2.mp4" type="video/mp4">
+          <source src="/loops/stressie-v2.mp4?v=5" type="video/mp4">
         </video>
     </div>
   </article>
@@ -383,8 +383,8 @@ p,li{text-wrap:pretty}
   <div class="cards">
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-vc)">
-        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" data-poster="/loops/posters/verified-call.jpg">
-          <source src="/loops/verified-call.mp4" type="video/mp4">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" data-poster="/loops/posters/verified-call.webp?v=5">
+          <source src="/loops/verified-call.mp4?v=5" type="video/mp4">
         </video>
       </div>
     </article>
@@ -393,8 +393,8 @@ p,li{text-wrap:pretty}
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-live)">
-        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" data-poster="/loops/posters/evertutor-live.jpg">
-          <source src="/loops/evertutor-live.mp4" type="video/mp4">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" data-poster="/loops/posters/evertutor-live.webp?v=5">
+          <source src="/loops/evertutor-live.mp4?v=5" type="video/mp4">
         </video>
       </div>
     </article>
@@ -403,8 +403,8 @@ p,li{text-wrap:pretty}
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-dearly)">
-        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" data-poster="/loops/posters/dearly.jpg">
-          <source src="/loops/dearly.mp4" type="video/mp4">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" data-poster="/loops/posters/dearly.webp?v=5">
+          <source src="/loops/dearly.mp4?v=5" type="video/mp4">
         </video>
       </div>
     </article>
@@ -413,8 +413,8 @@ p,li{text-wrap:pretty}
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-studio)">
-        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" data-poster="/loops/posters/evertutor-studio.jpg">
-          <source src="/loops/evertutor-studio.mp4" type="video/mp4">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" data-poster="/loops/posters/evertutor-studio.webp?v=5">
+          <source src="/loops/evertutor-studio.mp4?v=5" type="video/mp4">
         </video>
       </div>
     </article>
@@ -423,8 +423,8 @@ p,li{text-wrap:pretty}
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media light" data-eval="media" style="background:var(--field-analytics)">
-        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" data-poster="/loops/posters/evertutor-analytics.jpg">
-          <source src="/loops/evertutor-analytics.mp4" type="video/mp4">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" data-poster="/loops/posters/evertutor-analytics.webp?v=5">
+          <source src="/loops/evertutor-analytics.mp4?v=5" type="video/mp4">
         </video>
       </div>
     </article>
@@ -433,8 +433,8 @@ p,li{text-wrap:pretty}
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:#B7C4CC">
-        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1600" height="1000" data-poster="/loops/posters/golden-gate.jpg">
-          <source src="/loops/golden-gate.mp4" type="video/mp4">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1600" height="1000" data-poster="/loops/posters/golden-gate.webp?v=5">
+          <source src="/loops/golden-gate.mp4?v=5" type="video/mp4">
         </video>
       </div>
     </article>
