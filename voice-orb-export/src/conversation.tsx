@@ -166,16 +166,24 @@ function Bridge({ initialMuted, onSnapshot, register }: ConversationHostProps) {
   const start = useCallback(async () => {
     setMicDenied(false);
     setErrorMsg(null);
-    try {
-      const probe = await navigator.mediaDevices.getUserMedia({ audio: true });
-      probe.getTracks().forEach((t) => t.stop());
-    } catch {
-      setMicDenied(true);
-      return;
+    // Ask for the mic up front only when permission isn't granted yet (the SDK opens it again itself,
+    // so a second getUserMedia on every call was pure delay).
+    let granted = false;
+    try { granted = (await navigator.permissions.query({ name: 'microphone' as PermissionName })).state === 'granted'; } catch { /* Safari < 16 */ }
+    if (!granted) {
+      try {
+        const probe = await navigator.mediaDevices.getUserMedia({ audio: true });
+        probe.getTracks().forEach((t) => t.stop());
+      } catch {
+        setMicDenied(true);
+        return;
+      }
     }
     startSession({
       agentId: AGENT_ID,
-      connectionType: 'webrtc',
+      // WebSocket, not WebRTC: over WebRTC the agent starts its first message before the browser has
+      // attached the audio track, so the opening words were cut off. The WebSocket path buffers the audio.
+      connectionType: 'websocket',
       // Client tools the agent can call mid-conversation. The host page
       // exposes window.BhanuTalk; the agent config must declare a client
       // tool with the same name for the model to invoke it.
