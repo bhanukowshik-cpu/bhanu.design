@@ -146,7 +146,7 @@ design system in code with a lint that fails the build on raw colours or sizes. 
 model behind Talk. Usage metrics for this version are still being validated (the bar is V2's 17.4%).
 The call he owned: in-person events wait for human approval, against the founders' wish for instant publishing.
 
-## EverTutor Live (Mar 2025 – May 2026) · https://bhanu.build/cs-evertutor.html
+## EverTutor Live (Dec 2024 – May 2026) · https://bhanu.build/cs-evertutor.html
 
 Role: sole product designer; he owned interaction design, voice UX and the curriculum tooling system, end to end.
 $9.5M seed-funded, ~2,000 learners, 8+ schools.
