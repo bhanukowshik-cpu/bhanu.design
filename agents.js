@@ -148,39 +148,34 @@
   }
 })();
 
-/* Footer commit grid: one cell per day, columns are weeks (Sun–Sat), newest on the right. */
+/* Footer grid: one cell per day, columns are weeks (Sun–Sat), newest on the right; bleeds to the viewport edges. */
 (function () {
-  var fig = document.getElementById('gh'); if (!fig) return;
-  var grid = document.getElementById('ghGrid'), tip = document.getElementById('ghTip'), base = tip.textContent;
-  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var fig = document.getElementById('sig'); if (!fig) return;
+  var grid = document.getElementById('sigGrid'), cap = document.getElementById('sigCap');
+  var DAY = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function lvl(n) { return n === 0 ? '' : n < 4 ? 'l1' : n < 16 ? 'l2' : n < 51 ? 'l3' : 'l4'; }
-  function fmt(d) { return MON[d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear(); }
+  function vw() { grid.style.setProperty('--vw', document.documentElement.clientWidth + 'px'); }
+  vw(); addEventListener('resize', vw);
   fetch('/data/commits.json').then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (D) {
-    var start = new Date(D.start + 'T00:00:00Z'), today = new Date(D.today + 'T00:00:00Z');
-    var weeks = 0, data = D;
+    var start = Date.parse(D.start + 'T00:00:00Z'), today = Date.parse(D.today + 'T00:00:00Z'), weeks = 0, base = '';
     function draw() {
       var w = innerWidth < 768 ? 22 : 53; if (w === weeks) return; weeks = w;
-      var skip = (53 - w) * 7, cells = data.counts.slice(skip), shown = 0;
-      grid.style.gridTemplateColumns = 'repeat(' + w + ',1fr)';
-      grid.textContent = '';
-      cells.forEach(function (n, i) {
-        var c = document.createElement('i'), day = new Date(start.getTime() + (skip + i) * 864e5);
-        if (day > today) c.className = 'f';
-        else { c.className = lvl(n); c.dataset.n = n; c.dataset.d = fmt(day); shown += n; }
-        c.style.setProperty('--d', (Math.floor(i / 7) * 14 + (i % 7) * 10) + 'ms');
+      var skip = (53 - w) * 7, sum = 0; grid.textContent = '';
+      D.counts.slice(skip).forEach(function (n, i) {
+        var c = document.createElement('i'), t = start + (skip + i) * 864e5, d = new Date(t);
+        if (t > today) c.className = 'f';
+        else { c.className = lvl(n); c.dataset.n = n; c.dataset.d = DAY[d.getUTCDay()] + ', ' + MON[d.getUTCMonth()] + ' ' + d.getUTCDate(); sum += n; }
+        c.style.setProperty('--d', (Math.floor(i / 7) * (w === 53 ? 14 : 30) + (i % 7) * 12) + 'ms');
         grid.appendChild(c);
       });
-      document.getElementById('ghTotal').textContent = (w === 53 ? data.total : shown).toLocaleString('en-US');
-      fig.querySelector('figcaption span').lastChild.textContent = w === 53 ? ' commits in the last year' : ' commits in the last 5 months';
-      grid.setAttribute('aria-label', (w === 53 ? data.total : shown) + ' commits; busiest days are darker.');
+      base = '<b>' + (w === 53 ? D.total : sum).toLocaleString('en-US') + '</b> commits ' + (w === 53 ? 'this year' : 'in five months');
+      cap.innerHTML = base;
     }
-    document.getElementById('ghSub').textContent = 'across ' + data.repos + ' repos · as of ' + fmt(today);
-    draw(); fig.hidden = false;
-    addEventListener('resize', draw);
+    draw(); addEventListener('resize', draw);
     grid.addEventListener('pointerover', function (e) {
-      var c = e.target; if (c.dataset && c.dataset.d) tip.textContent = c.dataset.d + ' · ' + c.dataset.n + (c.dataset.n === '1' ? ' commit' : ' commits');
+      var c = e.target; if (c.dataset && c.dataset.d) cap.innerHTML = c.dataset.d + ' · <b>' + c.dataset.n + '</b> ' + (c.dataset.n === '1' ? 'commit' : 'commits');
     });
-    grid.addEventListener('pointerleave', function () { tip.textContent = base; });
+    grid.addEventListener('pointerleave', function () { cap.innerHTML = base; });
     new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { fig.classList.add('on'); o.disconnect(); } }, { threshold: .3 }).observe(fig);
-  }).catch(function () {});
+  }).catch(function () { fig.hidden = true; });
 })();

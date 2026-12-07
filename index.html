@@ -264,7 +264,7 @@ h1,h2,.h1{text-wrap:balance}
 .how li::before{content:"0" counter(h);position:absolute;left:0;top:17px;color:var(--ink-4);font-variant-numeric:tabular-nums;font-size:15px}
 .how li b{display:block;font-weight:500;color:var(--ink)}
 .mtext .mlife{color:var(--ink-3);font-size:16px;margin-top:24px}
-.foot .close{font-family:var(--font-display);font-size:clamp(36px,5.6vw,72px);line-height:1.04;letter-spacing:-.04em;font-weight:430;color:var(--ink);max-width:14ch}
+.foot .close{font-family:var(--font-display);font-size:clamp(36px,5.6vw,72px);line-height:1.04;letter-spacing:-.04em;font-weight:430;color:var(--ink);max-width:16ch;text-wrap:balance}
 .foot .avail{color:var(--ink-3);font-size:17px;margin-top:-8px}
 .foot .mail{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:8px}
 .foot .addr{font-family:var(--font-display);font-size:clamp(20px,2.2vw,28px);letter-spacing:-.02em;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:6px;text-decoration-thickness:1px;overflow-wrap:anywhere}
@@ -483,7 +483,7 @@ html.calling .nav .llm{visibility:hidden}
       E.forEach(function(e){addEventListener(e,hi,{capture:true,passive:true})});l.addEventListener("visibilitychange",vis);vis();});
   })(window, document, "clarity", "script", "xt8r81h0gs");
 </script>
-<link rel="stylesheet" href="/agents.css?v=3">
+<link rel="stylesheet" href="/agents.css?v=5">
 </head>
 <body>
 <a class="sr" href="#work">Skip to work</a>
@@ -715,8 +715,7 @@ html.calling .nav .llm{visibility:hidden}
 </main>
 
   <footer class="foot" id="contact">
-    <h2 class="close">Building an AI product? Let’s talk.</h2>
-    <p class="avail">Open to product designer and design engineer roles.</p>
+    <h2 class="close">Need to move a metric? I’m open to the right team.</h2>
     <div class="mail">
       <a class="addr" href="mailto:kowshikbhanu1000@gmail.com">kowshikbhanu1000@gmail.com</a>
       <div class="links">
@@ -724,12 +723,10 @@ html.calling .nav .llm{visibility:hidden}
         <a href="/Bhanu-Kowshik-AI-Native-Designer.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
       </div>
     </div>
-    <figure class="gh" id="gh" hidden>
-      <figcaption><span><b id="ghTotal"></b> commits in the last year</span><em id="ghSub"></em></figcaption>
-      <div class="gh-grid" id="ghGrid" role="img"></div>
-      <p class="gh-foot"><span id="ghTip" aria-live="polite">Counted from git, most of it in private repos.</span><span class="gh-key">Less<i></i><i></i><i></i><i></i><i></i>More</span></p>
+    <figure class="sig" id="sig">
+      <div class="sig-grid" id="sigGrid" role="img" aria-label="Commits per day over the last year; darker days had more"></div>
+      <figcaption><span id="sigCap" aria-live="polite"></span><p>San Francisco · <a href="https://www.linkedin.com/in/bhanukowshik/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/bhanukowshik-cpu" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.youtube.com/@thoughtful_designer" target="_blank" rel="noopener">YouTube</a></p></figcaption>
     </figure>
-    <div class="frow muted"><p>San Francisco · <a href="https://www.linkedin.com/in/bhanukowshik/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/bhanukowshik-cpu" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.youtube.com/@thoughtful_designer" target="_blank" rel="noopener">YouTube</a></p></div>
   </footer>
 
 </div></div>
@@ -761,7 +758,7 @@ html.calling .nav .llm{visibility:hidden}
 </div>
 
 <script src="/pixel-head.js?v=3"></script>
-<script src="/agents.js?v=3" defer></script>
+<script src="/agents.js?v=5" defer></script>
 <link rel="stylesheet" href="/llm.css?v=2">
 <script src="/ask-ai.js?v=2" defer></script>
 <link rel="modulepreload" href="/orb/embed-DtKR1mHZ.js">
