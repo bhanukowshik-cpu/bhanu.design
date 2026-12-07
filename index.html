@@ -703,7 +703,7 @@ html.calling .nav .llm{visibility:hidden}
 <link rel="stylesheet" href="/llm.css?v=2">
 <script src="/ask-ai.js?v=2" defer></script>
 <link rel="modulepreload" href="/orb/embed-BX_1Ew6S.js">
-<script type="module" src="/orb/bhanu-orb.js?v=21"></script>
+<script type="module" src="/orb/bhanu-orb.js?v=22"></script>
 <script>
 /* ── Talk to me ─────────────────────────────────────────────────────────────
    Hero: the pixel head is the button (pixel-head.js draws it and runs its bubble). Click: the call room opens,
@@ -754,11 +754,20 @@ html.calling .nav .llm{visibility:hidden}
     if (face){ face.fit(); face.call(true); }
     cancelAnimationFrame(raf); raf = requestAnimationFrame(drive);
   }
+  var lipLo = 1, lipHi = 0;
   function drive(){          /* each frame: the agent's voice moves the mouth, the visitor's mic level feeds the listening pose */
     if (!call.classList.contains('open')) return;
     if (face && api && !demo){
       var f = api.getFrequencyData ? api.getFrequencyData() : null, sum = 0, i;
       if (f && f.length){ for (i = 0; i < f.length; i++) sum += f[i]; sum = sum / f.length / 255; }
+      /* 12-06k: the WebSocket player's analyser is smoothed and never falls to silence between syllables, so the raw
+         average held the mouth in one shape. Measure it against a floor that follows the dips and a ceiling that
+         follows the peaks, so every syllable opens and closes the mouth. */
+      if (sum > 0){
+        lipLo = sum < lipLo ? sum : lipLo + (sum - lipLo) * 0.02;
+        lipHi = sum > lipHi ? sum : lipHi + (sum - lipHi) * 0.01;
+        sum = Math.max(0, Math.min(1, (sum - lipLo) / Math.max(0.05, lipHi - lipLo)));
+      } else { lipLo = 1; lipHi = 0; }
       face.setSpeaking(sum);
       face.setListening(!muted && api.getInputLevel ? (api.getInputLevel() || 0) : 0);
     }

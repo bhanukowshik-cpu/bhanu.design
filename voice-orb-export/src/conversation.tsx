@@ -184,6 +184,15 @@ function Bridge({ initialMuted, onSnapshot, register }: ConversationHostProps) {
       // WebSocket, not WebRTC: over WebRTC the agent starts its first message before the browser has
       // attached the audio track, so the opening words were cut off. The WebSocket path buffers the audio.
       connectionType: 'websocket',
+      // The player's analyser smooths at 0.8, so the spectrum rose and fell per phrase, not per syllable, and the
+      // homepage head's mouth barely moved. Loosen it so each syllable shows.
+      onConversationCreated: (c: unknown) => {
+        try {
+          const o = (c as { output?: { analyser?: AnalyserNode; output?: { analyser?: AnalyserNode } } }).output;
+          const an = o?.analyser ?? o?.output?.analyser;
+          if (an) an.smoothingTimeConstant = 0.3;
+        } catch { /* keep the default */ }
+      },
       // Client tools the agent can call mid-conversation. The host page
       // exposes window.BhanuTalk; the agent config must declare a client
       // tool with the same name for the model to invoke it.
