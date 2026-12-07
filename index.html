@@ -328,7 +328,7 @@ body{font-size:15px;line-height:1.7;letter-spacing:0}
 @media (max-width:767px){.h1{font-size:clamp(22px,.55rem + 4vw,28px)}.top .portrait{width:76px}.nav{gap:12px}.nav .name{font-size:15px}.work{margin-top:56px}}
 @media (max-width:420px){.nav li a{font-size:14px;padding:0 5px}}
 /* 12-06: paper grain over the whole page (as on rachelchen.tech): static fractal noise, multiplied in, never catches the pointer */
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.3;mix-blend-mode:multiply;background-size:240px auto;background-repeat:repeat;
+body{position:relative}body::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.3;mix-blend-mode:multiply;background-size:240px auto;background-repeat:repeat;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 /* 12-06b (after rachelchen.tech): Libre Baskerville headline + Inter UI, left rail nav, bento work grid with square tiles and one-line captions, bigger shadowless Talk to me, square-to-caret cursor */
 :root{--font-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--font-display:'Libre Baskerville',Georgia,serif;--radius-card:0px;--slate:#2B3644;--accent:#3F7FC0}
