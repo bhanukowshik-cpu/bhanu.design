@@ -326,6 +326,88 @@ h1,h2{font-weight:400}
 /* 12-06: paper grain over the whole page (as on rachelchen.tech): static fractal noise, multiplied in, never catches the pointer */
 body{position:relative}body::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.3;mix-blend-mode:multiply;background-size:240px auto;background-repeat:repeat;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* 12-06d: v2 founder case study */
+.short b{color:var(--ink);font-weight:500}
+.stats{list-style:none;padding:0;margin:36px 0 8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stats li{background:var(--bg-alt);border-radius:var(--radius-card);padding:24px 24px 20px;display:flex;flex-direction:column;gap:10px}
+.stats b{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,4vw,48px);line-height:1;letter-spacing:-.02em;color:var(--ink)}
+.stats span{font-size:16px;line-height:1.45;color:var(--ink-2);max-width:36ch}
+.stats cite{font-style:normal;font-size:13px;font-weight:500;color:var(--ink-4);margin-top:auto}
+.src{font-size:14px;color:var(--ink-3)}
+.gfx{margin-top:36px;margin-bottom:8px}
+.gfx img{display:block;width:100%;height:auto;max-width:1120px;margin:0 auto}
+.bets{list-style:none;padding:0;margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.bets li{display:flex;flex-direction:column;gap:18px}
+.bets img{width:96px;height:96px;image-rendering:pixelated}
+.bets h3{font-size:20px;line-height:1.25;max-width:22ch}
+.bets p{margin-top:8px;font-size:16px;color:var(--ink-3)}
+.surf{margin-top:48px;background:var(--bg-alt);border-radius:var(--radius-card);padding:clamp(20px,3vw,36px)}
+.shead{margin-bottom:20px}
+.shead h3{font-size:22px;line-height:1.25;margin-top:6px}
+.strip{display:grid;gap:12px}
+.strip.s4{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+.strip.s2{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;margin-top:20px}
+.strip > div,.ext > div{display:flex;flex-direction:column;gap:8px}
+.ext{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:16px;align-items:start}
+.ext .cal{align-self:center}
+.meet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mp{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-control);padding:16px}
+.mh{display:flex;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:16px}
+.mh .dot{margin:0;width:16px;height:16px}
+.mh b{font-weight:500;color:var(--ink-2)} .mh b.v{color:var(--pass)} .mh b.l{color:var(--look)}
+.mh span{margin-left:auto;font-size:13px;color:var(--ink-4)}
+.panel{list-style:none;padding:0;display:grid;gap:12px;margin-top:12px}
+.panel li{display:grid;grid-template-columns:20px auto 1fr;column-gap:10px;align-items:center;font-size:15px;line-height:1.4}
+.panel em{line-height:inherit}
+.panel b{font-weight:500;color:var(--ink)}
+.panel em{font-style:normal;color:var(--pass)} .panel em.g{color:var(--ink-4)} .panel em.a{color:var(--look)}
+.panel small{grid-column:2 / -1;font-size:13px;line-height:1.4;color:var(--ink-3);margin-top:2px}
+.panel i{display:block;width:20px;height:20px;border-radius:50%}
+.panel .tick{background:var(--pass) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center/100% no-repeat}
+.panel .warn{background:var(--look-fill)}
+.panel .spin{outline:1.5px dashed var(--grey);outline-offset:-2px}
+.fails{list-style:none;padding:0;margin-top:32px;display:grid;gap:0}
+.fails > li{padding:28px 0;border-top:1px solid var(--line)}
+.fails > li > .meta{display:inline-block;padding:3px 10px;border-radius:var(--radius-pill);background:var(--bg-alt);color:var(--ink-2)}
+.fails h3{margin-top:12px;font-size:20px;line-height:1.25}
+.fails p{margin-top:8px;max-width:var(--measure)}
+.fails .trio{margin-top:20px}
+.sqkey{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--ink-3)}
+.sqkey span{display:flex;align-items:center;gap:8px}
+.sqkey i{display:block;width:14px;height:14px;border-radius:4px}
+.sqkey .c{background:var(--pass)}
+.sqkey .s{background:linear-gradient(135deg,var(--pass) 50%,transparent 50%);outline:1.5px solid var(--pass);outline-offset:-1.5px}
+.sqkey .o{outline:1.5px solid var(--look-fill);outline-offset:-1.5px}
+.refl{grid-template-columns:1fr 1fr;row-gap:36px}
+@media (min-width:768px){section.block .eng{grid-template-columns:1fr 1fr;column-gap:40px}}
+@media (max-width:900px){.meet{grid-template-columns:1fr}.ext{grid-template-columns:1fr 1fr}.ext .cal{grid-column:1 / -1}.bets{grid-template-columns:1fr}.bets li{flex-direction:row}.bets img{width:72px;height:72px;flex:none}}
+@media (max-width:600px){.stats{grid-template-columns:1fr}.strip.s4,.strip.s2{grid-template-columns:1fr}}
+
+/* 12-06e: less text, more picture */
+@media (max-width:767px){.gfx{overflow-x:auto}.gfx img{width:760px;max-width:none}}
+#s-problem{max-width:44ch;text-wrap:balance}
+.one{font-size:19px;color:var(--ink);max-width:44ch}
+.bets li{gap:14px}.bets h3{font-size:22px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+.fc{background:var(--bg-alt);border-radius:var(--radius-card);padding:24px}
+.fc.wide2{margin-top:12px}
+.fc h3{font-size:20px;line-height:1.25;margin-top:12px}
+.fc p{margin-top:6px;font-size:16px;color:var(--ink-3)}
+.fc .trio,.fc .sq{margin-top:18px}
+.tag{display:inline-block;padding:3px 10px;border-radius:var(--radius-pill);background:var(--bg);font-size:13px;font-weight:500;color:var(--ink-2)}
+.funnel{margin-top:36px;display:grid;gap:10px}
+.fn{position:relative;display:grid;grid-template-columns:minmax(90px,140px) 1fr auto;align-items:baseline;gap:16px;padding:18px 20px;border-radius:var(--radius-control);overflow:hidden;background:var(--bg-alt)}
+.fn i{position:absolute;inset:0 auto 0 0;width:var(--w);background:#E3EFE7;z-index:0}
+.fn > *:not(i){position:relative;z-index:1}
+.fn b{font-family:var(--font-display);font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1;color:var(--ink)}
+.fn span{font-size:17px;color:var(--ink)}
+.fn em{font-style:normal;font-size:14px;color:var(--ink-3);text-align:right}
+.learn{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px}
+.learn p{margin-top:6px;font-size:16px;color:var(--ink-2)}
+.lessons{list-style:none;padding:0;margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lessons li{background:var(--bg-alt);border-radius:var(--radius-card);padding:22px 24px;font-size:16px;color:var(--ink-3)}
+.lessons b{display:block;font-family:var(--font-display);font-weight:400;font-size:20px;line-height:1.25;color:var(--ink);margin-bottom:4px}
+@media (max-width:767px){.fgrid,.learn,.lessons{grid-template-columns:1fr}.fn{grid-template-columns:70px 1fr}.fn em{grid-column:2;text-align:left;margin-top:-10px}}
 
 /* 12-06f audit: calmer wraps, roomier phone titles */
 h1,h2,h3,.cap,.ptitle{text-wrap:balance}
@@ -335,7 +417,7 @@ p,li{text-wrap:pretty}
 <script type="text/javascript">
   (function(c,l,a,r,i,t,y){
       c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-      /* clarity after load */addEventListener('load',function(){setTimeout(function(){t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      /* clarity after load */addEventListener('load',function(){if(navigator.webdriver||/HeadlessChrome|Lighthouse|PageSpeed|bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)||!/^(www\.)?bhanu\.build$|^bhanukowshik\.netlify\.app$/.test(location.hostname))return;setTimeout(function(){t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
       y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);},1200)});
   })(window, document, "clarity", "script", "xt8r81h0gs");
 </script>
@@ -358,17 +440,16 @@ p,li{text-wrap:pretty}
     <dl class="facts">
       <div><dt class="meta">Role</dt><dd>Founder: product, design, engineering, go-to-market</dd></div>
       <div><dt class="meta">Built with</dt><dd>AI coding agents</dd></div>
-      <div><dt class="meta">Timeline</dt><dd>Sep–Nov 2026</dd></div>
+      <div><dt class="meta">Timeline</dt><dd>Oct–Nov 2026</dd></div>
       <div><dt class="meta">Status</dt><dd>Shipped (closed beta)<br><a class="ext" href="https://verifiedcall.app/" target="_blank" rel="noopener">verifiedcall.app <span aria-hidden="true">↗</span></a></dd></div>
     </dl>
     <div class="short">
       <span class="meta">In short</span>
       <ul>
-        <li>I’m the founder, and I built it end to end: the product, the design, the engineering with AI agents, and the go-to-market.</li>
-        <li>A native probe on the candidate's computer reads where the camera feed really comes from, checks that the face on camera is the face in the call, and finds AI copilots hiding in other windows. The interviewer sees one badge in Google Meet, and no bot joins the call.</li>
-        <li>Each check was tested before release against the attack it exists for, and a separate verifier marked every result.</li>
-        <li>I attacked my own build too. Of 15 attacks, 7 still get through, in 6 kinds, and they are listed below.</li>
-        <li>The beta is closed, capped at 20 companies, with no live interviews yet. This study covers the 19 October build.</li>
+        <li><b>Problem:</b> interviewers can’t tell if the person on the call is real and unaided.</li>
+        <li><b>Built:</b> a candidate app, a recruiter extension, and one badge in Google Meet.</li>
+        <li><b>Result:</b> 0 of 3,990 mismatched faces passed; 99.2% of real people cleared.</li>
+        <li><b>My part:</b> founder, end to end: product, design, engineering, sales.</li>
       </ul>
     </div>
   </div>
@@ -377,301 +458,132 @@ p,li{text-wrap:pretty}
 <nav class="toc" aria-label="Sections"></nav>
 <main>
 <section class="block" aria-labelledby="s-problem">
-  <span class="meta label">Problem</span>
-  <h2 id="s-problem">Altered video or a hidden helper can sit inside an ordinary video call</h2>
-  <p>Altered video can reach the call through camera software, and a hidden overlay can feed answers. A browser can't tell, because it only sees pixels after they're made.</p>
-
-  <figure class="wide" data-eval="media" aria-labelledby="f1">
-    <span class="meta">Figure 1</span>
-    <h3 id="f1">What one call passes through before the badge turns green</h3>
-    <div class="pipe" id="pipe">
-      <div class="stage">
-        <span class="meta">Before the call, in the candidate's app</span>
-        <div class="node" data-step="0"><b>Reading step</b><small>voice and mouth</small></div>
-        <div class="node" data-step="1"><b>Head and hands</b><small>guided moves</small></div>
-        <div class="node" data-step="2"><b>Setup check</b><small>about 30 s</small></div>
-        <div class="node off"><b>Colour and ball</b><small>runs; the host sees no result yet</small></div>
-      </div>
-      <div class="stage">
-        <span class="meta">During the call</span>
-        <div class="node" data-step="3"><b>Camera route</b><small>native probe on the candidate's computer</small></div>
-        <div class="node" data-step="4" id="faceNode"><b>Face match</b><small>camera against call, joined on the server</small></div>
-        <div class="node" data-step="5"><b>Hidden windows</b><small>a line in the panel</small></div>
-        <div class="node off"><b>Open apps · Recruiter photo · Same person before and during · Call on this computer</b><small>built, switched off until tested</small></div>
-        <div class="node cut"><b>Voice during the call</b><small>removed from the verdict on 11 Oct: not measurable live</small></div>
-      </div>
-      <div class="verdict" aria-live="polite">
-        <span class="meta">The interviewer, in Google Meet</span>
-        <div class="badge" id="badge"><img src="/verified-call/img/verified-badge.svg" alt="" width="22" height="22"><span id="badgeText">Verified</span></div>
-        <ul class="states"><li>Verified</li><li>Needs a look</li><li>Can't confirm</li></ul>
-      </div>
-    </div>
-    <figcaption>
-      <p>State of the 19 October build. Solid boxes are on. Dashed boxes are built but switched off until tested, or removed.</p>
-      <div class="btns"><button type="button" id="runCall">Run a call</button><button type="button" id="runSwap">Run a mismatched face</button></div>
-    </figcaption>
-  </figure>
+  <span class="meta label">The problem</span>
+  <h2 id="s-problem">Hiring teams can’t trust that the person on the call is the person they’re hiring</h2>
+  <ul class="stats">
+    <li><b>1 in 4</b><span>candidate profiles could be fake by 2028</span><cite>Gartner forecast, 2025</cite></li>
+    <li><b>40%</b><span>of hiring managers interviewed someone using a fake identity</span><cite>Checkr, 3,000 managers, 2026</cite></li>
+    <li><b>86%</b><span>of recruiters changed how they hire because of fake applicants</span><cite>Greenhouse, 2026</cite></li>
+    <li><b>100+</b><span>US companies hired North Korean workers posing as remote candidates</span><cite>US Department of Justice, 2025</cite></li>
+  </ul>
+  <p class="src">Survey figures are from vendors in hiring; Gartner’s is a forecast. <a class="inline" href="https://www.hrdive.com/news/fake-job-candidates-ai/757126/" target="_blank" rel="noopener">Gartner via HR Dive</a> · <a class="inline" href="https://www.justice.gov/opa/pr/justice-department-announces-coordinated-nationwide-actions-combat-north-korean-remote" target="_blank" rel="noopener">DOJ</a></p>
 </section>
 
-<section class="block" aria-labelledby="s-role">
-  <span class="meta label">My role</span>
-  <h2 id="s-role">I’m the founder, so I built the whole system, end to end</h2>
-  <p>Verified Call is my company. I own the product, the design system, the evaluation design, the engineering direction and the go-to-market. The first working version took 3 weeks. AI agents wrote most of the code, to my specs. I split the AI agents into roles: one wrote each test before it ran, others built only against development data, and a separate agent that never saw the code marked every result.</p>
-
-  <figure class="wide" data-eval="media" aria-labelledby="f2">
-    <span class="meta">Figure 2</span>
-    <h3 id="f2">Each check climbed a ladder of tests, and the failures stayed on it</h3>
-    <span class="meta swipe">Scrolls sideways</span>
-    <div class="scroll">
-      <div class="ladder" role="img" aria-label="Two tracks, camera route and face match, steps 10 to 100. Camera route passed 10, 20, 30, 40, 60, 70, 80 and 90. Face match passed 50, 60, 70 and 90. Rung 100 is not started on either. Four failed or thrown-out runs are kept on record.">
-        <span></span>
-        <span class="meta h">10</span><span class="meta h">20</span><span class="meta h">30</span><span class="meta h">40</span><span class="meta h">50</span>
-        <span class="meta h">60</span><span class="meta h">70</span><span class="meta h">80</span><span class="meta h">90</span><span class="meta h">100</span>
-        <span class="rowname">Camera route</span>
-        <span class="rung"><i class="ok"></i><span class="meta d">27 Sep</span></span>
-        <span class="rung"><i class="ok"></i><i class="kept"></i><span class="meta d">28 Sep</span></span>
-        <span class="rung"><i class="ok"></i><span class="meta d">29 Sep</span></span>
-        <span class="rung"><i class="ok"></i><span class="meta d">29 Sep</span></span>
-        <span class="rung"><i class="na"></i></span>
-        <span class="rung"><i class="ok"></i><i class="kept"></i><span class="meta d">30 Sep</span></span>
-        <span class="rung"><i class="ok"></i><i class="kept"></i><span class="meta d">30 Sep</span></span>
-        <span class="rung"><i class="ok"></i><span class="meta d">30 Sep</span></span>
-        <span class="rung"><i class="ok"></i><span class="meta d">2 Oct</span></span>
-        <span class="rung"><i class="todo"></i><span class="meta d">not started</span></span>
-        <span class="rowname">Face match</span>
-        <span class="rung"><i class="na"></i></span><span class="rung"><i class="na"></i></span><span class="rung"><i class="na"></i></span><span class="rung"><i class="na"></i></span>
-        <span class="rung"><i class="ok"></i><span class="meta d">29 Sep</span></span>
-        <span class="rung"><i class="ok"></i><span class="meta d">30 Sep</span></span>
-        <span class="rung"><i class="ok"></i><span class="meta d">1 Oct</span></span>
-        <span class="rung"><i class="na"></i></span>
-        <span class="rung"><i class="ok"></i><i class="kept"></i><span class="meta d">3 Oct</span></span>
-        <span class="rung"><i class="todo"></i><span class="meta d">not started</span></span>
-      </div>
-    </div>
-    <ul class="kept-list">
-      <li><span class="meta">Route 20</span>The first camera rule scored 14 of 17, so a new version was written</li>
-      <li><span class="meta">Route 60</span>A Windows run was thrown out by the system's own clock check</li>
-      <li><span class="meta">Route 70</span>An earlier run misread some direct cameras</li>
-      <li><span class="meta">Face 90</span>Two failed attempts stay on record before the one that passed</li>
-    </ul>
-    <div class="record" role="note">
-      <span class="meta">From the scorecard, 30 Sep 2026</span>
-      <p>One Windows run was thrown out because the test PC's clock was 7 hours off. The system's own clock check caught it at the first record; it stays on record, not counted.</p>
-    </div>
-    <figcaption>
-      <p>Each step, 10 to 100, is the share of the target reached, and it counts only when the independent checking agent passed it. Small open squares are failed or thrown-out runs, kept on record. Camera-route step 80 is Linux, where one known camera spoof is still open.</p>
-    </figcaption>
+<section class="block" aria-labelledby="s-why">
+  <span class="meta label">Why I picked it</span>
+  <h2 id="s-why">Every tool checks the application. Nobody checks the call.</h2>
+  <figure class="wide gfx" data-eval="media">
+    <img src="/images/vc/where-checks-happen.svg?v=2" width="1200" height="520" alt="The hiring path in three steps: Apply, Screen, Interview call. Apply and Screen are already checked with application signals and ID plus selfie. The interview call was unchecked until now; Verified Call checks there, inside the live call." loading="lazy">
   </figure>
+  <p class="one">Greenhouse and Ashby check who applies. The fraud happens later, live on the call.</p>
 </section>
 
-<section class="block" aria-labelledby="s-tried">
-  <span class="meta label">Explorations</span>
-  <h2 id="s-tried">Two checks that looked right, and why I dropped them</h2>
-  <ol class="items">
-    <li class="item">
-      <div><h3>A colour-and-gaze challenge in the browser</h3>
-        <p>A browser only sees pixels after they're made, so video altered upstream looks normal to it. The check moved into a small native probe on the candidate's computer.</p></div>
-      <div class="vis" data-eval="media"><p class="ptitle">Where the check runs</p><div class="cmp">
-        <div class="no"><span class="meta">Dropped</span><br>Browser: sees the call's pixels, after any change upstream</div>
-        <div><span class="meta">Kept</span><br>Native probe: asks the operating system what backs each camera</div>
-      </div></div>
-    </li>
-    <li class="item textonly">
-      <div><h3>Watching the mouth through the whole call</h3>
-        <p>It cost about 0.45 of a Mac core and couldn't run on Windows. Short face-check bursts, joined on the server, do the job instead.</p></div>
-    </li>
+<section class="block" aria-labelledby="s-approach">
+  <span class="meta label">My approach</span>
+  <h2 id="s-approach">Three bets</h2>
+  <ol class="bets">
+    <li><img src="/images/vc/bet-in-call.svg?v=1" width="160" height="160" alt="" loading="lazy"><h3>Check inside the call, with no bot in it</h3></li>
+    <li><img src="/images/vc/bet-advise.svg?v=1" width="160" height="160" alt="" loading="lazy"><h3>Advise the interviewer, never accuse the candidate</h3></li>
+    <li><img src="/images/vc/bet-proof.svg?v=1" width="160" height="160" alt="" loading="lazy"><h3>Prove each check against its attack before it ships</h3></li>
   </ol>
 </section>
 
-<section class="block" aria-labelledby="s-dec">
-  <span class="meta label">Decisions</span>
-  <h2 id="s-dec">Two decisions that keep the badge calm</h2>
-  <ol class="items">
-    <li class="item stack">
-      <div><span class="meta num">Decision 1</span><h3>Tell the interviewer, don't block the candidate</h3>
-        <p>If another app is using the camera, the candidate sees one amber note and joins, and the interviewer sees Needs a look. A check that waits on a click can be skipped by never clicking.</p></div>
-      <div class="vis" data-eval="media"><p class="ptitle">Three versions of the same warning</p><div class="trio">
-        <div class="no"><span class="meta">First · block</span>OBS is open<span>Please close OBS to continue.</span></div>
-        <div class="no"><span class="meta">Then · choice</span>OBS is open<span class="btn">Close OBS for the best result</span><span class="btn">Continue anyway</span></div>
-        <div><span class="meta">Final · notice</span>Ready<span class="amber">Your host has been told that OBS is using your camera.</span><span class="btn">Join the call</span></div>
-      </div></div>
-    </li>
-    <li class="item">
-      <div><span class="meta num">Decision 2</span><h3>Say what it saw, and never blame</h3>
-        <p>The panel names the app and when it was used, with one plain next step. A bare "Can't confirm" read as the product failing.</p></div>
-      <div class="vis" data-eval="media"><p class="ptitle">A finding, named, with one next step</p><img class="shot" src="cs/vc-panel-look.webp" width="760" height="452" alt="The Meet panel rows: Open apps needs a look because ChatGPT used the microphone at 9:07 PM, with the next step, ask them to close other apps" loading="lazy"></div>
-    </li>
-  </ol>
-</section>
+<section class="block" aria-labelledby="s-built">
+  <span class="meta label">What I built</span>
+  <h2 id="s-built">Three surfaces, one badge</h2>
 
-<section class="block" aria-labelledby="s-sol">
-  <span class="meta label">Solution</span>
-  <h2 id="s-sol">One app before the call, one badge during it</h2>
-  <ol class="items">
-    <li class="item stack">
-      <div><span class="meta num">01</span><h3>The candidate's app</h3>
-        <p>A setup check of about 30 seconds, then a countdown and one Join button.</p></div>
-      <div class="vis" data-eval="media"><p class="ptitle">Setup check, then the countdown</p><div class="pair">
-        <img class="shot" src="/verified-call/screens/a2/desk-checking.webp" width="1800" height="1178" alt="Checking your setup, about 30 seconds" loading="lazy">
-        <img class="shot" src="/verified-call/screens/a2/desk-done.webp" width="1800" height="1178" alt="Thanks for verifying, with a countdown and Join the meeting" loading="lazy">
-      </div></div>
-    </li>
-    <li class="item">
-      <div><span class="meta num">02</span><h3>A badge on each guest's tile in Meet</h3>
-        <p>Checks fill in as they finish. One click shows each check, when it ran, and the fact behind any finding.</p></div>
-      <div class="vis" data-eval="media"><p class="ptitle">The panel mid-check</p><img class="shot" src="cs/vc-panel-checking.webp" width="700" height="340" alt="The Meet panel mid-check: no hidden apps and open apps still checking, real camera and face match verified 13 seconds ago" loading="lazy"></div>
-    </li>
-    <li class="item">
-      <div><span class="meta num">03</span><h3>A switch per guest in Google Calendar</h3>
-        <p>Turning it on sends that guest the check.</p></div>
-      <div class="vis" data-eval="media"><p class="ptitle">The Calendar switch</p><img class="shot" src="cs/vc-calendar-switch.webp" width="640" height="220" alt="Google Calendar event with a Verify attendees switch turned on: 2 guests will get a link" loading="lazy"></div>
-    </li>
-    <li class="item textonly">
-      <div><span class="meta num">04</span><h3>Results published with their misses</h3>
-        <p>Every number on <a class="inline" href="https://verifiedcall.app/research">verifiedcall.app/research</a> carries its sample, date and false alarms. Figures 4 and 5 are the same results, drawn.</p></div>
-    </li>
-  </ol>
-
-  <figure class="wide" data-eval="media" aria-labelledby="fd">
-    <span class="meta">Figure 3</span>
-    <h3 id="fd">One badge and one pixel language, so every surface reads as one product</h3>
-    <div class="design">
-      <div class="dcol">
-        <span class="meta">Finishes, sizes, pending</span>
-        <div class="bscroll"><img class="shot" src="cs/vc-badge-materials.webp" width="640" height="206" alt="The Verified shield in enamel, graphite and silver at five sizes each, and a dotted outline for pending" loading="lazy"></div>
-      </div>
-      <div class="dcol">
-        <span class="meta">In Meet</span>
-        <ul class="tri">
-          <li><img src="/verified-call/img/verified-badge.svg" alt="" width="22" height="22"><b class="v">Verified</b><span>every check that is on has passed</span></li>
-          <li><i class="dot look" aria-hidden="true"></i><b class="l">Needs a look</b><span>the panel says what it saw and when, with one next step</span></li>
-          <li><i class="dot wait" aria-hidden="true"></i><b>Can't confirm</b><span>a check couldn't run: not done, not failed</span></li>
-        </ul>
-      </div>
+  <figure class="wide surf" data-eval="media">
+    <div class="shead"><span class="meta">01 · Desktop app</span><h3>Candidate: a 30-second check, then join</h3></div>
+    <div class="strip s4">
+      <div><img class="shot" src="/verified-call/screens/a2/cand-voice-m.webp" width="1100" height="720" alt="Read this aloud: the candidate reads a sentence while the app watches the mouth" loading="lazy"><span class="meta">Read a line aloud</span></div>
+      <div><img class="shot" src="/verified-call/screens/a2/cand-hands-m.webp" width="1100" height="720" alt="Turn your head to the left, move 2 of 4" loading="lazy"><span class="meta">Guided head moves</span></div>
+      <div><img class="shot" src="/verified-call/screens/a2/desk-checking.webp" width="1800" height="1178" alt="Checking your setup, about 30 seconds" loading="lazy"><span class="meta">Setup check</span></div>
+      <div><img class="shot" src="/verified-call/screens/a2/desk-done.webp" width="1800" height="1178" alt="Thanks for verifying, with a countdown and Join the meeting" loading="lazy"><span class="meta">Verified, join</span></div>
     </div>
-    <figcaption>
-      <p>The shield is the product's own badge board, cropped. The three states are the panel's own words.</p>
-    </figcaption>
+    <div class="strip s2 alt">
+      <div><img class="shot" src="/verified-call/screens/a2/cand-notpassed-m.webp" width="1100" height="720" alt="We couldn't confirm this one: the colours on your face were hard to read, face a lamp and try again" loading="lazy"><span class="meta">When a step fails: why, and how to fix it</span></div>
+      <div><img class="shot" src="/verified-call/screens/a2/desk-ended-m.webp" width="1100" height="720" alt="Check ended, you can close this app now" loading="lazy"><span class="meta">After the call</span></div>
+    </div>
   </figure>
 
-  <figure class="wide" data-eval="media" aria-labelledby="f3">
-    <span class="meta">Figure 4</span>
-    <h3 id="f3">Each check against the attack it exists for, and the honest setups it must leave alone</h3>
-    <div class="scroll"><table>
-      <thead><tr><th scope="col"><span class="meta">Test set</span></th><th scope="col"><span class="meta">Result</span></th></tr></thead>
-      <tbody>
-        <tr class="group"><th colspan="2" scope="colgroup"><span class="meta">Hidden windows · one Windows laptop · 4 Oct 2026</span></th></tr>
-        <tr><th scope="row">Each of 4 hidden AI tools<small class="meta">Interview Coder, OpenCluely, Pluely, Cheating Daddy</small></th><td>30 of 30 found, for each tool<div class="runs" aria-hidden="true" data-n="30"></div></td></tr>
-        <tr><th scope="row">No helper running, and everyday apps open<small class="meta">30 runs each</small></th><td>0 false alarms in 60 runs<div class="runs" aria-hidden="true" data-n="60"></div></td></tr>
-        <tr class="group"><th colspan="2" scope="colgroup"><span class="meta">Camera route · sealed test · 30 Sep 2026</span></th></tr>
-        <tr><th scope="row">9 kinds of camera software</th><td>29 of 29 recognised, for each kind<div class="runs" aria-hidden="true" data-n="29"></div></td></tr>
-        <tr><th scope="row">7 direct cameras</th><td>29 of 29 left alone, for each camera<div class="runs" aria-hidden="true" data-n="29"></div></td></tr>
-        <tr><th scope="row">Live Google Meet calls, 10 of them routed through camera software<small class="meta">one person, one Mac, 2 Oct 2026</small></th><td>20 of 20 routed correctly<div class="runs" aria-hidden="true" data-n="20"></div></td></tr>
-        <tr class="group"><th colspan="2" scope="colgroup"><span class="meta">Face match · sealed public data, 70 people · 1 Oct 2026</span></th></tr>
-        <tr><th scope="row">3,990 sessions where the call face didn't match the camera</th><td><span class="zero" aria-hidden="true"></span>0 marked Verified: 2,855 Needs a look, 1,135 Can't confirm
-          <div class="bar" aria-hidden="true"><i class="f" style="width:71.55%"></i><i class="c" style="width:28.45%"></i></div></td></tr>
-        <tr><th scope="row">970 sessions where the faces matched</th><td>962 cleared, 8 flagged
-          <div class="bar" aria-hidden="true"><i class="f" style="width:99.18%"></i><i class="x" style="width:0.82%"></i></div></td></tr>
-      </tbody>
-    </table></div>
-    <div class="key" aria-hidden="true">
-      <span><i style="background:var(--pass)"></i>Caught, or cleared when honest</span>
-      <span><i style="background:var(--grey)"></i>Ended "Can't confirm"</span>
-      <span><i style="background:var(--look-fill)"></i>Wrong call</span>
-      <span><i style="outline:1px solid var(--look-fill);outline-offset:-1px"></i>Got through (none)</span>
+  <figure class="wide surf" data-eval="media">
+    <div class="shead"><span class="meta">02 · Chrome extension</span><h3>Recruiter: one switch, then watch guests verify</h3></div>
+    <div class="ext">
+      <div class="cal"><img class="shot" src="cs/vc-calendar-switch.webp" width="640" height="220" alt="Google Calendar event with a Verify attendees switch turned on: 2 guests will get a link" loading="lazy"><span class="meta">In Google Calendar</span></div>
+      <div><img class="shot" src="/verified-call/screens/a2/ext-calls.webp" width="600" height="947" alt="Upcoming: product designer interview in 4 minutes, 1 of 3 verified, one verifying, one checking" loading="lazy"><span class="meta">Before the call: 1 of 3 verified</span></div>
+      <div><img class="shot" src="/verified-call/screens/a2/ext-past.webp" width="600" height="947" alt="Past: frontend engineer interview, 2 of 3 verified, one not started" loading="lazy"><span class="meta">After: who verified</span></div>
     </div>
-    <figcaption>
-      <p>Each thin mark is one run. Every test was registered before it ran and marked by a separate verifier, and the sealed sets were kept away from building.</p>
-    </figcaption>
   </figure>
 
-  <figure class="wide" data-eval="media" aria-labelledby="f4">
-    <span class="meta">Figure 5</span>
-    <h3 id="f4">Nine kinds of attack, ten checks, and what each check can see</h3>
-    <span class="meta swipe">Scrolls sideways</span>
-    <div class="scroll" id="matrixWrap">
-      <div class="grid" id="grid" role="table" aria-label="Attack families by check, the state of each cell"></div>
+  <figure class="wide surf" data-eval="media">
+    <div class="shead"><span class="meta">03 · Google Meet</span><h3>Interviewer: one badge, three calm states</h3></div>
+    <div class="meet">
+      <div class="mp"><div class="mh"><i class="dot wait" aria-hidden="true"></i><b>Checking</b><span>first seconds</span></div>
+        <ul class="panel"><li class="ck"><i class="spin" aria-hidden="true"></i><b>Real camera</b><em class="g">Checking</em></li><li class="ck"><i class="spin" aria-hidden="true"></i><b>Face match</b><em class="g">Checking</em></li><li class="ck"><i class="spin" aria-hidden="true"></i><b>No hidden apps</b><em class="g">Checking</em></li></ul></div>
+      <div class="mp"><div class="mh"><img src="/verified-call/img/verified-badge.svg" alt="" width="20" height="20"><b class="v">Verified</b><span>every check passed</span></div>
+        <ul class="panel"><li><i class="tick" aria-hidden="true"></i><b>Real camera</b><em>Verified</em></li><li><i class="tick" aria-hidden="true"></i><b>Face match</b><em>Verified</em></li><li><i class="tick" aria-hidden="true"></i><b>No hidden apps</b><em>Verified</em></li></ul></div>
+      <div class="mp"><div class="mh"><i class="dot look" aria-hidden="true"></i><b class="l">Needs a look</b><span>says what it saw</span></div>
+        <ul class="panel"><li><i class="tick" aria-hidden="true"></i><b>Real camera</b><em>Verified</em></li><li><i class="tick" aria-hidden="true"></i><b>Face match</b><em>Verified</em></li><li><i class="warn" aria-hidden="true"></i><b>Open apps</b><em class="a">Needs a look</em><small>ChatGPT used the microphone at 9:07 PM. Ask them to close other apps.</small></li></ul></div>
     </div>
-    <div class="legend" aria-hidden="true">
-      <span><i class="g H"></i>Measured, holds</span>
-      <span><i class="g P"></i>Partly, advisory, or only through another check</span>
-      <span><i class="g F"></i>Measured, does not hold</span>
-      <span><i class="g O"></i>Measured, switched off</span>
-      <span><i class="g N"></i>Not measured</span>
-      <span><i class="g D"></i>Not designed for</span>
-    </div>
-    <p class="tally" id="tally"></p>
-
-    <div class="rt">
-      <h3>Then I attacked my own build</h3>
-      <p id="rtLine">On 17 October I ran 15 pre-registered attacks against it, on one Mac, with no camera and no person. 4 were caught as built, 4 more are caught once a switched-off check is on, and 7 got through, in 6 kinds:</p>
-      <div class="sq" id="sq" role="img" aria-label="15 squares: 4 caught as built, 4 caught once a switched-off check is on, 7 got through"></div>
-      <ul class="open-list">
-        <li>a capture card that copies a real camera's full identity (2 of the 7)</li>
-        <li>video relayed as a built-in camera</li>
-        <li>a second computer beside the first</li>
-        <li>joining with the camera off</li>
-        <li>a copied Windows signing key</li>
-        <li>a renamed helper app that doesn't hide</li>
-      </ul>
-    </div>
-    <figcaption>
-      <p>From the system scorecard draft of 17 October 2026, on the 19 October build. Each cell shows a state only. The two numbers are already public: camera software recognised 29 of 29 times per kind, and each hidden AI tool found 30 of 30 times on one Windows laptop.</p>
-      <div class="btns"><button type="button" id="again">Replay</button></div>
-    </figcaption>
   </figure>
 </section>
 
-<section class="block" aria-labelledby="s-eng">
-  <span class="meta label">Engineering × design</span>
-  <h2 id="s-eng">The camera check never reads a camera's name</h2>
-  <p>A virtual camera can call itself "FaceTime HD Camera", so a native probe asks the operating system what backs each camera. The first rule scored 14 of 17; the rewrite held at 29 of 29 per kind, at about 1% of one CPU core.</p>
-<pre aria-label="Code excerpt: the camera rule"><code>function classify(d: ProbeDevice): { cls: DeviceClass; reason: string } {
-  const kind = d.backing?.kind ?? "unknown";
-  if (kind === "camera-extension") return { cls: "software", reason: "device-backed-by-camera-extension" };
-  if (kind === "dal-plugin") return { cls: "software", reason: "device-backed-by-dal-plugin" };
-  if (d.transport === "virtual") return { cls: "software", reason: "device-transport-virtual" };
-  if (PHYSICAL_BACKING.has(kind)) return { cls: "physical", reason: `device-backed-by-${kind}` };
-  return { cls: "unknown", reason: `device-backing-${kind}` };
-}</code></pre>
-  <div class="eng">
-    <div><h3>The Meet panel never reads Meet's class names</h3>
-      <p>It finds the leave button by its name in 8 languages or by its icon, and saved Meet pages turn a Meet redesign into a failing test.</p></div>
-    <div><h3>The evaluation tools are open source</h3>
-      <p>Exact confidence bounds, rules pinned before results, and a check that fails the build when the copy claims more than the tests show. <a class="inline" href="https://github.com/bhanukowshik-cpu/verified-call-eval-kit">The evaluation kit on GitHub</a>.</p></div>
+<section class="block" aria-labelledby="s-worked">
+  <span class="meta label">What worked</span>
+  <h2 id="s-worked">Each check held against the attack it was built for</h2>
+  <ul class="stats">
+    <li><b>0 of 3,990</b><span>mismatched faces marked Verified</span><cite>70 people, sealed public data</cite></li>
+    <li><b>99.2%</b><span>of real people cleared</span><cite>962 of 970 sessions</cite></li>
+    <li><b>29 of 29</b><span>runs caught, for each of 9 kinds of camera software</span><cite>Sealed test</cite></li>
+    <li><b>30 of 30</b><span>runs caught, for each of 4 hidden AI interview tools</span><cite>0 false alarms in 60 normal runs</cite></li>
+  </ul>
+  <p class="src">Every number, with its misses: <a class="inline" href="https://verifiedcall.app/research" target="_blank" rel="noopener">verifiedcall.app/research</a> · <a class="inline" href="https://github.com/bhanukowshik-cpu/verified-call-eval-kit" target="_blank" rel="noopener">eval kit on GitHub</a></p>
+</section>
+
+<section class="block" aria-labelledby="s-didnt">
+  <span class="meta label">What didn’t</span>
+  <h2 id="s-didnt">What I dropped, changed, and haven’t solved yet</h2>
+  <div class="fgrid">
+    <div class="fc"><span class="tag">Dropped</span><h3>Checking video in the browser</h3><p>It only sees video after it’s been altered.</p></div>
+    <div class="fc"><span class="tag">Dropped</span><h3>Watching the mouth all call</h3><p>Half a CPU core, and no Windows.</p></div>
   </div>
+  <div class="fc wide2"><span class="tag">Changed</span><h3>A warning that blocked honest candidates</h3>
+    <div class="trio" aria-label="Three versions of the same warning">
+      <div class="no"><span class="meta">First · block</span>OBS is open<span>Please close OBS to continue.</span></div>
+      <div class="no"><span class="meta">Then · choice</span>OBS is open<span class="btn">Close OBS</span><span class="btn">Continue anyway</span></div>
+      <div><span class="meta">Final · notice</span>Ready<span class="amber">Your host has been told that OBS is using your camera.</span><span class="btn">Join the call</span></div>
+    </div></div>
+  <div class="fc wide2"><span class="tag">Still open</span><h3>I attacked my own build: 7 of 15 got through</h3>
+    <div class="sq" role="img" aria-label="15 squares: 4 caught as built, 4 caught once a switched-off check is on, 7 got through"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="gap"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="gap"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div>
+    <div class="sqkey" aria-hidden="true"><span><i class="c"></i>Caught</span><span><i class="s"></i>Caught once a check is switched on</span><span><i class="o"></i>Got through</span></div></div>
 </section>
 
 <section class="block" aria-labelledby="s-gtm">
   <span class="meta label">Go-to-market</span>
-  <h2 id="s-gtm">I sold it myself, and the first channel I tried didn't work</h2>
-  <p>Building it was half the job. From October I ran sales on my own: cold email, LinkedIn, warm intros and posts, all logged in one pipeline that moves from Contacted to Replied, Demo, Pilot and Paid.</p>
-  <dl class="gtmstats">
-    <div><dt>≈220</dt><dd>cold emails, close to zero replies</dd></div>
-    <div><dt>113</dt><dd>LinkedIn conversations, read for who actually answers</dd></div>
-    <div><dt>7–9</dt><dd>discovery and demo calls, Nov 20 to Dec 4</dd></div>
-    <div><dt>1</dt><dd>pilot agreed verbally, starting in January</dd></div>
-  </dl>
-  <div class="eng">
-    <div><h3>Cold email didn't work. Conversations did.</h3>
-      <p>About half of the first cold emails landed in spam, so I moved sending to a warmed look-alike domain with a plain-text first email. Even then, cold outreach to executives got almost nothing. Commenting first and warm intros produced the real calls.</p></div>
-    <div><h3>The buyer was smaller than I thought</h3>
-      <p>I started with talent leaders at large companies. The people who replied, and could say yes on the call, were owners of 20 to 150 person nearshore and staff-augmentation firms that place developers with US clients.</p></div>
-    <div><h3>Trust, not catching cheaters</h3>
-      <p>"Building trust in hiring" got warmer replies than "catching candidates who use AI." The product's copy follows the same line.</p></div>
-    <div><h3>I built the sales tools too</h3>
-      <p>An agent chain reads every message from the buyer's side before I send it, a lookup and domain check cleans each lead list, and every prospect gets a page of their own on verifiedcall.app. No paid sales tools.</p></div>
+  <h2 id="s-gtm">I sold it myself. Cold email failed; conversations worked.</h2>
+  <figure class="wide funnel" data-eval="media" aria-label="Sales funnel: about 220 cold emails and 113 LinkedIn conversations, 7 to 9 demo calls, 1 verbal pilot, 0 paid so far">
+    <div class="fn"><b>≈220</b><span>cold emails</span><em>≈0 replies</em><i style="--w:100%"></i></div>
+    <div class="fn"><b>113</b><span>LinkedIn conversations</span><em>where replies came from</em><i style="--w:51%"></i></div>
+    <div class="fn"><b>7–9</b><span>demo calls</span><em>Nov 20 – Dec 4</em><i style="--w:3.6%"></i></div>
+    <div class="fn"><b>1</b><span>pilot, agreed verbally</span><em>starts January</em><i style="--w:1%"></i></div>
+    <div class="fn"><b>0</b><span>paid, so far</span><em>tested $350, $500, $1,000</em><i style="--w:0%"></i></div>
+  </figure>
+  <div class="learn">
+    <div><span class="meta">Buyer</span><p>Not big-company talent leaders. Owners of 20–150 person staffing firms.</p></div>
+    <div><span class="meta">Message</span><p>“Building trust in hiring” beat “catching cheaters”.</p></div>
+    <div><span class="meta">Tools</span><p>Built my own: an agent that reviews every message, list cleaning, a page per prospect.</p></div>
   </div>
-  <p>A post on Google moving interviews back in person reached about 44,000 impressions in three hours, and two podcasts invited me on. Where it stands: one pilot agreed verbally, one turned down on price, prices tested at $350, $500 and $1,000, and no paid customers yet.</p>
 </section>
 
 <section class="block" aria-labelledby="s-refl">
-  <span class="meta label">Reflection</span>
-  <h2 id="s-refl">Two rules I keep</h2>
-  <div class="refl">
-    <div><h3>Calm is a feature</h3><p>The panel got better each time it did less.</p></div>
-    <div><h3>No check may wait on a click</h3><p>A check that can be skipped by not clicking is not a check.</p></div>
-  </div>
+  <span class="meta label">What I learned</span>
+  <h2 id="s-refl">What I’d tell another founder</h2>
+  <ol class="lessons">
+    <li><b>Calm is a feature.</b> The panel got better each time it said less.</li>
+    <li><b>A check that waits on a click isn’t a check.</b></li>
+    <li><b>Publish the misses.</b> They make the other numbers believable.</li>
+    <li><b>Sell while you build.</b> The real buyer showed up on calls, not in my plan.</li>
+  </ol>
 </section>
 
 <section class="more" aria-labelledby="s-more">
@@ -747,72 +659,7 @@ p,li{text-wrap:pretty}
 </footer>
 </div>
 
-<script>
-(function(){
-  /* Figure 1: input-driven runs through the pipeline. At rest every box is drawn and the badge reads Verified. */
-  var nodes=[].slice.call(document.querySelectorAll('#pipe .node[data-step]'));
-  var badge=document.getElementById('badge'), text=document.getElementById('badgeText'), timers=[];
-  function reset(){timers.forEach(clearTimeout);timers=[];nodes.forEach(function(n){n.classList.remove('lit','warn')});}
-  function run(swap){
-    reset(); badge.className='badge wait'; text.textContent='Checking';
-    nodes.forEach(function(n,i){timers.push(setTimeout(function(){
-      n.classList.add(swap&&n.id==='faceNode'?'warn':'lit');
-    },300+i*520));});
-    timers.push(setTimeout(function(){
-      badge.className=swap?'badge look':'badge'; text.textContent=swap?'Needs a look':'Verified';
-    },300+nodes.length*520+200));
-  }
-  document.getElementById('runCall').addEventListener('click',function(){run(false)});
-  document.getElementById('runSwap').addEventListener('click',function(){run(true)});
 
-  /* Figure 3: one thin mark per run */
-  [].forEach.call(document.querySelectorAll('.runs'),function(el){el.innerHTML=new Array(+el.dataset.n+1).join('<i></i>');});
-
-  /* Figure 4: the coverage matrix. Source: Human Verify, Session Handoff/SYSTEM-SCORECARD-DRAFT-2026-10-17.md section 1.
-     H holds · P partly/advisory/through another check · F does not hold · O measured, switched off · N not measured · D not designed for */
-  var COLS=['Camera route','Face match','Hidden windows','Open apps','Recruiter photo','Same person before and during','Call on this computer','Colour and ball','Reading step','Head and hands'];
-  var ROWS=[
-    ['Fast live face mismatch','P N D D N N D F P O'],
-    ['Slow live face mismatch','P H D D N N D O P O'],
-    ['Mismatched face through camera software','H H D N N N D P P O'],
-    ['Video through a capture card or a second machine','N F D D N N N N N D'],
-    ['AI avatar','P N D N N N D O N N'],
-    ['Replay of their own face','P F D D N N D O N O'],
-    ['Another real person','D D D D O N D D O D'],
-    ['Hidden AI tool','D D H N D D D D D D'],
-    ['Device switch','D N D D N N N D N D']
-  ];
-  var NUMS={'2,0':'29/29','7,2':'30/30'};
-  var NAMES={H:'measured, holds',P:'partly, advisory, or only through another check',F:'measured, does not hold',O:'measured, switched off',N:'not measured',D:'not designed for'};
-  var grid=document.getElementById('grid'), tally={H:0,P:0,F:0,O:0,N:0,D:0};
-  var html='<div role="row" style="display:contents"><div class="colh meta" role="columnheader" style="justify-content:flex-start;text-align:left">Attack, by family</div>'+
-    COLS.map(function(c){return '<div class="colh meta" role="columnheader">'+c+'</div>'}).join('')+'</div>';
-  ROWS.forEach(function(row,r){
-    html+='<div role="row" style="display:contents"><div class="rowh" role="rowheader">'+row[0]+'</div>';
-    row[1].split(' ').forEach(function(s,c){
-      tally[s]++; var n=NUMS[r+','+c];
-      html+='<div class="cell on" role="cell" data-col="'+c+'" aria-label="'+row[0]+', '+COLS[c]+': '+NAMES[s]+(n?' ('+n+')':'')+'"><i class="g '+s+'"></i>'+(n?'<span class="n">'+n+'</span>':'')+'</div>';
-    });
-    html+='</div>';
-  });
-  grid.innerHTML=html;
-  document.getElementById('tally').textContent='Of 90 cells, '+tally.H+' hold, '+tally.P+' hold partly, '+tally.F+' do not hold, '+tally.O+
-    ' are switched off, '+tally.N+' are not measured, and '+tally.D+' are outside what that check can see.';
-  /* red team: RESULT.md rows. c = caught as built, s = caught once a switched-off check is on, o = got through. E1b and E1e are one kind. */
-  var SQ=['c','c','c','c','gap','s','s','s','s','gap','o','o','o','o','o','o','o'];
-  document.getElementById('sq').innerHTML=SQ.map(function(k){return '<i class="'+k+'"></i>'}).join('');
-  /* "Fill again": the grid is complete at rest; this replays the column-by-column fill on demand. */
-  var wrap=document.getElementById('matrixWrap'), cells=[].slice.call(grid.querySelectorAll('.cell')), fillTimers=[];
-  document.getElementById('again').addEventListener('click',function(){
-    fillTimers.forEach(clearTimeout); fillTimers=[];
-    cells.forEach(function(el){el.classList.remove('on')}); wrap.classList.add('filling');
-    void wrap.offsetWidth;
-    cells.forEach(function(el,i){var c=+el.dataset.col, r=Math.floor(i/10);
-      fillTimers.push(setTimeout(function(){el.classList.add('on')},120+c*170+r*34));});
-    fillTimers.push(setTimeout(function(){wrap.classList.remove('filling')},120+10*170+9*34+500));
-  });
-})();
-</script>
 <script>
 /* sticky section index: one link per section label; shows once the hero has scrolled away */
 (()=>{const toc=document.querySelector('.toc'),secs=[...document.querySelectorAll('main section.block')];

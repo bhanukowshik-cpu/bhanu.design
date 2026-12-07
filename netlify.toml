@@ -109,6 +109,12 @@
   to = "/cs-verified-call.html"
   status = 301
   force = true
+# 6 Dec 2026: the founder-story case study replaced the old one at /cs-verified-call; the draft URL lands there.
+[[redirects]]
+  from = "/cs-verified-call-v2.html"
+  to = "/cs-verified-call.html"
+  status = 301
+  force = true
 
 # 6 Dec 2026 audit: retired homepages land on the current one.
 [[redirects]]
