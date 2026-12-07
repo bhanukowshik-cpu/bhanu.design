@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Talk head · expressions</title>
+<link rel="stylesheet" href="/proposals/talk-head/base.css">
+<style>
+body{padding:40px 48px 48px}
+h1{font:400 26px/1.2 var(--font-display);color:var(--slate);letter-spacing:-.02em}
+p.note{max-width:74ch;margin-top:8px;color:var(--ink-3);font-size:15px}
+h2{font:500 13px/1 var(--font-sans);color:var(--ink-3);margin:36px 0 6px;letter-spacing:0}
+.row{display:flex;flex-wrap:wrap;gap:8px 20px}
+figure{width:150px}
+figure canvas{display:block;width:150px;image-rendering:pixelated}
+figcaption{font-size:14px;color:var(--ink);line-height:1.35;margin-top:-4px}
+figcaption span{display:block;color:var(--ink-3);font-size:12.5px}
+</style>
+</head>
+<body>
+<h1>The head’s expressions</h1>
+<p class="note">Every face is the same 16-grid and the same colours as /pixel-me.js. An expression is a recolour of a few squares; a tilt turns the whole head as one piece around the chin. Nothing new is drawn.</p>
+<h2>Expressions · setExpression(name), setTilt(deg)</h2>
+<div class="row" id="expr"></div>
+<h2>Mouth shapes from loudness · setSpeaking(level)</h2>
+<div class="row" id="mouth"></div>
+<h2>Blink · half, closed, half (160 ms)</h2>
+<div class="row" id="blink"></div>
+<script src="/proposals/talk-head/head.js"></script>
+<script>
+function add(row, title, sub, fn) {
+  var f = document.createElement('figure'), c = document.createElement('canvas');
+  f.appendChild(c); var cap = document.createElement('figcaption'); cap.innerHTML = title + '<span>' + sub + '</span>'; f.appendChild(cap);
+  document.getElementById(row).appendChild(f);
+  var h = createPixelHead(c); fn(h, c); return h;
+}
+add('expr', 'Neutral', 'at rest', function (h) {});
+add('expr', 'Smile', 'phrase ends', function (h) { h.setExpression('smile'); });
+add('expr', 'Warm smile + tilt', 'hover, focus, goodbye', function (h) { h.setExpression('warm'); h.setTilt(-4); });
+add('expr', 'Interested + tilt', 'listening', function (h) { h.setExpression('interested'); h.setTilt(6); });
+add('expr', 'Thinking', 'before a reply', function (h) { h.setExpression('thinking'); h.setTilt(-4); });
+add('expr', 'Small laugh', 'on request', function (h) { h.setExpression('laugh'); });
+[['Closed', 'silence'], ['Slit', 'quiet'], ['Open', 'normal speech'], ['Wide', 'loudest peaks only']].forEach(function (m, i) {
+  add('mouth', m[0], m[1], function (h) { h.mouth(i); });
+});
+add('blink', 'Glance', 'cursor near, or looking away', function (h) { h.look(-1); });
+</script>
+</body>
+</html>

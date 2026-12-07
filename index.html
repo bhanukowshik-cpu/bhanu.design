@@ -402,6 +402,56 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
 .end svg{width:22px;height:22px}.mute svg{width:20px;height:20px}
 .cctl{gap:14px}
 .cfoot{font-size:12px;line-height:1.45;max-width:30ch;margin-inline:auto}
+/* 12-06d: the head is the Talk button (pixel-head.js). The pill and the hero orb are gone; their rules above are unused. */
+.top .headbtn{position:relative;display:block;justify-self:end;align-self:center;border:0;background:none;padding:0;margin:0;font:inherit;font-size:15px;line-height:1.45;color:var(--ink);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.top .headbtn .portrait{display:block;cursor:pointer;transition:translate .4s var(--ease-out),scale .18s var(--ease-out)}
+@media (hover:hover){.headbtn:hover .portrait{translate:0 -3px}}
+.headbtn:active .portrait{scale:.96;translate:0 0}
+.headbtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.headbtn .mic{width:14px;height:14px;flex:none;vertical-align:-2px;margin-right:5px;color:var(--ink);stroke-width:1.5}
+.headbtn .l1{display:block;color:var(--ink);font-size:16px;font-weight:500;letter-spacing:-.005em;white-space:nowrap}
+.headbtn .l2{display:block;color:#5C5B57;font-size:14px;margin-top:2px;opacity:0}
+.headbtn.ready .l2{opacity:1}
+.headbtn .car{display:none;width:1.5px;height:1.05em;margin-left:2px;vertical-align:-.16em;background:var(--ink)}
+.headbtn.typing .car{display:inline-block}
+@media (max-width:1023px){.top .headbtn{order:-1;justify-self:start}}
+/* the bubble: stepped corners and a stepped tail in the head's own square language, one crisp 1px line (two overlapping bordered boxes + a white core, no clip-path) */
+.bw{--k:1;--s0:5px;--s:calc(var(--s0)*var(--k));--b:calc(1px*var(--k));--edge:#A3A29E;position:absolute;right:76px;bottom:calc(100% - 12px);width:max-content;isolation:isolate;transform-origin:calc(100% - 24px) calc(100% + 9px);opacity:0;visibility:hidden}
+.bub{position:relative;z-index:0;isolation:isolate;display:block;padding:11px 16px 12px}
+.bub::before,.bub::after{content:"";position:absolute;border:var(--b) solid var(--edge);background:#FFFFFF;transition:border-color .2s var(--ease-out)}
+.bub::before{inset:var(--s) 0;z-index:0}
+.bub::after{inset:0 var(--s);z-index:1}
+.bub .core{position:absolute;inset:calc(var(--s) + var(--b)) var(--b);z-index:2;background:#FFFFFF}
+.bub .l1,.bub .l2{position:relative;z-index:3}
+.bub .l1{line-height:23px;min-height:23px;transition:opacity .13s linear}
+.bub .l2{line-height:19px;transition:opacity .3s var(--ease-out)}
+.headbtn:not(.txt) .bub .l1,.headbtn:not(.txt) .bub .l2,.headbtn.swap .bub .l1,.headbtn.swap .bub .l2{opacity:0;transition:opacity .12s linear}
+.tail{position:absolute;z-index:1;right:22px;top:calc(100% - 1px);width:10px;height:10px}
+.tail::before,.tail::after{content:"";position:absolute;box-sizing:border-box;background:#FFFFFF;border:solid var(--edge);transition:border-color .2s var(--ease-out)}
+.tail::before{left:0;top:0;width:10px;height:6px;border-width:0 var(--b) var(--b)}
+.tail::after{left:5px;top:5px;width:5px;height:5px;border-width:0 var(--b) var(--b)}
+@media (hover:hover){.headbtn:hover .bw{--edge:var(--ink)}}
+.headbtn:focus-visible .bw,.headbtn.incall .bw{--edge:var(--ink)}
+/* unfold / fold: three hard steps out of the tail point (no tween, no overshoot). --k is the inverse of the scale, so the line stays 1px at every step. */
+@keyframes tb-unfold{0%{scale:.25;--k:4}30%{scale:.5;--k:2}62%{scale:.8;--k:1.25}100%{scale:1;--k:1}}
+@keyframes tb-fold{0%{scale:.8;--k:1.25;opacity:1;visibility:visible}40%{scale:.5;--k:2;opacity:1;visibility:visible}72%{scale:.25;--k:4;opacity:1;visibility:visible}100%{scale:.25;--k:4;opacity:0;visibility:hidden}}
+.headbtn.open .bw{opacity:1;visibility:visible;animation:tb-unfold .34s step-end}
+.headbtn.open.quick .bw{animation-duration:.22s}
+.headbtn.open.nofx .bw{animation:none}
+.headbtn.closed .bw{animation:tb-fold .22s step-end}
+.headbtn.closed .bub .l1,.headbtn.closed .bub .l2{transition:none}
+@media (max-width:1023px){
+  .bw{--s0:4px;right:auto;left:calc(100% + 12px);bottom:auto;top:50%;translate:0 -50%;transform-origin:-9px calc(50% + 7px);max-width:calc(100vw - 2*max(20px,5vw) - 100% - 14px)}
+  .bub{padding:8px 12px 10px}
+  .tail{right:auto;left:-9px;top:calc(50% + 2px);rotate:90deg}
+  .headbtn .l1{font-size:15.5px}.headbtn .l2{font-size:13px}
+  .bub .l1{line-height:22px;min-height:22px}.bub .l2{line-height:18px}
+}
+/* the call room's face: the same head, large, in the orb's slot. It arrives quietly and never scales (pixel art). */
+.call[data-s] .corb{scale:1;opacity:1}
+.corb .cface{display:block;width:100%;height:auto;aspect-ratio:1;image-rendering:crisp-edges;image-rendering:pixelated}
+@keyframes cface-in{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+.call.open .corb .cface{animation:cface-in .5s .12s var(--ease-out) both}
 /* cursor: a small square that turns into a caret over text and says what a tile does */
 .cur-dot{display:none}
 @media (hover:hover) and (pointer:fine){
@@ -418,7 +468,7 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
 <script type="text/javascript">
   (function(c,l,a,r,i,t,y){
       c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-      /* clarity after load */addEventListener('load',function(){if(navigator.webdriver||/HeadlessChrome|Lighthouse|PageSpeed|bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)||!/^(www\.)?bhanu\.build$|^bhanukowshik\.netlify\.app$/.test(location.hostname))return;setTimeout(function(){t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      /* clarity after load */addEventListener('load',function(){if(navigator.webdriver||/HeadlessChrome|Lighthouse|PageSpeed|bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)||!/^(www\.)?bhanu\.build$|^bhanukowshik\.netlify\.app$/.test(location.hostname))return;var E=["pointermove","scroll","keydown","touchstart"],h=function(){c[a]("set","human","yes");E.forEach(function(e){removeEventListener(e,h,true)})};E.forEach(function(e){addEventListener(e,h,{capture:true,passive:true})});setTimeout(function(){t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
       y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);},1200)});
   })(window, document, "clarity", "script", "xt8r81h0gs");
 </script>
@@ -442,15 +492,15 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
     <section class="top" aria-labelledby="h1">
       <div>
         <h1 class="h1" id="h1">I know a design works when it moves numbers.</h1>
-        <button type="button" class="talk tpill tcta" id="talk" aria-haspopup="dialog" aria-label="Talk to me: a voice call with my AI, in my voice">
-          <span class="orbm" id="heroOrb" aria-hidden="true"></span>Talk to me
-        </button>
         <dl class="cp">
           <dt>Currently</dt><dd>Building <a href="cs-verified-call.html">Verified Call</a></dd>
           <dt>Previously</dt><dd>Founding product designer, <a href="cs-stressie.html">Stressie</a> · Sole product designer, <a href="cs-evertutor.html">EverTutor</a></dd>
         </dl>
       </div>
-      <canvas class="portrait" id="portrait" role="img" aria-label="Bhanu Kowshik, drawn in pixels"></canvas>
+      <button type="button" class="headbtn" id="talk" aria-haspopup="dialog" aria-label="Talk to me: a voice call with my AI, in my voice. Uses your microphone.">
+        <span class="bw" aria-hidden="true"><span class="bub"><i class="core"></i><span class="l1"><span data-main></span><i class="car"></i></span><span class="l2"><svg class="mic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><rect x="5.75" y="1.75" width="4.5" height="8" rx="2.25"/><path d="M3.5 7.5a4.5 4.5 0 0 0 9 0M8 12v2.25"/></svg><span data-sub>A voice call with my AI, in my voice</span></span></span><i class="tail"></i></span>
+        <canvas class="portrait" id="portrait" aria-hidden="true"></canvas>
+      </button>
     </section>
 
     <section class="work" id="work" aria-labelledby="wh">
@@ -645,14 +695,15 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
   <p class="cfoot">Voice cloned with ElevenLabs. It can be wrong; the case studies are the record.</p>
 </div>
 
-<script src="/pixel-me.js?v=5" defer></script>
-<link rel="modulepreload" href="/orb/embed-8qmCwoGx.js">
-<script type="module" src="/orb/bhanu-orb.js?v=19"></script>
+<script src="/pixel-head.js?v=1"></script>
+<link rel="modulepreload" href="/orb/embed-BX_1Ew6S.js">
+<script type="module" src="/orb/bhanu-orb.js?v=20"></script>
 <script>
 /* ── Talk to me ─────────────────────────────────────────────────────────────
-   Hero: decorative orb (mountVisual, idle). Click: the call room opens, the orb flies from the hero to the
-   centre (mounted unscaled first: the bundle sizes its canvas from the rendered rect), the live orb mounts
-   (BhanuOrb.mount ui:false) and the call starts. States come from the bundle's onState:
+   Hero: the pixel head is the button (pixel-head.js draws it and runs its bubble). Click: the call room opens,
+   a large head takes the orb's slot (createPixelHead), the conversation mounts with no visual
+   (BhanuOrb.mount ui:false, visual:false) and the call starts. The head lip-syncs to the agent's voice
+   (controls.getFrequencyData) and listens to the mic level (controls.getInputLevel). States come from the bundle's onState:
    connecting · listening · user-speaking · thinking · assistant-speaking · mic-denied · error, plus this page's
    scheduling (agent's open_scheduler tool) and ended. Preview any state without a mic: ?talk=<state>. */
 (function(){
@@ -670,7 +721,7 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
 
   function whenOrb(fn){ if (window.BhanuOrb && window.BhanuOrb.mount) fn(); else setTimeout(function(){ whenOrb(fn); }, 80); }
   function heroSize(){ return 40; /* 12-06: a small live orb inside the Talk to me pill */ }
-  function mountHero(){ whenOrb(function(){ if (heroRoot || call.classList.contains('open')) return; heroRoot = window.BhanuOrb.mountVisual(heroEl, { palette:'arctic', size: heroSize(), state:'idle' }); }); }
+  function mountHero(){ if (!heroEl) return; /* 12-06d: no hero orb any more, the head is the button */ whenOrb(function(){ if (heroRoot || call.classList.contains('open')) return; heroRoot = window.BhanuOrb.mountVisual(heroEl, { palette:'arctic', size: heroSize(), state:'idle' }); }); }
   function unmount(r){ try { r && r.unmount(); } catch(e){} }
   function clock(ms){ var s = Math.floor(ms/1000); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
 
@@ -680,12 +731,46 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
     call.classList.toggle('live', !!LIVE[s]);
     sLabel.textContent = LABEL[s] || '';
     sCap.textContent = CAP[s] || '';
+    pose(s); if (window.TalkHead) window.TalkHead.status(LABEL[s] || '', !!LIVE[s]);
     if (LIVE[s] && !wasLive){ t0 = performance.now(); timerEl.textContent = '0:00'; iv = setInterval(function(){ timerEl.textContent = clock(performance.now() - t0); }, 1000); }
     if (!LIVE[s] && wasLive){ clearInterval(iv); iv = null; if (s === 'ended') sCap.textContent = (performance.now() - t0 > 1000 ? 'You talked for ' + clock(performance.now() - t0) + '. ' : '') + 'Thanks for talking.'; }
   }
 
-  /* the orb flies from the hero to the centre */
+  /* the call room's face: one large pixel head in the orb's slot, made once and kept; the conversation mounts beside it, unseen */
+  var face = null, convEl = null, raf = 0;
+  function mountFace(){
+    if (!convEl){
+      callEl.innerHTML = '';
+      var c = document.createElement('canvas'); c.className = 'cface'; callEl.appendChild(c);
+      convEl = document.createElement('div'); convEl.hidden = true; callEl.appendChild(convEl);
+      if (window.createPixelHead) face = window.createPixelHead(c);
+    }
+    if (face){ face.fit(); face.call(true); }
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(drive);
+  }
+  function drive(){          /* each frame: the agent's voice moves the mouth, the visitor's mic level feeds the listening pose */
+    if (!call.classList.contains('open')) return;
+    if (face && api && !demo){
+      var f = api.getFrequencyData ? api.getFrequencyData() : null, sum = 0, i;
+      if (f && f.length){ for (i = 0; i < f.length; i++) sum += f[i]; sum = sum / f.length / 255; }
+      face.setSpeaking(sum);
+      face.setListening(!muted && api.getInputLevel ? (api.getInputLevel() || 0) : 0);
+    }
+    raf = requestAnimationFrame(drive);
+  }
+  var POSE = { connecting:'idle', listening:'listening', 'user-speaking':'listening', thinking:'thinking', 'assistant-speaking':'speaking',
+    scheduling:'idle', scheduled:'idle', 'mic-denied':'idle', error:'idle', ended:'idle' };
+  function pose(s){
+    if (!face) return;
+    face.force(POSE[s] || 'idle');
+    face.setExpression(s === 'ended' || s === 'scheduled' ? 'smile' : 'neutral');
+    face.babble(!!demo && s === 'assistant-speaking');      /* ?talk= preview: no audio, so a procedural voice moves the mouth */
+    if (s !== 'assistant-speaking' && (demo || !api)) face.setSpeaking(0);
+  }
+
+  /* (unused since 12-06d: there is no hero orb to fly from; kept, guarded) the orb flies from the hero to the centre */
   function fly(){
+    if (!heroEl) return;
     var a = heroEl.getBoundingClientRect(), b = callEl.getBoundingClientRect(), off = new DOMMatrixReadOnly(getComputedStyle(call).transform).m41;
     b = { left: b.left - off, top: b.top, width: b.width, height: b.height };
     var k = a.width / b.width, dx = (a.left + a.width/2) - (b.left + b.width/2), dy = (a.top + a.height/2) - (b.top + b.height/2);
@@ -698,17 +783,18 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
   function openCall(){
     if (call.classList.contains('open')) return;
     call.classList.add('open'); document.documentElement.classList.add('calling');
-    unmount(heroRoot); heroRoot = null; heroEl.innerHTML = '';
+    unmount(heroRoot); heroRoot = null; if (heroEl) heroEl.innerHTML = '';
+    mountFace();
+    if (window.TalkHead) window.TalkHead.room(true, LABEL.connecting);
     setState('connecting');
-    whenOrb(function(){
-      if (demo){ liveRoot = window.BhanuOrb.mountVisual(callEl, demoOrb(demo)); }
-      else {
-        liveRoot = window.BhanuOrb.mount(callEl, { palette:'arctic', size: callEl.offsetWidth, ui:false,
+    if (demo){ setState(demo); }      /* preview a state without a mic or the bundle: the head alone shows it */
+    else whenOrb(function(){
+      if (!call.classList.contains('open') || liveRoot) return;
+      {
+        liveRoot = window.BhanuOrb.mount(convEl, { palette:'arctic', size: callEl.offsetWidth, ui:false, visual:false,
           onState: function(s){ if (s === 'idle'){ if (LIVE[state]) setState('ended'); return; } if (state === 'scheduling' || state === 'scheduled'){ if (!LIVE[s]) setState(s); return; } setState(s); },
           controls: function(a){ var first = !api; api = a; if (first) api.start(); } });
       }
-      if (!demo) fly();
-      if (demo) setState(demo);
     });
     setTimeout(function(){ document.getElementById('callClose').focus(); }, 400);
   }
@@ -720,7 +806,10 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
     if (api){ try { api.end(); } catch(e){} }
     clearInterval(iv); iv = null; state = 'idle';
     call.classList.remove('open'); document.documentElement.classList.remove('calling');
-    setTimeout(function(){ unmount(liveRoot); liveRoot = null; api = null; callEl.innerHTML = ''; if (!call.classList.contains('open')) mountHero(); }, 460);
+    cancelAnimationFrame(raf); if (face){ face.babble(false); face.setSpeaking(0); face.setListening(0); face.force(null); face.call(false); }
+    if (window.TalkHead) window.TalkHead.room(false);
+    var gone = liveRoot; liveRoot = null; api = null;
+    setTimeout(function(){ unmount(gone); if (convEl && !call.classList.contains('open')) convEl.innerHTML = ''; }, 460);
     talk.focus();
   }
   function demoOrb(s){
@@ -729,7 +818,7 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
     var m = map[s] || ['idle',null]; return { palette:'arctic', size: callEl.offsetWidth, state:m[0], simulate:m[1] };
   }
 
-  talk.addEventListener('click', openCall);
+  talk.addEventListener('click', function(){ if (call.classList.contains('open')) closeCall(); else openCall(); });   /* in a call the head says "Click me to end" */
   document.querySelectorAll('[data-talk]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); openCall(); }); });
   document.getElementById('callClose').addEventListener('click', closeCall);
   document.getElementById('done').addEventListener('click', closeCall);
@@ -805,7 +894,7 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
     d.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';
     root.classList.toggle('cur',!document.querySelector('dialog[open]'));
     var t=e.target,s='';
-    if(t&&t.closest){ if(t.closest('.card'))s='p'; else if(t.closest('a,button,[role=button],summary,canvas,label,select'))s='l'; else if(t.closest('input,textarea,[contenteditable],h1,h2,h3,p,dd,dt,li,blockquote,figcaption'))s='t'; }
+    if(t&&t.closest){ if(t.closest('#talk')){s='p';d.lastChild.textContent=root.classList.contains('calling')?'End call':'Talk to me';} else if(t.closest('.card')){s='p';d.lastChild.textContent='View project';} else if(t.closest('a,button,[role=button],summary,canvas,label,select'))s='l'; else if(t.closest('input,textarea,[contenteditable],h1,h2,h3,p,dd,dt,li,blockquote,figcaption'))s='t'; }
     d.className='cur-dot'+(s?' '+s:'');
   },{passive:true});
   document.addEventListener('mouseleave',function(){root.classList.remove('cur');});

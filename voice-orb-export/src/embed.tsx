@@ -225,18 +225,22 @@ function mountVisual(
     simulate?: 'user' | 'assistant' | null;
     debug?: boolean;
   } = {},
-): Root {
+): Root & { update: (next: Partial<typeof opts>) => void } {
   const root = createRoot(el);
-  root.render(
+  let cur = { ...opts };
+  const draw = () => root.render(
     <VoiceOrb
-      state={opts.state ?? 'idle'}
-      simulate={opts.simulate ?? null}
-      palette={opts.palette ? PALETTES[opts.palette] : undefined}
-      size={opts.size ?? 300}
-      debug={opts.debug ?? false}
+      state={cur.state ?? 'idle'}
+      simulate={cur.simulate ?? null}
+      palette={cur.palette ? PALETTES[cur.palette] : undefined}
+      size={cur.size ?? 300}
+      debug={cur.debug ?? false}
     />,
   );
-  return root;
+  draw();
+  // change state (or simulate) on the same live orb, so it moves between states
+  // the way it does in a call instead of remounting
+  return Object.assign(root, { update: (next: Partial<typeof opts>) => { cur = { ...cur, ...next }; draw(); } });
 }
 
 /* ── standalone tuning lab — one orb, panel open, a strip to poke it ────── */
