@@ -473,7 +473,7 @@ html.calling .nav .llm{visibility:hidden}
 <script type="text/javascript">
   (function(c,l,a,r,i,t,y){
       c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-      /* clarity: loads on first interaction, or after 8s of the tab being visible */addEventListener('load',function(){if(navigator.webdriver||/HeadlessChrome|Lighthouse|PageSpeed|bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)||!/^(www\.)?bhanu\.build$|^bhanukowshik\.netlify\.app$/.test(location.hostname))return;
+      /* clarity: loads on first interaction, or after 8s of the tab being visible */addEventListener('load',function(){if(navigator.webdriver||/\bClaude\/\d/.test(navigator.userAgent)||/HeadlessChrome|Lighthouse|PageSpeed|bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)||!/^(www\.)?bhanu\.build$|^bhanukowshik\.netlify\.app$/.test(location.hostname))return;
       var E=["pointermove","scroll","keydown","touchstart"],done=0,seen=0,since=0,tk=0;
       function go(w){if(done)return;done=1;clearTimeout(tk);E.forEach(function(e){removeEventListener(e,hi,true)});l.removeEventListener("visibilitychange",vis);
         c[a]("set","human",w=="interaction"?"yes":"quiet");c[a]("set","trigger",w);
