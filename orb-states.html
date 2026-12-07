@@ -72,13 +72,31 @@ section{padding-top:88px}
 .steps time{color:var(--ink-3);font-size:15px;font-variant-numeric:tabular-nums}
 .steps b{display:block;font-weight:500;color:var(--ink)}
 .steps p{color:var(--ink-3);font-size:16px;margin-top:2px;max-width:62ch}
+.sub{margin-top:12px;color:var(--ink-3);max-width:60ch}
+.layers{list-style:none;padding:0;margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.layers img{display:block;width:100%;height:auto;aspect-ratio:1;background:var(--bg-alt);border-radius:4px;margin-bottom:14px}
+.layers b,.refs b{display:block;font-weight:500;color:var(--ink)}
+.layers span,.refs span{display:block;color:var(--ink-3);font-size:15px;margin-top:4px;line-height:1.45}
+.path{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:15px;color:var(--ink)}
+.path span{background:var(--bg-alt);border-radius:4px;padding:10px 14px;line-height:1.3}
+.path small{display:block;color:var(--ink-3);font-size:13px}
+.path i{font-style:normal;color:var(--ink-4)}
+.refs{list-style:none;padding:0;margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.refs .rv{background:var(--bg-alt);border-radius:4px;aspect-ratio:5/3;margin-bottom:14px;overflow:hidden;display:grid;place-items:center;padding:16px}
+.refs .rv.img{padding:0}.refs .rv img{display:block;width:100%;height:100%;object-fit:cover}
+.refs table{width:100%;border-collapse:collapse;font:13px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink-2)}
+.refs th{font-weight:500;text-align:left;color:var(--ink-3);padding:0 0 8px}.refs td{padding:5px 0;border-top:1px solid var(--line)}
+.refs th:not(:first-child),.refs td:not(:first-child){text-align:right}.refs td:last-child{color:var(--ink)}
+.refs .files{place-items:start;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink-2)}
+.refs .files p{color:var(--ink-3)}.refs .files ul{list-style:none;padding:0 0 0 14px;margin:2px 0 0}
+.refs a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .tech{list-style:none;padding:0;margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .tech li{background:var(--bg-alt);border-radius:4px;padding:18px 18px 20px}
 .tech b{display:block;font-weight:500;color:var(--ink)}
 .tech span{display:block;color:var(--ink-3);font-size:15px;margin-top:4px;line-height:1.45}
 .end{padding:88px 0 96px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--ink-3);font-size:15px}
 .end a{color:var(--ink)}
-@media (max-width:900px){.stage{grid-template-columns:1fr}.panel{border-left:0;border-top:1px solid var(--line)}.tech{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.stage{grid-template-columns:1fr}.panel{border-left:0;border-top:1px solid var(--line)}.tech{grid-template-columns:1fr 1fr}.layers{grid-template-columns:1fr 1fr}.refs{grid-template-columns:1fr}}
 @media (max-width:600px){.steps li{grid-template-columns:1fr;gap:4px}.tech{grid-template-columns:1fr}.orbwrap{padding:28px}}
 </style>
 <script type="text/javascript">
@@ -114,16 +132,16 @@ section{padding-top:88px}
 
   <section aria-labelledby="h-steps">
     <h2 id="h-steps">How it was built</h2>
-    <ol class="steps">
-      <li><time>14 Jul 2026</time><div><b>A first voice orb and a hands-free loop</b><p>A WebGL orb that reacts to speech, plus a lab with four experimental personalities to compare against the original.</p></div></li>
-      <li><time>14–21 Jul</time><div><b>A detour into liquid glass</b><p>Explored a glass shell in React Three Fiber and a plain Three.js port. It taught what the final orb should not be: heavy and photographic.</p></div></li>
-      <li><time>21 Jul</time><div><b>Taking the reference apart</b><p>Studied the ElevenLabs voice orb in the browser: its fragment shader, its uniforms and their live values. Wrote it up as a handoff (shader, motion, audio, uniforms) and rebuilt the orb as my own code, not a copy.</p></div></li>
-      <li><time>26 Jul</time><div><b>Tuning, in the open</b><p>A tuning panel on any mount, four variations, and three baselines in a day. The sphere filled out, a ring started orbiting at rest, and the rim went.</p></div></li>
-      <li><time>26–27 Jul</time><div><b>Listening learns to stay still</b><p>The visitor’s mic stopped stirring the orb, so listening and speaking could never be confused.</p></div></li>
-      <li><time>27 Jul</time><div><b>Wired to a real agent</b><p>Connected to an ElevenLabs voice agent in my voice, with a booking flow the agent can open mid-call.</p></div></li>
-      <li><time>6 Dec 2026</time><div><b>Lighter and calmer</b><p>The call moved into a side panel, the voice code now loads only on the first call, and listening stays blue with no hue cycling.</p></div></li>
-      <li><time>6 Dec 2026</time><div><b>Handed over to a pixel head</b><p>On the homepage, a talking pixel portrait now fronts the call. The orb’s audio analysis drives its mouth.</p></div></li>
+    <p class="sub">One fragment shader, four layers. Each picture is the real orb with the layers after it switched off.</p>
+    <ol class="layers">
+      <li><img src="/images/orb-states/layer-1.webp" width="520" height="520" alt="A flat blue sphere" loading="lazy"><b>1 · Sphere</b><span>Drawn per pixel by a GLSL fragment shader on one full-screen triangle (WebGL through OGL). Its colour comes from a gradient texture.</span></li>
+      <li><img src="/images/orb-states/layer-2.webp" width="520" height="520" alt="The sphere with soft shading drifting across it" loading="lazy"><b>2 · Noise</b><span>Layered FBM noise warps the gradient, so the surface keeps drifting even in silence.</span></li>
+      <li><img src="/images/orb-states/layer-3.webp" width="520" height="520" alt="The sphere with smoky fluid swirls inside" loading="lazy"><b>3 · Fluid</b><span>A ping-pong fluid simulation on half-float render targets. The voice’s loudness pushes it.</span></li>
+      <li><img src="/images/orb-states/layer-5.webp" width="520" height="520" alt="The finished orb with a bright light ring along its top" loading="lazy"><b>4 · Light ring and grade</b><span>A ring highlight that orbits at rest, then exposure, contrast and saturation. The finished orb.</span></li>
     </ol>
+    <div class="path" aria-label="Signal path">
+      <span>Agent’s voice</span><i aria-hidden="true">→</i><span>Web Audio analyser<small>loudness, 3 bands, transients</small></span><i aria-hidden="true">→</i><span>Shader uniforms<small>eased every frame</small></span><i aria-hidden="true">→</i><span>Fluid + shader</span><i aria-hidden="true">→</i><span>Canvas</span>
+    </div>
   </section>
 
   <section aria-labelledby="h-tech">
@@ -143,10 +161,14 @@ section{padding-top:88px}
 
   <section aria-labelledby="h-refs">
     <h2 id="h-refs">References</h2>
-    <ul class="tech">
-      <li><b>The ElevenLabs voice orb</b><span>The quality bar. Its shader showed the parts: a sphere drawn per pixel, layered noise, a fluid texture, a colour ramp and a light ring.</span></li>
-      <li><b>My own handoff notes</b><span>Shader analysis, uniform reference, motion and audio notes, and a checklist each version was recorded and compared against.</span></li>
-      <li><b>A tuning room</b><span>A page of its own with 21 sliders (sphere, noise, fluid, ring, grade), opened on any orb with ?orbdebug. Every baseline came out of it.</span></li>
+    <ul class="refs">
+      <li><div class="rv"><table><thead><tr><th>Shader value</th><th>ElevenLabs</th><th>Mine</th></tr></thead><tbody>
+        <tr><td>sphereScale</td><td>0.90</td><td>0.40</td></tr><tr><td>fbmScale</td><td>3.25</td><td>2.60</td></tr><tr><td>fbmAmplitude</td><td>0.65</td><td>0.66</td></tr><tr><td>ringColorOpacity</td><td>0.25</td><td>0.65</td></tr><tr><td>fluidColorOpacity</td><td>0.10</td><td>0</td></tr></tbody></table></div>
+        <b><a href="https://github.com/elevenlabs/ui" target="_blank" rel="noopener">The ElevenLabs voice orb</a></b><span>The quality bar. I read its shader and live values in the browser, then rebuilt the orb as my own code and tuned it away from theirs.</span></li>
+      <li><div class="rv files"><p>orb-handoff/</p><ul><li>SHADER_ANALYSIS.md</li><li>UNIFORM_REFERENCE.md</li><li>MOTION_ANALYSIS.md</li><li>AUDIO_PIPELINE.md</li><li>ARCHITECTURE.md</li><li>DESIGN_PRINCIPLES.md</li><li>VALIDATION_CHECKLIST.md</li></ul></div>
+        <b>My handoff notes</b><span>What the reference does, layer by layer, and a checklist every version was recorded and compared against.</span></li>
+      <li><div class="rv img"><img src="/images/orb-states/tuning-room.webp" width="1000" height="600" alt="The orb beside a dark debug panel of live audio meters and sliders" loading="lazy"></div>
+        <b>The tuning room</b><span>21 sliders and live audio meters, opened on any orb with ?orbdebug. Every baseline came out of it.</span></li>
     </ul>
   </section>
 
