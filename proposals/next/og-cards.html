@@ -27,6 +27,7 @@ h1{font:450 52px/1.08 'Zalando Sans',Inter,sans-serif;letter-spacing:-.035em}
 .m::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(0 0 0/.06)}
 .g{align-self:center;display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
 .g div{aspect-ratio:16/10;border-radius:8px;background-size:cover;background-position:center;position:relative}
+.x{grid-template-columns:420px 1fr;gap:72px;align-items:center}.x .hd{width:416px;height:416px}.x .hd canvas{display:block;width:416px;height:416px}.x .t{height:100%}.x h1{font-size:54px;line-height:1.14}
 .g div::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(0 0 0/.06)}
 </style>
 </head>
@@ -35,7 +36,7 @@ h1{font:450 52px/1.08 'Zalando Sans',Inter,sans-serif;letter-spacing:-.035em}
 <script>
 var L='/loops/posters/',V='.jpg?v='+Date.now();
 var C={
- home:{serif:1,h:'I know a design works when it moves numbers.',s:'Verified Call, EverTutor, Stressie and Dearly.',g:['verified-call','evertutor-live','stressie-v2','dearly']},
+ home:{hero:1,h:'Designer, engineer, researcher.',s:'Curious about the problems worth solving.'},
  'cs-verified-call':{h:'A trust layer for remote hiring, inside the call itself',s:'Case study · Verified Call',p:'verified-call'},
  'cs-evertutor':{h:'A voice tutor that teaches at a whiteboard',s:'Case study · EverTutor',p:'evertutor-live'},
  'cs-stressie':{h:'A stress check-in that pays for your evening',s:'Case study · Stressie',p:'stressie-v2',z:'165%'},
@@ -43,8 +44,14 @@ var C={
  'cs-evertutor-analytics':{h:'Who is struggling, on which step, right now',s:'Case study · EverTutor Analytics',p:'evertutor-analytics',z:'150%'},
  'golden-gate':{h:'Golden Gate, 1:1',s:'The bridge at true scale in WebGL, built again from the 1933 blast to opening day.',p:'golden-gate'}};
 var k=(location.search.match(/c=([\w-]+)/)||[])[1]||'home',d=C[k];
+if(d.hero){var c=document.getElementById('c');c.className='c serif x';c.innerHTML='<div class="hd"><canvas width="416" height="416"></canvas></div><div class="t"><div class="k">Bhanu Kowshik</div><div><h1>'+d.h+'</h1><p class="s" style="margin-top:22px">'+d.s+'</p></div><div class="u">bhanu.build</div></div>';
+ /* the head from pixel-head.js (same GRID and COL), 26px squares */
+ var G=['.....KKKKKK.....','...KKCCCCCCKK...','..KCCCCCCCCCCK..','..KCCCCCCCCCCK..','.KRRRRRRRRRRRRK.','..hhSSSSSSSShh..','..hSSSSSSSSSSh..','..SbbbSSSSbbbS..','..FFFFFFFFFFFF..','.sFLELFSSFLELFs.','..FFFFFSSFFFFF..','..SSSSSnnSSSSS..','..BSSBBBBBBSSB..','..BBSSMMMMSSBB..','...BBBBBBBBBB...','.....BBBBBB.....'],
+  K={K:'#181715',C:'#2c2b29',R:'#3d3a37',h:'#181715',b:'#1f1a17',S:'#b8896a',s:'#9c6f52',n:'#a37657',F:'#181715',L:'#c9a184',E:'#5a3a29',M:'#6b3a2a',B:'#2a211c'},x=c.querySelector('canvas').getContext('2d');
+ G.forEach(function(r,y){r.split('').forEach(function(q,i){if(K[q]){x.fillStyle=K[q];x.fillRect(i*26,y*26,26,26)}})});
+}else{
 var right=d.g?'<div class="g">'+d.g.map(function(v){return '<div style="background-image:url('+L+v+V+')"></div>'}).join('')+'</div>':'<div class="m" style="background-image:url('+L+d.p+V+')'+(d.z?';background-size:'+d.z:'')+'"></div>';
-document.getElementById('c').classList.add('serif');if(d.mono)document.getElementById('c').classList.add('mono');if(0)document.getElementById('c').classList.add('serif');document.getElementById('c').innerHTML='<div class="t"><div class="k"><img src="/images/px/favicon-192.png" alt="">Bhanu Kowshik <span>· AI product designer</span></div><div><h1>'+d.h+'</h1><p class="s" style="margin-top:20px">'+d.s+'</p></div><div class="u">bhanu.build</div></div>'+right;
+document.getElementById('c').classList.add('serif');if(d.mono)document.getElementById('c').classList.add('mono');if(0)document.getElementById('c').classList.add('serif');document.getElementById('c').innerHTML='<div class="t"><div class="k"><img src="/images/px/favicon-192.png" alt="">Bhanu Kowshik <span>· AI product designer</span></div><div><h1>'+d.h+'</h1><p class="s" style="margin-top:20px">'+d.s+'</p></div><div class="u">bhanu.build</div></div>'+right;}
 </script>
 </body>
 </html>
