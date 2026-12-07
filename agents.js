@@ -147,3 +147,40 @@
     }
   }
 })();
+
+/* Footer commit grid: one cell per day, columns are weeks (Sun–Sat), newest on the right. */
+(function () {
+  var fig = document.getElementById('gh'); if (!fig) return;
+  var grid = document.getElementById('ghGrid'), tip = document.getElementById('ghTip'), base = tip.textContent;
+  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function lvl(n) { return n === 0 ? '' : n < 4 ? 'l1' : n < 16 ? 'l2' : n < 51 ? 'l3' : 'l4'; }
+  function fmt(d) { return MON[d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear(); }
+  fetch('/data/commits.json').then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (D) {
+    var start = new Date(D.start + 'T00:00:00Z'), today = new Date(D.today + 'T00:00:00Z');
+    var weeks = 0, data = D;
+    function draw() {
+      var w = innerWidth < 768 ? 22 : 53; if (w === weeks) return; weeks = w;
+      var skip = (53 - w) * 7, cells = data.counts.slice(skip), shown = 0;
+      grid.style.gridTemplateColumns = 'repeat(' + w + ',1fr)';
+      grid.textContent = '';
+      cells.forEach(function (n, i) {
+        var c = document.createElement('i'), day = new Date(start.getTime() + (skip + i) * 864e5);
+        if (day > today) c.className = 'f';
+        else { c.className = lvl(n); c.dataset.n = n; c.dataset.d = fmt(day); shown += n; }
+        c.style.setProperty('--d', (Math.floor(i / 7) * 14 + (i % 7) * 10) + 'ms');
+        grid.appendChild(c);
+      });
+      document.getElementById('ghTotal').textContent = (w === 53 ? data.total : shown).toLocaleString('en-US');
+      fig.querySelector('figcaption span').lastChild.textContent = w === 53 ? ' commits in the last year' : ' commits in the last 5 months';
+      grid.setAttribute('aria-label', (w === 53 ? data.total : shown) + ' commits; busiest days are darker.');
+    }
+    document.getElementById('ghSub').textContent = 'across ' + data.repos + ' repos · as of ' + fmt(today);
+    draw(); fig.hidden = false;
+    addEventListener('resize', draw);
+    grid.addEventListener('pointerover', function (e) {
+      var c = e.target; if (c.dataset && c.dataset.d) tip.textContent = c.dataset.d + ' · ' + c.dataset.n + (c.dataset.n === '1' ? ' commit' : ' commits');
+    });
+    grid.addEventListener('pointerleave', function () { tip.textContent = base; });
+    new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { fig.classList.add('on'); o.disconnect(); } }, { threshold: .3 }).observe(fig);
+  }).catch(function () {});
+})();

@@ -77,3 +77,23 @@
   .ag-track em{display:none}
   .ag-form button{padding:0 18px}
 }
+
+/* ── footer: commit grid (data/commits.json, refreshed by tools/commit-grid.py) ── */
+.gh{margin-top:40px;padding-top:32px;border-top:1px solid var(--line);display:grid;gap:16px}
+.gh>*{max-width:740px}
+.gh figcaption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;color:var(--ink-2);font-size:15px}
+.gh figcaption b{font-family:var(--font-display);font-weight:400;font-size:28px;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:6px}
+.gh figcaption em{font-style:normal;color:var(--ink-3);font-size:14px}
+.gh-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px;padding-top:4px}
+.gh-grid i{aspect-ratio:1;border-radius:2px;background:var(--l,var(--bg-alt));box-shadow:inset 0 0 0 1px rgba(24,23,21,.07);opacity:0;transform:scale(.4);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out);transition-delay:var(--d,0ms)}
+.gh.on .gh-grid i{opacity:1;transform:none}
+.gh-grid i.f{visibility:hidden}
+.gh-grid i[data-n]:hover{outline:1.5px solid var(--ink);outline-offset:1px}
+.gh-grid i.l1,.gh-key i:nth-child(2){--l:color-mix(in oklab,var(--ink) 16%,var(--bg))}
+.gh-grid i.l2,.gh-key i:nth-child(3){--l:color-mix(in oklab,var(--ink) 34%,var(--bg))}
+.gh-grid i.l3,.gh-key i:nth-child(4){--l:color-mix(in oklab,var(--ink) 58%,var(--bg))}
+.gh-grid i.l4,.gh-key i:nth-child(5){--l:var(--ink)}
+.gh-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.gh-key{display:inline-flex;align-items:center;gap:3px}
+.gh-key i{width:10px;height:10px;border-radius:2px;background:var(--l,var(--bg-alt));box-shadow:inset 0 0 0 1px rgba(24,23,21,.08);margin:0 1px}
+.gh-key i:first-of-type{margin-left:6px}.gh-key i:last-of-type{margin-right:6px}
