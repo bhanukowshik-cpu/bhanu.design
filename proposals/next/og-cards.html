@@ -7,9 +7,10 @@
 <!-- Share cards (1200x630) for the published site. Render one with:
      chrome --headless=new --mute-audio --hide-scrollbars --window-size=1200,630 --screenshot=out.png "http://localhost:8080/proposals/next/og-cards.html?c=home"
      then ffmpeg -i out.png -q:v 3 images/og/<c>.jpg -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Libre+Baskerville&family=Inter:opsz,wght@14..32,400..500&display=swap">
+<!-- 6 Dec 2026: every card on the site type (Libre Baskerville + Inter, hosted fonts), pixel head beside the name, posters cache-busted -->
 <style>
-@font-face{font-family:'Zalando Sans';src:url('/fonts/zalandosans/zalandosans-normal.woff2') format('woff2');font-weight:100 900}
+@font-face{font-family:'Inter';font-weight:300 500;src:url(/fonts/inter/inter-latin.woff2) format('woff2')}
+@font-face{font-family:'Libre Baskerville';font-weight:400 700;src:url(/fonts/libre-baskerville/lb-latin.woff2) format('woff2')}
 *{box-sizing:border-box;margin:0}
 html,body{width:1200px;height:630px;overflow:hidden;background:#FEFDFC;color:#181715;-webkit-font-smoothing:antialiased}
 .c{position:relative;width:1200px;height:630px;display:grid;grid-template-columns:470px 1fr;gap:48px;padding:64px 64px 64px 72px;align-items:stretch}
@@ -21,6 +22,7 @@ h1{font:450 52px/1.08 'Zalando Sans',Inter,sans-serif;letter-spacing:-.035em}
 .u{font:450 19px/1 'Zalando Sans',Inter,sans-serif;color:#686764}
 .serif .k,.serif .s,.serif .u{font-family:Inter,system-ui,sans-serif}.serif h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;font-size:46px;line-height:1.2;letter-spacing:-.03em;color:#2B3644}
 .mono .k,.mono h1,.mono .s,.mono .u{font-family:'IBM Plex Mono',ui-monospace,monospace}.mono h1{font-size:42px;line-height:1.18;letter-spacing:-.03em}.mono .k{font-size:20px}.mono .s,.mono .u{font-size:18px}
+.k{display:flex;align-items:center;gap:14px}.k img{width:44px;height:44px;image-rendering:pixelated}
 .m{position:relative;align-self:center;aspect-ratio:16/10;width:100%;border-radius:10px;overflow:hidden;background-size:cover;background-position:center}
 .m::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(0 0 0/.06)}
 .g{align-self:center;display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
@@ -31,18 +33,18 @@ h1{font:450 52px/1.08 'Zalando Sans',Inter,sans-serif;letter-spacing:-.035em}
 <body>
 <div class="c" id="c"></div>
 <script>
-var L='/loops/posters/';
+var L='/loops/posters/',V='.jpg?v='+Date.now();
 var C={
  home:{serif:1,h:'I know a design works when it moves numbers.',s:'Verified Call, EverTutor, Stressie and Dearly.',g:['verified-call','evertutor-live','stressie-v2','dearly']},
  'cs-verified-call':{h:'A trust layer for remote hiring, inside the call itself',s:'Case study · Verified Call',p:'verified-call'},
  'cs-evertutor':{h:'A voice tutor that teaches at a whiteboard',s:'Case study · EverTutor',p:'evertutor-live'},
- 'cs-stressie':{h:'A stress check-in that pays for your evening',s:'Case study · Stressie',p:'stressie-v2'},
+ 'cs-stressie':{h:'A stress check-in that pays for your evening',s:'Case study · Stressie',p:'stressie-v2',z:'165%'},
  'cs-dearly':{h:'Letters that write themselves in a real hand',s:'Case study · Dearly',p:'dearly'},
- 'cs-evertutor-analytics':{h:'Who is struggling, on which step, right now',s:'Case study · EverTutor Analytics',p:'evertutor-analytics'},
+ 'cs-evertutor-analytics':{h:'Who is struggling, on which step, right now',s:'Case study · EverTutor Analytics',p:'evertutor-analytics',z:'150%'},
  'golden-gate':{h:'Golden Gate, 1:1',s:'The bridge at true scale in WebGL, built again from the 1933 blast to opening day.',p:'golden-gate'}};
 var k=(location.search.match(/c=([\w-]+)/)||[])[1]||'home',d=C[k];
-var right=d.g?'<div class="g">'+d.g.map(function(v){return '<div style="background-image:url('+L+v+'.jpg)"></div>'}).join('')+'</div>':'<div class="m" style="background-image:url('+L+d.p+'.jpg)"></div>';
-if(d.mono)document.getElementById('c').classList.add('mono');if(d.serif)document.getElementById('c').classList.add('serif');document.getElementById('c').innerHTML='<div class="t"><div class="k">Bhanu Kowshik <span>· AI product designer</span></div><div><h1>'+d.h+'</h1><p class="s" style="margin-top:20px">'+d.s+'</p></div><div class="u">bhanu.build</div></div>'+right;
+var right=d.g?'<div class="g">'+d.g.map(function(v){return '<div style="background-image:url('+L+v+V+')"></div>'}).join('')+'</div>':'<div class="m" style="background-image:url('+L+d.p+V+')'+(d.z?';background-size:'+d.z:'')+'"></div>';
+document.getElementById('c').classList.add('serif');if(d.mono)document.getElementById('c').classList.add('mono');if(0)document.getElementById('c').classList.add('serif');document.getElementById('c').innerHTML='<div class="t"><div class="k"><img src="/images/px/favicon-192.png" alt="">Bhanu Kowshik <span>· AI product designer</span></div><div><h1>'+d.h+'</h1><p class="s" style="margin-top:20px">'+d.s+'</p></div><div class="u">bhanu.build</div></div>'+right;
 </script>
 </body>
 </html>

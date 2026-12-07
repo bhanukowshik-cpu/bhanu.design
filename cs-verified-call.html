@@ -6,7 +6,7 @@
 <title>Verified Call · Bhanu Kowshik</title>
 <meta name="description" content="Case study: Verified Call, a trust layer for remote hiring. It checks where the camera feed really comes from, matches the face and finds hidden AI copilots, and shows the interviewer one badge in Google Meet. Currently building: closed beta, no live interviews yet.">
 <link rel="canonical" href="https://bhanu.build/cs-verified-call.html">
-<link rel="icon" type="image/svg+xml" href="/favicon-dots.svg?v=6">
+<link rel="icon" type="image/svg+xml" href="/favicon-dots.svg?v=7">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/px/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/images/px/favicon-192.png">
 <link rel="apple-touch-icon" href="/images/px/favicon-180.png">
@@ -16,24 +16,31 @@
 <meta property="og:url" content="https://bhanu.build/cs-verified-call.html">
 <meta property="og:title" content="Verified Call · Bhanu Kowshik">
 <meta property="og:description" content="Case study: Verified Call, a trust layer for remote hiring. It checks where the camera feed really comes from, matches the face and finds hidden AI copilots, and shows the interviewer one badge in Google Meet. Currently building: closed beta, no live interviews yet.">
-<meta property="og:image" content="https://bhanu.build/images/og/cs-verified-call.jpg">
+<meta property="og:image" content="https://bhanu.build/images/og/cs-verified-call.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Verified Call · share card with the project film still">
+<meta property="og:image:alt" content="Verified Call share card: headline A trust layer for remote hiring, inside the call itself, beside a candidate name with a green verified check">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Verified Call · Bhanu Kowshik">
 <meta name="twitter:description" content="Case study: Verified Call, a trust layer for remote hiring. It checks where the camera feed really comes from, matches the face and finds hidden AI copilots, and shows the interviewer one badge in Google Meet. Currently building: closed beta, no live interviews yet.">
-<meta name="twitter:image" content="https://bhanu.build/images/og/cs-verified-call.jpg">
-<link rel="preload" href="fonts/zalandosans/zalandosans-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
+<meta name="twitter:image" content="https://bhanu.build/images/og/cs-verified-call.jpg?v=2">
+<link rel="preload" href="/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/libre-baskerville/lb-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* fonts hosted here (OFL): Inter + Libre Baskerville */
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/inter/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/inter/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/libre-baskerville/lb-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/libre-baskerville/lb-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Libre Baskerville';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/libre-baskerville/lb-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Libre Baskerville';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/libre-baskerville/lb-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+</style>
 <style>
 :root{--field-dearly:#4F93E6;--field-analytics:#E4ECE6;
   --font-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; --font-code:ui-monospace,SFMono-Regular,Menlo,monospace; /* system only, for the one code block; nothing loaded */
   --bg:#FEFDFC; --bg-alt:#F6F6F4; --line:#E3E3E1; --line-strong:#BEBEBB;
   --ink:#181715; --ink-2:#3E3D3A; --ink-3:#686764; --ink-4:#9F9E9C;
   --accent:var(--ink); --accent-hover:var(--ink);
-  --field-vc:#0E0E10; --field-stressie:#D9CFEE; --field-live:#020705; --field-studio:#01704B; /* fields = the approved hand-made loops (thumbs-manual), 4 Dec */
+  --field-vc:#F5F4F2; --field-stressie:#D9CFEE; --field-live:#020705; --field-studio:#01704B; /* fields = the approved hand-made loops (thumbs-manual), 4 Dec */
   /* figure-only status colours from the product's own palette (inside data-eval="media", so not chrome) */
   --pass:#1A7551; --look:#7A5600; --look-fill:#B4690E; --grey:#8C8B88;
   --radius-card:20px; --radius-control:10px; --radius-pill:999px;
@@ -274,8 +281,8 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
 
 /* sticky section index (final review fix 8): wide screens only, built from each section's own label */
 .toc{display:none}
-@media (min-width:1280px){
-  .toc{display:block;position:fixed;top:50%;translate:0 -50%;left:max(24px,calc(50vw - 696px));width:148px;z-index:5;
+@media (min-width:1440px){
+  .toc{display:block;position:fixed;top:50%;translate:0 -50%;left:max(20px,calc(50vw - 696px));width:132px;z-index:5;
     opacity:0;pointer-events:none;transition:opacity .3s var(--ease-out)}
   .toc.on,.toc:focus-within{opacity:1;pointer-events:auto}
   .toc a{display:block;min-height:0;padding:6px 0 6px 14px;border-left:1px solid var(--line);font-size:13px;font-weight:500;line-height:1.3;
@@ -286,9 +293,8 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
 /* phones: a smaller pill tucked into the corner, so it never covers the loop's own words */
 @media (max-width:767px){.pill{left:8px;bottom:8px;min-height:22px;padding:3px 8px;font-size:11px}}
 
-/* Headings in Zalando Sans, our own type system (same face as the loops); body stays Inter */
-@font-face{font-family:'Zalando Sans';src:url('fonts/zalandosans/zalandosans-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
-:root{--field-dearly:#4F93E6;--field-analytics:#E4ECE6;--font-display:'Zalando Sans','Inter',system-ui,sans-serif}
+/* Headings: display face set below (Libre Baskerville); body stays Inter */
+:root{--field-dearly:#4F93E6;--field-analytics:#E4ECE6;--font-display:'Libre Baskerville',Georgia,serif}
 h1,h2,h3,.cards .name,.vis .ptitle{font-family:var(--font-display)}
 h1{font-weight:430;letter-spacing:-.04em}
 h2,h3{font-weight:450;letter-spacing:-.03em}
@@ -307,7 +313,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .flow .hrs,.stats .hrs{font-family:var(--font-display)}
 .toc a{color:var(--ink-3)}
 .runs{flex-wrap:nowrap;max-width:none}.runs i{width:2px;flex:none}
-.scroll{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.scroll.ovf{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
 @media (max-width:767px){.bscroll{overflow-x:auto}.bscroll .shot{width:640px;max-width:none}}
 .facts .ext{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}.facts .ext:hover{text-decoration-color:var(--ink)}
 .gtmstats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:32px 0 8px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -318,14 +324,19 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 :root{--font-display:'Libre Baskerville',Georgia,serif}
 h1,h2{font-weight:400}
 /* 12-06: paper grain over the whole page (as on rachelchen.tech): static fractal noise, multiplied in, never catches the pointer */
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.3;mix-blend-mode:multiply;background-size:240px auto;background-repeat:repeat;
+body{position:relative}body::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.3;mix-blend-mode:multiply;background-size:240px auto;background-repeat:repeat;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* 12-06f audit: calmer wraps, roomier phone titles */
+h1,h2,h3,.cap,.ptitle{text-wrap:balance}
+p,li{text-wrap:pretty}
+@media (max-width:767px){.hero h1{line-height:1.16}}
 </style>
 <script type="text/javascript">
   (function(c,l,a,r,i,t,y){
       c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      /* clarity after load */addEventListener('load',function(){setTimeout(function(){t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);},1200)});
   })(window, document, "clarity", "script", "xt8r81h0gs");
 </script>
 </head>
@@ -336,9 +347,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 <header class="hero" data-eval="hero">
   <article class="card" data-eval="card">
     <div class="media" data-eval="media">
-      <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="/loops/posters/verified-call.jpg?v=4"
+      <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="/loops/posters/verified-call.webp?v=5"
              aria-label="Verified Call: clicking the badge next to Alex Chen opens five checks that turn Verified one by one">
-        <source src="/loops/verified-call.mp4?v=4" type="video/mp4">
+        <source src="/loops/verified-call.mp4?v=5" type="video/mp4">
       </video>
     </div>
   </article>
@@ -668,8 +679,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
   <div class="cards">
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-live)">
-        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="/loops/posters/evertutor-live.jpg">
-          <source src="/loops/evertutor-live.mp4" type="video/mp4">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" data-poster="/loops/posters/evertutor-live.webp?v=5">
+          <source src="/loops/evertutor-live.mp4?v=5" type="video/mp4">
         </video>
       </div>
     </article>
@@ -678,8 +689,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-stressie)">
-        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="/loops/posters/stressie-v2.jpg">
-          <source src="/loops/stressie-v2.mp4" type="video/mp4">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" data-poster="/loops/posters/stressie-v2.webp?v=5">
+          <source src="/loops/stressie-v2.mp4?v=5" type="video/mp4">
         </video>
       </div>
     </article>
@@ -688,8 +699,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-dearly)">
-        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="/loops/posters/dearly.jpg">
-          <source src="/loops/dearly.mp4" type="video/mp4">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" data-poster="/loops/posters/dearly.webp?v=5">
+          <source src="/loops/dearly.mp4?v=5" type="video/mp4">
         </video>
       </div>
     </article>
@@ -698,18 +709,18 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:var(--field-studio)">
-        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="/loops/posters/evertutor-studio.jpg">
-          <source src="/loops/evertutor-studio.mp4" type="video/mp4">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" data-poster="/loops/posters/evertutor-studio.webp?v=5">
+          <source src="/loops/evertutor-studio.mp4?v=5" type="video/mp4">
         </video>
       </div>
     </article>
       <p class="name"><a class="cardlink" href="cs-evertutor.html#s-sol">EverTutor Studio</a></p>
-      <p class="line">The lesson tool that cut a lesson from 104 hours to about 4.</p>
+      <p class="line">The content tool that cut content creation from 104 hours to about 4.</p>
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media light" data-eval="media" style="background:var(--field-analytics)">
-        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" poster="/loops/posters/evertutor-analytics.jpg">
-          <source src="/loops/evertutor-analytics.mp4" type="video/mp4">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" data-poster="/loops/posters/evertutor-analytics.webp?v=5">
+          <source src="/loops/evertutor-analytics.mp4?v=5" type="video/mp4">
         </video>
       </div>
     </article>
@@ -718,8 +729,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
     <div class="cardwrap"><article class="card" data-eval="card">
       <div class="media" data-eval="media" style="background:#B7C4CC">
-        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1600" height="1000" poster="/loops/posters/golden-gate.jpg">
-          <source src="/loops/golden-gate.mp4" type="video/mp4">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1600" height="1000" data-poster="/loops/posters/golden-gate.webp?v=5">
+          <source src="/loops/golden-gate.mp4?v=5" type="video/mp4">
         </video>
       </div>
     </article>
@@ -815,9 +826,13 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 </script>
 <script>
 /* More work: loops play only while on screen, and load only when first near view */
-(function(){var vs=document.querySelectorAll('video[data-lazy]');if(!('IntersectionObserver' in window)){vs.forEach(function(v){v.preload='auto';v.play();});return;}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});},{rootMargin:'200px 0px'});
+(function(){var vs=document.querySelectorAll('video[data-lazy]');function arm(v){if(v.dataset.poster&&!v.getAttribute('poster'))v.poster=v.dataset.poster;}if(!('IntersectionObserver' in window)){vs.forEach(function(v){arm(v);v.preload='auto';v.play();});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){arm(v);v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});},{rootMargin:'200px 0px'});
 vs.forEach(function(v){io.observe(v);});})();
+</script>
+<script>
+/* fade the right edge only when a figure really scrolls sideways */
+(function(){var els=document.querySelectorAll('.scroll');function f(){els.forEach(function(e){e.classList.toggle('ovf',e.scrollWidth>e.clientWidth+2)})}f();addEventListener('resize',f);addEventListener('load',f);})();
 </script>
 </body>
 </html>

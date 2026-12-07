@@ -7,13 +7,47 @@
 # `export const config = { path: ... }`, which is why there is no [[redirects]]
 # block mapping /api/*. Adding one would shadow those declarations.
 #
-# No [[headers]] caching rules on purpose: the image filenames carry no
-# content hash, so an `immutable` policy would pin a replaced image in every
-# visitor's browser until the max-age ran out.
+# Caching (6 Dec 2026 audit): fonts and the orb bundle never change in place
+# (the orb is loaded with ?v= and its chunks are hashed), so they are cached
+# for a year. Media filenames carry no content hash, so they get one day plus a
+# week of stale-while-revalidate; bump the ?v= on a reference when a file is replaced.
 
 [build]
   publish = "."
   functions = "netlify/functions"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/orb/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/loops/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+[[headers]]
+  for = "/cs/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+[[headers]]
+  for = "/verified-call/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+[[headers]]
+  for = "/shorts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+[[headers]]
+  for = "/films-yt/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
 
 # Working notes live in the repo but are not pages: since publish = "." they'd otherwise be served.
 [[redirects]]
@@ -73,5 +107,17 @@
 [[redirects]]
   from = "/verified-call.html"
   to = "/cs-verified-call.html"
+  status = 301
+  force = true
+
+# 6 Dec 2026 audit: retired homepages land on the current one.
+[[redirects]]
+  from = "/hero-lab.html"
+  to = "/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/index-v6.html"
+  to = "/"
   status = 301
   force = true

@@ -14,15 +14,23 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { ConversationProvider, useConversation } from '@elevenlabs/react';
 import { VoiceOrb, PALETTES } from './components/voice-orb';
 import type { OrbParams, PaletteName, VoiceOrbState } from './components/voice-orb';
+// Type-only: the conversation layer (@elevenlabs/react + LiveKit) is fetched
+// on the first start() via dynamic import, never at page load.
+import type { ConvoApi, ConvoSnapshot, UiState } from './conversation';
 
-const AGENT_ID = 'agent_6001ky3xa8eded1r959raw2w6jth';
-
-type UiState =
-  | 'idle' | 'connecting' | 'listening' | 'user-speaking'
-  | 'thinking' | 'assistant-speaking' | 'mic-denied' | 'error';
+type ConvoModule = typeof import('./conversation');
+let convoPromise: Promise<ConvoModule> | null = null;
+function loadConversation(): Promise<ConvoModule> {
+  if (!convoPromise) {
+    convoPromise = import('./conversation').catch((e) => {
+      convoPromise = null; // let a later start() retry the fetch
+      throw e;
+    });
+  }
+  return convoPromise;
+}
 
 interface LiveOrbProps {
   palette?: PaletteName;
@@ -38,177 +46,92 @@ interface LiveOrbProps {
   }) => void;
 }
 
+const IDLE_SNAPSHOT: ConvoSnapshot = { uiState: 'idle', status: 'disconnected', micDenied: false, errorMsg: null };
+
+/**
+ * Shell: renders the orb visual right away and owns the public controls. The
+ * conversation layer mounts beside it (rendering nothing) once start() has
+ * loaded it, and reports its state back through onSnapshot.
+ */
 function LiveOrb({ palette = 'ember', size = 188, ui = true, debug = false, onState, controls }: LiveOrbProps) {
-  const [userSpeaking, setUserSpeaking] = useState(false);
-  const [thinking, setThinking] = useState(false);
-  const [micDenied, setMicDenied] = useState(false);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  // when did the VISITOR last express booking intent (their transcript)
-  const bookingIntentAtRef = useRef(0);
+  const [Host, setHost] = useState<ConvoModule['default'] | null>(null);
+  const [snap, setSnap] = useState<ConvoSnapshot>(IDLE_SNAPSHOT);
+  // start() requested; reads 'connecting' until the conversation layer
+  // reports a real (non-idle) state — covers the chunk fetch + mic probe.
+  const [pending, setPending] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const apiRef = useRef<ConvoApi | null>(null);
+  const mutedRef = useRef(false);
+  const startQueuedRef = useRef(false);
+  const aliveRef = useRef(true);
+  useEffect(() => { aliveRef.current = true; return () => { aliveRef.current = false; }; }, []);
 
-  const [micMuted, setMicMutedState] = useState(false);
-  const conversation = useConversation({
-    micMuted,
-    onConnect: () => setErrorMsg(null),
-    onError: (message: string) => setErrorMsg(message || 'Connection error'),
-    // Safety net for the open_scheduler client tool: small models often
-    // NARRATE the action ("let me get that scheduled") instead of calling
-    // the tool. If the agent's own words ask for an email, show the field
-    // anyway. showScheduler() no-ops when it's already up, so this and a
-    // real tool call can both fire — whichever lands first wins.
-    onMessage: ({ message, source }: { message: string; source: 'user' | 'ai' }) => {
-      if (!message) return;
-      const t = message.toLowerCase();
-      // Remember when the VISITOR expresses booking intent — the tool
-      // handler below refuses to open the field without it.
-      if (source === 'user') {
-        if (/\b(schedul\w*|book\w*|meeting|meet\b|calendar|(set|hop) (something |it |that )?up|call with)\b/.test(t) ||
-            /\b(talk|call|chat) (to|with) (bhanu|him|the real)/.test(t)) {
-          bookingIntentAtRef.current = Date.now();
-        }
-        return;
-      }
-      // The possessive is the gate: "YOUR email" means the agent is asking
-      // the visitor for their address. Merely OFFERING contact info
-      // ("you can email Bhanu at …") must never raise the field.
-      const asksForYourEmail = /\byour e-?mail( address)?\b/.test(t);
-      // \w* on the stems: a trailing \b would reject "scheduled"/"booking"
-      const aboutBooking = /\b(schedul\w*|book\w*|set (that|it|this) up|calendar|meeting|call)\b/.test(t);
-      const pointsAtField = /\b(below|field|box|card|type|enter|drop|pop)\b/.test(t);
-      if (asksForYourEmail && (aboutBooking || pointsAtField)) {
-        const bt = (window as unknown as { BhanuTalk?: { showScheduler?: () => void } }).BhanuTalk;
-        bt?.showScheduler?.();
-      }
-    },
-  });
-  const {
-    status,
-    isSpeaking,
-    startSession,
-    endSession,
-    sendContextualUpdate,
-    getOutputByteFrequencyData,
-    getInputVolume,
-  } = conversation;
+  const onSnapshot = useCallback((s: ConvoSnapshot) => {
+    setSnap(s);
+    if (s.uiState !== 'idle') setPending(false);
+  }, []);
 
-  const isSpeakingRef = useRef(isSpeaking);
-  isSpeakingRef.current = isSpeaking;
-  const statusRef = useRef(status);
-  statusRef.current = status;
-  const userSpeakingRef = useRef(false);
-  const thinkingRef = useRef(false);
-  const lastUserEndRef = useRef(0);
-
-  const getFrequencyData = useCallback((): Uint8Array | null => {
-    if (statusRef.current !== 'connected') return null;
-    try {
-      // The orb reacts ONLY to the agent's own voice. The visitor's mic
-      // still drives the user-speaking STATE (labels, captions) via the
-      // volume loop below, but never stirs the visual.
-      return isSpeakingRef.current ? getOutputByteFrequencyData() : null;
-    } catch {
-      return null;
+  const register = useCallback((api: ConvoApi) => {
+    apiRef.current = api;
+    api.setMuted(mutedRef.current); // a setMuted() made before load
+    if (startQueuedRef.current) {
+      startQueuedRef.current = false;
+      api.start();
     }
-  }, [getOutputByteFrequencyData]);
+  }, []);
 
-  // Mic-level loop: derives user-speaking (hysteresis) and a "thinking" window
-  // between the user finishing and the agent starting to speak.
-  useEffect(() => {
-    if (status !== 'connected') {
-      userSpeakingRef.current = false; thinkingRef.current = false;
-      setUserSpeaking(false); setThinking(false);
-      return;
-    }
-    let raf = 0;
-    const loop = () => {
-      raf = requestAnimationFrame(loop);
-      let v = 0;
-      try { v = getInputVolume(); } catch { v = 0; }
+  const start = useCallback(() => {
+    setLoadFailed(false);
+    if (apiRef.current) { apiRef.current.start(); return; }
+    startQueuedRef.current = true;
+    setPending(true);
+    loadConversation().then(
+      (m) => { if (aliveRef.current) setHost(() => m.default); },
+      () => {
+        if (!aliveRef.current) return;
+        startQueuedRef.current = false;
+        setPending(false);
+        setLoadFailed(true);
+      },
+    );
+  }, []);
 
-      if (isSpeakingRef.current) {
-        if (userSpeakingRef.current) { userSpeakingRef.current = false; setUserSpeaking(false); }
-        if (thinkingRef.current) { thinkingRef.current = false; setThinking(false); }
-        lastUserEndRef.current = 0;
-        return;
-      }
-      const cur = userSpeakingRef.current;
-      const next = cur ? v > 0.05 : v > 0.12;
-      if (next !== cur) {
-        userSpeakingRef.current = next;
-        setUserSpeaking(next);
-        if (cur && !next) lastUserEndRef.current = performance.now();
-      }
-      const th = !next && lastUserEndRef.current > 0 &&
-        performance.now() - lastUserEndRef.current < 7000;
-      if (th !== thinkingRef.current) { thinkingRef.current = th; setThinking(th); }
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [status, getInputVolume]);
+  const end = useCallback(() => {
+    startQueuedRef.current = false;
+    setPending(false);
+    const a = apiRef.current;
+    if (a) a.end();
+  }, []);
+
+  const getFrequencyData = useCallback(
+    (): Uint8Array | null => apiRef.current?.getFrequencyData() ?? null,
+    [],
+  );
 
   const uiState: UiState =
-    status === 'connecting' ? 'connecting'
-    : status === 'error' || errorMsg ? 'error'
-    : status === 'connected'
-      ? (isSpeaking ? 'assistant-speaking'
-        : userSpeaking ? 'user-speaking'
-        : thinking ? 'thinking'
-        : 'listening')
-      : micDenied ? 'mic-denied' : 'idle';
+    loadFailed ? 'error'
+    : pending && snap.uiState === 'idle' ? 'connecting'
+    : snap.uiState;
 
   const onStateRef = useRef(onState);
   onStateRef.current = onState;
   useEffect(() => { onStateRef.current?.(uiState); }, [uiState]);
 
-  const start = useCallback(async () => {
-    setMicDenied(false);
-    setErrorMsg(null);
-    try {
-      const probe = await navigator.mediaDevices.getUserMedia({ audio: true });
-      probe.getTracks().forEach((t) => t.stop());
-    } catch {
-      setMicDenied(true);
-      return;
-    }
-    startSession({
-      agentId: AGENT_ID,
-      connectionType: 'webrtc',
-      // Client tools the agent can call mid-conversation. The host page
-      // exposes window.BhanuTalk; the agent config must declare a client
-      // tool with the same name for the model to invoke it.
-      clientTools: {
-        open_scheduler: () => {
-          // Trigger-happy small models call tools out of context. The field
-          // only rises if the visitor asked to book within the last two
-          // minutes; otherwise the tool talks the agent back down.
-          const fresh = Date.now() - bookingIntentAtRef.current < 120000;
-          if (!fresh) {
-            return 'Do NOT schedule yet — the visitor has not asked to book a meeting. ' +
-              'Continue the conversation normally, and only call open_scheduler after ' +
-              'they explicitly ask to schedule a call or meeting.';
-          }
-          const bt = (window as unknown as { BhanuTalk?: { showScheduler?: () => void } }).BhanuTalk;
-          bt?.showScheduler?.();
-          return 'Scheduler shown — ask the visitor to type their email in the field below the orb.';
-        },
-      },
-    });
-  }, [startSession]);
-
   const controlsRef = useRef(controls);
   controlsRef.current = controls;
   useEffect(() => {
     controlsRef.current?.({
-      start: () => { void start(); },
-      end: () => { try { void endSession(); } catch { /* noop */ } },
+      start,
+      end,
       // Lets the host whisper facts to the agent mid-call without taking a
       // turn — e.g. "the visitor just submitted their email", so the agent
       // acknowledges instead of asking again.
-      sendContext: (text: string) => { try { sendContextualUpdate(text); } catch { /* noop */ } },
+      sendContext: (text: string) => { apiRef.current?.sendContext(text); },
       // Host mute toggle: the mic stays open but sends silence while muted.
-      setMuted: (m: boolean) => setMicMutedState(!!m),
+      // Remembered before the call so it applies once connected.
+      setMuted: (m: boolean) => { mutedRef.current = !!m; apiRef.current?.setMuted(!!m); },
     });
-  }, [start, endSession, sendContextualUpdate]);
+  }, [start, end]);
 
   // Orb visual: "thinking" borrows the connecting preset's faster autonomous
   // drift so processing reads as motion; everything else maps 1:1.
@@ -234,15 +157,21 @@ function LiveOrb({ palette = 'ember', size = 188, ui = true, debug = false, onSt
     />
   );
 
-  if (!ui) return orb;
+  const convo = Host
+    ? <Host initialMuted={mutedRef.current} onSnapshot={onSnapshot} register={register} />
+    : null;
+
+  if (!ui) return <>{orb}{convo}</>;
 
   /* legacy self-contained chrome (orb-as-button + caption) */
-  const connected = status === 'connected';
-  const connecting = status === 'connecting';
+  const connected = snap.status === 'connected';
+  const connecting = uiState === 'connecting';
+  const micDenied = snap.micDenied;
+  const errorMsg = loadFailed ? 'Connection error' : snap.errorMsg;
   const onActivate = () => {
     if (connecting) return;
-    if (connected) endSession();
-    else void start();
+    if (connected) end();
+    else start();
   };
   let caption: React.ReactNode;
   if (micDenied) caption = 'Enable microphone access, then tap again';
@@ -267,17 +196,14 @@ function LiveOrb({ palette = 'ember', size = 188, ui = true, debug = false, onSt
         {orb}
       </div>
       <span style={{ fontSize: 12.5, letterSpacing: '0.04em', opacity: 0.7 }}>{caption}</span>
+      {convo}
     </div>
   );
 }
 
 function mount(el: HTMLElement, opts: Omit<LiveOrbProps, never> = {}): Root {
   const root = createRoot(el);
-  root.render(
-    <ConversationProvider>
-      <LiveOrb {...opts} />
-    </ConversationProvider>,
-  );
+  root.render(<LiveOrb {...opts} />);
   return root;
 }
 
