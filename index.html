@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bhanu Kowshik · AI product designer who builds</title>
 <meta name="description" content="Bhanu Kowshik designs AI products and builds them too: Verified Call, EverTutor, Stressie and Dearly.">
+<link rel="preload" as="image" href="/loops/posters/verified-call.jpg?v=4" fetchpriority="high">
 <link rel="canonical" href="https://bhanu.build/">
-<link rel="icon" type="image/svg+xml" href="/favicon-dots.svg?v=6">
+<link rel="icon" type="image/svg+xml" href="/favicon-dots.svg?v=7">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/px/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/images/px/favicon-192.png">
 <link rel="apple-touch-icon" href="/images/px/favicon-180.png">
@@ -24,9 +25,16 @@
 <meta name="twitter:title" content="Bhanu Kowshik · AI product designer who builds">
 <meta name="twitter:description" content="Bhanu Kowshik designs AI products and builds them too: Verified Call, EverTutor, Stressie and Dearly.">
 <meta name="twitter:image" content="https://bhanu.build/images/og/home.jpg">
-<link rel="preload" href="fonts/zalandosans/zalandosans-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="preload" href="/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/libre-baskerville/lb-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* fonts hosted here (OFL): Inter + Libre Baskerville */
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/inter/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/inter/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/libre-baskerville/lb-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/libre-baskerville/lb-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Libre Baskerville';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/libre-baskerville/lb-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Libre Baskerville';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/libre-baskerville/lb-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+</style>
 <style>
 :root{
   --font-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -143,6 +151,9 @@ a{color:inherit;text-decoration:none}
 .grid{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;row-gap:64px}
 .card{display:block;color:var(--ink);opacity:0;translate:0 28px;transition:opacity .9s var(--ease-out),translate .9s var(--ease-out)}
 .card.in{opacity:1;translate:0 0}
+@keyframes cardrise{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+.card[style*="--o:1"],.card[style*="--o:2"]{animation:cardrise .9s var(--ease-out) .05s both}
+.card[style*="--o:2"]{animation-delay:.13s}
 .card.wide{grid-column:1 / -1}
 .ggnote{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;padding:0 8% 0 4%;opacity:0;translate:0 28px;transition:opacity .9s var(--ease-out) .08s,translate .9s var(--ease-out) .08s}
 .ggnote.in{opacity:1;translate:0 0}
@@ -229,9 +240,6 @@ a{color:inherit;text-decoration:none}
 .muted{color:var(--ink-3);font-size:16px}
 @media (max-width:767px){.foot{margin-top:96px}}
 
-/* Headings in Zalando Sans, our own type system (same face as the loops); body stays Inter */
-@font-face{font-family:'Zalando Sans';src:url('fonts/zalandosans/zalandosans-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
-:root{--font-display:'Zalando Sans','Inter',system-ui,sans-serif}
 .h1,.whead h2,.fun h2,.films h2,.foot h2,.cap b,.flist .fn,.chead b,.ccap{font-family:var(--font-display)}
 .h1{font-weight:430;letter-spacing:-.045em}
 .whead h2,.fun h2,.films h2,.foot h2{font-weight:450;letter-spacing:-.03em}
@@ -276,7 +284,7 @@ h1,h2,.h1{text-wrap:balance}
   .cap{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
   .hov .hn{font-family:var(--font-display);font-size:clamp(24px,2.3vw,34px);line-height:1.1;letter-spacing:-.03em;font-weight:450}
   .hov{display:grid;align-content:end;gap:6px;position:absolute;inset:0;z-index:1;padding:28px 28px 24px;color:#fff;pointer-events:none;
-    background:linear-gradient(to top,rgb(10 10 10 / .82) 0%,rgb(10 10 10 / .55) 38%,rgb(10 10 10 / 0) 72%);
+    background:linear-gradient(to top,rgb(10 10 10 / .86) 0%,rgb(10 10 10 / .64) 45%,rgb(10 10 10 / .42) 100%);
     opacity:0;transition:opacity .45s var(--ease-out)}
   .hov>*{opacity:0;translate:0 16px;filter:blur(4px);transition:opacity .5s var(--ease-out),translate .6s cubic-bezier(.2,.9,.25,1),filter .5s var(--ease-out)}
   .hov .hp{font-size:16px;line-height:1.35;font-weight:500;max-width:44ch}
@@ -308,7 +316,7 @@ body{font-size:15px;line-height:1.7;letter-spacing:0}
 .nav li a,.cp,.links a,.links button,.muted,.mtext p{font-size:15px}
 @media (min-width:1024px){.h1{font-size:clamp(30px,.25rem + 2.2vw,50px)}}
 /* 12-06: pixel portrait replaces the hero orb; Talk to me is a pill CTA under the headline */
-.top .portrait{display:block;width:180px;image-rendering:pixelated;justify-self:end;align-self:center;cursor:default;touch-action:pan-y}
+.top .portrait{display:block;aspect-ratio:1;height:auto;width:180px;image-rendering:pixelated;justify-self:end;align-self:center;cursor:default;touch-action:pan-y}
 .tcta{justify-self:start;margin-top:22px;margin-bottom:4px;cursor:pointer;color:var(--ink);font-family:var(--font-sans);font-size:15px;font-weight:500}
 .tcta{gap:10px;padding:0 18px 0 8px}.tcta .orbm{width:26px;height:26px;flex:none;display:inline-block;border-radius:50%}
 @media (max-width:1023px){.talk.tcta .orbm{width:26px;height:26px}}
@@ -366,7 +374,7 @@ body{font-size:16px;line-height:1.6;letter-spacing:-.006em}
 .call.open{transform:none;transition:transform .55s var(--ease-out),visibility 0s}
 body{transition:padding-right .55s var(--ease-out)}
 @media (min-width:1100px){html.calling body{padding-right:clamp(360px,30vw,440px)}html.calling .nav{transition:none}}
-@media (max-width:1099px){.call{box-shadow:none}.call.open{border-left-color:var(--line-strong)}}
+@media (max-width:1099px){.call{box-shadow:0 0 0 100vmax rgb(24 23 21 / .32)}.call.open{border-left-color:var(--line-strong)}}
 @media (max-width:600px){.call{width:100%;border-left:0;padding:16px 20px 18px}}
 .chead .who{font-size:14px}
 .x{width:36px;height:36px}
@@ -406,8 +414,8 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
 <script type="text/javascript">
   (function(c,l,a,r,i,t,y){
       c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      /* clarity after load */addEventListener('load',function(){setTimeout(function(){t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);},1200)});
   })(window, document, "clarity", "script", "xt8r81h0gs");
 </script>
 </head>
@@ -448,7 +456,7 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
 
         <a class="card tall" href="cs-verified-call.html" style="--o:1">
           <div class="media" style="background:var(--field-vc)">
-            <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="/loops/posters/verified-call.jpg?v=4">
+            <video aria-hidden="true" muted loop playsinline preload="none" width="1920" height="1200" poster="/loops/posters/verified-call.jpg?v=4">
               <source src="/loops/verified-call.mp4?v=4" type="video/mp4"></video>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
@@ -458,7 +466,7 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
 
         <a class="card" href="cs-stressie.html" style="--o:3">
           <div class="media" style="background:var(--field-stressie)">
-            <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="/loops/posters/stressie-v2.jpg">
+            <video aria-hidden="true" muted loop playsinline preload="none" width="1920" height="1200" poster="/loops/posters/stressie-v2.jpg">
               <source src="/loops/stressie-v2.mp4" type="video/mp4"></video>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
@@ -468,7 +476,7 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
 
         <a class="card tall" href="cs-evertutor.html#s-sol" style="--o:5">
           <div class="media" style="background:var(--field-studio)">
-            <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="/loops/posters/evertutor-studio.jpg">
+            <video aria-hidden="true" muted loop playsinline preload="none" width="1920" height="1200" poster="/loops/posters/evertutor-studio.jpg">
               <source src="/loops/evertutor-studio.mp4" type="video/mp4"></video>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
@@ -478,7 +486,7 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
 
         <a class="card" href="golden-gate.html" style="--o:7">
           <div class="media" style="background:var(--field-gg)">
-            <video aria-hidden="true" muted loop playsinline preload="metadata" width="1600" height="1000" poster="/loops/posters/golden-gate.jpg">
+            <video aria-hidden="true" muted loop playsinline preload="none" width="1600" height="1000" poster="/loops/posters/golden-gate.jpg">
               <source src="/loops/golden-gate.mp4" type="video/mp4"></video>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
@@ -490,7 +498,7 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
 
         <a class="card" href="cs-evertutor.html" style="--o:2">
           <div class="media" style="background:var(--field-live)">
-            <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="/loops/posters/evertutor-live.jpg">
+            <video aria-hidden="true" muted loop playsinline preload="none" width="1920" height="1200" poster="/loops/posters/evertutor-live.jpg">
               <source src="/loops/evertutor-live.mp4" type="video/mp4"></video>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
@@ -500,7 +508,7 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
 
         <a class="card tall" href="cs-dearly.html" style="--o:4">
           <div class="media" style="background:var(--field-dearly)">
-            <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="/loops/posters/dearly.jpg">
+            <video aria-hidden="true" muted loop playsinline preload="none" width="1920" height="1200" poster="/loops/posters/dearly.jpg">
               <source src="/loops/dearly.mp4" type="video/mp4"></video>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
@@ -510,7 +518,7 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
 
         <a class="card tall" href="cs-evertutor-analytics.html" style="--o:6">
           <div class="media" style="background:var(--field-analytics)">
-            <video aria-hidden="true" muted loop playsinline preload="metadata" width="1920" height="1200" poster="/loops/posters/evertutor-analytics.jpg">
+            <video aria-hidden="true" muted loop playsinline preload="none" width="1920" height="1200" poster="/loops/posters/evertutor-analytics.jpg">
               <source src="/loops/evertutor-analytics.mp4" type="video/mp4"></video>
             <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
@@ -633,8 +641,9 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
   <p class="cfoot">Voice cloned with ElevenLabs. It can be wrong; the case studies are the record.</p>
 </div>
 
-<script type="module" src="/orb/bhanu-orb.js?v=17"></script>
 <script src="/pixel-me.js?v=5" defer></script>
+<link rel="modulepreload" href="/orb/embed-C7MXfMdw.js">
+<script type="module" src="/orb/bhanu-orb.js?v=18"></script>
 <script>
 /* ── Talk to me ─────────────────────────────────────────────────────────────
    Hero: decorative orb (mountVisual, idle). Click: the call room opens, the orb flies from the hero to the
@@ -668,7 +677,7 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
     sLabel.textContent = LABEL[s] || '';
     sCap.textContent = CAP[s] || '';
     if (LIVE[s] && !wasLive){ t0 = performance.now(); timerEl.textContent = '0:00'; iv = setInterval(function(){ timerEl.textContent = clock(performance.now() - t0); }, 1000); }
-    if (!LIVE[s] && wasLive){ clearInterval(iv); iv = null; if (s === 'ended') sCap.textContent = 'You talked for ' + clock(performance.now() - t0) + '. Thanks for talking.'; }
+    if (!LIVE[s] && wasLive){ clearInterval(iv); iv = null; if (s === 'ended') sCap.textContent = (performance.now() - t0 > 1000 ? 'You talked for ' + clock(performance.now() - t0) + '. ' : '') + 'Thanks for talking.'; }
   }
 
   /* the orb flies from the hero to the centre */
@@ -745,10 +754,11 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
 </script>
 <script>
 (function(){
-  /* cards rise in once; each loop plays while it is on screen */
+  /* cards rise in once; each loop plays while it is on screen, started ~140ms apart so decoders don't spin up together */
+  var q = 0;
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){
     var v = e.target.querySelector('video');
-    if (e.isIntersecting){ e.target.classList.add('in'); if (v){ var p=v.play(); if(p&&p.catch)p.catch(function(){}); } }
+    if (e.isIntersecting){ e.target.classList.add('in'); if (v){ var d=(q++)*140; setTimeout(function(){ q=Math.max(0,q-1); v.preload='auto'; var p=v.play(); if(p&&p.catch)p.catch(function(){}); }, d); } }
     else if (v) v.pause();
   }); }, { threshold: 0.15 });
   document.querySelectorAll('.card,.ggnote').forEach(function(c){ io.observe(c); });

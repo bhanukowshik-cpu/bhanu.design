@@ -6,7 +6,7 @@
 <title>Golden Gate, 1:1 · Bhanu Kowshik</title>
 <meta name="description" content="The Golden Gate Bridge at true scale, built in Three.js. Watch it go up, chapter by chapter, from January 1933 to opening day.">
 <link rel="canonical" href="https://bhanu.build/golden-gate.html">
-<link rel="icon" type="image/svg+xml" href="/favicon-dots.svg?v=6">
+<link rel="icon" type="image/svg+xml" href="/favicon-dots.svg?v=7">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/px/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/images/px/favicon-192.png">
 <link rel="apple-touch-icon" href="/images/px/favicon-180.png">
@@ -162,8 +162,8 @@
 <script type="text/javascript">
   (function(c,l,a,r,i,t,y){
       c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      /* clarity after load */addEventListener('load',function(){setTimeout(function(){t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);},1200)});
   })(window, document, "clarity", "script", "xt8r81h0gs");
 </script>
 </head>

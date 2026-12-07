@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d">
   <title id="t">Where identity checks happen in hiring</title>
   <desc id="d">Apply and Screen are checked today with application signals and ID plus selfie. The interview call was unchecked until now. Verified Call checks there, inside the live call.</desc>
-  <rect width="1200" height="520" fill="#F5F4F1"/>
+  
   <!-- stage panels -->
   <polygon points="20,64 28,64 28,48 44,48 44,40 616,40 616,48 632,48 632,64 640,64 640,456 632,456 632,472 616,472 616,480 44,480 44,472 28,472 28,456 20,456" fill="#F3EEDF"/>
   <polygon points="670,64 678,64 678,48 694,48 694,40 1156,40 1156,48 1172,48 1172,64 1180,64 1180,456 1172,456 1172,472 1156,472 1156,480 694,480 694,472 678,472 678,456 670,456" fill="#E3EFE7"/>
