@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<!-- Renders one build layer of the real orb for orb-states.html. ?s=1..5
+     chrome --headless=new --mute-audio --window-size=600,600 --screenshot=s1.png "http://localhost:8080/proposals/orb-layers/render.html?s=1" -->
+<style>html,body{margin:0;width:600px;height:600px;background:#F6F6F4;overflow:hidden}#o{position:absolute;left:60px;top:60px;width:480px;height:480px}
+#o > div > div:not(:first-child){display:none!important} button{display:none!important} body.np [style*="position: fixed"]{display:none!important}</style></head><body><div id="o"></div>
+<script type="module" src="/orb/bhanu-orb.js?v=22"></script>
+<script>
+var OFF={fbmAmplitude:0,noiseAmplitude:0,fluidDisplacement:0,fluidColorOpacity:0,ringColorOpacity:0,idleRingSpin:0,contrast:0,saturation:1,grainOpacity:0};
+var S={1:OFF,2:Object.assign({},OFF,{fbmAmplitude:.66}),3:Object.assign({},OFF,{fbmAmplitude:.66,fluidDisplacement:.94}),4:Object.assign({},OFF,{fbmAmplitude:.66,fluidDisplacement:.94,ringColorOpacity:.65,idleRingSpin:1}),5:{}};
+if(!/panel/.test(location.search))document.body.className="np";
+var s=+(location.search.match(/s=(\d)/)||[0,5])[1];
+(function go(){ if(!(window.BhanuOrb&&window.BhanuOrb.mountLab)) return setTimeout(go,50);
+  window.BhanuOrb.mountLab(document.getElementById('o'),{size:480,panel:true,presets:[{name:'x',palette:'arctic',params:S[s]}]});
+  setTimeout(function(){ var b=[].slice.call(document.querySelectorAll('button')).find(function(x){return x.textContent==='assistant'}); if(b) b.click(); },300);
+})();
+</script></body></html>
