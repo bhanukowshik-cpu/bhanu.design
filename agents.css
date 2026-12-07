@@ -79,16 +79,16 @@
 }
 
 /* ── footer: commit grid, full bleed (data/commits.json via tools/commit-grid.py) ── */
-.sig{margin:72px 0 0;display:grid;gap:20px}
+.sig{margin:72px 0 0;display:grid;gap:20px;--ag-pass:#1A7551}
 .sig-grid{--n:53;--g:clamp(3px,.32vw,5px);display:grid;grid-auto-flow:column;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(7,auto);gap:var(--g);
   width:calc(var(--vw,100vw) - 2*var(--bleed));margin-left:calc((100% - var(--vw,100vw))/2 + var(--bleed));--bleed:clamp(16px,2.2vw,40px)}
 .sig-grid i{aspect-ratio:1;border-radius:clamp(2px,.22vw,4px);background:var(--l,var(--bg-alt));box-shadow:inset 0 0 0 1px rgba(24,23,21,.05);opacity:0;transform:scale(.5);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out),outline-color .15s;transition-delay:var(--d,0ms);outline:1.5px solid transparent;outline-offset:1px}
 .sig.on .sig-grid i{opacity:1;transform:none}
 .sig-grid i.f{visibility:hidden}
-.sig-grid i.l1{--l:color-mix(in oklab,var(--ink) 14%,var(--bg))}
-.sig-grid i.l2{--l:color-mix(in oklab,var(--ink) 32%,var(--bg))}
-.sig-grid i.l3{--l:color-mix(in oklab,var(--ink) 56%,var(--bg))}
-.sig-grid i.l4{--l:var(--ink)}
+.sig-grid i.l1{--l:color-mix(in oklab,var(--ag-pass) 22%,var(--bg))}
+.sig-grid i.l2{--l:color-mix(in oklab,var(--ag-pass) 46%,var(--bg))}
+.sig-grid i.l3{--l:color-mix(in oklab,var(--ag-pass) 74%,var(--bg))}
+.sig-grid i.l4{--l:var(--ag-pass)}
 .sig-grid i[data-n]:hover{outline-color:var(--ink)}
 .sig figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .sig figcaption b{font-family:var(--font-display);font-weight:400;font-size:22px;letter-spacing:-.02em;color:var(--ink);margin-right:4px}
