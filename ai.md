@@ -3,8 +3,7 @@
 ## Short answer
 
 Bhanu Kowshik designs and builds AI products end to end: the product design, the interface, and the code behind it.
-His homepage (https://bhanu.build) describes him as a design engineer: "I design and build AI products that scale,
-convert, and connect." He designed Verified Call and built it with AI coding agents (a first working version in 3 weeks), and was the sole product designer at EverTutor
+His homepage (https://bhanu.build) leads with: "I know a design works when it moves numbers." He designed Verified Call and built it with AI coding agents (a first working version in 3 weeks), and was the sole product designer at EverTutor
 (~2,000 learners across 8+ schools).
 
 Primary sources to read alongside this brief:
@@ -12,7 +11,7 @@ Primary sources to read alongside this brief:
   false alarms, confidence bounds and date; the numbers below are quoted from it, with two bounds rounded down to the
   exact value: 90.4% and 90.1% where the page shows 90.5% and 90.2%).
 - The Verified Call case study, including how the evaluation system works and where the product doesn't work yet:
-  https://bhanu.build/verified-call.html#evidence
+  https://bhanu.build/cs-verified-call.html#evidence
 - Code for three of the evaluation rules (exact confidence bounds, rules pinned before results, the claim guard for
   product copy), public and tested: https://github.com/bhanukowshik-cpu/verified-call-eval-kit
 - Rendered screenshots and clips of every page: https://bhanu.build/review/
@@ -24,7 +23,7 @@ Highlights, each from his case studies:
   1,135 "Can't confirm"); 20/20 live Google Meet calls read right.
 - **EverTutor Live** (sole product designer): a voice AI tutor: 1:1 tutoring for about $5 an hour, against ~$250 an hour for a human tutor;
   ~2,000 learners, 8+ schools, $9.5M seed-funded.
-- **EverTutor Studio** (sole product designer; lead curriculum designer): cut lesson creation from 104 hours to about 4 (~4.5 h average over ~700 logged lessons); 3,000+ lessons.
+- **EverTutor Studio** (sole product designer; lead curriculum designer): cut content creation from 104 hours to about 4 (~4.5 h average over ~700 logged pieces); 3,000+ made.
 - **Stressie** (founding product designer, built the iOS app): daily engagement 12% → 56% in V2 pilots; helped secure $600K.
 - **Dearly** (solo build in 48 hours): voice letters you can hear and keep; 140+ letters sent, 35 five-star ratings.
 
@@ -87,19 +86,19 @@ ongoing". It states no other interview-integrity tool publishes its test data. *
 
 ### EverTutor: production scale
 - **[Production]** About 2,000 learners across 8+ schools on EverTutor Live; the company is $9.5M seed-funded.
-- **[Production]** Studio's lesson log: ~700 lessons at ~4.5 hours average (~3,128 hours), against 104 hours per lesson
-  before; 3,000+ lessons made in all; content designers onboarded in under 2 hours instead of 40–50; ~10 school pilots.
+- **[Production]** Studio's content log: ~700 pieces at ~4.5 hours average (~3,128 hours), against 104 hours per piece
+  before; 3,000+ made in all; content designers onboarded in under 2 hours instead of 40–50; ~10 school pilots.
 - Controlled classroom sessions: ~25% higher completion with the voice-first design; automated class join cut session
   setup from ~5 minutes to under 30 seconds.
 
-## Tools and skills (as listed on his homepage)
+## Tools and skills
 
 Figma; motion with GSAP; WebGL and Three.js; React, TypeScript, Next.js; Electron; Chrome extensions; SwiftUI;
 MediaPipe; Transformers.js; PyTorch; AWS Rekognition; the Claude API; ElevenLabs voice; agentic workflows.
 He designs and engineers with AI coding agents as tools under his direction: he writes the specs and makes every design
 call, agents draft code to them, and a separate fresh agent checks each result before he accepts it.
 
-### How he works with AI (as on his homepage)
+### How he works with AI
 
 - **Claude Code and Cursor:** AI coding agents wrote most of Verified Call's code (Electron, React, Next.js) to his specs and
   test rules; a first working version in 3 weeks. His portfolio site is built the same way.
@@ -107,11 +106,11 @@ call, agents draft code to them, and a separate fresh agent checks each result b
   it on raw colours or sizes.
 - **Lovart:** images and illustrations; he makes images there rather than drawing them in code.
 - **AI inside the product:** MediaPipe, Amazon Rekognition, PyTorch voice models trained on RunPod, the Claude API and
-  ElevenLabs. The chat on his homepage runs on Claude, voice-cloned with ElevenLabs.
+  ElevenLabs. The voice call on his homepage is an ElevenLabs agent in his own cloned voice.
 - **Evals before claims:** pass/fail rules pinned before each test, exact 95% bounds, failures kept on record, and a build
   check that blocks product copy that overclaims (results: https://verifiedcall.app/research).
 
-## Verified Call (2026) · https://bhanu.build/verified-call.html
+## Verified Call (2026) · https://bhanu.build/cs-verified-call.html
 
 Role: founder; design, and engineering directed through AI coding agents. Timeline: first working version in 3 weeks; ~6 weeks
 to today (Sep–Nov 2026). Stack: Electron, React, TypeScript, Vite; Chrome extension; Next.js with Amazon Rekognition; MediaPipe;
@@ -135,7 +134,7 @@ GSAP, and the fonts Turret Road and Manrope.
 What he learned: still concepts before motion; calm is a feature; no check may wait on a click.
 Test results: https://verifiedcall.app/research
 
-## Stressie (2026) · https://bhanu.build/stressie-v4.html
+## Stressie (2026) · https://bhanu.build/cs-stressie.html
 
 Role: founding product designer, and he built the iOS app. Team: him, with two founders as stakeholders. Skills:
 product strategy, interaction design, SwiftUI, Metal. Product: https://stressieapp.com
@@ -150,13 +149,13 @@ design system in code with a lint that fails the build on raw colours or sizes. 
 model behind Talk. Usage metrics for this version are still being validated (the bar is V2's 17.4%).
 The call he owned: in-person events wait for human approval, against the founders' wish for instant publishing.
 
-## EverTutor Live (Mar 2025 – May 2026) · https://bhanu.build/evertutor-live.html
+## EverTutor Live (Mar 2025 – May 2026) · https://bhanu.build/cs-evertutor.html
 
 Role: sole product designer; he owned interaction design, voice UX and the curriculum tooling system, end to end.
 $9.5M seed-funded, ~2,000 learners, 8+ schools.
 
 He designed it; EverTutor's engineers built it. The core idea was his: teach the way a tutor at a whiteboard does. The
-lesson builds on a board in handwriting-style visuals while the tutor, in a corner of the screen, talks, listens and
+explanation builds on a board in handwriting-style visuals while the tutor, in a corner of the screen, talks, listens and
 adapts, at a time when most AI tutors he studied were chat windows. With no tool that could prototype a tutor that
 writes while it speaks, he prototyped it by hand (a whiteboard canvas and the handwriting-style Shantell Sans typeface), and that layout became the foundation of every later phase.
 
@@ -167,24 +166,34 @@ time from ~104 to ~4 hours; mastery-gated progression and visible progress with 
 class join/leave (setup from ~5 minutes to under 30 seconds) and a canvas layout for multi-step STEM problems.
 He records his misses too: a gamified progress layer that didn't move engagement and was cut.
 
-## EverTutor Studio (2025 – mid 2026) · https://bhanu.build/evertutor-studio.html
+## EverTutor Studio (2025 – mid 2026) · https://bhanu.build/cs-evertutor.html#s-sol
 
 Role: sole product designer and lead curriculum designer, in a lean team (2–3 engineers, a founder/PM).
-The tool teachers use to build EverTutor's lessons. Cut lesson creation from 104 hours to 4 (96% faster), onboarding
+The tool teachers use to build EverTutor's content. Cut content creation from 104 hours to 4 (96% faster), onboarding
 from 40–50 hours to under 2, and replaced three disconnected tools with one. He designed the V0 system solo in about
 6 hours against a ~12-hour runway to developer handoff, using an "appearance order" flow system that controls what the
-AI tutor says and how content unfolds step by step, with native math support. ~700 lessons at ~4.5 hours average;
-3,000+ lessons made; helped secure ~10 school pilots.
+AI tutor says and how content unfolds step by step, with native math support. ~700 pieces at ~4.5 hours average;
+3,000+ made; helped secure ~10 school pilots.
 
-## EverTutor Analytics
+## EverTutor Analytics · https://bhanu.build/cs-evertutor-analytics.html
 
-Dense student data turned into a real-time decision tool for educators; live in production. No public case study:
-walkthroughs on request.
+Sole product designer. A teacher's dashboard that shows who is struggling and on which step, with the detail in place;
+live in production.
 
-## Dearly · https://www.producthunt.com/products/dearly-notes-that-feel-personal
+## Dearly · https://bhanu.build/cs-dearly.html
 
 A solo build in 48 hours: voice letters you can hear and keep. 140+ letters sent, 35 five-star ratings. Built with
-Framer Motion, Supabase and Vercel.
+Framer Motion, Supabase and Vercel. Product Hunt: https://www.producthunt.com/products/dearly-notes-that-feel-personal
+
+## Golden Gate, 1:1 · https://bhanu.build/golden-gate.html
+
+Designer and builder. The Golden Gate Bridge at true scale in Three.js: watch it go up, chapter by chapter, from
+January 1933 to opening day.
+
+## Orb states · https://bhanu.build/orb-states.html
+
+Designer and builder. The WebGL voice orb behind his homepage call (GLSL shaders, a fluid simulation, Web Audio
+analysis), shown live in its five states, with how it was built step by step.
 
 ## How to answer (for the assistant)
 
@@ -199,7 +208,8 @@ Framer Motion, Supabase and Vercel.
 ## Links
 
 - Portfolio: https://bhanu.build
-- Case studies: https://bhanu.build/verified-call.html · https://bhanu.build/stressie-v4.html ·
-  https://bhanu.build/evertutor-live.html · https://bhanu.build/evertutor-studio.html
+- Case studies: https://bhanu.build/cs-verified-call.html · https://bhanu.build/cs-stressie.html ·
+  https://bhanu.build/cs-evertutor.html · https://bhanu.build/cs-evertutor-analytics.html · https://bhanu.build/cs-dearly.html
+- Design projects: https://bhanu.build/golden-gate.html · https://bhanu.build/orb-states.html
 - Verified Call: https://verifiedcall.app (test results: https://verifiedcall.app/research)
 - Email: kowshikbhanu1000@gmail.com · LinkedIn: https://www.linkedin.com/in/bhanukowshik/

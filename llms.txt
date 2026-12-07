@@ -10,14 +10,21 @@ Start with the brief: it summarises every project and labels how each claim was 
 - [Verified Call evaluation kit](https://github.com/bhanukowshik-cpu/verified-call-eval-kit): public, tested code for three of the evaluation rules (exact confidence bounds, rule pinning, claim guard).
 
 ## Case studies
-- [Verified Call](https://bhanu.build/verified-call.html): founder; designed it and built it with AI coding agents. Checks the person on a video interview (real camera, same person, no hidden AI tool): a Mac and Windows app that checks the candidate and a panel inside Google Meet for the interviewer. First working version in 3 weeks; closed beta open to 20 companies, in talks with 5 hiring teams, no live interviews yet.
-- [Stressie](https://bhanu.build/stressie-v4.html): founding product designer; designed in Figma and built the iOS app in SwiftUI. A stress check-in that pays for your evening; daily engagement 12% to 56% in V2 pilots.
-- [EverTutor Live](https://bhanu.build/evertutor-live.html): sole product designer. A real-time voice AI tutor: 1:1 tutoring for about $5 an hour, against ~$250 an hour for a human tutor.
-- [EverTutor Studio](https://bhanu.build/evertutor-studio.html): sole product designer and lead curriculum designer. The authoring tool that cut lesson creation from 104 hours to 4.
+- [Verified Call](https://bhanu.build/cs-verified-call.html): founder; designed it and built it with AI coding agents. Checks the person on a video interview (real camera, same person, no hidden AI tool): a Mac and Windows app that checks the candidate and a panel inside Google Meet for the interviewer. First working version in 3 weeks; closed beta open to 20 companies, in talks with 5 hiring teams, no live interviews yet.
+- [Stressie](https://bhanu.build/cs-stressie.html): founding product designer; designed in Figma and built the iOS app in SwiftUI. A stress check-in that pays for your evening; daily engagement 12% to 56% in V2 pilots.
+- [EverTutor Live](https://bhanu.build/cs-evertutor.html): sole product designer. A real-time voice AI tutor: 1:1 tutoring for about $5 an hour, against ~$250 an hour for a human tutor.
+- [EverTutor Studio](https://bhanu.build/cs-evertutor.html#s-sol): sole product designer and lead curriculum designer. The authoring tool that cut content creation from 104 hours to 4.
+
+- [EverTutor Analytics](https://bhanu.build/cs-evertutor-analytics.html): sole product designer. A teacher's dashboard that shows who is struggling and on which step.
+- [Dearly](https://bhanu.build/cs-dearly.html): designed and built alone. Letters in his own drawn handwriting, with a voice note and a photo.
+
+## Design projects
+- [Golden Gate, 1:1](https://bhanu.build/golden-gate.html): the bridge at true scale in Three.js, built again from 1933 to opening day.
+- [Orb states](https://bhanu.build/orb-states.html): the WebGL voice orb behind the homepage call, live in its five states, with how it was built.
 
 ## Visuals
 - [Visual review pack](https://bhanu.build/review/): rendered screenshots and short clips of every page at desktop and phone sizes, for reviewers who cannot render the site's WebGL, video and motion. Markdown version: https://bhanu.build/review/README.md
 
 ## Other
-- [Homepage](https://bhanu.build/): the portfolio itself (painted San Francisco scenes, WebGL and video; heavy for text-only readers, so use the links above).
-- Contact: see the contact section of the homepage (https://bhanu.build/#contactSection) or LinkedIn (https://www.linkedin.com/in/bhanukowshik/).
+- [Homepage](https://bhanu.build/): the portfolio itself: project films, a talking pixel portrait that starts a voice call with his AI, and the links above.
+- Contact: see the contact section of the homepage (https://bhanu.build/#contact) or LinkedIn (https://www.linkedin.com/in/bhanukowshik/).
