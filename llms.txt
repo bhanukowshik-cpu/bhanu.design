@@ -22,9 +22,6 @@ Start with the brief: it summarises every project and labels how each claim was 
 - [Golden Gate, 1:1](https://bhanu.build/golden-gate.html): the bridge at true scale in Three.js, built again from 1933 to opening day.
 - [Orb states](https://bhanu.build/orb-states.html): the WebGL voice orb behind the homepage call, live in its five states, with how it was built.
 
-## Visuals
-- [Visual review pack](https://bhanu.build/review/): rendered screenshots and short clips of every page at desktop and phone sizes, for reviewers who cannot render the site's WebGL, video and motion. Markdown version: https://bhanu.build/review/README.md
-
 ## Other
 - [Homepage](https://bhanu.build/): the portfolio itself: project films, a talking pixel portrait that starts a voice call with his AI, and the links above.
 - Contact: see the contact section of the homepage (https://bhanu.build/#contact) or LinkedIn (https://www.linkedin.com/in/bhanukowshik/).

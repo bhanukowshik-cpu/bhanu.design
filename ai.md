@@ -14,12 +14,11 @@ Primary sources to read alongside this brief:
   https://bhanu.build/cs-verified-call.html#evidence
 - Code for three of the evaluation rules (exact confidence bounds, rules pinned before results, the claim guard for
   product copy), public and tested: https://github.com/bhanukowshik-cpu/verified-call-eval-kit
-- Rendered screenshots and clips of every page: https://bhanu.build/review/
 
 Highlights, each from his case studies:
 - **Verified Call** (founder; designed it and directed AI coding agents that wrote most of the code): checks that the person on a
   video interview is on a real camera, stays the same person, and isn't using a hidden AI tool. First working version in 3 weeks,
-  ~6 weeks to today. Closed beta open to 20 companies; in talks with 5 hiring teams; no live interviews yet. published tests: each of 4 hidden AI tools caught in 30/30 tries; 0/3,990 face swaps got through (2,855 flagged,
+  ~6 weeks to today. Closed beta; 7–9 demo calls (Nov 20 – Dec 4); 1 pilot agreed verbally, starting January; 0 paid so far; no live interviews yet. Published tests: each of 4 hidden AI tools caught in 30/30 tries; 0/3,990 face swaps got through (2,855 flagged,
   1,135 "Can't confirm"); 20/20 live Google Meet calls read right.
 - **EverTutor Live** (sole product designer): a voice AI tutor: 1:1 tutoring for about $5 an hour, against ~$250 an hour for a human tutor;
   ~2,000 learners, 8+ schools, $9.5M seed-funded.
@@ -31,10 +30,8 @@ Contact: kowshikbhanu1000@gmail.com · LinkedIn: https://www.linkedin.com/in/bha
 
 ## Visuals
 
-The site's paintings, films and product interfaces don't come through as text. Rendered screenshots of every page at desktop
-and phone sizes, with captions, are at https://bhanu.build/review/ (Markdown with direct image links:
-https://bhanu.build/review/README.md; PDF: https://bhanu.build/review/bhanu-build-visual-review.pdf). Use them to judge visual
-and interaction craft.
+The site's product films and interfaces don't come through as text. Each case study shows the real product screens and
+recorded loops; open the pages in a browser to judge visual and interaction craft.
 
 ## Evidence, and how each claim was measured
 
@@ -60,13 +57,13 @@ ongoing". It states no other interview-integrity tool publishes its test data. *
 - **Face swaps:** on public research video of 70 people the team never saw while building, 0 of 3,990 sessions with
   someone else's face got through (2,855 flagged, 1,135 ended "Can't confirm" because the face was too small); the
   real person was cleared in 99.2% (962 of 970; at least 98.5% at 95% confidence). October 1, 2026.
-- Closed beta open to 20 companies; in conversations with 5 hiring teams; no live interviews yet [Self-reported]. A first
+- Closed beta; 7–9 demo calls (Nov 20 – Dec 4); 1 pilot agreed verbally, starting January; 0 paid so far; no live interviews yet. [Self-reported]. A first
   working version in 3 weeks, ~6 weeks to today; AI coding agents wrote most of the code to his specs and pre-registered
   evaluation rules; a separate fresh agent checked each result before he accepted it.
 - Speed and cost [Published method, project reports, Sep 30 2026]: a mid-call switch to camera software caught within 4.66 s
   (Mac) / 5.34 s (Windows) at the 95th percentile; the camera check uses 1.27% / 0.57% CPU. Signed records: 80 of 80 forged
   or altered records rejected.
-- Red team (Oct 17 2026): 17 self-attacks, 6 still get through (capture cards cloning a real camera, relayed video, a second
+- Red team (Oct 17 2026): 15 self-attacks, 7 still get through (capture cards cloning a real camera, relayed video, a second
   computer, camera-off join, a copied Windows signing key, a renamed unhidden helper app).
 - Evaluation system: pass/fail rules pinned (sha256) before tests; sealed and held-out data; a separate verifier is the only
   one who opens sealed data; exact 95% bounds; failures kept on record; a build check blocks product copy that overclaims.
@@ -113,7 +110,7 @@ call, agents draft code to them, and a separate fresh agent checks each result b
 ## Verified Call (2026) · https://bhanu.build/cs-verified-call.html
 
 Role: founder; design, and engineering directed through AI coding agents. Timeline: first working version in 3 weeks; ~6 weeks
-to today (Sep–Nov 2026). Stack: Electron, React, TypeScript, Vite; Chrome extension; Next.js with Amazon Rekognition; MediaPipe;
+to today (Sep 2026 – present). Stack: Electron, React, TypeScript, Vite; Chrome extension; Next.js with Amazon Rekognition; MediaPipe;
 Swift (Mac) and Python (Windows, Linux) probes. Product: https://verifiedcall.app
 
 Verified Call checks that the person on a video interview is the real candidate, answering on their own. He built it
@@ -149,7 +146,7 @@ design system in code with a lint that fails the build on raw colours or sizes. 
 model behind Talk. Usage metrics for this version are still being validated (the bar is V2's 17.4%).
 The call he owned: in-person events wait for human approval, against the founders' wish for instant publishing.
 
-## EverTutor Live (Mar 2025 – May 2026) · https://bhanu.build/cs-evertutor.html
+## EverTutor Live (Dec 2024 – May 2026) · https://bhanu.build/cs-evertutor.html
 
 Role: sole product designer; he owned interaction design, voice UX and the curriculum tooling system, end to end.
 $9.5M seed-funded, ~2,000 learners, 8+ schools.
