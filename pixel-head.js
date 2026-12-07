@@ -114,7 +114,7 @@
       var p = { gx: x, gy: y, c0: COL[k], t: c, r: [c[0], c[1], c[2]], snap: (y === 9 && (k === 'L' || k === 'E')) || ((y === 13 || y === 14) && x >= 6 && x <= 10) };
       px.push(p); at[x + ',' + y] = p;
     }); });
-    var unit = 1, ratio = 1, oy = 0, rot = 0, poseWas = '';
+    var unit = 1, ratio = 1, oy = 0, rot = 0, poseWas = '', du = 1, ox0 = 0, oy0 = 0;   // du = one square in whole device pixels, so every column is the same width
     canvas.style.transformOrigin = C.tiltPivot;
     function pose() {                                            // tilt and nod move the element, so every square stays a crisp square that is turned
       var t = oy || rot ? 'translateY(' + oy + 'px) rotate(' + rot.toFixed(2) + 'deg)' : '';
@@ -128,16 +128,18 @@
     }
     function fit() {
       ratio = window.devicePixelRatio || 1;
-      var w = canvas.clientWidth; if (!w) return; unit = w / cols;
+      var w = canvas.clientWidth; if (!w) return;
       canvas.width = Math.round(w * ratio); canvas.height = Math.round(w * rows / cols * ratio);
+      du = Math.max(1, Math.floor(Math.min(canvas.width / cols, canvas.height / rows))); unit = du / ratio;
+      ox0 = Math.floor((canvas.width - du * cols) / 2); oy0 = Math.floor((canvas.height - du * rows) / 2);
       paint();
     }
     function paint() {
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      ctx.clearRect(0, 0, canvas.width / ratio, canvas.height / ratio);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
       px.forEach(function (p) {
         ctx.fillStyle = 'rgb(' + (p.r[0] | 0) + ',' + (p.r[1] | 0) + ',' + (p.r[2] | 0) + ')';
-        ctx.fillRect((p.gx + PAD) * unit, (p.gy + PAD) * unit, unit + 0.5, unit + 0.5);
+        ctx.fillRect(ox0 + (p.gx + PAD) * du, oy0 + (p.gy + PAD) * du, du, du);
       });
     }
 
@@ -398,7 +400,26 @@
   function settle() {
     quiet(); say(INVITE);
     if (scrollY > AWAY) { folded = true; return; }
-    folded = false; btn.classList.add('open', 'nofx', 'txt');
+    folded = false; btn.classList.add('open', 'nofx', 'txt'); nap(SHOW);
+  }
+
+  /* the invitation doesn't stay up: it shows for SHOW ms, folds away, and peeks back for SHOW ms every GAP ms
+     (only at the top of the page, never during a call). Hovering the head brings it out and holds it. */
+  var SHOW = 7000, GAP = 25000, napT = null, hovered = false;
+  function idle() { return !inRoom && !ending && scrollY <= AWAY; }
+  function nap(ms) { clearTimeout(napT); napT = setTimeout(tuck, ms); }
+  function tuck() {
+    clearTimeout(napT);
+    if (!idle()) return;
+    if (hovered || btn.classList.contains('typing')) { nap(SHOW); return; }
+    if (!folded) fold();
+    napT = setTimeout(peek, GAP);
+  }
+  function peek() {
+    clearTimeout(napT);
+    if (!idle()) return;
+    if (folded) { say(INVITE); unfold(true); H.speak(true); setTimeout(function () { H.speak(false); }, 500); }
+    nap(SHOW);
   }
 
   var seen = false; try { seen = sessionStorage.getItem('talkhead-greeted') === '1'; } catch (e) {}
@@ -411,7 +432,7 @@
       H.look(0); H.smileFor(2600);
       unfold(false, function () {
         btn.classList.add('txt');
-        type(HELLO, function () { timer = setTimeout(function () { btn.classList.add('ready'); type(INVITE); }, 600); });
+        type(HELLO, function () { timer = setTimeout(function () { btn.classList.add('ready'); type(INVITE, function () { nap(SHOW); }); }, 600); });
       });
     }, 300);
   }
@@ -420,16 +441,17 @@
   addEventListener('scroll', function () {
     if (ending) return;
     var away = scrollY > AWAY;
+    if (away) clearTimeout(napT);
     if (away && !folded) {
       quiet();
       fold(function () { if (!inRoom) say(INVITE); });
       H.rest();                                     // the head's loop stops past the threshold: settle its face to neutral first
-    } else if (!away && folded && !(inRoom && !beside())) unfold(true);
+    } else if (!away && folded && !(inRoom && !beside())) { if (inRoom) unfold(true); else if (!ending) peek(); }
   }, { passive: true });
 
   /* hover, focus */
-  btn.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') H.hover(true); });
-  btn.addEventListener('pointerleave', function () { H.hover(false); });
+  btn.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { H.hover(true); hovered = true; if (folded && idle()) peek(); } });
+  btn.addEventListener('pointerleave', function () { H.hover(false); if (hovered) { hovered = false; if (idle() && !folded) nap(2500); } });
   btn.addEventListener('focus', function () { if (btn.matches(':focus-visible')) H.hover(true); });
   btn.addEventListener('blur', function () { H.hover(false); });
 
@@ -439,7 +461,7 @@
   window.TalkHead = {
     room: function (open, text) {
       if (open === inRoom) return;
-      inRoom = open; ending = false; quiet(); drop();
+      inRoom = open; ending = false; quiet(); drop(); clearTimeout(napT);
       btn.setAttribute('aria-label', open ? LABEL.call : LABEL.idle);
       if (open) {
         H.pause(!beside());
@@ -450,10 +472,10 @@
       } else {
         H.pause(false);
         var back = function () { say(INVITE); subText(); btn.classList.remove('incall'); };
-        if (folded || !btn.classList.contains('incall')) { back(); if (folded && scrollY <= AWAY) unfold(true); return; }
+        if (folded || !btn.classList.contains('incall')) { back(); if (folded && scrollY <= AWAY) unfold(true); nap(SHOW); return; }
         ending = true; H.smileFor(2000);
         fadeSay('Good talking to you.', function () { subText(); btn.classList.remove('incall'); });
-        timer = setTimeout(function () { fold(function () { back(); ending = false; if (scrollY <= AWAY) unfold(true); }); }, 2000);
+        timer = setTimeout(function () { fold(function () { back(); ending = false; napT = setTimeout(peek, GAP); }); }, 2000);
       }
     },
     status: function (text, live) {
