@@ -122,8 +122,9 @@ export default async (req) => {
     return json({ error: 'The build log is unreachable: ' + e.message }, 502);
   }
   if (!upstream.ok) {
-    const text = await upstream.text();
-    return new Response(text, { status: upstream.status, headers: { 'content-type': 'application/json', ...CORS } });
+    /* Log the real reason for the owner; never show a visitor billing or key errors. */
+    console.error('ask upstream', upstream.status, (await upstream.text()).slice(0, 300));
+    return json({ error: 'The build log is offline right now. Try again in a minute.' }, 503);
   }
 
   /* One sources event first, then Anthropic's SSE unchanged. */

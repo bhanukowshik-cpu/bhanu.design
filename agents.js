@@ -127,9 +127,11 @@
             blockCites.forEach(function (n) { var s = document.createElement('sup'); s.textContent = n + 1; block.appendChild(s); });
             block = null;
           } else if (d.type === 'message_delta' && d.delta && d.delta.stop_reason) stop = d.delta.stop_reason;
+          else if (d.type === 'error') stop = 'error';
         });
       }
       ans.classList.remove('typing');
+      if (stop === 'error') { say('The build log is offline right now. Try again in a minute.'); return; }
       if (stop === 'refusal' || !ans.textContent.trim()) { say('That one is outside the build log. Try asking how the agents checked each other.'); return; }
       cited.sort(function (a, b) { return a - b; }).forEach(function (n, k) {
         var s = sources[n]; if (!s) return;
