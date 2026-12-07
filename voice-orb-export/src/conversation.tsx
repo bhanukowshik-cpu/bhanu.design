@@ -27,6 +27,8 @@ export interface ConvoApi {
   sendContext: (text: string) => void;
   setMuted: (muted: boolean) => void;
   getFrequencyData: () => Uint8Array | null;
+  /** visitor's mic level 0..1 while connected (drives the pixel head's listening pose) */
+  getInputLevel: () => number;
 }
 
 export interface ConversationHostProps {
@@ -209,8 +211,9 @@ function Bridge({ initialMuted, onSnapshot, register }: ConversationHostProps) {
       // Host mute toggle: the mic stays open but sends silence while muted.
       setMuted: (m: boolean) => setMicMutedState(!!m),
       getFrequencyData,
+      getInputLevel: () => { if (statusRef.current !== 'connected') return 0; try { return getInputVolume(); } catch { return 0; } },
     });
-  }, [start, endSession, sendContextualUpdate, getFrequencyData]);
+  }, [start, endSession, sendContextualUpdate, getFrequencyData, getInputVolume]);
 
   return null;
 }

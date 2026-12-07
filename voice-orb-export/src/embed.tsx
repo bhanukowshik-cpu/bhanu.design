@@ -36,6 +36,8 @@ interface LiveOrbProps {
   palette?: PaletteName;
   size?: number;
   ui?: boolean;
+  /** false: no orb drawn, conversation only (the homepage's pixel head is the visual) */
+  visual?: boolean;
   debug?: boolean;
   onState?: (state: UiState) => void;
   controls?: (api: {
@@ -43,6 +45,10 @@ interface LiveOrbProps {
     end: () => void;
     sendContext?: (text: string) => void;
     setMuted?: (muted: boolean) => void;
+    /** the agent's voice spectrum while it speaks (null otherwise): drives the pixel head's mouth */
+    getFrequencyData?: () => Uint8Array | null;
+    /** the visitor's mic level 0..1 */
+    getInputLevel?: () => number;
   }) => void;
 }
 
@@ -53,7 +59,7 @@ const IDLE_SNAPSHOT: ConvoSnapshot = { uiState: 'idle', status: 'disconnected', 
  * conversation layer mounts beside it (rendering nothing) once start() has
  * loaded it, and reports its state back through onSnapshot.
  */
-function LiveOrb({ palette = 'ember', size = 188, ui = true, debug = false, onState, controls }: LiveOrbProps) {
+function LiveOrb({ palette = 'ember', size = 188, ui = true, visual = true, debug = false, onState, controls }: LiveOrbProps) {
   const [Host, setHost] = useState<ConvoModule['default'] | null>(null);
   const [snap, setSnap] = useState<ConvoSnapshot>(IDLE_SNAPSHOT);
   // start() requested; reads 'connecting' until the conversation layer
@@ -130,6 +136,8 @@ function LiveOrb({ palette = 'ember', size = 188, ui = true, debug = false, onSt
       // Host mute toggle: the mic stays open but sends silence while muted.
       // Remembered before the call so it applies once connected.
       setMuted: (m: boolean) => { mutedRef.current = !!m; apiRef.current?.setMuted(!!m); },
+      getFrequencyData: () => apiRef.current?.getFrequencyData() ?? null,
+      getInputLevel: () => apiRef.current?.getInputLevel() ?? 0,
     });
   }, [start, end]);
 
@@ -161,7 +169,7 @@ function LiveOrb({ palette = 'ember', size = 188, ui = true, debug = false, onSt
     ? <Host initialMuted={mutedRef.current} onSnapshot={onSnapshot} register={register} />
     : null;
 
-  if (!ui) return <>{orb}{convo}</>;
+  if (!ui) return <>{visual ? orb : null}{convo}</>;
 
   /* legacy self-contained chrome (orb-as-button + caption) */
   const connected = snap.status === 'connected';
@@ -217,18 +225,22 @@ function mountVisual(
     simulate?: 'user' | 'assistant' | null;
     debug?: boolean;
   } = {},
-): Root {
+): Root & { update: (next: Partial<typeof opts>) => void } {
   const root = createRoot(el);
-  root.render(
+  let cur = { ...opts };
+  const draw = () => root.render(
     <VoiceOrb
-      state={opts.state ?? 'idle'}
-      simulate={opts.simulate ?? null}
-      palette={opts.palette ? PALETTES[opts.palette] : undefined}
-      size={opts.size ?? 300}
-      debug={opts.debug ?? false}
+      state={cur.state ?? 'idle'}
+      simulate={cur.simulate ?? null}
+      palette={cur.palette ? PALETTES[cur.palette] : undefined}
+      size={cur.size ?? 300}
+      debug={cur.debug ?? false}
     />,
   );
-  return root;
+  draw();
+  // change state (or simulate) on the same live orb, so it moves between states
+  // the way it does in a call instead of remounting
+  return Object.assign(root, { update: (next: Partial<typeof opts>) => { cur = { ...cur, ...next }; draw(); } });
 }
 
 /* ── standalone tuning lab — one orb, panel open, a strip to poke it ────── */

@@ -3,7 +3,7 @@
    - Copy: the prompt, a line, then the whole brief (for assistants that can't open links).
    - ▾: choose ChatGPT, Claude, Gemini, Perplexity or Grok (remembered), "Copy text" for any AI, or "Open in" the chosen
      one with the prompt filled in (Gemini takes no prompt in its link, so it copies the prompt first).
-   Mount: <div data-ask-ai data-focus="the Verified Call case study"></div>. Styles: ask-ai.css.
+   Mount: <div data-ask-ai data-focus="the Verified Call case study"></div> (data-label="…" fixes the button's words). Styles: ask-ai.css.
    Safari: the copy hands the clipboard a pending ClipboardItem inside the click, so it keeps the gesture while the
    brief is still loading; then writeText, then execCommand, then a select-it-yourself box. */
 (function () {
@@ -82,11 +82,11 @@
   var EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 
   mounts.forEach(function (m) {
-    var focus = m.getAttribute('data-focus') || '', id = 'aaiMenu' + (++uid);
+    var focus = m.getAttribute('data-focus') || '', label = m.getAttribute('data-label'), id = 'aaiMenu' + (++uid);
     m.classList.add('aai'); m.dataset.state = 'idle';
     m.innerHTML =
       '<button class="aai-copy" type="button">' + ICON +
-        '<span class="aai-idle">Copy for <span class="aai-name"></span></span><span class="aai-done" aria-hidden="true">' + CHECK + 'Copied</span></button>' +
+        '<span class="aai-idle">' + (label || 'Copy for <span class="aai-name"></span>') + '</span><span class="aai-done" aria-hidden="true">' + CHECK + 'Copied</span></button>' +
       '<button class="aai-pick" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="' + id + '" aria-label="Copy for AI: choose your AI assistant">' +
         ICON.replace('<svg', '<svg class="aai-ico"') + CHEV.replace('<svg', '<svg class="aai-chev"') + '</button>' +
       '<div class="aai-menu" id="' + id + '" hidden>' +
@@ -100,7 +100,7 @@
     var main = m.querySelector('.aai-copy'), pick = m.querySelector('.aai-pick'), menu = m.querySelector('.aai-menu'), open = m.querySelector('.aai-open');
     function render() {
       m.querySelectorAll('.aai-name').forEach(function (n) { n.textContent = current.name; });
-      main.setAttribute('aria-label', 'Copy for ' + current.name + ': copies a prompt and a brief about Bhanu to paste into ' + current.name + ' or any AI assistant');
+      main.setAttribute('aria-label', (label || 'Copy for ' + current.name) + ': copies a prompt and a brief about Bhanu to paste into ' + current.name + ' or any AI assistant');
       m.querySelectorAll('.aai-ai').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.ai === current.id)); });
       open.href = current.paste ? current.url : current.url + encodeURIComponent(prompt(focus));
     }

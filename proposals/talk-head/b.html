@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Talk head · Tethered tag</title>
+<base href="/">
+<link rel="stylesheet" href="/proposals/talk-head/base.css">
+<style>
+/* ---- shared by the three directions: the head is the button ---- */
+.top .headbtn{position:relative;display:block;justify-self:end;align-self:center;border:0;background:none;padding:0;margin:0;font:inherit;font-size:15px;line-height:1.45;color:var(--ink);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.top .headbtn .portrait{display:block;cursor:pointer;transition:translate .4s var(--ease-out),scale .18s var(--ease-out)}
+@media (hover:hover){.headbtn:hover .portrait{translate:0 -3px}}
+.headbtn.is-hov .portrait{translate:0 -3px}
+.headbtn:active .portrait{scale:.96;translate:0 0}
+.headbtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.headbtn .mic{width:14px;height:14px;flex:none;vertical-align:-2px;margin-right:5px;color:var(--ink);stroke-width:1.5}
+.headbtn .l1{display:block;color:var(--ink);font-size:16px;font-weight:500;letter-spacing:-.005em;white-space:nowrap;min-height:1.45em}
+.headbtn .l2{display:block;color:#5C5B57;font-size:14px;margin-top:2px;opacity:0;transition:opacity .5s var(--ease-out)}
+.headbtn.ready .l2{opacity:1}
+.headbtn .car{display:none;width:1.5px;height:1.05em;margin-left:2px;vertical-align:-.16em;background:var(--ink)}
+.headbtn.typing .car{display:inline-block}
+.headbtn .when-call{display:none}.headbtn.incall .when-call{display:inline}.headbtn.incall .when-idle{display:none}
+@media (max-width:1023px){.top .headbtn{order:-1;justify-self:start}}
+.protobar{position:fixed;right:14px;bottom:12px;z-index:50;font:400 12px/1 var(--font-sans);color:var(--ink-3);display:flex;gap:12px}
+.protobar a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong)}
+.protobar a[aria-current]{color:var(--ink)}
+
+/* ---- direction B: Tethered tag ---- */
+/* A hairline tag, leadered from the mouth like a callout on a drawing. Static type; the only life is the head. */
+.tag{position:absolute;right:calc(80% + 46px);bottom:calc(22.5% - 19px);width:max-content;display:flex;flex-direction:column;align-items:flex-end;opacity:0;transition:opacity .5s var(--ease-out)}
+.headbtn.shown .tag,.headbtn.ready .tag{opacity:1}
+.tagp{display:inline-flex;align-items:center;height:38px;padding:0 15px 0 12px;border:1px solid #A3A29E;border-radius:var(--radius-pill);background:#FFFFFF;font-size:16px;font-weight:500;color:var(--ink);white-space:nowrap;transition:background .2s var(--ease-out),color .2s var(--ease-out),border-color .2s var(--ease-out)}
+.tagp .mic{width:16px;height:16px;margin-right:7px;transition:color .2s var(--ease-out)}
+.tag .l2{order:-1;margin:0 14px 7px 0;text-align:right;line-height:1.35}
+.tether{position:absolute;right:calc(80% + 6px);top:77.5%;width:40px;height:1px;background:#A3A29E;opacity:0;transition:opacity .5s var(--ease-out)}
+.tether::after{content:"";position:absolute;right:-2px;top:-2px;width:5px;height:5px;background:var(--ink-2)}
+.headbtn.shown .tether,.headbtn.ready .tether{opacity:1}
+@media (hover:hover){.headbtn:hover .tagp{background:var(--ink);border-color:var(--ink);color:#FEFDFC}.headbtn:hover .tagp .mic{color:#FEFDFC}}
+.headbtn.is-hov .tagp,.headbtn:focus-visible .tagp{background:var(--ink);border-color:var(--ink);color:#FEFDFC}.headbtn.is-hov .tagp .mic,.headbtn:focus-visible .tagp .mic{color:#FEFDFC}
+.headbtn.incall .tagp{border-color:var(--ink)}
+/* 1024 to 1199: the Previously row runs long, so the tag rides at the temple instead of the mouth and the note wraps */
+@media (min-width:1024px) and (max-width:1199px){
+  .tag{right:calc(85% + 46px);bottom:calc(50% - 19px)}
+  .tether{right:calc(85% + 6px);top:50%}
+  .tag .l2{max-width:150px;text-wrap:balance}
+}
+@media (max-width:1023px){
+  .tag{right:auto;bottom:auto;left:calc(88% + 30px);top:50%;translate:0 -17px;align-items:flex-start}
+  .tagp{height:34px;padding:0 13px 0 10px}
+  .tether{right:auto;left:calc(88% + 4px);top:50%;width:26px}
+  .tether::after{right:auto;left:-2px}
+  .tag .l2{order:1;font-size:13px;margin:4px 0 0 12px;text-align:left}
+}
+</style>
+</head>
+<body>
+<a class="sr" href="#work">Skip to work</a>
+<div class="wrap"><div class="c">
+
+  <header class="nav">
+    <a class="name" href="#top">Bhanu Kowshik</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#work">Work</a></li>
+      <li class="nav-films"><a href="#films">Films</a></li>
+      <li class="nav-about"><a href="#me">About</a></li>
+      <li class="nav-contact"><a href="#contact">Contact</a></li>
+      <li><a href="/Bhanu-Kowshik-AI-Native-Designer.pdf" target="_blank" rel="noopener">Résumé</a></li>
+    </ul></nav>
+  </header>
+
+  <main id="top">
+    <section class="top" aria-labelledby="h1">
+      <div>
+        <h1 class="h1" id="h1">I know a design works when it moves numbers.</h1>
+        <dl class="cp">
+          <dt>Currently</dt><dd>Building <a href="cs-verified-call.html">Verified Call</a></dd>
+          <dt>Previously</dt><dd>Founding product designer, <a href="cs-stressie.html">Stressie</a> · Sole product designer, <a href="cs-evertutor.html">EverTutor</a></dd>
+        </dl>
+      </div>
+      <button type="button" class="headbtn" id="talk" aria-label="Talk to me: a voice call with my AI, in my voice. Uses your microphone.">
+        <i class="tether" aria-hidden="true"></i>
+        <span class="tag" aria-hidden="true"><span class="tagp"><svg class="mic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><rect x="5.75" y="1.75" width="4.5" height="8" rx="2.25"/><path d="M3.5 7.5a4.5 4.5 0 0 0 9 0M8 12v2.25"/></svg><span data-main></span></span><span class="l2"><span class="when-idle">A voice call with my AI, in my voice</span><span class="when-call"><span data-verb>Click</span> me to end</span></span></span>
+        <canvas class="portrait" id="portrait" aria-hidden="true"></canvas>
+      </button>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="wh">
+      <h2 id="wh" class="sr">Selected work</h2>
+      <div class="grid">
+      <div class="col">
+
+        <a class="card tall" href="cs-verified-call.html" data-hov="A trust layer for remote hiring" style="--o:1">
+          <div class="media" style="background:var(--field-vc)">
+            <video aria-hidden="true" muted loop playsinline preload="none" width="1920" height="1200" poster="/loops/posters/verified-call.webp?v=5">
+              <source src="/loops/verified-call.mp4?v=5" type="video/mp4"></video>
+            <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <p class="line" aria-hidden="true">Verified Call <span>/ Founder, designer, engineer, AI researcher</span></p>
+          <div class="cap"><b>Verified Call</b><span class="role">Founder, designer, engineer, AI researcher</span><p>The trust layer for remote hiring, answered in one badge inside Google Meet.</p></div>
+        </a>
+
+        <a class="card" href="cs-evertutor.html" data-hov="A voice tutor that teaches at a whiteboard" style="--o:3">
+          <div class="media" style="background:var(--field-live)">
+            <video aria-hidden="true" muted loop playsinline preload="none" width="1920" height="1200" poster="/loops/posters/evertutor-live.webp?v=5">
+              <source src="/loops/evertutor-live.mp4?v=5" type="video/mp4"></video>
+            <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <p class="line" aria-hidden="true">EverTutor Live <span>/ Sole product designer</span></p>
+          <div class="cap"><b>EverTutor Live</b><span class="role">Sole product designer</span><p>A voice tutor that teaches at a whiteboard instead of in a chat window.</p></div>
+        </a>
+
+        <a class="card tall" href="cs-evertutor.html#s-sol" data-hov="The tool that writes the tutor’s content" style="--o:5">
+          <div class="media" style="background:var(--field-studio)">
+            <video aria-hidden="true" muted loop playsinline preload="none" width="1920" height="1200" poster="/loops/posters/evertutor-studio.webp?v=5">
+              <source src="/loops/evertutor-studio.mp4?v=5" type="video/mp4"></video>
+            <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <p class="line" aria-hidden="true">EverTutor Studio <span>/ Sole product designer</span></p>
+          <div class="cap"><b>EverTutor Studio</b><span class="role">Sole product designer</span><p>The content tool that cut content creation from 104 hours to about 4.</p></div>
+        </a>
+
+        <a class="card" href="golden-gate.html" data-hov="The Golden Gate, built again at true scale" style="--o:7">
+          <div class="media" style="background:var(--field-gg)">
+            <video aria-hidden="true" muted loop playsinline preload="none" width="1600" height="1000" poster="/loops/posters/golden-gate.webp?v=5">
+              <source src="/loops/golden-gate.mp4?v=5" type="video/mp4"></video>
+            <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <p class="line" aria-hidden="true">Golden Gate, 1:1 <span>/ Designer and builder</span></p>
+          <div class="cap"><b>Golden Gate, 1:1</b><span class="role">Designer and builder</span><p>The bridge at true scale in WebGL, built again from the first blast in 1933 to opening day, with live water and sound.</p></div>
+        </a>
+      </div>
+      <div class="col">
+
+        <a class="card" href="cs-stressie.html" data-hov="A stress check-in that pays you back after work" style="--o:2">
+          <div class="media" style="background:var(--field-stressie)">
+            <video aria-hidden="true" muted loop playsinline preload="none" width="1920" height="1200" poster="/loops/posters/stressie-v2.webp?v=5">
+              <source src="/loops/stressie-v2.mp4?v=5" type="video/mp4"></video>
+            <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <p class="line" aria-hidden="true">Stressie <span>/ Founding product designer</span></p>
+          <div class="cap"><b>Stressie</b><span class="role">Founding product designer</span><p>A stress check-in that earns coins you spend after work. Designed in Figma, built in SwiftUI.</p></div>
+        </a>
+
+        <a class="card tall" href="cs-dearly.html" data-hov="Letters in my own drawn handwriting" style="--o:4">
+          <div class="media" style="background:var(--field-dearly)">
+            <video aria-hidden="true" muted loop playsinline preload="none" width="1920" height="1200" poster="/loops/posters/dearly.webp?v=5">
+              <source src="/loops/dearly.mp4?v=5" type="video/mp4"></video>
+            <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <p class="line" aria-hidden="true">Dearly <span>/ Designer and builder</span></p>
+          <div class="cap"><b>Dearly</b><span class="role">Designer and builder</span><p>Letters in my own drawn handwriting, with a voice note and a photo.</p></div>
+        </a>
+
+        <a class="card tall" href="cs-evertutor-analytics.html" data-hov="Who is struggling, on which step" style="--o:6">
+          <div class="media" style="background:var(--field-analytics)">
+            <video aria-hidden="true" muted loop playsinline preload="none" width="1920" height="1200" poster="/loops/posters/evertutor-analytics.webp?v=5">
+              <source src="/loops/evertutor-analytics.mp4?v=5" type="video/mp4"></video>
+            <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <p class="line" aria-hidden="true">EverTutor Analytics <span>/ Sole product designer</span></p>
+          <div class="cap"><b>EverTutor Analytics</b><span class="role">Sole product designer</span><p>Who is struggling, on which step, without leaving the page.</p></div>
+        </a>
+        <div class="ggnote" style="--o:8">
+          <span class="ggk">Across the work</span>
+          <h3>From a rough idea to something people use.</h3>
+          <ul class="ggs">
+            <li><b>~2,000</b> learners on EverTutor</li>
+            <li><b>17.4%</b> retention after Stressie V2</li>
+            <li><b>140+</b> letters sent on Dearly</li>
+            <li><b>0 of 3,990</b> mismatched faces passed on Verified Call</li>
+          </ul>
+          <a class="ggl" href="#me">How I work<span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      </div>
+    </section>
+  </main>
+</div></div>
+<nav class="protobar" aria-label="Prototype"><a href="/proposals/talk-head/index.html">Talk head</a><a href="/proposals/talk-head/a.html?fresh">A</a><a href="/proposals/talk-head/b.html?fresh" aria-current="page">B</a><a href="/proposals/talk-head/c.html?fresh">C</a></nav>
+<script src="/proposals/talk-head/head.js"></script>
+<script>window.TALK = { type: false, invite: 'Talk to me' };</script>
+<script src="/proposals/talk-head/proto.js"></script>
+</body>
+</html>
