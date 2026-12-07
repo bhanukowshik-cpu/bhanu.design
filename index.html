@@ -364,6 +364,9 @@ body{font-size:16px;line-height:1.6;letter-spacing:-.006em}
 .ggnote{padding:8px 0 0}
 @media (max-width:767px){.grid{grid-template-columns:1fr;row-gap:36px}.grid .col{display:contents}.grid .col>*{order:var(--o)}}
 @media (min-width:768px){.ggnote{padding:8px 0 0 clamp(40px,4.5vw,72px)}} /* 12-06g: room between the Golden Gate tile and the note */
+@media (hover:hover) and (pointer:fine){ /* 12-06h: one line on hover, fade only at the foot so the film stays in view */
+  .hov{padding:0 24px 20px;background:linear-gradient(to top,rgb(10 10 10 / .6) 0%,rgb(10 10 10 / .26) 20%,rgb(10 10 10 / 0) 38%)}
+  .hov .hl{font-size:17px;line-height:1.35;color:#fff;font-weight:450;letter-spacing:-.008em;max-width:40ch}}
 /* Talk to me: bigger, no shadow, bigger live orb */
 .tpill.tcta{min-height:56px;padding:0 26px 0 9px;gap:14px;font-size:17px;box-shadow:none;margin-top:30px}
 .tcta .orbm,.talk.tcta .orbm{width:40px;height:40px}
@@ -455,7 +458,7 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
       <div class="grid">
       <div class="col">
 
-        <a class="card tall" href="cs-verified-call.html" style="--o:1">
+        <a class="card tall" href="cs-verified-call.html" data-hov="A trust layer for remote hiring" style="--o:1">
           <div class="media" style="background:var(--field-vc)">
             <video aria-hidden="true" muted loop playsinline preload="none" width="1920" height="1200" poster="/loops/posters/verified-call.webp?v=5">
               <source src="/loops/verified-call.mp4?v=5" type="video/mp4"></video>
@@ -465,7 +468,7 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
           <div class="cap"><b>Verified Call</b><span class="role">Founder, designer, engineer, AI researcher</span><p>The trust layer for remote hiring, answered in one badge inside Google Meet.</p></div>
         </a>
 
-        <a class="card" href="cs-evertutor.html" style="--o:3">
+        <a class="card" href="cs-evertutor.html" data-hov="A voice tutor that teaches at a whiteboard" style="--o:3">
           <div class="media" style="background:var(--field-live)">
             <video aria-hidden="true" muted loop playsinline preload="none" width="1920" height="1200" poster="/loops/posters/evertutor-live.webp?v=5">
               <source src="/loops/evertutor-live.mp4?v=5" type="video/mp4"></video>
@@ -475,7 +478,7 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
           <div class="cap"><b>EverTutor Live</b><span class="role">Sole product designer</span><p>A voice tutor that teaches at a whiteboard instead of in a chat window.</p></div>
         </a>
 
-        <a class="card tall" href="cs-evertutor.html#s-sol" style="--o:5">
+        <a class="card tall" href="cs-evertutor.html#s-sol" data-hov="The tool that writes the tutor’s content" style="--o:5">
           <div class="media" style="background:var(--field-studio)">
             <video aria-hidden="true" muted loop playsinline preload="none" width="1920" height="1200" poster="/loops/posters/evertutor-studio.webp?v=5">
               <source src="/loops/evertutor-studio.mp4?v=5" type="video/mp4"></video>
@@ -485,7 +488,7 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
           <div class="cap"><b>EverTutor Studio</b><span class="role">Sole product designer</span><p>The content tool that cut content creation from 104 hours to about 4.</p></div>
         </a>
 
-        <a class="card" href="golden-gate.html" style="--o:7">
+        <a class="card" href="golden-gate.html" data-hov="The Golden Gate, built again at true scale" style="--o:7">
           <div class="media" style="background:var(--field-gg)">
             <video aria-hidden="true" muted loop playsinline preload="none" width="1600" height="1000" poster="/loops/posters/golden-gate.webp?v=5">
               <source src="/loops/golden-gate.mp4?v=5" type="video/mp4"></video>
@@ -497,7 +500,7 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
       </div>
       <div class="col">
 
-        <a class="card" href="cs-stressie.html" style="--o:2">
+        <a class="card" href="cs-stressie.html" data-hov="A stress check-in that pays you back after work" style="--o:2">
           <div class="media" style="background:var(--field-stressie)">
             <video aria-hidden="true" muted loop playsinline preload="none" width="1920" height="1200" poster="/loops/posters/stressie-v2.webp?v=5">
               <source src="/loops/stressie-v2.mp4?v=5" type="video/mp4"></video>
@@ -507,7 +510,7 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
           <div class="cap"><b>Stressie</b><span class="role">Founding product designer</span><p>A stress check-in that earns coins you spend after work. Designed in Figma, built in SwiftUI.</p></div>
         </a>
 
-        <a class="card tall" href="cs-dearly.html" style="--o:4">
+        <a class="card tall" href="cs-dearly.html" data-hov="Letters in my own drawn handwriting" style="--o:4">
           <div class="media" style="background:var(--field-dearly)">
             <video aria-hidden="true" muted loop playsinline preload="none" width="1920" height="1200" poster="/loops/posters/dearly.webp?v=5">
               <source src="/loops/dearly.mp4?v=5" type="video/mp4"></video>
@@ -517,7 +520,7 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
           <div class="cap"><b>Dearly</b><span class="role">Designer and builder</span><p>Letters in my own drawn handwriting, with a voice note and a photo.</p></div>
         </a>
 
-        <a class="card tall" href="cs-evertutor-analytics.html" style="--o:6">
+        <a class="card tall" href="cs-evertutor-analytics.html" data-hov="Who is struggling, on which step" style="--o:6">
           <div class="media" style="background:var(--field-analytics)">
             <video aria-hidden="true" muted loop playsinline preload="none" width="1920" height="1200" poster="/loops/posters/evertutor-analytics.webp?v=5">
               <source src="/loops/evertutor-analytics.mp4?v=5" type="video/mp4"></video>
@@ -783,7 +786,10 @@ html.calling #heroOrb{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#3a
 })();
 </script>
 <script>
-/* 12-06g: hover layer retired; the film stays in view, name + role sit under each tile */
+/* 12-06h: hover shows one line about the project, over a short fade at the foot of the film */
+(function(){document.querySelectorAll('.grid .card[data-hov]').forEach(function(c){var m=c.querySelector('.media');if(!m)return;
+ var h=document.createElement('div');h.className='hov';h.setAttribute('aria-hidden','true');
+ var d=document.createElement('div');d.className='hl';d.textContent=c.dataset.hov;h.appendChild(d);m.appendChild(h);});})();
 </script>
 <script>
 /* cursor + rail marker */
