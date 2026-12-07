@@ -343,7 +343,9 @@ function mountLab(el: HTMLElement, opts: LabOrbProps = {}): Root {
   return root;
 }
 
-(window as unknown as { BhanuOrb: unknown }).BhanuOrb = { mount, mountVisual, mountLab, PALETTES };
+// preload(): fetch the voice SDK chunk ahead of the click (the page calls it on hover / touch of the Talk button)
+function preload(): void { loadConversation().catch(() => {}); }
+(window as unknown as { BhanuOrb: unknown }).BhanuOrb = { mount, mountVisual, mountLab, preload, PALETTES };
 
 const target = document.getElementById('bhanu-orb');
 if (target) {

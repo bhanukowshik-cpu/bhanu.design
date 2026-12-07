@@ -703,7 +703,7 @@ html.calling .nav .llm{visibility:hidden}
 <link rel="stylesheet" href="/llm.css?v=2">
 <script src="/ask-ai.js?v=2" defer></script>
 <link rel="modulepreload" href="/orb/embed-BX_1Ew6S.js">
-<script type="module" src="/orb/bhanu-orb.js?v=20"></script>
+<script type="module" src="/orb/bhanu-orb.js?v=21"></script>
 <script>
 /* ── Talk to me ─────────────────────────────────────────────────────────────
    Hero: the pixel head is the button (pixel-head.js draws it and runs its bubble). Click: the call room opens,
@@ -825,6 +825,9 @@ html.calling .nav .llm{visibility:hidden}
   }
 
   talk.addEventListener('click', function(){ if (call.classList.contains('open')) closeCall(); else openCall(); });   /* in a call the head says "Click me to end" */
+  /* 12-06j: fetch the voice SDK while the pointer is on its way to the click, not after it */
+  var warmed = false; function warm(){ if (warmed) return; warmed = true; whenOrb(function(){ if (window.BhanuOrb.preload) window.BhanuOrb.preload(); }); }
+  ['pointerenter','touchstart','focus'].forEach(function(t){ talk.addEventListener(t, warm, { passive: true }); });
   document.querySelectorAll('[data-talk]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); openCall(); }); });
   document.getElementById('callClose').addEventListener('click', closeCall);
   document.getElementById('done').addEventListener('click', closeCall);
