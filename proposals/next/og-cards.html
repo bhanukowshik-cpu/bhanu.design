@@ -27,7 +27,7 @@ h1{font:450 52px/1.08 'Zalando Sans',Inter,sans-serif;letter-spacing:-.035em}
 .m::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(0 0 0/.06)}
 .g{align-self:center;display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
 .g div{aspect-ratio:16/10;border-radius:8px;background-size:cover;background-position:center;position:relative}
-.x{grid-template-columns:1fr 352px;gap:64px;align-items:center;padding:72px 80px 72px 80px}.x .hd canvas{display:block;width:352px;height:352px}.x .t{justify-content:center;gap:0}.x .k{font-size:20px;color:#686764;font-weight:450;margin-bottom:28px}.x h1{font-size:50px;line-height:1.16}.x .pl{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;margin-top:40px;font:450 17px/1.3 Inter,system-ui,sans-serif;color:#45443F;letter-spacing:-.005em}.x .pl span{white-space:nowrap;padding:0 18px;border-left:1px solid #DDDAD5}.x .pl span:first-child{padding-left:0;border-left:0}
+.x{grid-template-columns:1fr 288px;gap:32px;align-items:center;padding:72px 80px 72px 80px}.x .hd canvas{display:block;width:288px;height:288px}.x .t{justify-content:center;gap:0}.x .k{font-size:22px;color:#686764;font-weight:450;margin-bottom:28px}.x h1{font-size:55px;line-height:1.14}.x .pl{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;margin-top:40px;font:450 19px/1.3 Inter,system-ui,sans-serif;color:#45443F;letter-spacing:-.005em}.x .pl span{white-space:nowrap;padding:0 20px;border-left:1px solid #DDDAD5}.x .pl span:first-child{padding-left:0;border-left:0}
 .g div::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(0 0 0/.06)}
 </style>
 </head>
@@ -48,7 +48,7 @@ if(d.hero){var c=document.getElementById('c');c.className='c serif x';c.innerHTM
  /* the head from pixel-head.js (same GRID and COL) */
  var G=['.....KKKKKK.....','...KKCCCCCCKK...','..KCCCCCCCCCCK..','..KCCCCCCCCCCK..','.KRRRRRRRRRRRRK.','..hhSSSSSSSShh..','..hSSSSSSSSSSh..','..SbbbSSSSbbbS..','..FFFFFFFFFFFF..','.sFLELFSSFLELFs.','..FFFFFSSFFFFF..','..SSSSSnnSSSSS..','..BSSBBBBBBSSB..','..BBSSMMMMSSBB..','...BBBBBBBBBB...','.....BBBBBB.....'],
   K={K:'#181715',C:'#2c2b29',R:'#3d3a37',h:'#181715',b:'#1f1a17',S:'#b8896a',s:'#9c6f52',n:'#a37657',F:'#181715',L:'#c9a184',E:'#5a3a29',M:'#6b3a2a',B:'#2a211c'},x=c.querySelector('canvas').getContext('2d');
- G.forEach(function(r,y){r.split('').forEach(function(q,i){if(K[q]){x.fillStyle=K[q];x.fillRect(i*22,y*22,22,22)}})});
+ G.forEach(function(r,y){r.split('').forEach(function(q,i){if(K[q]){x.fillStyle=K[q];x.fillRect(i*18,y*18,18,18)}})});
 }else{
 var right=d.g?'<div class="g">'+d.g.map(function(v){return '<div style="background-image:url('+L+v+V+')"></div>'}).join('')+'</div>':'<div class="m" style="background-image:url('+L+d.p+V+')'+(d.z?';background-size:'+d.z:'')+'"></div>';
 document.getElementById('c').classList.add('serif');if(d.mono)document.getElementById('c').classList.add('mono');if(0)document.getElementById('c').classList.add('serif');document.getElementById('c').innerHTML='<div class="t"><div class="k"><img src="/images/px/favicon-192.png" alt="">Bhanu Kowshik <span>· AI product designer</span></div><div><h1>'+d.h+'</h1><p class="s" style="margin-top:20px">'+d.s+'</p></div><div class="u">bhanu.build</div></div>'+right;}
