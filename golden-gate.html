@@ -2733,6 +2733,7 @@ const endPointer = e => {
     ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
     ray.setFromCamera(ndc, camera);
     if (ray.ray.intersectPlane(waterPlane, hit) && Math.abs(hit.x) < 960 && hit.distanceTo(camera.position) < 5000) dropRipple(hit.x, hit.z);
+    if (!playing) startPlay();                    /* a tap on the scene picks the film back up after a pause or a scrub */
   }
   pointers.delete(e.pointerId);
   downAt = null;
