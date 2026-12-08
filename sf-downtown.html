@@ -28,6 +28,10 @@
   html.embed .bar, html.embed .hint, html.embed #tour{display:none}
   .status{display:none!important}                         /* owner: the SF clock line isn't needed */
   html.embed, html.embed body{overflow:hidden;height:100%}
+  /* ?solo: the model on its own (the san-francisco.html side project): no nav, pins, cards or tour; drag to pan, wheel / pinch to zoom */
+  html.solo .bar, html.solo .hint, html.solo #tour, html.solo #glimpses, html.solo #focusDim, html.solo .tag, html.solo #card, html.solo #cs, html.solo #csBack{display:none!important}
+  html.solo, html.solo body{overflow:hidden;height:100%}
+  html.solo canvas#gl{cursor:grab;touch-action:none} html.solo canvas#gl.dragging{cursor:grabbing}
   .hint{position:fixed;left:50%;bottom:58px;transform:translateX(-50%);z-index:5;font:600 13px var(--font);color:#fff;letter-spacing:.02em;
         background:rgba(31,27,36,.35);padding:8px 14px;border-radius:999px;transition:opacity .5s;pointer-events:none}
   canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
@@ -339,10 +343,13 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 const Q = new URLSearchParams(location.search);
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const RAFSHIM = Q.has('rafshim');
+const CAPTURE = Q.has('capture');                                    // frame-by-frame recording of the work-grid loop (window.__city)
+const SOLO = Q.has('solo') || CAPTURE;                               // the model alone: no nav, pins, cards or scroll tour
+if (SOLO) document.documentElement.classList.add('solo');
 
 /* ══════════════ renderer, camera, scene ══════════════ */
 const canvas = document.getElementById('gl');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: CAPTURE });
 renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -2108,14 +2115,84 @@ if (EMBED) {
   addEventListener('touchstart', e => { ty = inCase(e.target) ? null : e.touches[0].clientY; }, { passive: true });
   addEventListener('touchmove', e => { if (ty === null) return; const y = e.touches[0].clientY; e.preventDefault();
     parent.postMessage({ type: 'world-wheel', dy: (ty - y) * 1.6 }, location.origin); ty = y; }, { passive: false });
-} else { addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
+} else if (!SOLO) { addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
+if (SOLO) { pinGroup.forEach(g => g.visible = false); GLIMPSES.forEach(g => g.ringMesh.visible = false); GLIMPSES.length = 0; }
 if (Q.has('p')) tourP = tourShown = +Q.get('p');
+/* ══════════════ ?solo: drag to pan, wheel / pinch / + − to zoom, the view eases after the hand ══════════════ */
+const goal = { tx: 8, tz: -6, zoom: 0.7 };                           // opens where the tour opens: downtown, whole
+const ZMIN = 0.3, ZMAX = 3.2, BOUND = { x0: -150, x1: 72, z0: -140, z1: 168 };
+function clampGoal() {
+  goal.zoom = THREE.MathUtils.clamp(goal.zoom, ZMIN, ZMAX);
+  goal.tx = THREE.MathUtils.clamp(goal.tx, BOUND.x0, BOUND.x1); goal.tz = THREE.MathUtils.clamp(goal.tz, BOUND.z0, BOUND.z1);
+}
+function groundAt(px, py, st) {                                      // the ground point under a screen pixel, for a given view
+  const keep = { tx: view.tx, tz: view.tz, zoom: view.zoom };
+  Object.assign(view, st); placeCamera();
+  ndc.set(px / innerWidth * 2 - 1, -(py / innerHeight) * 2 + 1); ray.setFromCamera(ndc, cam);
+  const p = ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), new THREE.Vector3());
+  Object.assign(view, keep); placeCamera(); return p;
+}
+function zoomAbout(px, py, k) {                                      // zoom keeping the ground under the cursor where it is
+  const before = groundAt(px, py, goal);
+  goal.zoom = THREE.MathUtils.clamp(goal.zoom * k, ZMIN, ZMAX);
+  const after = groundAt(px, py, goal);
+  if (before && after) { goal.tx += before.x - after.x; goal.tz += before.z - after.z; }
+  clampGoal();
+}
+function stepSolo() {
+  if (CAPTURE) { placeCamera(); return; }                            // the recording sets the view itself
+  const k = REDUCED ? 1 : 0.18;
+  view.tx += (goal.tx - view.tx) * k; view.tz += (goal.tz - view.tz) * k;
+  view.zoom = Math.exp(Math.log(view.zoom) + (Math.log(goal.zoom) - Math.log(view.zoom)) * k);
+  placeCamera();
+}
+if (SOLO && !CAPTURE) {
+  Object.assign(view, goal);
+  const pts = new Map(); let grab = null, pinch = null;
+  canvas.addEventListener('pointerdown', e => {
+    canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 1) grab = { p: groundAt(e.clientX, e.clientY, goal) };
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: goal.zoom }; grab = null; }
+    canvas.classList.add('dragging');
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && pts.size === 2) {
+      const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+      zoomAbout((a.x + b.x) / 2, (a.y + b.y) / 2, pinch.z * d / pinch.d / goal.zoom);
+    } else if (grab && grab.p) {                                     // the grabbed street stays under the finger
+      const now = groundAt(e.clientX, e.clientY, goal);
+      if (now) { goal.tx += grab.p.x - now.x; goal.tz += grab.p.z - now.z; clampGoal(); }
+    }
+  });
+  const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null;
+    if (pts.size === 1) { const [p] = [...pts.values()]; grab = { p: groundAt(p.x, p.y, goal) }; }
+    if (!pts.size) { grab = null; canvas.classList.remove('dragging'); } };
+  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('wheel', e => { e.preventDefault();
+    const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+    zoomAbout(e.clientX, e.clientY, Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0016))); }, { passive: false });
+  canvas.addEventListener('dblclick', e => zoomAbout(e.clientX, e.clientY, 1.8));
+  addEventListener('keydown', e => {
+    const W = innerWidth / 2, H = innerHeight / 2;
+    if (e.key === '+' || e.key === '=') zoomAbout(W, H, 1.4);
+    else if (e.key === '-' || e.key === '_') zoomAbout(W, H, 1 / 1.4);
+    else if (e.key === '0') Object.assign(goal, { tx: 8, tz: -6, zoom: 0.7 });
+  });
+  addEventListener('message', e => {                                 // the host page's zoom buttons
+    if (e.origin !== location.origin || !e.data || e.data.type !== 'city-zoom') return;
+    if (e.data.k === 'home') Object.assign(goal, { tx: 8, tz: -6, zoom: 0.7 }); else zoomAbout(innerWidth / 2, innerHeight / 2, +e.data.k || 1);
+  });
+}
 function stepTour() {
+  if (SOLO) return stepSolo();
   if (Q.has('cam')) { const [x, z, zm] = Q.get('cam').split(',').map(Number); Object.assign(view, { tx: x, tz: z, zoom: zm || 0.6 }); placeCamera(); return; }   // debug: pin the camera
   tourShown += (tourP - tourShown) * (REDUCED ? 1 : 0.16);           // follows the scroll closely
   Object.assign(view, tourAt(tourShown)); placeCamera();
 }
 canvas.addEventListener('click', e => {
+  if (SOLO) return;                                                  // the model alone has no cards to open
   ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
   ray.setFromCamera(ndc, cam);
   const hit = ray.intersectObjects(scene.children, true).find(h => h.object.userData.card);
@@ -2312,7 +2389,19 @@ function frame() {
 }
 function loop() { frame(); requestAnimationFrame(loop); }
 resize();
-if (RAFSHIM) setInterval(frame, 33); else loop();
+if (CAPTURE) {                                                       // ?capture: nothing runs on its own; the recorder drives every frame
+  setTimeOfDay(sfHour());
+  window.__city = {
+    THREE, scene, cam, M, view, VEH, trams, cc, boat, boat2, clouds,
+    get t() { return t; }, set t(v) { t = v; },
+    step(dt, v, draw = true) {                                       // advance the city by dt seconds, then draw it from view v
+      if (v) Object.assign(view, v);
+      placeCamera(); if (dt > 0) update(dt);
+      sun.target.position.set(view.tx, 0, view.tz); sun.position.copy(sun.target.position).addScaledVector(sunDir, 160);
+      if (draw) renderer.render(scene, cam);
+    },
+  };
+} else if (RAFSHIM) setInterval(frame, 33); else loop();
 window.__world = { view, scene, cam, frame, setHour: h => { Q.set('hour', h); lastSun = -1; frame(); }, openCard };
 </script>
 </body>
