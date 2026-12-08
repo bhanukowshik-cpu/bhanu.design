@@ -97,38 +97,64 @@
   .chap .chip:empty { display:none; }
   .chap .more { display:none; border:0; background:none; cursor:pointer; font-size:13px; color:var(--ink-2); text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--ink-4); padding:6px 0 0; min-height:32px; }
 
-  .track { width:min(1100px, 100%); border-radius:18px; padding:10px 18px 10px 10px; display:flex; align-items:center; gap:14px; }
+  /* the timeline is a machined plate: brushed face, a milled slot, engraved ticks, a turned knob */
+  .track { width:min(1100px, 100%); border-radius:18px; padding:10px 12px 10px 10px; display:flex; align-items:center; gap:16px; position:relative; }
+  .track.metal { border:1px solid rgb(255 255 255 / .9);
+    background:
+      repeating-linear-gradient(90deg, rgb(255 255 255 / .07) 0 1px, rgb(0 0 0 / .02) 1px 2px, rgb(255 255 255 / 0) 2px 3px),
+      linear-gradient(180deg, #FCFCFB 0%, #E9E9E6 36%, #D5D5D1 64%, #EBEBE8 100%);
+    box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgb(0 0 0 / .14), 0 1px 2px rgb(24 23 21 / .14), 0 16px 36px -12px rgb(24 23 21 / .42);
+    filter:brightness(var(--metal-b, 1)) sepia(var(--metal-w, 0)); }
   .tbtns { display:flex; gap:4px; flex:0 0 auto; }
   .tb { width:40px; height:40px; border-radius:50%; border:0; background:transparent; cursor:pointer; display:grid; place-items:center; color:var(--ink); transition:background .2s var(--ease-out); }
   .tb:hover { background:rgb(24 23 21 / .06); }
   .tb.play { background:var(--ink); color:#fff; }
   .tb.play:hover { background:#000; }
   .tb svg { width:16px; height:16px; }
-  .rail-wrap { position:relative; flex:1; min-width:0; height:44px; }
-  .rail { position:absolute; left:0; right:0; top:12px; height:20px; cursor:pointer; }
-  .rail::before { content:''; position:absolute; left:0; right:0; top:8px; height:4px; border-radius:4px; background:rgb(24 23 21 / .12); }
-  .fill { position:absolute; left:0; top:8px; height:4px; border-radius:4px; background:var(--orange); width:var(--p, 0%); }
-  .years { position:absolute; left:0; right:0; top:32px; height:14px; pointer-events:none; }
-  .years span { position:absolute; font-size:12px; color:var(--ink-3); font-variant-numeric:tabular-nums; translate:-1px 0; }
-  .years span::before { content:''; position:absolute; left:0; top:-13px; width:1px; height:5px; background:rgb(24 23 21 / .22); }
-  .dots { position:absolute; left:0; right:0; top:12px; height:20px; }
-  .dot { position:absolute; top:0; width:20px; height:20px; margin-left:-10px; border:0; background:none; cursor:pointer; display:grid; place-items:center; border-radius:50%; }
-  .dot i { width:9px; height:9px; border-radius:50%; background:#fff; border:1.5px solid var(--ink-4); transition:all .2s var(--ease-out); }
-  .dot.done i { border-color:var(--ink-2); background:var(--ink-2); }
-  .dot.on i { width:11px; height:11px; border-color:var(--orange); background:#fff; box-shadow:0 0 0 3px rgb(240 74 0 / .18); }
-  .dot::after { content:attr(data-tip); position:absolute; bottom:26px; left:50%; translate:-50% 4px; white-space:nowrap; pointer-events:none;
-                background:var(--ink); color:#fff; font-size:12px; padding:5px 9px; border-radius:8px; opacity:0; transition:opacity .15s, translate .15s; }
-  .dot:hover::after, .dot:focus-visible::after { opacity:1; translate:-50% 0; }
+  .rail-wrap { position:relative; flex:1; min-width:0; height:56px; cursor:grab; touch-action:none; -webkit-user-select:none; user-select:none; }
+  .rail-wrap.grab { cursor:grabbing; }
+  /* ticks stand on the slot and grow out of the top of the plate, the way Dock icons do */
+  .ticks { position:absolute; left:0; right:0; top:0; height:24px; pointer-events:none; }
+  .tick { position:absolute; bottom:0; width:1.5px; margin-left:-.75px; height:7px; border-radius:1px; background:#3A3936;
+          box-shadow:1px 0 0 rgb(255 255 255 / .7); transform-origin:50% 100%; will-change:transform; }
+  .tick.big { height:12px; background:#1F1E1C; }
+  .tick.eve { background:#5A4A66; }
+  .rail { position:absolute; left:-4px; right:-4px; top:26px; height:7px; border-radius:4px; overflow:hidden;
+          background:linear-gradient(180deg, #7E7E7A, #B4B4B0);
+          box-shadow:inset 0 1px 2px rgb(0 0 0 / .55), inset 0 -1px 0 rgb(255 255 255 / .35), 0 1px 0 rgb(255 255 255 / .9); }
+  .rail::after { content:''; position:absolute; top:0; bottom:0; right:0; width:calc(11.78% + 4px);
+                 background:linear-gradient(90deg, rgb(255 190 110 / 0), rgb(255 170 96 / .75) 35%, rgb(214 96 92 / .8) 70%, rgb(42 46 110 / .9)); }
+  .fill { position:absolute; left:0; right:0; top:0; bottom:0; transform-origin:0 50%; transform:scaleX(0); will-change:transform;
+          background:linear-gradient(180deg, #FF7A3D, var(--orange) 55%, #C93B00); box-shadow:inset 0 1px 0 rgb(255 255 255 / .45); z-index:1; }
+  .years { position:absolute; left:0; right:0; top:40px; height:14px; pointer-events:none; }
+  .years span { position:absolute; font-size:12px; color:#4A4946; font-variant-numeric:tabular-nums; translate:-50% 0; text-shadow:0 1px 0 rgb(255 255 255 / .8); }
+  .years span:first-child { translate:-2px 0; }
+  .years .dusk { translate:-100% 0; color:#5A4A66; }
+  .dots { position:absolute; left:0; right:0; top:19.5px; height:20px; pointer-events:none; }
+  .dot { position:absolute; top:0; width:20px; height:20px; margin-left:-10px; border:0; background:none; cursor:pointer; display:grid; place-items:center; border-radius:50%; pointer-events:auto; }
+  .dot i { width:7px; height:7px; border-radius:50%; will-change:transform;
+           background:radial-gradient(circle at 35% 28%, #fff, #C4C4C0 50%, #7C7C78);
+           box-shadow:0 0 0 1px rgb(0 0 0 / .4), 0 1px 0 1px rgb(255 255 255 / .75); }
+  .dot.done i, .dot.on i { background:radial-gradient(circle at 35% 28%, #FFC7A3, var(--orange) 55%, #A83200); }
+  .dot.on i { box-shadow:0 0 0 1px rgb(0 0 0 / .4), 0 0 0 4px rgb(240 74 0 / .24); }
   .dot:focus-visible { outline-offset:0; }
-  #scrub { position:absolute; left:-9px; right:-9px; width:calc(100% + 18px); top:12px; height:20px; margin:0; background:transparent;
-           -webkit-appearance:none; appearance:none; pointer-events:none; z-index:2; }
-  #scrub::-webkit-slider-runnable-track { height:20px; background:transparent; }
-  #scrub::-moz-range-track { height:20px; background:transparent; }
-  #scrub::-webkit-slider-thumb { -webkit-appearance:none; pointer-events:auto; cursor:grab; width:18px; height:18px; margin-top:1px; border-radius:50%;
-           background:#fff; border:2px solid var(--orange); box-shadow:0 1px 6px rgb(24 23 21 / .3); }
-  #scrub::-moz-range-thumb { pointer-events:auto; cursor:grab; width:14px; height:14px; border-radius:50%; background:#fff; border:2px solid var(--orange); }
-  #scrub:focus-visible { outline:none; }
-  #scrub:focus-visible::-webkit-slider-thumb { outline:2px solid var(--ink); outline-offset:2px; }
+  .knob { position:absolute; left:0; top:16.5px; width:26px; height:26px; margin-left:-13px; border-radius:50%; pointer-events:none; will-change:transform; z-index:3;
+          box-shadow:0 0 0 1px rgb(0 0 0 / .3), 0 2px 3px rgb(0 0 0 / .32), 0 7px 14px -3px rgb(0 0 0 / .45); }
+  .knob b { position:absolute; inset:0; border-radius:50%; will-change:transform;      /* the knurled rim: it turns as the knob travels */
+            background:conic-gradient(#FAFAF8, #8F8F8B 9%, #F0F0ED 20%, #9A9A96 31%, #FBFBF9 42%, #868682 50%, #F2F2EF 61%, #999995 72%, #FAFAF8 83%, #8D8D89 92%, #FAFAF8); }
+  .knob i { position:absolute; inset:4.5px; border-radius:50%;
+            background:radial-gradient(circle at 50% 22%, #FFFFFF, #DADAD6 55%, #B9B9B5);
+            box-shadow:inset 0 1px 1px #fff, inset 0 -1px 1px rgb(0 0 0 / .18), 0 0 0 1px rgb(0 0 0 / .22); }
+  .knob i::after { content:''; position:absolute; left:50%; top:50%; width:5px; height:5px; margin:-2.5px 0 0 -2.5px; border-radius:50%;
+                   background:radial-gradient(circle at 40% 30%, #FF9A63, var(--orange) 60%, #B53600); box-shadow:0 0 0 1px rgb(0 0 0 / .25); }
+  .flag { position:absolute; left:0; top:-36px; padding:5px 10px 5px; border-radius:9px; background:var(--ink); color:#fff; font-size:12.5px; font-weight:500;
+          white-space:nowrap; font-variant-numeric:tabular-nums; pointer-events:none; opacity:0; transform-origin:50% 135%; will-change:transform, opacity; z-index:4;
+          box-shadow:0 6px 16px -4px rgb(0 0 0 / .45); }
+  .flag::after { content:''; position:absolute; left:50%; bottom:-4px; width:9px; height:9px; margin-left:-4.5px; background:var(--ink); rotate:45deg; border-radius:2px; }
+  /* the real control: a range input on top of the plate, invisible but focusable */
+  #scrub { position:absolute; left:0; width:100%; top:16px; height:28px; margin:0; opacity:0; pointer-events:none; -webkit-appearance:none; appearance:none; }
+  .rail-wrap:has(#scrub:focus-visible) .knob { outline:2px solid var(--ink); outline-offset:3px; }
+  #capCursor { position:fixed; left:0; top:0; z-index:99; width:22px; height:22px; pointer-events:none; will-change:transform; filter:drop-shadow(0 1px 2px rgb(0 0 0 / .45)); }
   .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 
   @media (max-width: 720px) {
@@ -158,6 +184,74 @@
     .dot { pointer-events:none; }
     a.back, summary { min-height:44px; display:flex; align-items:center; }
   }
+  /* ─── the bar is the only object on the page; everything else is type on the picture ─── */
+  .plate.panel { background:none; border:0; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; padding:0; width:auto; }
+  .plate h1 { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .plate .lede, .plate details { display:none; }
+  .back { color:rgb(255 255 255 / .8); font-size:12.5px; text-shadow:0 1px 10px rgb(0 20 40 / .5); }
+  .back:hover { color:#fff; }
+  .ctrls { gap:0; }
+  .tog.panel { background:none; border:0; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; min-height:28px; padding:0 9px; gap:6px;
+               font-size:12px; font-weight:450; color:rgb(255 255 255 / .62); text-shadow:0 1px 10px rgb(0 20 40 / .5); }
+  .tog i { width:5px; height:5px; border-width:1px; border-color:rgb(255 255 255 / .6); }
+  .tog:hover, .tog[aria-pressed="true"] { color:#fff; }
+  .plate :focus-visible, .ctrls :focus-visible, .chap :focus-visible { outline-color:#fff; }
+  .chap.panel { background:none; border:0; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; padding:0 6px 8px; width:min(560px, 100%); }
+  .chap .date { color:#fff; text-shadow:0 2px 24px rgb(0 16 32 / .5); }
+  .chap h2 { color:#fff; text-shadow:0 1px 14px rgb(0 16 32 / .55); }
+  .chap .story { color:rgb(255 255 255 / .9); text-shadow:0 1px 12px rgb(0 16 32 / .6); }
+  .chap .chip { background:rgb(255 255 255 / .16); color:#fff; }
+  .chap .more { color:#fff; text-decoration-color:rgb(255 255 255 / .5); }
+  /* the plate itself is drawn in WebGL (glassPass): real refraction of the scene behind it, so it works in every browser */
+  .track { width:100%; }
+  .track.metal { background:none; border:0; box-shadow:none; filter:none; }
+  /* a photograph of the real thing, bottom right, for the chapter on screen */
+  .photo { position:fixed; z-index:3; right:var(--gut); bottom:calc(var(--gut) + 90px); width:min(250px, 24vw); margin:0; pointer-events:none;
+           transition:opacity .3s var(--ease-out), translate .3s var(--ease-out); }
+  .photo.out { opacity:0; translate:0 6px; }
+  .photo img { display:block; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; object-position:50% 22%; border-radius:10px; box-shadow:0 0 0 1px rgb(255 255 255 / .22), 0 14px 34px -10px rgb(0 10 24 / .6); filter:grayscale(1) contrast(1.04); }
+  .photo figcaption { margin-top:8px; font-size:12px; line-height:1.4; color:rgb(255 255 255 / .86); text-shadow:0 1px 10px rgb(0 16 32 / .6); }
+  .photo figcaption b { display:block; font-weight:500; color:#fff; }
+  .photo figcaption small { display:block; margin-top:2px; font-size:10.5px; color:rgb(255 255 255 / .6); }
+  @media (max-width: 720px) { .photo { display:none; } }
+  /* clear glass wants light ink: everything on the bar is white, with a hairline of shade to hold it on bright water */
+  .track .tb { color:#fff; filter:drop-shadow(0 1px 2px rgb(0 16 32 / .5)); }
+  .track .tb:hover { background:rgb(255 255 255 / .14); }
+  .track .tb.play { background:rgb(255 255 255 / .94); color:var(--ink); filter:none; box-shadow:0 2px 10px -2px rgb(0 16 32 / .5); }
+  .track .tb.play:hover { background:#fff; }
+  .tick, .tick.big, .tick.eve { background:#fff; box-shadow:0 0 0 .5px rgb(0 20 40 / .35); }
+  .tick { opacity:.8; } .tick.big { opacity:1; }
+  .years span, .years .dusk { color:#fff; text-shadow:0 1px 6px rgb(0 16 32 / .7); font-weight:500; }
+  .rail { background:linear-gradient(180deg, rgb(0 12 24 / .5), rgb(0 12 24 / .3)); box-shadow:inset 0 1px 2px rgb(0 0 0 / .5), 0 1px 0 rgb(255 255 255 / .35); }
+  .rail-wrap:has(#scrub:focus-visible) .knob, .track :focus-visible { outline-color:#fff; }
+  /* the handle: a plain white capsule, like a current iOS slider thumb. No knurling, no rivet */
+  .knob { width:34px; height:22px; margin-left:-17px; top:18.5px; border-radius:11px; background:#fff;
+          box-shadow:0 0 0 .5px rgb(0 16 32 / .18), 0 1px 2px rgb(0 16 32 / .3), 0 6px 16px -4px rgb(0 16 32 / .55), inset 0 -1px 0 rgb(0 16 32 / .08); }
+  .knob b, .knob i { display:none; }
+  .dot i, .dot.done i, .dot.on i { width:5px; height:5px; background:#fff; box-shadow:0 0 0 1px rgb(0 16 32 / .3); }
+  .dot.on i { box-shadow:0 0 0 1px rgb(0 16 32 / .3), 0 0 0 4px rgb(255 255 255 / .28); }
+  /* no shadows anywhere they are not doing a job: the picture is darkened at the foot instead, and that carries the type */
+  .back, .chap .date, .chap h2, .chap .story, .years span, .years .dusk, .photo figcaption { text-shadow:none; }
+  .track .tb { filter:none; } .track .tb.play { box-shadow:none; }
+  .knob { box-shadow:0 0 0 .5px rgb(0 16 32 / .25); }
+  .photo img { box-shadow:0 0 0 1px rgb(255 255 255 / .28); }
+  .flag { box-shadow:none; }
+  /* the words sit in one frosted rectangle on the left */
+  .chap.panel { background:rgb(8 20 32 / .3); border:1px solid rgb(255 255 255 / .16); border-radius:18px; padding:16px 20px 16px;
+                backdrop-filter:blur(22px) saturate(1.25); -webkit-backdrop-filter:blur(22px) saturate(1.25); width:fit-content; max-width:min(480px, 100%); }
+  /* words live on the left, pictures on the right: the photo's caption is a line under the story */
+  .photo figcaption { display:none; }
+  .chap .pcap { margin-top:10px; font-size:12px; line-height:1.45; color:rgb(255 255 255 / .72); max-width:52ch; }
+  .chap .pcap:empty { display:none; }
+  .chap .pcap b { font-weight:500; color:#fff; }
+  @media (max-width: 720px) { .chap .pcap { display:none; } }
+  /* the view options were noise up there. Sound lives on the bar; the rest is gone from the picture */
+  .ctrls { display:none; }
+  #bSound[aria-pressed="false"] .w { display:none; }
+  #bSound { margin-left:6px; flex:0 0 auto; }
+  /* the opening has no card or photo: they fade in when the story starts */
+  .chap, .photo { transition:opacity .7s ease, translate .7s ease; }
+  .intro .chap, .intro .photo { opacity:0 !important; pointer-events:none; }
 </style>
 <script type="text/javascript">
   (function(c,l,a,r,i,t,y){
@@ -191,7 +285,7 @@
 </header>
 
 <div class="ctrls" role="group" aria-label="View options">
-  <button class="tog panel" id="btnDims" aria-pressed="true"><i aria-hidden="true"></i>Measurements</button>
+  <button class="tog panel" id="btnDims" aria-pressed="false"><i aria-hidden="true"></i>Measurements</button>
   <button class="tog panel" id="btnKarl" aria-pressed="false"><i aria-hidden="true"></i>Fog</button>
   <button class="tog panel" id="btnNight" aria-pressed="false"><i aria-hidden="true"></i>Night</button>
   <button class="tog panel" id="btnSound" aria-pressed="true"><i aria-hidden="true"></i>Sound</button>
@@ -206,25 +300,31 @@
       <h2 id="cTitle">Work begins</h2>
       <p class="story" id="cStory"></p>
       <span class="chip" id="cChip"></span>
+      <p class="pcap" id="cPcap"></p>
     </div>
     <button class="more" id="cMore" aria-expanded="false" aria-controls="cStory">More</button>
   </article>
-  <div class="track panel">
+  <div class="track metal" id="track">
     <div class="tbtns">
       <button class="tb" id="bPrev" aria-label="Previous chapter"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
       <button class="tb play" id="bPlay" aria-label="Play"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="playIco" d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg></button>
       <button class="tb" id="bNext" aria-label="Next chapter"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></button>
     </div>
-    <div class="rail-wrap">
+    <div class="rail-wrap" id="railWrap">
+      <div class="ticks" id="ticks" aria-hidden="true"></div>
       <div class="rail" id="rail"><div class="fill" id="fill"></div></div>
       <div class="dots" id="dots"></div>
-      <input type="range" id="scrub" min="0" max="524" step="1" value="0" aria-label="Construction date" aria-valuetext="January 1933">
+      <div class="knob" id="knob" aria-hidden="true"><b></b><i></i></div>
+      <div class="flag" id="flag" aria-hidden="true"></div>
+      <input type="range" id="scrub" min="0" max="594" step="2" value="0" aria-label="Construction date, then the evening" aria-valuetext="January 1933">
       <div class="years" aria-hidden="true">
-        <span style="left:0%">1933</span><span style="left:22.9%">1934</span><span style="left:45.8%">1935</span><span style="left:68.7%">1936</span><span style="left:91.6%">1937</span>
+        <span style="left:0%">1933</span><span style="left:20.2%">1934</span><span style="left:40.4%">1935</span><span style="left:60.6%">1936</span><span style="left:80.8%">1937</span><span class="dusk" style="left:100%">Dusk</span>
       </div>
     </div>
+    <button class="tb" id="bSound" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2h2.2L8 3.4v9.2L4.7 9.8H2.5z" fill="currentColor"/><path class="w" d="M10.4 5.8a3.2 3.2 0 0 1 0 4.4M12.2 4a5.8 5.8 0 0 1 0 8"/></svg></button>
   </div>
 </section>
+<figure class="photo out" id="cPhoto"><img id="cPhotoImg" alt=""><figcaption id="cPhotoCap"></figcaption></figure>
 </main>
 
 <script type="importmap">
@@ -241,6 +341,8 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { CopyShader } from 'three/addons/shaders/CopyShader.js';
 
 /* ══════════════════════════ SETUP ══════════════════════════ */
 const RAFSHIM = new URLSearchParams(location.search).has('rafshim');
@@ -249,11 +351,12 @@ const W = () => innerWidth  || document.documentElement.clientWidth  || 1280;
 const H = () => innerHeight || document.documentElement.clientHeight || 800;
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: CAPTURE_MODE });
-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.setPixelRatio(+new URLSearchParams(location.search).get('pr') || Math.min(devicePixelRatio || 1, 1.5));   /* 1.5 with 4x multisampling: sharper than 2 without, at 60 % of the pixels */
 renderer.setSize(W(), H());
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.02;
 renderer.shadowMap.enabled = true;
+renderer.shadowMap.autoUpdate = false;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const glHost = document.getElementById('gl');
 glHost.appendChild(renderer.domElement);
@@ -264,17 +367,76 @@ scene.fog = new THREE.Fog(0xC9D8E0, 1400, 7600);
 
 const camera = new THREE.PerspectiveCamera(46, W() / H(), 1, 14000);
 
-const composer = new EffectComposer(renderer);
+/* the composer draws into its own buffer, so it needs its own multisampling: without it every cable and suspender crawls */
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }));
+composer.renderTarget1.samples = 0;          /* only the buffer the scene is drawn into is multisampled */
+composer.setPixelRatio(renderer.getPixelRatio());
+composer.setSize(W(), H());
 composer.addPass(new RenderPass(scene, camera));
+/* hand the resolved picture to the plain buffer, so bloom never has to resolve 4x samples a second time */
+composer.addPass(new ShaderPass(CopyShader));
 const bloom = new UnrealBloomPass(new THREE.Vector2(W(), H()), 0.12, 0.55, 0.75);
+/* bloom was the single most expensive thing on screen (about half the frame). It is a blur:
+   run its whole pyramid at half the size and it costs a quarter, and nobody can tell */
+{ const bloomSize = bloom.setSize.bind(bloom); bloom.setSize = (w, h) => bloomSize(Math.round(w / 2), Math.round(h / 2)); }
 composer.addPass(bloom);
+/* the timeline bar is a slab of glass drawn here, on the picture itself: the scene behind it is bent at the rim,
+   softened, lifted, and given an edge light. uRect is the bar in CSS px (origin bottom-left). */
+const glassPass = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, uRect: { value: new THREE.Vector4(0, 0, 0, 0) },
+              uRad: { value: 18 }, uFrost: { value: 0 } },
+  vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: `
+    uniform sampler2D tDiffuse; uniform vec2 uRes; uniform vec4 uRect; uniform float uRad, uFrost; varying vec2 vUv;
+    vec3 tap(vec2 p) { return texture2D(tDiffuse, p / uRes).rgb; }
+    float box(vec2 p, vec2 hs) { vec2 q = abs(p) - hs + uRad; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uRad; }
+    void main() {
+      vec4 src = texture2D(tDiffuse, vUv);
+      /* the picture darkens toward the foot so white type reads on it; the glass still sees the bright scene */
+      float foot = smoothstep(0.5, 0.0, vUv.y);
+      src.rgb *= 1.0 - 0.5 * foot * foot;
+      vec2 px = vUv * uRes, hs = uRect.zw * 0.5, p = px - (uRect.xy + hs);
+      float d = box(p, hs);
+      if (uRect.z < 1.0 || d > 46.0) { gl_FragColor = src; return; }
+      /* the shadow it throws on the water, a little below it */
+      float ds = box(p + vec2(0.0, 9.0), hs);
+      vec3 under = src.rgb;                    /* no cast shadow: glass this clear would not throw one */
+      if (d > 0.5) { gl_FragColor = vec4(under, src.a); return; }
+      vec2 q = abs(p) - hs + uRad;
+      vec2 n = (q.x > 0.0 && q.y > 0.0) ? normalize(q) : (q.x > q.y ? vec2(1.0, 0.0) : vec2(0.0, 1.0));
+      n *= sign(p);
+      const float RIM = 22.0;
+      float t = clamp(1.0 + d / RIM, 0.0, 1.0), bend = t * t * t;
+      /* the edge of a thick slab curves away from you, so near the rim you see what lies further in, squeezed */
+      vec2 o = px - n * bend * 38.0;
+      float r = 0.9;                       /* clear glass: no frost, only what the slab itself does to the light */
+      vec3 col = vec3(0.0);
+      for (int i = 0; i < 16; i++) {
+        float a = float(i) * 2.39996, rr = sqrt((float(i) + 0.5) / 16.0) * r;
+        col += tap(o + vec2(cos(a), sin(a)) * rr);
+      }
+      col /= 16.0;
+      /* the rim splits colour a little, like any thick glass edge */
+      float ca = bend * 6.0;
+      col.r = mix(col.r, tap(o - n * ca).r, 0.7 * bend);
+      col.b = mix(col.b, tap(o + n * ca).b, 0.7 * bend);
+      float l = dot(col, vec3(0.2126, 0.7152, 0.0722));
+      col = mix(vec3(l), col, 1.3);
+      col = min(col, vec3(0.5)) * 0.86 + 0.035;   /* sun glints are held down under the glass so the white ink always reads */
+      float lit = pow(abs(dot(n, normalize(vec2(-0.45, 0.89)))), 2.0);
+      col += smoothstep(1.8, 0.0, -d) * (0.22 + 1.0 * lit);
+      col += smoothstep(RIM, 0.0, -d) * 0.07 + smoothstep(0.55, 1.0, p.y / hs.y) * 0.05;   /* sky caught along the top of the slab */
+      gl_FragColor = vec4(mix(under, col, smoothstep(0.5, -0.7, d)), src.a);
+    }`,
+});
+composer.addPass(glassPass);
 composer.addPass(new OutputPass());
 
 /* frame the subject clear of the chapter card: shift the lens right on wide
    screens (card on the left), up on narrow ones (card at the bottom) */
 function applyOffset() {
   const w = W(), h = H();
-  if (w >= 900) camera.setViewOffset(w, h, -w * 0.1, 0, w, h);
+  if (w >= 900) camera.setViewOffset(w, h, -w * 0.1, h * 0.075, w, h);   /* and up, clear of the bar */
   else camera.setViewOffset(w, h, 0, h * 0.14, w, h);
 }
 applyOffset();
@@ -284,7 +446,21 @@ addEventListener('resize', () => {
   camera.updateProjectionMatrix();
   renderer.setSize(W(), H());
   composer.setSize(W(), H());
+  sizeBuffers();
+  measureDock();
 });
+/* hold 60: if frames run long for a stretch, give back resolution a quarter step at a time */
+let pxRatio = renderer.getPixelRatio(), slowFrames = 0;
+function setPx(r) {
+  pxRatio = r;
+  renderer.setPixelRatio(r);
+  composer.setPixelRatio(r);
+  sizeBuffers();
+}
+function govern(ms) {
+  slowFrames = ms > 19.5 ? slowFrames + 1 : Math.max(0, slowFrames - 2);
+  if (slowFrames > 45 && pxRatio > 1) { slowFrames = 0; setPx(Math.max(1, pxRatio - 0.25)); }
+}
 
 /* ═══════════ ENVIRONMENT — time of day + Karl ══════════════
    dayMix 0 → 1 walks DAY → DUSK → NIGHT; every light, fog and
@@ -298,24 +474,35 @@ const envKey = o => ({
   fogC: new THREE.Color(o.fogC), fogN: o.fogN, fogF: o.fogF,
   deep: new THREE.Color(o.deep), sky: new THREE.Color(o.sky),
   karlC: new THREE.Color(o.karlC), foam: new THREE.Color(o.foam),
+  glow: new THREE.Color(o.glow || 0), cl: o.cl || 0,
+  mid: new THREE.Color(o.mid || 0), horB: new THREE.Color(o.horB || 0),
   bloom: o.bloom, lamp: o.lamp, stars: o.stars, city: o.city, expo: o.expo,
 });
+/* +x is north (Marin), −x is San Francisco, so west, the open Pacific, is −z and the bay is +z.
+   The day sun stands in the south-east; by evening it has swung round to set
+   west-north-west, out past the Gate, with San Francisco on the left of it. */
 const ENV_DAY = envKey({
-  zen: 0x5D8DB8, hor: 0xD3E1E8, sun: [-0.62, 0.50, 0.60], sunC: 0xFFE6C7, sunI: 2.6,
+  zen: 0x5D8DB8, hor: 0xD3E1E8, mid: 0xA9C4D9, horB: 0xD3E1E8, sun: [-0.62, 0.50, 0.60], sunC: 0xFFE6C7, sunI: 2.6,
   hSky: 0xC4D8E6, hGnd: 0x6A6656, hI: 0.85, fogC: 0xC9D8E0, fogN: 1400, fogF: 7600,
-  deep: 0x21465A, sky: 0x9DB7C6, karlC: 0xDCE3E6, foam: 0xEEF2F2,
+  deep: 0x1B4257, sky: 0x9DB7C6, karlC: 0xDCE3E6, foam: 0xEEF2F2, glow: 0x33302A, cl: 0.95,
   bloom: 0.1, lamp: 0, stars: 0, city: 0, expo: 1.0,
 });
+const ENV_GOLD = envKey({
+  zen: 0x3A68A8, hor: 0xF8C486, mid: 0xA8BBD6, horB: 0xCDB9C6, sun: [0.30, 0.115, -0.94], sunC: 0xFFB164, sunI: 2.7,
+  hSky: 0xB8B6CC, hGnd: 0x5C4A3A, hI: 0.62, fogC: 0xDDBB9A, fogN: 1500, fogF: 8200,
+  deep: 0x17324A, sky: 0xD6A985, karlC: 0xD9BFA6, foam: 0xFBE2C4, glow: 0xFF8A36, cl: 0.5,
+  bloom: 0.2, lamp: 0, stars: 0, city: 0.04, expo: 1.04,
+});
 const ENV_DUSK = envKey({
-  zen: 0x28386B, hor: 0xF0975C, sun: [-0.92, 0.10, 0.30], sunC: 0xFF9346, sunI: 1.55,
-  hSky: 0x8A7B8F, hGnd: 0x4A4038, hI: 0.6, fogC: 0xC89E88, fogN: 1300, fogF: 7400,
-  deep: 0x1A2B3D, sky: 0xC08A6E, karlC: 0xB39A8C, foam: 0xE8C9AE,
-  bloom: 0.32, lamp: 0.55, stars: 0.12, city: 0.25, expo: 1.0,
+  zen: 0x121B45, hor: 0xF58A4C, mid: 0x6F86AE, horB: 0x6A5C8E, sun: [0.42, -0.03, -0.905], sunC: 0xFF7448, sunI: 0.3,
+  hSky: 0x6E6B98, hGnd: 0x33303A, hI: 0.52, fogC: 0x8A6F7C, fogN: 1300, fogF: 7400,
+  deep: 0x101C30, sky: 0xC08A6E, karlC: 0x9A8588, foam: 0xC9B0AE, glow: 0xFF5A2A, cl: 0.1,
+  bloom: 0.36, lamp: 0.8, stars: 0.0, city: 0.6, expo: 1.0,
 });
 const ENV_NIGHT = envKey({
-  zen: 0x04070F, hor: 0x0E1B30, sun: [0.35, 0.42, -0.55], sunC: 0xBFD2EE, sunI: 0.5,
+  zen: 0x04070F, hor: 0x0E1B30, mid: 0x08111F, horB: 0x0B1626, sun: [0.35, 0.42, -0.55], sunC: 0xBFD2EE, sunI: 0.5,
   hSky: 0x1A2740, hGnd: 0x0A0F14, hI: 0.35, fogC: 0x0A1220, fogN: 900, fogF: 6500,
-  deep: 0x04090F, sky: 0x14243A, karlC: 0x1A2230, foam: 0x46536A,
+  deep: 0x04090F, sky: 0x14243A, karlC: 0x1A2230, foam: 0x46536A, glow: 0x05080F, cl: 0.07,
   bloom: 0.5, lamp: 1, stars: 1, city: 1, expo: 0.95,
 });
 const E = envKey({
@@ -323,39 +510,75 @@ const E = envKey({
   fogC: 0, fogN: 0, fogF: 0, deep: 0, sky: 0, karlC: 0, foam: 0,
   bloom: 0, lamp: 0, stars: 0, city: 0, expo: 1,
 });
-const ENV_COLORS = ['zen', 'hor', 'sunC', 'hSky', 'hGnd', 'fogC', 'deep', 'sky', 'karlC', 'foam'];
-const ENV_SCALARS = ['sunI', 'hI', 'fogN', 'fogF', 'bloom', 'lamp', 'stars', 'city', 'expo'];
+const ENV_COLORS = ['zen', 'hor', 'sunC', 'hSky', 'hGnd', 'fogC', 'deep', 'sky', 'karlC', 'foam', 'glow', 'mid', 'horB'];
+const ENV_SCALARS = ['sunI', 'hI', 'fogN', 'fogF', 'bloom', 'lamp', 'stars', 'city', 'expo', 'cl'];
+const ENV_STOPS = [[0, ENV_DAY], [0.4, ENV_GOLD], [0.7, ENV_DUSK], [1, ENV_NIGHT]];
 function envAt(m) {
-  const a = m < 0.5 ? ENV_DAY : ENV_DUSK, b = m < 0.5 ? ENV_DUSK : ENV_NIGHT;
-  const t = m < 0.5 ? m * 2 : (m - 0.5) * 2;
+  let i = 0;
+  while (i < ENV_STOPS.length - 2 && m > ENV_STOPS[i + 1][0]) i++;
+  const a = ENV_STOPS[i][1], b = ENV_STOPS[i + 1][1];
+  let t = THREE.MathUtils.clamp((m - ENV_STOPS[i][0]) / (ENV_STOPS[i + 1][0] - ENV_STOPS[i][0]), 0, 1);
+  t = t * t * (3 - 2 * t);
   for (const k of ENV_COLORS) E[k].lerpColors(a[k], b[k], t);
   for (const k of ENV_SCALARS) E[k] = THREE.MathUtils.lerp(a[k], b[k], t);
   E.sun.lerpVectors(a.sun, b.sun, t).normalize();
   return E;
 }
 let dayMix = 0, dayGoal = 0, uT = 0;
+let nightOn = false, dayHold = null, eve = 0;   /* eve 0 → 1: how far the timeline has run into the evening */
+const EVE = 7, EVE_MIX = 0.7;                   /* evening's length on the rail (in "months"), and where it ends in dayMix */
 
 /* sky dome — gradient, sun/moon disc, stars, SF glow on the horizon */
 const skyU = {
   uZen: { value: new THREE.Color() }, uHor: { value: new THREE.Color() },
   uSunDir: { value: new THREE.Vector3(0, 1, 0) }, uSunC: { value: new THREE.Color() },
+  uGlow: { value: new THREE.Color() }, uMid: { value: new THREE.Color() }, uHorB: { value: new THREE.Color() }, uDisc: { value: 6 }, uCloud: { value: 1 }, uSkyT: { value: 0 },
   uStars: { value: 0 }, uCity: { value: 0 },
 };
+/* one sky function, shared by the dome and by the water that reflects it */
+const SKY_GLSL = `
+    uniform vec3 uZen, uHor, uGlow, uMid, uHorB;
+    vec3 skyColor(vec3 d) {
+      float h = max(d.y, 0.0);
+      /* the horizon is warm toward the sun and cool opposite it; above it a pale
+         band, then the zenith. Three stops, so dusk never mixes orange into navy mud */
+      float sa = 0.5 + 0.5 * dot(normalize(d.xz + 1e-5), normalize(uSunDir.xz + 1e-5));
+      vec3 col = mix(uHorB, uHor, sa * sa);
+      col = mix(col, uMid, smoothstep(0.0, 0.17, h));
+      col = mix(col, uZen, smoothstep(0.08, 0.62, h));
+      float s = max(dot(d, uSunDir), 0.0);
+      col += uGlow * (pow(s, 5.0) * 0.5 * exp(-h * 4.5) + pow(s, 42.0) * 0.55);
+      return col;
+    }`;
 const sky = new THREE.Mesh(new THREE.SphereGeometry(8500, 32, 20), new THREE.ShaderMaterial({
   uniforms: skyU, side: THREE.BackSide, depthWrite: false, fog: false,
   vertexShader: `varying vec3 vDir;
     void main() { vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
   fragmentShader: `
-    uniform vec3 uZen, uHor, uSunC, uSunDir;
-    uniform float uStars, uCity;
+    uniform vec3 uSunC, uSunDir;
+    uniform float uStars, uCity, uDisc, uCloud, uSkyT;
     varying vec3 vDir;
+    ${SKY_GLSL}
     float hash(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+    float h2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float vn(vec2 p) {
+      vec2 i = floor(p), f = fract(p);
+      f = f * f * (3.0 - 2.0 * f);
+      return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y);
+    }
     void main() {
       vec3 d = normalize(vDir);
-      float h = clamp(d.y, 0.0, 1.0);
-      vec3 col = mix(uHor, uZen, pow(h, 0.5));
+      vec3 col = skyColor(d);
       float s = max(dot(d, uSunDir), 0.0);
-      col += uSunC * (pow(s, 1100.0) * 1.6 + pow(s, 14.0) * 0.16);
+      col += uSunC * (smoothstep(0.99987, 0.99994, s) * uDisc + pow(s, 900.0) * 0.9);
+      /* high, thin cloud: streaks that catch the low sun from underneath */
+      if (d.y > 0.015) {
+        vec2 cp = d.xz / (d.y + 0.16) * vec2(0.9, 2.2) + vec2(uSkyT * 0.0035, uSkyT * 0.0012);
+        float c = vn(cp) * 0.5 + vn(cp * 2.1 + 4.0) * 0.27 + vn(cp * 4.3 + 9.0) * 0.15 + vn(cp * 8.9) * 0.08;
+        c = smoothstep(0.55, 0.86, c) * smoothstep(0.015, 0.16, d.y) * 0.8;
+        vec3 lit = col * 0.58 + uSunC * (uCloud * 0.45) + uGlow * (1.5 * pow(s, 2.0));
+        col = mix(col, lit, c);
+      }
       vec3 cell = floor(d * 220.0);
       float st = step(0.998, hash(cell)) * uStars * smoothstep(0.03, 0.2, d.y);
       col += vec3(st * (0.5 + 0.5 * hash(cell + 1.0)));
@@ -397,7 +620,7 @@ function cableY(x) {
 }
 
 /* ══════════════════════ MATERIALS ══════════════════════════ */
-const INTL_ORANGE = 0xF04A00;            // CMYK 0/69/100/6 — the district's own mix
+const INTL_ORANGE = 0xE0603A;            // CMYK 0/69/100/6 — the district's own mix
 const matSteel   = new THREE.MeshStandardMaterial({ color: INTL_ORANGE, roughness: 0.58, metalness: 0.22 });
 const matCable   = new THREE.MeshStandardMaterial({ color: 0xE04400,   roughness: 0.5,  metalness: 0.3  });
 const matConcrete= new THREE.MeshStandardMaterial({ color: 0xB7B1A4,   roughness: 0.95, metalness: 0    });
@@ -415,26 +638,82 @@ const matBeacon  = new THREE.MeshStandardMaterial({ color: 0x2A0605,   emissive:
    final weeks a plane of International Orange sweeps south → north.
    uPaintX is the world-x frontier of the painted zone. */
 const paintU = { value: 1400 };
+/* the scheme the Navy asked for instead: black with yellow stripes, shown for one chapter as the road not taken */
+const navyU = { value: 0 };
+/* a suspender rope is 18 cm thick: from across the strait that is a tenth of a pixel and it dissolves into the haze.
+   uThin is the width of 1.25 screen pixels at one metre; ropes are never drawn thinner than that */
+const thinU = { value: 0.0006 };
 function paintify(mat) {
   mat.onBeforeCompile = sh => {
     sh.uniforms.uPaintX = paintU;
+    sh.uniforms.uNavy = navyU;
+    sh.uniforms.uThin = thinU;
     sh.vertexShader = sh.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying float vPX;')
+      .replace('#include <common>', '#include <common>\nuniform float uThin;\nvarying float vPX;\nvarying float vPY;\nvarying float vPZ;\nvarying vec3 vWN;')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
+        #if defined(GG_THIN) && defined(USE_INSTANCING)
+        { vec4 gc = modelMatrix * instanceMatrix * vec4(0.0, position.y, 0.0, 1.0);
+          transformed.xz *= max(1.0, distance(cameraPosition, gc.xyz) * uThin / 0.18); }
+        #endif
         vec4 pwp = vec4(transformed, 1.0);
         #ifdef USE_INSTANCING
           pwp = instanceMatrix * pwp;
         #endif
-        vPX = (modelMatrix * pwp).x;`);
+        vPX = (modelMatrix * pwp).x;
+        vPY = (modelMatrix * pwp).y;
+        vPZ = (modelMatrix * pwp).z;
+        vWN = normalize(mat3(modelMatrix) * objectNormal);`);
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform float uPaintX;\nvarying float vPX;')
+      .replace('#include <common>', `#include <common>
+        uniform float uPaintX, uNavy;
+        varying float vPX; varying float vPY; varying float vPZ; varying vec3 vWN;
+        float ggH(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        float ggN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+          return mix(mix(ggH(i), ggH(i + vec2(1, 0)), f.x), mix(ggH(i + vec2(0, 1)), ggH(i + 1.0), f.x), f.y); }
+        float ggRib = 0.0;`)
       .replace('#include <color_fragment>', `#include <color_fragment>
         float pMix = 1.0 - smoothstep(uPaintX - 90.0, uPaintX + 90.0, vPX);
-        diffuseColor.rgb = mix(vec3(0.29, 0.07, 0.04), diffuseColor.rgb, pMix);   /* red-lead primer → International Orange */`);
+        diffuseColor.rgb = mix(vec3(0.29, 0.07, 0.04), diffuseColor.rgb, pMix);   /* red-lead primer → International Orange */
+        diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(0.015), vec3(0.93, 0.71, 0.04), step(0.5, fract(vPY / 16.0))), uNavy);
+        /* paint is never one colour: salt, sun and rain streak it. Slow blotches plus fine vertical runs */
+        float ggW = ggN(vec2(vPX + vPZ * 1.7, vPY) * 0.2) * 0.55 + ggN(vec2((vPX + vPZ) * 2.6, vPY * 0.1)) * 0.45;
+        diffuseColor.rgb *= 0.84 + 0.3 * ggW;
+        #ifdef GG_DETAIL
+        /* the towers are riveted cells 3.5 ft (1.07 m) square: every cell edge is a vertical rib, and the lifts
+           are spliced with riveted plates. Drawn from world position, faded out before it can alias */
+        if (abs(vWN.y) < 0.5) {
+          float gu = (abs(vWN.x) > abs(vWN.z) ? vPZ : vPX) / 1.07;
+          float gfw = fwidth(gu), gfade = 1.0 - smoothstep(0.18, 0.55, gfw);
+          float gfl = abs(fract(gu) - 0.5) * 2.0;
+          float groove = smoothstep(0.74 - gfw, 0.9 + gfw, gfl) * gfade;
+          ggRib = sin(gu * 6.28318) * gfade;
+          float gs = abs(fract(vPY / 7.6) - 0.5) * 7.6, gyw = fwidth(vPY);
+          float seam = (1.0 - smoothstep(0.05, 0.1 + gyw, gs)) * (1.0 - smoothstep(0.5, 1.4, gyw));
+          float band = (1.0 - smoothstep(0.55, 0.6 + gyw, gs));
+          vec2 rv = vec2(fract(gu * 1.07 / 0.22) - 0.5, (gs - 0.3) / 0.22);
+          float rivet = smoothstep(0.34, 0.2, length(rv)) * (1.0 - smoothstep(0.02, 0.07, gyw));
+          diffuseColor.rgb *= 1.0 - 0.24 * groove * (1.0 - band) - 0.4 * seam + 0.05 * band;
+          diffuseColor.rgb *= 1.0 + 0.22 * rivet;
+        }
+        #endif`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        #ifdef GG_DETAIL
+        { vec3 gt = abs(vWN.x) > abs(vWN.z) ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0);
+          normal = normalize(normal + normalize((viewMatrix * vec4(gt, 0.0)).xyz) * ggRib * 0.38); }
+        #endif`);
   };
 }
 paintify(matSteel);
+/* the towers get their own copy so the cell ribs and splices are only drawn where they exist */
+const matTower = new THREE.MeshStandardMaterial({ color: INTL_ORANGE, roughness: 0.62, metalness: 0.18 });
+matTower.defines = { GG_DETAIL: 1 };
+paintify(matTower);
+matTower.emissive = new THREE.Color(0xFF5A1E); matTower.emissiveIntensity = 0;
 paintify(matCable);
+const matRope = new THREE.MeshStandardMaterial({ color: INTL_ORANGE, roughness: 0.5, metalness: 0.3 });
+matRope.defines = { GG_THIN: 1 };
+paintify(matRope);
+matRope.emissive = new THREE.Color(0xE84A14); matRope.emissiveIntensity = 0;
 /* after dark the real bridge is floodlit — the steel carries its own
    orange glow at night (ramped in the frame loop, gated by the timeline) */
 matSteel.emissive = new THREE.Color(0xFF5A1E);
@@ -535,12 +814,40 @@ for (const s of [-1, 1]) {
   scene.add(cbl);
 }
 /* spinning catwalks — strung autumn 1935, struck once the deck hangs */
+const matCatMesh = (() => {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 128;
+  const g = cv.getContext('2d');
+  /* lower half: the floor (mesh over timber slats). upper half: the open mesh sides */
+  g.fillStyle = 'rgba(92,80,62,0.55)'; g.fillRect(0, 64, 128, 64);
+  g.fillStyle = 'rgba(70,58,44,0.95)'; for (let x = 0; x < 128; x += 32) g.fillRect(x, 64, 9, 64);
+  g.strokeStyle = 'rgba(52,56,60,0.95)'; g.lineWidth = 1.6;
+  for (let i = -128; i < 256; i += 16) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + 128, 128); g.moveTo(i + 128, 0); g.lineTo(i, 128); g.stroke(); }
+  g.fillStyle = 'rgba(40,43,46,1)'; g.fillRect(0, 0, 128, 5); g.fillRect(0, 60, 128, 6);
+  const t = new THREE.CanvasTexture(cv);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return new THREE.MeshStandardMaterial({ map: t, transparent: true, side: THREE.DoubleSide, depthWrite: false, roughness: 1 });
+})();
 const catwalkMeshes = [];
 for (const s of [-1, 1]) {
   const pts = [];
   for (let x = -X_END; x <= X_END + 0.01; x += 6)
     pts.push(new THREE.Vector3(x, cableY(x) - 3, s * CABLE_Z));
-  const cw = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 320, 0.5, 6), matCat);
+  /* a real catwalk: a 3 m trough of wire mesh on wooden slats, hung 1.3 m under the cable line so a man can reach the wire.
+     One strip per 6 m station (floor + two mesh sides = 18 indices), in order, so it can be strung out by draw range. */
+  const cwP = [], cwU = [], cwI = [], z0 = s * CABLE_Z;
+  pts.forEach((p, i) => {
+    const y = p.y + 1.7;                                   // pts sit 3 m under the cable; the floor is 1.3 m under it
+    cwP.push(p.x, y, z0 - 1.5,  p.x, y, z0 + 1.5,  p.x, y, z0 - 1.5,  p.x, y + 1.15, z0 - 1.5,  p.x, y, z0 + 1.5,  p.x, y + 1.15, z0 + 1.5);
+    const u = p.x / 1.5;
+    cwU.push(u, 0, u, 0.5,  u, 0.5, u, 1,  u, 0.5, u, 1);
+    if (i) { const a = (i - 1) * 6, b = i * 6; for (const k of [0, 2, 4]) cwI.push(a + k, b + k, a + k + 1, b + k, b + k + 1, a + k + 1); }
+  });
+  const cwG = new THREE.BufferGeometry();
+  cwG.setAttribute('position', new THREE.Float32BufferAttribute(cwP, 3));
+  cwG.setAttribute('uv', new THREE.Float32BufferAttribute(cwU, 2));
+  cwG.setIndex(cwI); cwG.computeVertexNormals();
+  const cw = new THREE.Mesh(cwG, matCatMesh);
+  cw.frustumCulled = false;
   catwalkMeshes.push(cw);
   scene.add(cw);
 }
@@ -591,13 +898,16 @@ function buildTower(xc) {
       const t0 = i / LIFTS, t1 = (i + 1) / LIFTS, tm = (t0 + t1) / 2;
       const wx = 10.5 + (5.8 - 10.5) * tm;
       const wz = 7.6  + (5.0 - 7.6)  * tm;
-      const seg = new THREE.Mesh(unitBox, matSteel);
-      seg.position.set(0, (i + 0.5) * h, s * CABLE_Z);
-      seg.scale.set(wx, h, wz);
-      g.add(seg);
+      /* the real leg is a cross in plan, not a box: the corners step in, and that is where its shadow lines come from */
+      for (const [kx, kz] of [[1, 0.64], [0.7, 0.86], [0.42, 1]]) {
+        const seg = new THREE.Mesh(unitBox, matTower);
+        seg.position.set(0, (i + 0.5) * h, s * CABLE_Z);
+        seg.scale.set(wx * kx, h, wz * kz);
+        g.add(seg);
+      }
     }
     /* cable saddle housing */
-    const saddle = new THREE.Mesh(unitBox, matSteel);
+    const saddle = new THREE.Mesh(unitBox, matTower);
     saddle.position.set(0, TOWER_TOP + 2.6, s * CABLE_Z);
     saddle.scale.set(7.4, 5.2, 4.2);
     g.add(saddle);
@@ -606,22 +916,22 @@ function buildTower(xc) {
   const dk = deckY(xc);
   for (const [y, depth, hgt] of [[dk + 22, 5.6, 13], [dk + 62, 5.0, 12], [dk + 99, 4.4, 11], [dk + 133, 3.8, 10]]) {
     for (const [dScale, hScale] of [[1, 1], [0.62, 1.22], [0.3, 1.42]]) {
-      const strut = new THREE.Mesh(unitBox, matSteel);
+      const strut = new THREE.Mesh(unitBox, matTower);
       strut.position.set(0, y, 0);
       strut.scale.set(depth * dScale, hgt * hScale, CABLE_Z * 2 + 4);
       g.add(strut);
     }
   }
   /* below deck: one strut + X-bracing down to the pier */
-  const low = new THREE.Mesh(unitBox, matSteel);
+  const low = new THREE.Mesh(unitBox, matTower);
   low.position.set(0, dk - 22, 0); low.scale.set(4.6, 9, CABLE_Z * 2 + 3);
   g.add(low);
   const brace = [];
   brace.push(memberMatrix(xc, 9, -CABLE_Z, xc, dk - 28, CABLE_Z, 1.6, 1.6));
   brace.push(memberMatrix(xc, 9, CABLE_Z, xc, dk - 28, -CABLE_Z, 1.6, 1.6));
-  brace.forEach(mx => { const m = new THREE.Mesh(unitBox, matSteel); mx.decompose(m.position, m.quaternion, m.scale); m.position.x -= xc; g.add(m); });
+  brace.forEach(mx => { const m = new THREE.Mesh(unitBox, matTower); mx.decompose(m.position, m.quaternion, m.scale); m.position.x -= xc; g.add(m); });
   /* beacon mast — the aircraft light above the top portal strut */
-  const mast = new THREE.Mesh(unitBox, matSteel);
+  const mast = new THREE.Mesh(unitBox, matTower);
   mast.position.set(0, dk + 152, 0);
   mast.scale.set(0.9, 28, 0.9);
   g.add(mast);
@@ -657,14 +967,24 @@ for (const s of [-1, 1]) {
   scene.add(cap);
   reg(cap, 39.5, 40.5);
   /* stepped concrete anchorage block eating the cable */
-  const a1 = new THREE.Mesh(unitBox, matConcrete);
-  a1.position.set(xe + s * 38, 26, 0); a1.scale.set(58, 52, 46);
-  scene.add(a1);
-  reg(a1, 0, 9);
-  const a2 = new THREE.Mesh(unitBox, matConcrete);
-  a2.position.set(xe + s * 52, 55, 0); a2.scale.set(34, 22, 38);
-  scene.add(a2);
-  reg(a2, 6, 14);
+  /* poured in lifts, each one set back from the last, the way the 1933 photographs show it */
+  for (let i = 0; i < 7; i++) {
+    const len = 64 - i * 6.5, lift = new THREE.Mesh(unitBox, matConcrete);
+    lift.position.set(xe + s * (8 + len / 2), 4.5 + i * 9, 0); lift.scale.set(len, 9, 48 - i * 1.5);
+    scene.add(lift);
+    reg(lift, i * 1.7, i * 1.7 + 2.6);
+  }
+  /* the two housings where the cables go into the block, and the dark mouths they enter by */
+  for (const z of [-1, 1]) {
+    const hs = new THREE.Mesh(unitBox, matConcrete);
+    hs.position.set(xe + s * 21, 68, z * CABLE_Z); hs.scale.set(24, 10, 8.5);
+    scene.add(hs);
+    reg(hs, 11.5, 14);
+    const mouth = new THREE.Mesh(unitBox, matAsphalt);
+    mouth.position.set(xe + s * 8.9, 67, z * CABLE_Z); mouth.scale.set(0.5, 4.2, 4.2);
+    scene.add(mouth);
+    reg(mouth, 13.5, 14);
+  }
   /* approach trestle columns under the deck run-off */
   for (let i = 1; i <= 2; i++) {
     const xcol = s * (X_END + (X_APPROACH - X_END) * i / 3 + 20);
@@ -691,6 +1011,9 @@ const waterU = THREE.UniformsUtils.merge([
   { uTime: { value: 0 }, uSunDir: { value: new THREE.Vector3(0, 1, 0) },
     uSunC: { value: new THREE.Color(0xFFF1DE) }, uDeep: { value: new THREE.Color(0x1E4356) },
     uSky: { value: new THREE.Color(0x8FB6CB) }, uGlint: { value: 1 },
+    uZen: { value: null }, uHor: { value: null }, uGlow: { value: null },
+    tRefl: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, uReflOn: { value: 1 },
+    uSunI: { value: 2.6 }, uEvt: { value: new THREE.Vector2(0, 0) },
     uFoamC: { value: new THREE.Color(0xE8EEF0) },
     uCur: { value: CUR.clone() },
     uPierOn: { value: new THREE.Vector2(0, 0) },
@@ -726,9 +1049,12 @@ const waterMat = new THREE.ShaderMaterial({
     #include <shadowmap_pars_fragment>
     #include <shadowmask_pars_fragment>
     #define N_RIP ${N_RIP}
-    uniform float uTime, uGlint, uShipOn;
+    #define NW 20
+    uniform float uTime, uGlint, uShipOn, uSunI, uReflOn;
     uniform vec3 uSunDir, uSunC, uDeep, uSky, uFoamC;
-    uniform vec2 uCur, uPierOn;
+    uniform vec2 uCur, uPierOn, uRes, uEvt;
+    uniform sampler2D tRefl;
+    ${SKY_GLSL}
     uniform vec4 uPierR, uShip, uBlast, uBlast2;
     uniform vec3 uRip[N_RIP];
     varying vec3 vW;
@@ -838,8 +1164,8 @@ const waterMat = new THREE.ShaderMaterial({
     }
     float eventH(vec2 p) {
       float h = 0.0;
-      for (int i = 0; i < N_RIP; i++) h += impactH(p, uRip[i], 1.0);
-      h += blastH(p, uBlast) + blastH(p, uBlast2);
+      if (uEvt.x > 0.5) for (int i = 0; i < N_RIP; i++) h += impactH(p, uRip[i], 1.0);
+      if (uEvt.y > 0.5) h += blastH(p, uBlast) + blastH(p, uBlast2);
       float fo;
       h += wakeH(p, fo);
       return h;
@@ -847,24 +1173,37 @@ const waterMat = new THREE.ShaderMaterial({
     void main() {
       vec2 p = vW.xz;
       float t = uTime;
-      /* long swell (not advected) + detail carried by the current */
-      float amp = 0.45 + 0.85 * wvn(p * 0.006 + vec2(t * 0.02, 0.0));
+      vec3 toCam = cameraPosition - vW;
+      float camD = length(toCam);
+      vec3 vdir = toCam / camD;
       vec2 pa = p - uCur * t;
-      vec2 gr = vec2(0.0);
-      vec2 dd;
-      /* Pacific swell entering the Gate (from +z), spread over six directions so it never corrugates */
-      dd = normalize(vec2(0.12, -1.0));  gr += cos(dot(p, dd) * 0.036 + t * 0.59 + wvn(p * 0.004) * 2.0) * 0.036 * 1.00 * dd;
-      dd = normalize(vec2(0.55, -0.84)); gr += cos(dot(p, dd) * 0.061 + t * 0.77) * 0.061 * 0.55 * dd;
-      dd = normalize(vec2(-0.48, -0.88)); gr += cos(dot(p, dd) * 0.094 + t * 0.96 + wvn(p * 0.01 + 3.0) * 3.0) * 0.094 * 0.36 * dd;
-      dd = normalize(vec2(0.92, -0.38)); gr += cos(dot(pa, dd) * 0.160 + t * 1.25) * 0.160 * 0.20 * dd;
-      dd = normalize(vec2(-0.86, 0.5)); gr += cos(dot(pa, dd) * 0.240 + t * 1.53) * 0.240 * 0.13 * dd;
-      dd = normalize(vec2(0.3, 0.95));  gr += cos(dot(pa, dd) * 0.370 + t * 1.90) * 0.370 * 0.08 * dd;
-      float camD = length(cameraPosition - vW);
-      float att = 1.0 / (1.0 + camD * 0.002);
-      /* current-advected chop (numerical gradient of fbm) */
+      /* how many metres of sea one pixel covers here: a wave shorter than a few
+         pixels can only shimmer, so it leaves the normal and widens the highlight */
+      float fp = max(length(dFdx(p)), length(dFdy(p)));
+      /* the open strait: twenty deep-water waves, 150 m swell down to 1.6 m ripple,
+         each moving at its own real speed (omega = sqrt(g k)). The long ones hold
+         the Pacific's heading through the Gate; the short ones fan out with the wind
+         and ride the tidal current. Gusts roughen patches, they never bend a phase. */
+      float gust = 0.5 + 1.0 * wvn(p * 0.0032 + vec2(t * 0.006, -t * 0.014));
+      vec2 slope = vec2(0.0);
+      float hgt = 0.0, var = 0.0, L = 150.0;
+      for (int i = 0; i < NW; i++) {
+        float fi = float(i);
+        float ang = 0.12 + sin(fi * 2.399 + 0.7) * (0.2 + 0.075 * fi);
+        vec2 dd = vec2(sin(ang), cos(ang));              /* in from the Pacific (−z), on into the bay */
+        float k = 6.28318 / L;
+        float st = mix(0.014, 0.046, smoothstep(0.0, 7.0, fi)) * (fi > 5.5 ? gust : 1.0);
+        float ph = dot(fi > 5.5 ? pa : p, dd) * k - sqrt(9.81 * k) * t + fi * 1.913;
+        float keep = 1.0 - smoothstep(0.1, 0.45, fp / L);
+        float sn = sin(ph);
+        slope += dd * (st * keep * cos(ph) * (1.0 + 0.4 * sn));   /* crests a little sharper than troughs */
+        hgt += sn * st * keep * L * 0.16;
+        var += 0.5 * st * st * (1.0 - keep);
+        L *= 0.79;
+      }
+      /* turbulence gradient, only used inside the pier wakes */
       float e0 = 0.9;
       float c0 = fbm(pa * 0.11), cx = fbm((pa + vec2(e0, 0.0)) * 0.11), cz = fbm((pa + vec2(0.0, e0)) * 0.11);
-      vec2 chop = vec2(cx - c0, cz - c0) / e0 * 1.6 * smoothstep(2200.0, 200.0, camD);
       /* event height-fields */
       float pierW = 0.0, collarS = 0.0, collarN = 0.0;
       if (uPierOn.x > 0.0) pierW += pierWake(p, vec2(-640.1, 0.0), uPierR.xy, collarS) * uPierOn.x;
@@ -873,23 +1212,52 @@ const waterMat = new THREE.ShaderMaterial({
       float h0 = eventH(p);
       vec2 eg = vec2(eventH(p + vec2(ee, 0.0)) - h0, eventH(p + vec2(0.0, ee)) - h0) / ee;
       eg += vec2(cx - c0, cz - c0) / e0 * 6.0 * pierW;      /* turbulence in pier wakes */
-      vec3 n = normalize(vec3(-gr.x * 8.0 * amp * att - chop.x - eg.x * 1.6, 1.0, -gr.y * 8.0 * amp * att - chop.y - eg.y * 1.6));
-      vec3 vdir = normalize(cameraPosition - vW);
-      float fres = pow(1.0 - max(dot(vdir, n), 0.0), 5.0);
-      vec3 col = mix(uDeep, uSky, 0.16 + 0.74 * fres);
-      vec3 rdir = reflect(-vdir, n);
-      float rd = max(dot(rdir, uSunDir), 0.0);
+      vec2 sl = slope + eg * 1.6;
+      vec3 n = normalize(vec3(-sl.x, 1.0, -sl.y));
       float sh = getShadowMask();
-      col += uSunC * (pow(rd, 260.0) * 2.2 + pow(rd, 36.0) * 0.25) * uGlint * sh;
+      float nv = max(dot(n, vdir), 0.0);
+      float rough = sqrt(var);
+      /* Fresnel: 2 % straight down, a mirror at the horizon; unresolved chop takes the edge off */
+      float F = (0.02 + 0.98 * pow(1.0 - nv, 5.0)) * (1.0 - 0.3 * smoothstep(0.0, 0.16, rough));
+      /* what the surface mirrors: the sky first... */
+      vec3 r = reflect(-vdir, n);
+      r.y = abs(r.y) + 0.015 + rough * 0.55;
+      vec3 refl = skyColor(normalize(r));
+      /* ...then the bridge, the ship and the lamps, drawn upside down into tRefl
+         and smeared along the line of sight the way real water streaks a light */
+      vec2 suv = gl_FragCoord.xy / uRes;
+      vec3 nvw = mat3(viewMatrix) * (n - vec3(0.0, 1.0, 0.0));
+      vec2 ruv = vec2(1.0 - suv.x, suv.y) + vec2(-nvw.x * 0.05, nvw.y * 0.32 + nvw.z * 0.1);
+      float smear = 0.006 + rough * 0.08;
+      vec4 rs = texture2D(tRefl, ruv) * 0.5
+              + texture2D(tRefl, ruv + vec2(0.0, smear)) * 0.25
+              + texture2D(tRefl, ruv - vec2(0.0, smear * 0.7)) * 0.25;
+      rs *= uReflOn;
+      refl = refl * (1.0 - rs.a) + rs.rgb;
+      /* the body of the water: deep colour, plus sunlight scattered back out through the crests */
+      float ndl = max(dot(n, uSunDir), 0.0);
+      float back = pow(max(dot(vdir, -normalize(uSunDir + n * 0.5)), 0.0), 3.0);
+      vec3 scat = vec3(0.06, 0.34, 0.31) * uSunC * (uSunI * 0.4);
+      vec3 body = uDeep * (0.62 + 0.38 * sh) + scat * (0.07 * ndl + 0.5 * back * clamp(hgt * 0.5 + 0.5, 0.0, 1.0)) * sh;
+      vec3 col = mix(body, refl, F);
+      /* sun glitter: Beckmann lobe, widened by every wave too small to draw, so the
+         glint is a hard sparkle near the lens and a long soft path toward the sun */
+      float a2 = 0.0012 + 2.0 * var;
+      vec3 hv = normalize(vdir + uSunDir);
+      float nh2 = max(dot(n, hv), 1e-3); nh2 *= nh2;
+      float D = exp((nh2 - 1.0) / (a2 * nh2)) / (3.14159 * a2 * nh2 * nh2);
+      float Fh = 0.02 + 0.98 * pow(1.0 - max(dot(vdir, hv), 0.0), 5.0);
+      float spec = min(D * Fh * 0.25 / max(nv, 0.1), 48.0);
+      col += uSunC * (uSunI * spec * sh * uGlint * smoothstep(-0.04, 0.05, uSunDir.y));
       /* foam */
       float foam = collarS * uPierOn.x + collarN * uPierOn.y;
       float wf; wakeH(p, wf); foam += wf;
-      for (int i = 0; i < N_RIP; i++) foam += impactFoam(p, uRip[i], 1.0);
-      foam += blastFoam(p, uBlast) + blastFoam(p, uBlast2);
+      if (uEvt.x > 0.5) for (int i = 0; i < N_RIP; i++) foam += impactFoam(p, uRip[i], 1.0);
+      if (uEvt.y > 0.5) foam += blastFoam(p, uBlast) + blastFoam(p, uBlast2);
       float grain = wvn(p * 0.9 - uCur * t * 0.9) * 0.6 + wvn(p * 2.3 + 4.0) * 0.4;
       foam = clamp(foam * (0.55 + 0.75 * grain), 0.0, 1.0) * smoothstep(3200.0, 600.0, camD);
-      col = mix(col, uFoamC * (0.78 + 0.22 * sh), foam * 0.92);
-      col *= mix(0.58, 1.0, sh);
+      vec3 foamLit = uFoamC * (0.5 + 0.5 * sh) * (0.35 + 0.65 * clamp(uSunI * 0.4 + 0.25, 0.0, 1.0));
+      col = mix(col, foamLit, foam * 0.92);
       gl_FragColor = vec4(col, 1.0);
       #include <fog_fragment>
     }`,
@@ -898,9 +1266,49 @@ const water = new THREE.Mesh(new THREE.PlaneGeometry(16000, 16000), waterMat);
 water.rotation.x = -Math.PI / 2;
 water.receiveShadow = true;
 scene.add(water);
+waterU.uZen = skyU.uZen; waterU.uHor = skyU.uHor; waterU.uGlow = skyU.uGlow; waterU.uMid = skyU.uMid; waterU.uHorB = skyU.uHorB;   /* the water mirrors the same sky the dome draws */
+
+/* ── planar reflection ───────────────────────────────────────
+   once a frame the scene is drawn from the camera's mirror image under the
+   waterline (half resolution, no sky: alpha 0 means "sky shows here").
+   The mirror camera is a proper rotation, so its picture is the reflection
+   flipped left-to-right; the water shader reads it at (1 − u, v). */
+const reflRT = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: true });
+waterU.tRefl.value = reflRT.texture;
+const mirrorCam = new THREE.PerspectiveCamera();
+const mF = new THREE.Vector3(), mUp = new THREE.Vector3(), bufSize = new THREE.Vector2();
+const mirrorHide = [water, sky];
+function sizeBuffers() {
+  renderer.getDrawingBufferSize(bufSize);
+  waterU.uRes.value.copy(bufSize);
+  thinU.value = 1.06 / Math.max(1, bufSize.y);
+  reflRT.setSize(Math.max(4, Math.round(bufSize.x * 0.5)), Math.max(4, Math.round(bufSize.y * 0.5)));
+}
+function renderMirror() {
+  camera.updateMatrixWorld();
+  camera.getWorldDirection(mF);
+  mUp.set(0, 1, 0).applyQuaternion(camera.quaternion);
+  mirrorCam.position.set(camera.position.x, -camera.position.y, camera.position.z);
+  mirrorCam.up.set(mUp.x, -mUp.y, mUp.z);
+  mirrorCam.lookAt(mirrorCam.position.x + mF.x, mirrorCam.position.y - mF.y, mirrorCam.position.z + mF.z);
+  mirrorCam.projectionMatrix.copy(camera.projectionMatrix);
+  mirrorCam.projectionMatrix.elements[8] *= -1;          /* the lens shift flips with the picture */
+  mirrorCam.projectionMatrixInverse.copy(mirrorCam.projectionMatrix).invert();
+  const was = mirrorHide.map(o => o.visible);
+  mirrorHide.forEach(o => { o.visible = false; });
+  const bg = scene.background;
+  scene.background = null;
+  renderer.setRenderTarget(reflRT);
+  renderer.setClearColor(0x000000, 0);
+  renderer.clear();
+  renderer.render(scene, mirrorCam);
+  renderer.setRenderTarget(null);
+  scene.background = bg;
+  mirrorHide.forEach((o, i) => { o.visible = was[i]; });
+}
 
 
-/* Karl — the fog bank pours in from the Pacific (+z) and hugs the water:
+/* Karl — the fog bank pours in from the Pacific (−z) and hugs the water:
    five stacked noise layers, densest at the surface, thinning by deck height,
    so the towers and the deck rise out of it (as in the Battery Spencer photographs) */
 const karlSlabs = [];
@@ -930,7 +1338,7 @@ const slabGeo = new THREE.PlaneGeometry(9000, 7000);
         q += vec2(vn(q * 0.7 + 3.0), vn(q * 0.7 + 9.0)) * 0.9;
         float a = vn(q) * 0.5 + vn(q * 2.13) * 0.3 + vn(q * 4.7) * 0.2;
         /* the bank is thicker on the ocean side and through the Gate */
-        float ocean = smoothstep(-1800.0, 900.0, vP.y) * 0.32;
+        float ocean = smoothstep(1800.0, -900.0, vP.y) * 0.32;
         a = smoothstep(0.42 - ocean, 0.74 - ocean * 0.5, a);
         float edge = smoothstep(4800.0, 2600.0, length(vP * vec2(1.0, 1.25)));
         float near = smoothstep(6.0, 60.0, vD);
@@ -966,6 +1374,38 @@ function headlandH(side, x, z) {
   h = Math.min(h, THREE.MathUtils.lerp(14, 340, corridor));
   return THREE.MathUtils.lerp(-14, h, sm01((ax - 925) / 95));
 }
+/* the headlands are a coarse mesh; their surface is painted per pixel from world position: dry grass going gold,
+   coyote brush in the folds, bare banded rock where it is steep, and a dark wet band at the waterline.
+   Fine grain fades out with distance so it never shimmers. */
+function landify(mat) {
+  mat.onBeforeCompile = sh => {
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vLW;\nvarying vec3 vLN;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLW = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvLN = normalize(mat3(modelMatrix) * objectNormal);');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', `#include <common>
+        varying vec3 vLW; varying vec3 vLN;
+        float lH(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        float lN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+          return mix(mix(lH(i), lH(i + vec2(1, 0)), f.x), mix(lH(i + vec2(0, 1)), lH(i + 1.0), f.x), f.y); }`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        { vec2 lp = vLW.xz; float lfw = length(fwidth(lp));
+          float n1 = lN(lp * 0.011), n2 = lN(lp * 0.045 + 7.0);
+          float n3 = mix(lN(lp * 0.22), 0.5, smoothstep(1.2, 5.0, lfw));
+          float n4 = mix(lN(lp * 1.1), 0.5, smoothstep(0.25, 1.0, lfw));
+          vec3 grass = diffuseColor.rgb * (0.8 + 0.4 * n3);
+          grass = mix(grass, grass * vec3(1.16, 1.06, 0.74), smoothstep(0.35, 0.75, n2));
+          vec3 brush = vec3(0.105, 0.16, 0.085) * (0.7 + 0.6 * n4);
+          vec3 lc = mix(grass, brush, 0.78 * smoothstep(0.44, 0.62, n1 * 0.55 + n2 * 0.3 + n3 * 0.15));
+          vec3 rock = vec3(0.37, 0.32, 0.27) * (0.8 + 0.2 * sin(vLW.y * 0.5 + n2 * 6.0)) * (0.72 + 0.56 * n4);
+          lc = mix(lc, rock, 1.0 - smoothstep(0.6, 0.86, vLN.y + (n3 - 0.5) * 0.18));
+          lc = mix(lc, rock * 0.92, 1.0 - smoothstep(3.0, 14.0 + n2 * 16.0, vLW.y));
+          lc *= mix(0.5, 1.0, smoothstep(0.4, 3.2, vLW.y));
+          lc *= 1.0 + (lN(lp * 0.045 + 7.0 + vec2(0.5, 0.2)) - n2) * 1.3;           /* a little relief from the same noise */
+          diffuseColor.rgb = lc; }`);
+  };
+  return mat;
+}
 function headland(side) {
   const Wd = 2200, Dd = 4600;
   const geo = new THREE.PlaneGeometry(Wd, Dd, 72, 52);
@@ -991,7 +1431,7 @@ function headland(side) {
   }
   geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   geo.computeVertexNormals();
-  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }));
+  const m = new THREE.Mesh(geo, landify(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 })));
   m.position.x = cx;
   m.receiveShadow = true;
   scene.add(m);
@@ -1043,13 +1483,70 @@ const built = [
   { mesh: bakeInstances(unitBox, matAsphalt, slabs),  mats: slabs,   times: slabs.map(m => paveMonth(mX(m))) },
   { mesh: bakeInstances(unitBox, matWalk, walks),     mats: walks,   times: walks.map(m => paveMonth(mX(m)) + 0.15) },
   { mesh: bakeInstances(unitBox, matStripe, stripes), mats: stripes, times: stripes.map(m => paveMonth(mX(m)) + 0.3) },
-  { mesh: bakeInstances(unitCyl, matCable, ropes),    mats: ropes,   times: ropes.map(m => Math.max(41, bayMonth(mX(m)) - 0.6)) },
+  { mesh: bakeInstances(unitCyl, matRope, ropes),    mats: ropes,   times: ropes.map(m => Math.max(41, bayMonth(mX(m)) - 0.6)) },
   { mesh: bakeInstances(unitCyl, matSteel, lampPosts),  mats: lampPosts, times: lampPosts.map(m => paveMonth(mX(m)) + 0.4) },
   { mesh: bakeInstances(lampSphere, matLamp, lampHeads), mats: lampHeads, times: lampHeads.map(m => paveMonth(mX(m)) + 0.4) },
 ];
 
+/* ── the lamps come on ───────────────────────────────────────
+   at dusk the walkway lamps switch on in a run from the San Francisco end
+   to Marin (uLampX is the frontier). Each lamp is a 1 m sphere, far too small
+   to read from across the strait, so it also carries a soft point of glow
+   that never shrinks below a couple of pixels and shows up in the water. */
+const lampU = { uLampX: { value: -1400 }, uLampI: { value: 0 }, uLampM: { value: 0 }, uLampPx: { value: 800 } };
+matLamp.onBeforeCompile = sh => {
+  sh.uniforms.uLampX = lampU.uLampX;
+  sh.vertexShader = sh.vertexShader
+    .replace('#include <common>', '#include <common>\nvarying float vLX;')
+    .replace('#include <begin_vertex>', `#include <begin_vertex>
+      vec4 lwp = vec4(transformed, 1.0);
+      #ifdef USE_INSTANCING
+        lwp = instanceMatrix * lwp;
+      #endif
+      vLX = (modelMatrix * lwp).x;`);
+  sh.fragmentShader = sh.fragmentShader
+    .replace('#include <common>', '#include <common>\nuniform float uLampX;\nvarying float vLX;')
+    .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      totalEmissiveRadiance *= 0.04 + 0.96 * step(vLX, uLampX);`);
+};
+const lampGlow = (() => {
+  const pos = new Float32Array(lampHeads.length * 3), tm = new Float32Array(lampHeads.length);
+  lampHeads.forEach((m, i) => { pos.set([m.elements[12], m.elements[13], m.elements[14]], i * 3); tm[i] = paveMonth(m.elements[12]) + 0.4; });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('aT', new THREE.BufferAttribute(tm, 1));
+  const pts = new THREE.Points(g, new THREE.ShaderMaterial({
+    uniforms: lampU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `
+      attribute float aT;
+      uniform float uLampX, uLampI, uLampM, uLampPx;
+      varying float vA;
+      void main() {
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_Position = projectionMatrix * mv;
+        float d = max(1.0, -mv.z);
+        float px = 7.0 * uLampPx / d;
+        float lo = uLampPx * 0.0042;                       /* never smaller than ~2.5 CSS px */
+        vA = step(aT, uLampM) * step(position.x, uLampX) * uLampI * min(1.0, px / lo) * exp(-d * 0.00012);
+        gl_PointSize = vA > 0.001 ? max(px, lo) : 0.0;
+      }`,
+    fragmentShader: `
+      varying float vA;
+      void main() {
+        float d = length(gl_PointCoord - 0.5) * 2.0;
+        float a = exp(-d * d * 5.5) - 0.004;
+        if (a <= 0.0) discard;
+        gl_FragColor = vec4(vec3(1.0, 0.62, 0.26) * 2.6, min(1.0, a * vA));
+      }`,
+  }));
+  pts.frustumCulled = false;
+  pts.renderOrder = 4;
+  scene.add(pts);
+  return pts;
+})();
+
 /* ═══════════════════════ LIGHTING ══════════════════════════ */
-const hemi = new THREE.HemisphereLight(0xBFD9EC, 0x5E6357, 0.95);
+const hemi =new THREE.HemisphereLight(0xBFD9EC, 0x5E6357, 0.95);
 scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xFFF1DE, 2.3);
 sun.position.set(-1400, 1500, 900);
@@ -1069,7 +1566,7 @@ scene.add(bounce);
 /* the steel casts, the ground planes catch */
 scene.traverse(o => {
   if (!o.isMesh) return;
-  if (o.material === matSteel || o.material === matCable || o.material === matConcrete || o.material === matAsphalt)
+  if (o.material === matSteel || o.material === matTower || o.material === matRope || o.material === matCable || o.material === matConcrete || o.material === matAsphalt)
     o.castShadow = true;
   if (o.material === matAsphalt || o.material === matLand || o.material === matRock || o.material === matWalk)
     o.receiveShadow = true;
@@ -1109,6 +1606,7 @@ function label(text, x, y, z, scale = 1) {
   draw();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
 }
+mirrorHide.push(dims, ...karlSlabs.map(s => s.mesh));
 const DZ = 30;   /* dims float on the near side of the deck */
 /* main span, measured tower-to-tower under the deck */
 dimLine([[-X_TOWER, 34, DZ], [X_TOWER, 34, DZ]]);
@@ -1156,7 +1654,7 @@ scene.add(carLights);
 const carM4 = new THREE.Matrix4(), carQ = new THREE.Quaternion(), carS = new THREE.Vector3(), carP = new THREE.Vector3();
 function updateCars(dt, night, open) {
   carMesh.visible = open;
-  carLights.visible = open && night > 0.35;
+  carLights.visible = open && night > 0.55;
   if (!open) return;
   for (let i = 0; i < CAR_N; i++) {
     const c = carsData[i];
@@ -1242,14 +1740,233 @@ for (const [xc, t0, t1] of [[X_TOWER, 10, 16.5], [-X_TOWER, 24, 29.5]])
   for (const s of [-1, 1]) derricks.push({ g: makeDerrick(), xc, z: s * CABLE_Z, t0, t1, ph: s * 1.3 + xc * 0.01 });
 
 /* spinning wheels — shuttle tower to tower laying wire, Oct '35 – May '36 */
-const wheelGeo = new THREE.TorusGeometry(3.6, 0.6, 8, 22);
-const matWheel = new THREE.MeshStandardMaterial({ color: 0xE8ECEE, roughness: 0.35, metalness: 0.5, emissive: 0x9AA4AA, emissiveIntensity: 0.35 });
+/* ═══════════════ UNDER THE WATER: the south pier site, where divers set the charges ═══════════════
+   only drawn when the camera is below the surface. A seabed, the sea's underside, two hard-hat divers
+   on their air hoses, and their bubbles. */
+const SEA = new THREE.Group();
+SEA.visible = false;
+scene.add(SEA);
+const seaBub = { pts: null, n: 90, uT: { value: 0 } };
+{
+  const SX = -X_TOWER, SY = -33;
+  const bedG = new THREE.PlaneGeometry(500, 500, 70, 70);
+  bedG.rotateX(-Math.PI / 2);
+  const bp = bedG.attributes.position;
+  for (let i = 0; i < bp.count; i++) {
+    const x = bp.getX(i), z = bp.getZ(i);
+    bp.setY(i, Math.sin(x * 0.11) * Math.cos(z * 0.09) * 1.3 + Math.sin(x * 0.37 + z * 0.29) * 0.5 + Math.sin(x * 0.9) * Math.sin(z * 1.1) * 0.22);
+  }
+  bedG.computeVertexNormals();
+  const bed = new THREE.Mesh(bedG, new THREE.MeshStandardMaterial({ color: 0x6E7560, roughness: 1 }));
+  bed.position.set(SX, SY, 0);
+  SEA.add(bed);
+  const top = new THREE.Mesh(new THREE.PlaneGeometry(1600, 1600), new THREE.MeshBasicMaterial({ color: 0xBFEFE4, side: THREE.DoubleSide }));
+  top.rotation.x = Math.PI / 2; top.position.set(SX, -0.2, 0);
+  SEA.add(top);
+  const suit = new THREE.MeshStandardMaterial({ color: 0x8C8468, roughness: 0.95 });
+  const brass = new THREE.MeshStandardMaterial({ color: 0xC08A3E, roughness: 0.35, metalness: 0.7, emissive: 0x3A2608 });
+  const lead = new THREE.MeshStandardMaterial({ color: 0x2B2B2B, roughness: 0.8 });
+  const part = (geo, mat, x, y, z, sx, sy, sz, rz = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.rotation.z = rz; return m; };
+  const ball = new THREE.SphereGeometry(1, 18, 14), cap = new THREE.CapsuleGeometry(0.5, 1, 6, 14);
+  const hoseMat = new THREE.LineBasicMaterial({ color: 0x1B1B1B });
+  for (const [dx, dz, ry, lean] of []) {   /* first-pass capsule figures, retired: the jointed divers below replace them */
+    const d = new THREE.Group();
+    d.add(part(cap, suit, 0, 1.18, 0, 0.6, 0.42, 0.44));                         // torso
+    d.add(part(ball, brass, 0, 1.86, 0, 0.27, 0.27, 0.27));                           // helmet
+    d.add(part(ball, lead, 0, 1.88, 0.23, 0.11, 0.11, 0.05));                         // faceplate
+    d.add(part(unitBox, brass, 0, 1.6, 0, 0.62, 0.12, 0.42));                         // corselet
+    for (const s of [-1, 1]) {
+      d.add(part(cap, suit, s * 0.17, 0.5, 0, 0.25, 0.44, 0.27));                  // legs
+      d.add(part(unitBox, lead, s * 0.16, 0.07, 0.05, 0.24, 0.14, 0.36));             // weighted boots
+      d.add(part(cap, suit, s * 0.41, 1.2, 0.1, 0.18, 0.34, 0.18, s * 0.3));     // arms
+    }
+    d.position.set(SX + dx, SY + 1.15, dz); d.rotation.y = ry; d.rotateX(lean);
+    SEA.add(d);
+    const hp = [];
+    for (let k = 0; k <= 30; k++) { const u = k / 30; hp.push(new THREE.Vector3(SX + dx + u * 6 + Math.sin(u * 5) * 0.8, SY + 3.1 + u * 30.5, dz - u * u * 9)); }
+    SEA.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(hp), hoseMat));
+  }
+  /* the charge they are setting: a crate on the rock */
+  SEA.add(part(unitBox, new THREE.MeshStandardMaterial({ color: 0x7A5230, roughness: 0.9 }), SX + 5.6, SY + 1.35, 7.2, 0.7, 0.45, 0.5));
+  const dotC = document.createElement('canvas'); dotC.width = dotC.height = 32;
+  { const g2 = dotC.getContext('2d'), gr = g2.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.55, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g2.fillStyle = gr; g2.fillRect(0, 0, 32, 32); }
+  const dotT = new THREE.CanvasTexture(dotC);
+  const bg = new THREE.BufferGeometry();
+  bg.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(seaBub.n * 3), 3));
+  seaBub.pts = new THREE.Points(bg, new THREE.PointsMaterial({ color: 0xE8FFFA, size: 0.13, map: dotT, transparent: true, opacity: 0.8, depthWrite: false }));
+  seaBub.pts.frustumCulled = false;
+  SEA.add(seaBub.pts);
+  SEA.add(new THREE.HemisphereLight(0x8FE6D4, 0x0C1F1C, 0.55));
+  /* sunlight through a moving surface: caustics crawl over everything that faces up, and the bed is not one colour */
+  const seaLit = (mat, k) => { mat.onBeforeCompile = sh => {
+    sh.uniforms.uSeaT = seaBub.uT;
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vSeaP;').replace('#include <project_vertex>', '#include <project_vertex>\nvSeaP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+      varying vec3 vSeaP; uniform float uSeaT;
+      float seaCaus(vec2 q, float t) { vec2 p = mod(q, 6.28318) - 250.0; vec2 i = p; float c = 1.0;
+        for (int n = 0; n < 4; n++) { float tt = t * (1.0 - 3.5 / float(n + 1)); i = p + vec2(cos(tt - i.x) + sin(tt + i.y), sin(tt - i.y) + cos(tt + i.x));
+          c += 1.0 / length(vec2(p.x / (sin(i.x + tt) / 0.005), p.y / (cos(i.y + tt) / 0.005))); }
+        c = 1.17 - pow(c / 4.0, 1.4); return pow(abs(c), 8.0); }`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        diffuseColor.rgb *= 0.82 + 0.2 * sin(vSeaP.x * 1.7) * sin(vSeaP.z * 2.3) + 0.12 * sin(vSeaP.x * 7.1 + vSeaP.z * 5.3) + 0.08 * sin(vSeaP.x * 23.0) * sin(vSeaP.z * 19.0);`)
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        totalEmissiveRadiance += diffuseColor.rgb * vec3(0.55, 1.0, 0.85) * seaCaus(vSeaP.xz * 0.55 + vSeaP.y * 0.2, uSeaT * 0.55) * ${k.toFixed(2)};`);
+  }; return mat; };
+  seaLit(bed.material, 1.05);
+  /* two hard-hat divers, built from joints so they can stand and kneel like men in 190 lb of gear */
+  const glassM = new THREE.MeshStandardMaterial({ color: 0x0B1210, roughness: 0.15, metalness: 0.6 });
+  const suitM = seaLit(new THREE.MeshStandardMaterial({ color: 0x7C7560, roughness: 1 }), 0.45);
+  const brassM = seaLit(new THREE.MeshStandardMaterial({ color: 0xB9873F, roughness: 0.38, metalness: 0.75, emissive: 0x221604 }), 0.22);
+  const capG = new THREE.CapsuleGeometry(1, 1, 5, 12), cylG = new THREE.CylinderGeometry(1, 1, 1, 20), UP = new THREE.Vector3(0, 1, 0);
+  const limb = (g, a, b, r, mat) => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), m = new THREE.Mesh(capG, mat), L = A.distanceTo(B);
+    m.position.copy(A).add(B).multiplyScalar(0.5); m.scale.set(r, L / (1 + 2 * r / L) / 1 * 0.5 + 0.0001, r); m.scale.y = Math.max(L - 2 * r, 0.02); m.scale.set(r, 1, r);
+    m.geometry = new THREE.CapsuleGeometry(r, Math.max(L - r, 0.02), 5, 12); m.scale.set(1, 1, 1);
+    m.quaternion.setFromUnitVectors(UP, B.sub(A).normalize()); g.add(m); return m; };
+  const port = (g, at, dir, r) => { const D = new THREE.Vector3(...dir).normalize(), P = new THREE.Vector3(...at);
+    const ring = new THREE.Mesh(cylG, brassM); ring.scale.set(r, 0.05, r); ring.position.copy(P); ring.quaternion.setFromUnitVectors(UP, D); g.add(ring);
+    const gl = new THREE.Mesh(cylG, glassM); gl.scale.set(r * 0.74, 0.056, r * 0.74); gl.position.copy(P); gl.quaternion.copy(ring.quaternion); g.add(gl); };
+  const makeDiver = q => { const g = new THREE.Group();
+    for (const s of [-1, 1]) { const k = s < 0 ? q.L : q.R;
+      limb(g, [s * 0.13, q.hip[0], q.hip[1]], k.knee, 0.105, suitM); limb(g, k.knee, k.ankle, 0.092, suitM);
+      const boot = part(unitBox, lead, k.ankle[0], k.ankle[1] - 0.05, k.ankle[2] + 0.07 * k.toe, 0.16, 0.13, 0.36); boot.rotation.x = k.pitch || 0; g.add(boot);
+      const sole = part(unitBox, brassM, k.ankle[0], k.ankle[1] - 0.1, k.ankle[2] + 0.2 * k.toe, 0.165, 0.05, 0.12); sole.rotation.x = k.pitch || 0; g.add(sole);
+      limb(g, [s * 0.27, q.sh[0], q.sh[1]], [s * q.elb[0], q.elb[1], q.elb[2]], 0.082, suitM);
+      limb(g, [s * q.elb[0], q.elb[1], q.elb[2]], [s * q.hand[0], q.hand[1], q.hand[2]], 0.07, suitM);
+      g.add(part(ball, lead, s * q.hand[0], q.hand[1], q.hand[2] + 0.02, 0.075, 0.075, 0.085));                       // rubber mitts
+    }
+    limb(g, [0, q.hip[0] + 0.02, q.hip[1]], [0, q.sh[0] - 0.08, q.sh[1]], 0.225, suitM);                              // the baggy canvas dress
+    const mid = [(q.hip[0] + q.sh[0]) / 2 - 0.08, (q.hip[1] + q.sh[1]) / 2];
+    for (const z of [-1, 1]) for (const x of [-1, 0, 1]) g.add(part(unitBox, lead, x * 0.13, mid[0], mid[1] + z * 0.215, 0.1, 0.15, 0.06));   // belt weights
+    const lean = Math.atan2(q.sh[1] - q.hip[1], q.sh[0] - q.hip[0]);
+    const bp = part(ball, brassM, 0, q.sh[0] + 0.03, q.sh[1] + 0.02, 0.31, 0.16, 0.25); bp.rotation.x = lean; g.add(bp);        // breastplate
+    const H = [0, q.sh[0] + 0.27 * Math.cos(lean + q.nod), q.sh[1] + 0.27 * Math.sin(lean + q.nod) + 0.02];
+    const neck = new THREE.Mesh(cylG, brassM); neck.scale.set(0.165, 0.07, 0.165); neck.position.set(0, (H[1] + q.sh[0]) / 2 + 0.03, (H[2] + q.sh[1]) / 2); neck.rotation.x = lean + q.nod; g.add(neck);
+    g.add(part(ball, brassM, H[0], H[1], H[2], 0.2, 0.21, 0.21));                                                         // the helmet
+    const fw = [0, -Math.sin(lean + q.nod), Math.cos(lean + q.nod)], upv = [0, Math.cos(lean + q.nod), Math.sin(lean + q.nod)];
+    port(g, [0, H[1] + fw[1] * 0.19, H[2] + fw[2] * 0.19], fw, 0.085);
+    for (const s of [-1, 1]) port(g, [s * 0.185, H[1], H[2] + fw[2] * 0.03], [s, 0, 0.15], 0.07);
+    port(g, [0, H[1] + upv[1] * 0.15 + fw[1] * 0.11, H[2] + upv[2] * 0.15 + fw[2] * 0.11], [0, upv[1] + fw[1] * 0.75, upv[2] + fw[2] * 0.75], 0.06);
+    g.userData.air = new THREE.Vector3(0.06, H[1] + 0.02 - fw[1] * 0.2, H[2] - fw[2] * 0.2);
+    return g; };
+  const stand = { hip: [0.96, 0], sh: [1.47, 0.03], nod: 0.12, elb: [0.37, 1.2, 0.1], hand: [0.3, 0.95, 0.27],
+    L: { knee: [-0.15, 0.52, 0.1], ankle: [-0.17, 0.13, 0.16], toe: 1 }, R: { knee: [0.15, 0.5, -0.02], ankle: [0.17, 0.13, -0.16], toe: 1 } };
+  const kneel = { hip: [0.6, -0.14], sh: [1.04, 0.14], nod: 0.25, elb: [0.31, 0.8, 0.42], hand: [0.15, 0.6, 0.68],
+    L: { knee: [-0.16, 0.5, 0.3], ankle: [-0.17, 0.13, 0.24], toe: 1 }, R: { knee: [0.16, 0.12, 0.14], ankle: [0.17, 0.13, -0.42], toe: -0.3, pitch: 1.1 } };
+  const tubeM = new THREE.MeshStandardMaterial({ color: 0x15130F, roughness: 0.8 });
+  for (const [dx, dz, ry, pose] of [[6.35, 6.6, -0.896, kneel], [3.7, 9.0, 2.0, stand]]) {
+    const d = makeDiver(pose);
+    d.position.set(SX + dx, SY + 1.13, dz); d.rotation.y = ry; d.updateMatrixWorld(true);
+    SEA.add(d);
+    const a0 = d.localToWorld(d.userData.air.clone()), hp = [];
+    for (let k = 0; k <= 40; k++) { const u = k / 40; hp.push(new THREE.Vector3(a0.x - Math.sin(ry) * 0.5 * Math.sin(u * 3.14) + u * u * 7 + Math.sin(u * 6) * 0.5 * u, a0.y + u * (30.5 - (a0.y - SY)) + Math.sin(u * 3.14) * 0.0, a0.z - Math.cos(ry) * 0.5 * Math.sin(u * 3.14) - u * u * 10)); }
+    SEA.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(hp), 80, 0.028, 6), tubeM));
+    seaBub.src = (seaBub.src || []).concat([[a0.x, a0.y + 0.1, a0.z]]);
+  }
+  /* the access trestle's piles stand in the murk behind them, for scale */
+  const pileM = seaLit(new THREE.MeshStandardMaterial({ color: 0x2A2F2C, roughness: 0.9, metalness: 0.2 }), 0.5);
+  for (const [px, pz, pr] of [[-5, -3, 0.5], [-11, 3, 0.5], [0, -10, 0.5], [-15, -8, 0.55], [-7, -15, 0.55], [-21, -2, 0.6], [-14, -20, 0.6]]) {
+    const pile = new THREE.Mesh(cylG, pileM); pile.scale.set(pr, 36, pr); pile.position.set(SX + px, SY + 17, pz); SEA.add(pile);
+  }
+  /* what makes it read as deep water: light falling in shafts from the surface, a glow overhead, loose rock,
+     and the drifting snow that every diver's lamp picks out */
+  const shaftMat = new THREE.ShaderMaterial({
+    uniforms: { uT: seaBub.uT }, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false,
+    vertexShader: 'varying vec2 vUv; varying float vPh; void main(){ vUv = uv; vPh = modelMatrix[3][0] * 0.7 + modelMatrix[3][2]; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: 'uniform float uT; varying vec2 vUv; varying float vPh; void main(){ float a = smoothstep(0.0, 0.5, vUv.x) * smoothstep(1.0, 0.5, vUv.x); a *= 0.25 + 0.75 * vUv.y; a *= smoothstep(0.0, 0.12, vUv.y); a *= 0.62 + 0.38 * sin(uT * 0.5 + vPh); gl_FragColor = vec4(vec3(0.30, 0.85, 0.70) * a * 0.085, 1.0); }'
+  });
+  const shaftG = new THREE.PlaneGeometry(1, 36);
+  for (let i = 0; i < 16; i++) {
+    const a = i * 2.399, r = 4 + (i % 5) * 4.2, w = 1.6 + (i * 37 % 7) * 0.55;
+    for (const ry of [0.3, 1.87]) {
+      const sh = new THREE.Mesh(shaftG, shaftMat);
+      sh.position.set(SX + 2 + Math.cos(a) * r - 6, SY + 17.5, 6 + Math.sin(a) * r - 5);
+      sh.scale.x = w; sh.rotation.set(0, ry, 0.2);
+      SEA.add(sh);
+    }
+  }
+  const glow = new THREE.Mesh(new THREE.SphereGeometry(40, 24, 16), new THREE.ShaderMaterial({
+    side: THREE.BackSide, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, fog: false,
+    vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: 'varying vec3 vD; void main(){ float u = pow(max(vD.y + 0.05, 0.0), 1.6); gl_FragColor = vec4(vec3(0.10, 0.55, 0.46) * u * 0.55, 1.0); }'
+  }));
+  glow.position.set(SX + 4, SY + 3, 7); glow.renderOrder = -2;
+  SEA.add(glow);
+  const rockM = seaLit(new THREE.MeshStandardMaterial({ color: 0x4A5146, roughness: 1, flatShading: true }), 1.1);
+  const rockG = new THREE.IcosahedronGeometry(1, 1);
+  for (let i = 0; i < 46; i++) {
+    const a = i * 2.399, r = 2.5 + Math.sqrt(i) * 3.4, k = 0.14 + ((i * 53) % 11) * 0.055;
+    const rk = new THREE.Mesh(rockG, rockM);
+    rk.position.set(SX + 5 + Math.cos(a) * r, SY + 0.9 + k * 0.2, 7 + Math.sin(a) * r);
+    if (Math.hypot(rk.position.x - SX - 5.6, rk.position.z - 7.2) < 2.2 || (rk.position.x - SX > 7.5 && rk.position.z > 9.5)) continue;   /* none on the charge, none in the lens */
+    rk.scale.set(k * 1.5, k, k * 1.2); rk.rotation.set(i, i * 1.7, i * 0.6);
+    SEA.add(rk);
+  }
+  const sn = new Float32Array(700 * 3);
+  for (let i = 0; i < 700; i++) { sn[i * 3] = SX + 4 + (((i * 0.6180339) % 1) - 0.5) * 44; sn[i * 3 + 1] = SY + 0.5 + ((i * 0.3819660) % 1) * 20; sn[i * 3 + 2] = 7 + (((i * 0.7548776) % 1) - 0.5) * 44; }
+  const snG = new THREE.BufferGeometry(); snG.setAttribute('position', new THREE.Float32BufferAttribute(sn, 3));
+  seaBub.snow = new THREE.Points(snG, new THREE.PointsMaterial({ color: 0xBFE9DC, size: 0.07, map: dotT, transparent: true, opacity: 0.55, depthWrite: false }));
+  seaBub.snow.frustumCulled = false;
+  SEA.add(seaBub.snow);
+  mirrorHide.push(SEA);
+}
+
+/* How it was really done: a hauling rope runs above each catwalk on timber gantries. Grooved wheels hang from it,
+   and each one carries a loop of wire from one anchorage to the other. Wire by wire the loops are gathered into the cable. */
+const matWheel = new THREE.MeshStandardMaterial({ color: 0xE8ECEE, roughness: 0.35, metalness: 0.5, emissive: 0x9AA4AA, emissiveIntensity: 0.25 });
+const matWire = new THREE.LineBasicMaterial({ color: 0xE6ECF0, transparent: true, opacity: 0.95 });
+const HAUL_Y = 2.9, WHEEL_Y = 1.65, WHEEL_R = 0.62, WIRE_N = 90;
+function makeWheel() {
+  const g = new THREE.Group(), w = new THREE.Group();
+  w.add(new THREE.Mesh(new THREE.TorusGeometry(WHEEL_R, 0.07, 8, 28), matWheel));
+  for (let k = 0; k < 3; k++) { const sp = new THREE.Mesh(unitBox, matWheel); sp.scale.set(WHEEL_R * 2, 0.07, 0.05); sp.rotation.z = k * Math.PI / 3; w.add(sp); }
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.22, 10), matWheel); hub.rotation.x = Math.PI / 2; w.add(hub);
+  g.add(w);
+  for (const z of [-0.15, 0.15]) { const y = new THREE.Mesh(unitBox, matCat); y.scale.set(0.09, HAUL_Y - WHEEL_Y, 0.04); y.position.set(0, (HAUL_Y - WHEEL_Y) / 2, z); g.add(y); }
+  const grip = new THREE.Mesh(unitBox, matCat); grip.scale.set(0.5, 0.14, 0.36); grip.position.y = HAUL_Y - WHEEL_Y; g.add(grip);
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  g.userData.w = w;
+  return g;
+}
 const wheels = [];
 for (const s of [-1, 1]) for (let k = 0; k < 3; k++) {
-  const w = new THREE.Mesh(wheelGeo, matWheel);
+  const w = makeWheel();
   scene.add(w);
-  wheels.push({ m: w, z: s * CABLE_Z, ph: k / 3 + (s > 0 ? 0.17 : 0) });
+  const wires = [0, 1].map(() => {
+    const lg = new THREE.BufferGeometry();
+    lg.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(WIRE_N * 3), 3));
+    const l = new THREE.Line(lg, matWire); l.frustumCulled = false; scene.add(l); return l;
+  });
+  wheels.push({ m: w, wires, z: s * CABLE_Z, ph: k / 3 + (s > 0 ? 0.17 : 0) });
 }
+/* the hauling ropes and the gantries that carry them, one every four bays */
+const spinRig = new THREE.Group();
+scene.add(spinRig);
+{
+  const gm = [];
+  for (const s of [-1, 1]) {
+    const hp = [];
+    for (let x = -X_END; x <= X_END + 0.01; x += 4) hp.push(new THREE.Vector3(x, cableY(x) + HAUL_Y, s * CABLE_Z));
+    spinRig.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(hp), new THREE.LineBasicMaterial({ color: 0x2C2F33 })));
+    for (let x = -X_END + BAY * 2; x < X_END; x += BAY * 4) {
+      const y = cableY(x), z = s * CABLE_Z;
+      for (const dz of [-1.5, 1.5]) gm.push(memberMatrix(x, y - 1.3, z + dz, x, y + HAUL_Y + 0.35, z + dz * 0.55, 0.16, 0.16));
+      gm.push(memberMatrix(x, y + HAUL_Y + 0.3, z - 0.95, x, y + HAUL_Y + 0.3, z + 0.95, 0.16, 0.16));
+    }
+  }
+  const im = new THREE.InstancedMesh(unitBox, matWood, gm.length);
+  gm.forEach((mx, i) => im.setMatrixAt(i, mx));
+  im.castShadow = true; im.frustumCulled = false;
+  spinRig.add(im);
+}
+/* the cable itself, bare galvanised wire, fattening as the loops are laid: the full tube shrunk along its normals */
+const cabGrowU = { uShrink: { value: 0 } };
+const matBare = new THREE.MeshStandardMaterial({ color: 0xC9CED2, roughness: 0.4, metalness: 0.35 });
+matBare.onBeforeCompile = sh => {
+  sh.uniforms.uShrink = cabGrowU.uShrink;
+  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uShrink;')
+    .replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed -= normalize(normal) * uShrink;');
+};
+const cableGrow = cableMeshes.map(c => { const m = new THREE.Mesh(c.geometry, matBare); m.castShadow = true; scene.add(m); return m; });
 /* cable thickness as spinning proceeds: a thin band of wire, a fatter one, then the full cable */
 const cableStages = [];
 for (const r of [0.16, 0.3]) for (const s of [-1, 1]) {
@@ -1377,6 +2094,9 @@ const shipLampG = new THREE.MeshBasicMaterial({ color: 0x30FF70 });
 }
 ship.rotation.y = Math.PI / 2;      /* hull +x → world −z: inbound, against the current */
 scene.add(ship);
+const ferry = ship.clone();
+ferry.scale.multiplyScalar(1.3);
+scene.add(ferry);
 const SHIP_X = 190, SHIP_V = 8.5, SHIP_SPAN = 6400;
 let shipOffset = 2300;               /* metres of travel already done when uT = 0 */
 function shipZ(t) {
@@ -1434,7 +2154,7 @@ function makeBlast() {
         vec4 mvPosition = modelViewMatrix * vec4(p, 1.0);
         gl_Position = projectionMatrix * mvPosition;
         float grow = vMist > 0.5 ? (0.5 + t * 0.12) : 1.0;
-        gl_PointSize = vA > 0.0 ? aSeed.x * grow * uScale / max(1.0, -mvPosition.z) : 0.0;
+        gl_PointSize = vA > 0.0 ? aSeed.x * grow * (vMist > 0.5 ? 1.0 : 2.1) * uScale / max(1.0, -mvPosition.z) : 0.0;
         #include <fog_vertex>
       }`,
     fragmentShader: `
@@ -1444,7 +2164,7 @@ function makeBlast() {
       void main() {
         vec2 c = gl_PointCoord - 0.5;
         float d = length(c);
-        float a = vMist > 0.5 ? smoothstep(0.5, 0.0, d) * 0.8 : smoothstep(0.5, 0.05, d) * 0.85;
+        float a = vMist > 0.5 ? smoothstep(0.5, 0.0, d) * 0.8 : pow(smoothstep(0.5, 0.0, d), 1.8) * 0.5;   /* soft puffs that pile up into a body of spray */
         if (a * vA < 0.01) discard;
         vec3 col = mix(uShade, uCol, 0.45 + 0.55 * vH + c.y * -0.4);
         gl_FragColor = vec4(col, a * vA);
@@ -1500,7 +2220,7 @@ function updateBlasts() {
 /* T ∈ [0,1] ↔ Jan 1933 → late May 1937 (52.4 months) */
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const monthLabel = m => { const mm = Math.min(52, Math.floor(m)); return MONTHS[mm % 12] + ' ' + (1933 + Math.floor(mm / 12)); };
-let T = 0, Tapplied = -1, dimsUserOn = true, crowdMode = false;
+let T = 0, Tapplied = -1, dimsUserOn = false, crowdMode = false;
 const ZERO_M = new THREE.Matrix4().makeScale(0, 0, 0);
 
 function applyConstruction(t) {
@@ -1514,12 +2234,16 @@ function applyConstruction(t) {
   }
   /* cables thicken as wire is laid, Oct '35 – May '36 */
   const sp = (mth - 33.8) / 6.7;
-  for (const c of cableStages) c.visible = sp > 0 && (c.userData.r < 0.2 ? sp < 0.42 : sp >= 0.42 && sp < 0.8);
-  for (const c of cableMeshes) { c.visible = sp >= 0.8; c.geometry.setDrawRange(0, Infinity); }
+  for (const c of cableStages) c.visible = false;
+  const bare = sp > 0 && mth < 41.6;                 /* bare wire until it is compacted, wrapped and painted */
+  for (const c of cableGrow) c.visible = bare;
+  cabGrowU.uShrink.value = CABLE_R * (1 - Math.sqrt(THREE.MathUtils.clamp(sp, 0.015, 1)));
+  for (const c of cableMeshes) { c.visible = mth >= 41.6; c.geometry.setDrawRange(0, Infinity); }
+  spinRig.visible = mth >= 32.6 && mth < 41.6;
   const wp = THREE.MathUtils.clamp((mth - 30) / 2.5, 0, 1);
   for (const c of catwalkMeshes) {
     c.visible = wp > 0.001 && mth < 45;
-    c.geometry.setDrawRange(0, Math.max(3, Math.floor(c.geometry.index.count * wp / 3) * 3));
+    c.geometry.setDrawRange(0, Math.max(18, Math.floor(c.geometry.index.count * wp / 18) * 18));
   }
   /* work-site props */
   trestle.visible = mth >= 2 && mth < 30;
@@ -1541,62 +2265,94 @@ function applyConstruction(t) {
 /* ═══════════════════════ CHAPTERS ══════════════════════════
    m = build month shown; shot = where the camera stands (azimuth from +z,
    elevation, distance, look-at). +x is Marin (north), −x San Francisco,
-   +z the Pacific side, −z the bay. */
+   −z the Pacific side, +z the bay. */
 const CH = [
-  { m: 0.2, date: 'January 5, 1933', title: 'Work begins',
-    story: 'Joseph Strauss is chief engineer; Charles Ellis and Leon Moisseiff do much of the structural design.',
-    chip: 'Contracts: $23.8 million',
-    shot: { azim: 0.5, elev: 0.25, dist: 2700, target: [-120, 20, 0] } },
+  { m: 0, date: 'Before 1933', title: 'The only way across was a ferry',
+    story: 'By 1929 the car ferries could not keep up. The strait is a mile wide with currents up to 7.5 knots, and most engineers said a bridge here could not be built.',
+    chip: '', ferry: 1,
+    photo: { src: 'images/gg-archive/ferry.jpg', name: 'Golden Gate Ferry, San Francisco', cap: 'Cars waiting to cross, 1913–1927', credit: 'Library of Congress', alt: 'Postcard of cars queued at the Golden Gate Ferry terminal' },
+    shot: { azim: 0.3, elev: 0.25, dist: 2700, target: [-60, 20, 0] } },
+  { m: 1.7, date: 'January 5, 1933', title: 'Work begins',
+    story: 'Voters backed $35 million in bonds in 1930. In the Depression nobody would buy them, until Joseph Strauss went to A.P. Giannini of Bank of America.',
+    chip: '',
+    photo: { src: 'images/gg-archive/giannini.jpg', name: 'A.P. Giannini', cap: 'The banker who bought the bonds, 1927', credit: 'Agence Rol / BnF', alt: 'Portrait of A.P. Giannini in 1927' },
+    shot: { azim: 0.08, elev: 0.1, dist: 1500, target: [120, 40, 0] } },
   { m: 7.5, date: '1933', title: 'Anchorages and the Marin pier',
     story: 'Concrete blocks dug into both shores will take the pull of the cables.',
     chip: '',
-    shot: { azim: 2.6, elev: 0.12, dist: 620, target: [860, 24, 0] } },
+    photo: { src: 'images/gg-archive/anchorage.jpg', name: 'Marin anchorage', cap: '1933', credit: 'Architect and Engineer, 1933', alt: 'The stepped concrete Marin anchorage under construction' },
+    shot: { azim: 2.2, elev: 0.16, dist: 215, target: [1012, 34, 0] } },
   { m: 13.4, date: 'November 1933 – 1934', title: 'The Marin tower climbs',
     story: 'Derricks ride up the tower as it grows, lifting steel cells into place to be riveted.',
     chip: '227 m above the water',
-    shot: { azim: 2.2, elev: 0.16, dist: 640, target: [640, 110, 0] } },
+    photo: { src: 'images/gg-archive/marintower.jpg', name: 'The Marin tower', cap: '16 July 1934', credit: 'Chas. M. Hiller / Library of Congress', alt: 'The finished Marin tower with the south pier works in the foreground' },
+    shot: { azim: 2.25, elev: 0.1, dist: 250, target: [640, 96, 0] } },
   { m: 14.6, date: '1933 – 1934', title: 'Blasting for the south pier',
-    story: 'About 1,100 ft offshore, divers set dynamite on the seafloor and cleared loose rock down to bedrock. A freighter hit the access trestle in fog in August 1933; a gale wrecked it that December.',
+    story: 'Divers set dynamite on the seafloor and cleared loose rock down to bedrock. The trestle out to the site ran 1,100 ft. A steamship hit it in fog in August 1933, and a December gale wrecked 800 ft of it.',
+    photo: { src: 'images/gg-archive/trestle.jpg', name: 'The access trestle', cap: '1933', credit: 'Architect and Engineer, 1933', alt: 'Aerial view of the trestle running out from Fort Point to the south pier site' },
     chip: 'Divers worked down to 110 ft', event: 'blast', dwell: 7,
     shot: { azim: -0.5, elev: 0.06, dist: 300, target: [-640, 24, 0] } },
+  { m: 16.4, date: '1933 – 1934', title: 'Divers on the seafloor',
+    story: 'Men in hard-hat suits set the charges by hand, on air hoses from the surface.',
+    chip: 'Down to 110 ft', under: 1, dwell: 6,
+    shot: { azim: 0.62, elev: -0.03, dist: 8.2, target: [-634.9, -30.4, 7.6] } },
   { m: 23.2, date: 'November 27, 1934', title: 'The fender is pumped dry',
     story: 'Crews poured the pier inside a concrete fender ring, below the level of the sea around them.',
+    photo: { src: 'images/gg-archive/e4.jpg', name: 'South pier and fender', cap: '1934', credit: 'Chas. M. Hiller / Library of Congress', alt: 'The south pier fender at the end of its trestle, the Marin tower standing across the strait' },
     chip: '',
-    shot: { azim: -0.35, elev: 0.55, dist: 300, target: [-640, 0, 0] } },
+    shot: { azim: -0.5, elev: 0.3, dist: 150, target: [-640, 2, 0] } },
   { m: 27.3, date: 'January – June 1935', title: 'The south tower climbs',
     story: 'Hard hats were required on the job.',
+    photo: { src: 'images/gg-archive/aerial34.jpg', name: 'The strait', cap: 'About 1934', credit: 'Charles M. Hiller / Library of Congress', alt: 'Aerial view of the strait with one tower standing' },
     chip: '',
-    shot: { azim: -1.9, elev: -0.1, dist: 410, target: [-640, 112, 0] } },
+    shot: { azim: -2.15, elev: 0.04, dist: 270, target: [-640, 118, 0] } },
   { m: 32, date: 'August – September 1935', title: 'Catwalks across the strait',
-    story: 'Each hangs just below where a main cable will lie, so crews can work in the air.',
+    story: 'Each hangs just below where a main cable will lie, so crews can work in the air. They were finished on September 27.',
     chip: '',
-    shot: { azim: -1.38, elev: 0.06, dist: 760, target: [-80, 175, 10] } },
+    shot: { azim: -1.76, elev: 0.1, dist: 190, target: [-560, 214, 0] } },
   { m: 37.2, date: 'October 1935 – May 1936', title: 'Spinning the cables',
-    story: 'The two main cables hold about 80,000 miles of wire.',
-    chip: '27,572 wires per cable',
-    shot: { azim: -0.62, elev: 0.12, dist: 360, target: [-260, 125, 15] } },
+    story: 'A wheel pulls a loop of wire from one anchorage to the other, over and over. 80,000 miles of it, done in six months and nine days.',
+    photo: { src: 'images/gg-archive/aerial36.jpg', name: 'Cables finished, no deck yet', cap: '19 May 1936', credit: 'U.S. National Archives', alt: 'Aerial photograph of both towers joined by the main cables, before the roadway' },
+    chip: '27,572 wires per cable', track: 1, dwell: 9,
+    shot: { azim: 1.22, elev: 0.06, dist: 19, target: [-260, 125, 15] } },
   { m: 43.6, date: 'Summer – autumn 1936', title: 'The deck hangs out from both towers',
     story: 'The men the safety net caught called themselves the Halfway to Hell Club.',
     chip: '19 men caught by the net',
+    photo: { src: 'images/gg-archive/carriers.jpg', name: 'Carriers under the unfinished deck', cap: '12 November 1936', credit: 'U.S. Navy', alt: 'Navy aircraft carriers passing under the bridge while the deck is still open at midspan' },
     shot: { azim: -1.34, elev: -0.14, dist: 280, target: [-300, 66, 0] } },
   { m: 46.6, date: 'November 18, 1936', title: 'Midspan closes',
     story: '',
     chip: '',
-    shot: { azim: 2.45, elev: 0.2, dist: 1350, target: [60, 80, 0] } },
-  { m: 49.6, date: 'February 17, 1937', title: 'Ten men lost',
-    story: 'A scaffold fell through the safety net. Eleven men died building the bridge.',
+    shot: { azim: -1.12, elev: 0.17, dist: 190, target: [0, 76, 0] } },
+  { m: 49.6, date: 'February 17, 1937', title: 'The scaffold falls',
+    story: 'A scaffold fell through the safety net. Ten men died that day; eleven in all.',
     chip: '', dwell: 7,
-    shot: { azim: -0.62, elev: 0.03, dist: 1900, target: [0, 60, 0] } },
-  { m: 51.4, date: 'Spring 1937', title: 'International Orange',
+    shot: { azim: 1.3, elev: -0.1, dist: 230, target: [300, 64, 0] } },
+  { m: 50.5, date: 'The colour', title: 'The Navy asked for black and yellow',
+    story: 'Stripes, so ships could see it. This is roughly what that would have looked like.',
+    chip: '', navy: 1, dwell: 5,
+    shot: { azim: 0.42, elev: 0.07, dist: 900, target: [200, 110, 0] } },
+  { m: 51.0, date: 'Spring 1937', title: 'International Orange',
     story: 'Architect Irving Morrow chose the colour, taking his cue from the red primer on the steel.',
     chip: '',
-    shot: { azim: 0.55, elev: 0.1, dist: 460, target: [480, 100, 0] } },
+    shot: { azim: 0.36, elev: 0.07, dist: 1250, target: [0, 105, 0] } },
   { m: M_END, date: 'May 27, 1937', title: 'Opening day',
     story: 'Pedestrian Day. Cars crossed the next day.',
     chip: 'About 200,000 people on foot', event: 'crowd',
-    shot: { azim: -1.3, elev: 0.05, dist: 300, target: [-180, 82, 0] } },
+    photo: { src: 'images/gg-archive/pby.jpg', name: 'Navy flying boats over the new bridge', cap: 'May 1937', credit: 'U.S. Navy', alt: 'Three PBY Catalina flying boats over the finished bridge' },
+    shot: { azim: -1.2, elev: 0.13, dist: 125, target: [-330, 76, 0] } },
+  /* past the last date the rail runs on into the evening: golden hour, dusk, lamps */
+  { m: M_END, eve: 1, date: 'That evening', title: 'The lamps come on',
+    story: 'Irving Morrow drew the streetlamps too.',
+    photo: { src: 'images/gg-archive/ussf.jpg', name: 'Five years later', cap: 'USS San Francisco comes home, December 1942. About 100 soldiers at Fort Point guarded the harbour from under the bridge.', credit: 'U.S. Navy', alt: 'The cruiser USS San Francisco passing under the bridge in fog' },
+    chip: '', slow: 8, dwell: 6,
+    shot: { azim: -0.39, elev: 0.03, dist: 1750, target: [0, 78, 0] } },
 ];
-const chapterAt = m => { let i = 0; CH.forEach((c, k) => { if (m >= c.m - 0.05) i = k; }); return i; };
+/* p = where a chapter sits on the rail (months, then the evening); at = where it takes over while scrubbing */
+const P_MAX = M_END + EVE;
+CH.forEach(c => { c.p = c.m + (c.eve || 0) * EVE; c.at = c.eve ? M_END + EVE * 0.1 : Math.max(0, c.m - 0.05); });
+const chapterAt = p => { let i = 0; CH.forEach((c, k) => { if (p >= c.at) i = k; }); return i; };
+const railLabel = p => p <= M_END + 0.05 ? monthLabel(p) : (p - M_END) / EVE < 0.5 ? 'Golden hour' : (p - M_END) / EVE < 0.85 ? 'Sunset' : 'Dusk';
 
 /* ═════════════════════════ UI ══════════════════════════════ */
 const $ = id => document.getElementById(id);
@@ -1606,11 +2362,13 @@ const bPlay = $('bPlay'), bPrev = $('bPrev'), bNext = $('bNext'), playIco = $('p
 const dotEls = CH.map((c, i) => {
   const b = document.createElement('button');
   b.className = 'dot';
-  b.style.left = (c.m / M_END * 100) + '%';
+  b.style.left = (c.p / P_MAX * 100) + '%';
   b.dataset.tip = c.date;
+  b.addEventListener('focus', () => { dock.focusDot = i; });
+  b.addEventListener('blur', () => { if (dock.focusDot === i) dock.focusDot = -1; });
   b.setAttribute('aria-label', `Chapter ${i + 1}: ${c.date}, ${c.title}`);
   b.innerHTML = '<i></i>';
-  b.addEventListener('click', () => { stopPlay(); goChapter(i); });
+  b.addEventListener('click', e => { if (e.detail > 0) return; stopPlay(); goChapter(i); });   /* keyboard only: the rail handles pointers */
   dotsEl.appendChild(b);
   return b;
 });
@@ -1627,6 +2385,16 @@ function setCard(i, instant) {
     cStory.textContent = c.story;
     cChip.textContent = c.chip;
     $('cMore').hidden = !c.story && !c.chip;
+    const ph = $('cPhoto'), im = $('cPhotoImg'), cap = $('cPhotoCap');
+    const pc = $('cPcap'); pc.textContent = '';
+    if (c.photo) {
+      const nb = document.createElement('b'); nb.textContent = 'Photo: ' + c.photo.name + '. ';
+      pc.append(nb, c.photo.cap + (/[.!?]$/.test(c.photo.cap) ? ' ' : '. ') + c.photo.credit + '.');
+      im.src = c.photo.src; im.alt = c.photo.alt || '';
+      cap.textContent = '';
+      for (const [tag, txt] of [['b', c.photo.name], ['span', c.photo.cap], ['small', c.photo.credit]]) if (txt) { const el = document.createElement(tag); el.textContent = txt; cap.append(el); }
+      ph.classList.remove('out');
+    } else ph.classList.add('out');
   };
   dotEls.forEach((d, k) => { d.classList.toggle('on', k === i); d.classList.toggle('done', k < i); d.setAttribute('aria-current', k === i ? 'step' : 'false'); });
   if (instant || CAPTURE) { fill(); cBody.classList.remove('out'); return; }
@@ -1634,11 +2402,198 @@ function setCard(i, instant) {
   clearTimeout(setCard.tm);
   setCard.tm = setTimeout(() => { fill(); cBody.classList.remove('out'); }, 200);
 }
-function updateTrack(mth) {
-  fillEl.style.setProperty('--p', (mth / M_END * 100).toFixed(2) + '%');
-  if (!scrubbing) scrub.value = Math.round(mth * 10);
-  scrub.setAttribute('aria-valuetext', monthLabel(mth));
+function updateTrack() {}   /* the rail is drawn by updateDock() every frame */
+
+/* ═══════════════ THE DOCK — a metal rail with Dock-style magnification ═══════════════
+   P is the playhead in rail units: 0 → 52.4 are build months, then EVE more for the
+   evening. Everything that moves here is a spring stepped from the frame loop:
+     · each tick's height follows a bell around the cursor (the macOS Dock curve),
+       with its own spring, so the bulge trails the hand and settles with a little life
+     · ticks lean away from the cursor, the way Dock icons make room
+     · the knob chases the hand through a critically damped spring (weight, no wobble),
+       and keeps the hand's speed for a moment after release
+     · the date flag pops out of the tick under the cursor                              */
+let P = 0;
+const railWrap = $('railWrap'), ticksEl = $('ticks'), knobEl = $('knob'), knobRim = knobEl.firstElementChild, flagEl = $('flag'), trackEl = $('track');
+const dock = {
+  w: 1, left: 0, hx: 0, over: false, grab: false, seeking: false, focusDot: -1,
+  lens: 0, lensV: 0, pg: 0, pgV: 0, pv: 0, kS: 1, kV: 0, fS: 0, fV: 0, fX: 0, fText: '', lastX: 0, lastT: 0,
+  pDrawn: -1, wDrawn: -1, live: true, metal: -1,
+};
+const tickEls = [];
+{
+  const mk = (p, cls) => {
+    const el = document.createElement('i');
+    el.className = 'tick' + cls;
+    el.style.left = (p / P_MAX * 100) + '%';
+    ticksEl.appendChild(el);
+    tickEls.push({ el, p, big: cls.includes('big'), s: 1, v: 0, drawn: '' });
+  };
+  for (let m = 0; m <= 52; m++) mk(m, m % 12 === 0 ? ' big' : '');
+  for (let k = 1; k <= 6; k++) mk(M_END + EVE * k / 6, k === 6 ? ' big eve' : ' eve');
 }
+const dotInner = dotEls.map((d, i) => ({ el: d.firstElementChild, p: CH[i].p, s: 1, v: 0, drawn: '' }));
+function measureDock() {
+  const r = railWrap.getBoundingClientRect();
+  dock.w = r.width || 1; dock.left = r.left; dock.live = true;
+  const g = trackEl.getBoundingClientRect();
+  glassPass.uniforms.uRes.value.set(W(), H());
+  glassPass.uniforms.uRect.value.set(g.left, H() - g.bottom, g.width, g.height);
+}
+const spring = (o, pk, vk, goal, k, c, dt) => { o[vk] += ((goal - o[pk]) * k - o[vk] * c) * dt; o[pk] += o[vk] * dt; };
+const pAtX = clientX => THREE.MathUtils.clamp((clientX - dock.left) / dock.w, 0, 1) * P_MAX;
+
+function setPlayhead(p) {
+  P = THREE.MathUtils.clamp(p, 0, P_MAX);
+  T = Math.min(P, M_END) / M_END;
+  eve = Math.max(0, P - M_END) / EVE;
+}
+/* while the knob is being driven by hand (or keyboard), the chapter, card and camera follow it */
+/* dragging moves through years in seconds, so the camera must never have to cross the bridge to keep up.
+   While the knob is held every chapter is seen from the bay side, a few hundred metres off, looking at where
+   that chapter's work is; the close vantage arrives when the knob is let go */
+function dragShot(i) {
+  const sh = shotOf(i);
+  let a = Math.atan2(Math.sin(sh.azim), Math.cos(sh.azim));
+  if (Math.abs(a) > Math.PI / 2) a = Math.sign(a) * (Math.PI - Math.abs(a));
+  sh.azim = THREE.MathUtils.clamp(a, -0.75, 0.75);
+  sh.elev = Math.max(sh.elev, 0.16);
+  sh.dist = Math.max(sh.dist, 560 * distScale());
+  sh.target.set(THREE.MathUtils.clamp(sh.target.x, -500, 500), THREE.MathUtils.clamp(sh.target.y, 40, 150), 0);
+  return sh;
+}
+function followPlayhead() {
+  const i = chapterAt(P);
+  if (i === chapter) return;
+  chapter = i; setCard(i); crowdMode = false;
+  /* dragging is a time-lapse: stand back and watch the whole bridge go up from one place.
+     The close vantage for the chapter comes on release (keyboard steps go straight to it). */
+  /* the story is told from where the work is: every chapter has its own vantage, dragged or played */
+  if (dock.grab) flyTo(dragShot(i), 1.6);
+  else flyTo(shotOf(i), 2.4);
+  if (CH[i].event === 'blast' && !eventsFired.has('blast-' + Math.floor(simNow / 6))) { eventsFired.add('blast-' + Math.floor(simNow / 6)); fireBlast(); }
+  else if (CH[i].event !== 'blast') clearBlasts();
+}
+function updateDock(dt) {
+  dt = Math.min(dt, 0.034);
+  /* 1 · the playhead chases its goal */
+  if (dock.seeking) {
+    if (dock.grab) {                            /* the hand's speed, lightly smoothed, kept for the release */
+      dock.pgV += ((dock.pg - dock.pgPrev) / dt - dock.pgV) * 0.3;
+      dock.pgPrev = dock.pg;
+    } else {                                    /* released: coast on it for a moment */
+      dock.pg = THREE.MathUtils.clamp(dock.pg + dock.pgV * dt, 0, P_MAX);
+      dock.pgV *= Math.exp(-dt * 7);
+      if (dock.pg <= 0 || dock.pg >= P_MAX) dock.pgV = 0;
+    }
+    const om = dock.grab ? 22 : 13;             /* critically damped: x'' = ω²(goal − x) − 2ω x' */
+    dock.pv += ((dock.pg - P) * om * om - dock.pv * 2 * om) * dt;
+    setPlayhead(P + dock.pv * dt);
+    scrubVel += Math.abs(dock.pv * dt);
+    followPlayhead();
+    if (!dock.grab && Math.abs(dock.pg - P) < 0.02 && Math.abs(dock.pv) < 0.08 && Math.abs(dock.pgV) < 0.08) {
+      dock.seeking = false; dock.pv = dock.pgV = 0;
+      flyTo(shotOf(chapter), 1.8);
+      crowdMode = CH[chapter].event === 'crowd' && T > 0.999 && eve < 0.01;
+    }
+  }
+  /* 2 · magnification */
+  const want = dock.over || dock.grab ? 1 : 0;
+  spring(dock, 'lens', 'lensV', want, 210, 24, dt);
+  const kx = P / P_MAX * dock.w;
+  const hx = dock.grab ? kx : dock.hx;
+  const busy = dock.live || want || Math.abs(dock.lens) > 0.002 || Math.abs(dock.lensV) > 0.01;
+  if (busy) {
+    let moving = false;
+    const SIG = 2 * 36 * 36;
+    for (const t of tickEls) {
+      const dx = t.p / P_MAX * dock.w - hx;
+      const g = Math.exp(-dx * dx / SIG) * dock.lens;
+      spring(t, 's', 'v', 1 + (t.big ? 2.1 : 3.2) * g, 560, 27, dt);
+      if (Math.abs(t.v) > 0.01) moving = true;
+      const tr = `translate3d(${(dx * g * 0.22).toFixed(2)}px,0,0) scale(${(1 + (t.s - 1) * 0.3).toFixed(3)},${t.s.toFixed(3)})`;
+      if (tr !== t.drawn) { t.drawn = tr; t.el.style.transform = tr; }
+    }
+    for (const d of dotInner) {
+      const dx = d.p / P_MAX * dock.w - hx;
+      spring(d, 's', 'v', 1 + 0.75 * Math.exp(-dx * dx / (2 * 20 * 20)) * dock.lens, 520, 26, dt);
+      if (Math.abs(d.v) > 0.01) moving = true;
+      const tr = `scale(${d.s.toFixed(3)})`;
+      if (tr !== d.drawn) { d.drawn = tr; d.el.style.transform = tr; }
+    }
+    dock.live = moving;
+  }
+  /* 3 · knob, fill, flag */
+  spring(dock, 'kS', 'kV', dock.grab ? 1.24 : dock.over && Math.abs(dock.hx - kx) < 22 ? 1.12 : 1, 480, 24, dt);
+  if (Math.abs(P - dock.pDrawn) > 0.0005 || dock.w !== dock.wDrawn || Math.abs(dock.kV) > 0.005) {
+    dock.pDrawn = P; dock.wDrawn = dock.w;
+    knobEl.style.transform = `translate3d(${kx.toFixed(2)}px,0,0) scale(${dock.kS.toFixed(3)})`;
+    knobRim.style.transform = `rotate(${(kx * 2.2).toFixed(1)}deg)`;
+    fillEl.style.transform = `scaleX(${((kx + 4) / (dock.w + 8)).toFixed(5)})`;
+    const v = Math.round(P * 10);
+    if (+scrub.value !== v) scrub.value = v;
+    const lab = railLabel(P);
+    if (scrub.getAttribute('aria-valuetext') !== lab) scrub.setAttribute('aria-valuetext', lab);
+  }
+  const fd = dock.focusDot >= 0 && !want;
+  spring(dock, 'fS', 'fV', want || fd ? 1 : 0, 430, 25, dt);
+  if (dock.fS > 0.01 || Math.abs(dock.fV) > 0.01) {
+    const fx = fd ? CH[dock.focusDot].p / P_MAX * dock.w : hx;
+    const fp = fx / dock.w * P_MAX;
+    /* on a chapter rivet the flag names the chapter; between them it reads the month */
+    let txt = railLabel(fp), near = fd ? dock.focusDot : -1;
+    if (near < 0) CH.forEach((c, k) => { if (Math.abs(c.p / P_MAX * dock.w - fx) < 9) near = k; });
+    if (near >= 0) txt = CH[near].date + ' · ' + CH[near].title;
+    if (txt !== dock.fText) { dock.fText = txt; flagEl.textContent = txt; dock.fV += 3.2; }   /* a small kick each time the date changes */
+    const half = flagEl.offsetWidth / 2;
+    const cx = THREE.MathUtils.clamp(fx, half - 60, dock.w - half + 22);
+    flagEl.style.transform = `translate3d(${(cx - half).toFixed(1)}px,${(-15 * dock.lens).toFixed(1)}px,0) scale(${Math.max(0, dock.fS).toFixed(3)})`;
+    flagEl.style.opacity = THREE.MathUtils.clamp(dock.fS * 1.6, 0, 1).toFixed(2);
+  } else if (flagEl.style.opacity !== '0') flagEl.style.opacity = '0';
+  /* 4 · the plate sits in the same light as the bridge */
+  const mq = Math.round(dayMix * 50);
+  if (mq !== dock.metal) {
+    dock.metal = mq;
+    glassPass.uniforms.uFrost.value = THREE.MathUtils.smoothstep(dayMix, 0.12, 0.6);   /* clear by day, frosted for the evening */
+    trackEl.style.setProperty('--metal-b', (1 - 0.3 * THREE.MathUtils.smoothstep(dayMix, 0.25, 1)).toFixed(3));
+    trackEl.style.setProperty('--metal-w', (0.32 * Math.sin(Math.PI * THREE.MathUtils.clamp(dayMix / 0.85, 0, 1))).toFixed(3));
+  }
+}
+
+railWrap.addEventListener('pointerenter', e => { measureDock(); dock.over = true; dock.hx = e.clientX - dock.left; });
+railWrap.addEventListener('pointerleave', () => { dock.over = false; });
+railWrap.addEventListener('pointermove', e => {
+  dock.hx = THREE.MathUtils.clamp(e.clientX - dock.left, 0, dock.w);
+  if (e.pointerType !== 'mouse') dock.over = dock.grab;
+  if (!dock.grab) return;
+  if (Math.abs(e.clientX - dock.downX) > 4) dock.moved = true;
+  if (dock.moved || dock.downDot < 0) dock.pg = pAtX(e.clientX);
+});
+railWrap.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  e.preventDefault();
+  measureDock();
+  /* the knob usually rests on a chapter rivet, so a press there has to be able to become a drag:
+     it only counts as "go to this chapter" if the hand lets go without moving */
+  dock.downDot = dotEls.indexOf(e.target.closest('.dot')); dock.downX = e.clientX; dock.moved = false;
+  railWrap.setPointerCapture(e.pointerId);
+  stopPlay(); buildTw = null;
+  dock.grab = dock.seeking = true; dock.over = true;
+  dock.hx = e.clientX - dock.left;
+  dock.pg = dock.pgPrev = dock.downDot < 0 ? pAtX(e.clientX) : P; dock.pgV = 0;
+  railWrap.classList.add('grab');
+});
+const dockRelease = e => {
+  if (!dock.grab) return;
+  dock.grab = false;
+  railWrap.classList.remove('grab');
+  if (dock.downDot >= 0 && !dock.moved && e.type === 'pointerup') { goChapter(dock.downDot); return; }
+  dock.pgV = THREE.MathUtils.clamp(dock.pgV, -22, 22);              /* a throw carries about three months at most */
+  if (chapter >= 0) flyTo(shotOf(chapter), 2.6);                     /* and now go in close */
+  if (e.pointerType !== 'mouse') dock.over = false;
+};
+railWrap.addEventListener('pointerup', dockRelease);
+railWrap.addEventListener('pointercancel', dockRelease);
 $('cMore').addEventListener('click', e => {
   const open = $('chap').classList.toggle('open');
   e.currentTarget.setAttribute('aria-expanded', open);
@@ -1658,10 +2613,20 @@ function shotOf(i) {
   const s = CH[i].shot;
   return { azim: s.azim, elev: s.elev, dist: s.dist * distScale(), target: new THREE.Vector3(...s.target) };
 }
+/* a flight is a goal, not a clip: every camera value eases toward it through a critically
+   damped spring that keeps its velocity, so a new goal mid-flight just bends the path */
+const camV = { a: 0, e: 0, d: 0, x: 0, y: 0, z: 0 };
+function damp(cur, goal, vk, st, dt) {
+  const om = 2 / st, x = om * dt, ex = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
+  const ch = cur - goal, tmp = (camV[vk] + om * ch) * dt;
+  camV[vk] = (camV[vk] - om * tmp) * ex;
+  return goal + (ch + tmp) * ex;
+}
 function flyTo(shot, dur = 1.6) {
   let da = shot.azim - azim;
   da = Math.atan2(Math.sin(da), Math.cos(da));
-  fly = { a0: azim, a1: azim + da, e0: elev, e1: shot.elev, d0: dist, d1: shot.dist, t0: target.clone(), t1: shot.target.clone(), start: uT, dur };
+  if (!fly) { camV.a = azimV * 60; camV.e = elevV * 60; camV.d = camV.x = camV.y = camV.z = 0; }
+  fly = { a1: azim + da, e1: shot.elev, d1: shot.dist, t1: shot.target.clone(), st: dur * 0.5 };
 }
 function snapTo(shot) { fly = null; azim = shot.azim; elev = shot.elev; dist = distGoal = shot.dist; target.copy(shot.target); azimV = elevV = 0; }
 
@@ -1672,18 +2637,20 @@ function goChapter(i, opts = {}) {
   chapter = i;
   setCard(i, opts.instant);
   const c = CH[i];
-  const t1 = c.m / M_END;
-  if (opts.instant) { buildTw = null; T = t1; applyConstruction(T); snapTo(shotOf(i)); }
+  dock.seeking = false; dock.pv = dock.pgV = 0;
+  let travel = 0;
+  if (opts.instant) { buildTw = null; setPlayhead(c.p); applyConstruction(T); snapTo(shotOf(i)); }
   else {
-    const dm = Math.abs(t1 - T) * M_END;
-    buildTw = { from: T, to: t1, start: simNow, dur: 1.4 + Math.min(1.6, dm * 0.09) };
-    flyTo(shotOf(i), 1.6);
+    const dm = Math.abs(c.p - P);
+    travel = c.slow && dm > 1 ? c.slow : 1.8 + Math.min(1.8, dm * 0.1);
+    buildTw = { from: P, to: c.p, start: simNow, dur: travel, soft: !!c.slow };
+    flyTo(shotOf(i), c.slow && dm > 1 ? 5.5 : 1.7);
   }
   crowdMode = c.event === 'crowd';
   blastQueue = [];
   if (c.event !== 'blast') clearBlasts();
   if (c.event === 'blast') scheduleBlasts();
-  if (playing) nextAt = simNow + 1.6 + (c.dwell || 4.6);
+  if (playing) nextAt = simNow + travel + (c.dwell || 3.4);
 }
 function scheduleBlasts() {
   /* a sequence of charges inside the site while the chapter holds */
@@ -1697,7 +2664,7 @@ function setPlayIcon() {
 function startPlay() {
   playing = true; setPlayIcon();
   if (chapter >= CH.length - 1 || chapter < 0) goChapter(0);
-  else nextAt = simNow + 2.2;
+  else nextAt = simNow + 0.5;
 }
 function stopPlay() { playing = false; nextAt = Infinity; setPlayIcon(); }
 bPlay.addEventListener('click', () => playing ? stopPlay() : startPlay());
@@ -1706,21 +2673,10 @@ bNext.addEventListener('click', () => { stopPlay(); goChapter(chapter + 1); });
 
 /* scrub: live build + card, then fly to the chapter's vantage on release */
 let scrubbing = false, scrubVel = 0, lastScrubM = 0;
+/* keyboard on the range input: the value is a goal, the knob springs to it like a drag would */
 scrub.addEventListener('input', () => {
-  stopPlay(); scrubbing = true; buildTw = null;
-  const m = scrub.value / 10;
-  scrubVel += Math.abs(m - lastScrubM); lastScrubM = m;
-  T = m / M_END; applyConstruction(T);
-  const i = chapterAt(m);
-  chapter = i; setCard(i); crowdMode = false;
-  if (CH[i].event === 'blast' && !eventsFired.has('blast-' + Math.floor(simNow / 6))) { eventsFired.add('blast-' + Math.floor(simNow / 6)); fireBlast(); }
-});
-scrub.addEventListener('change', () => { scrubbing = false; flyTo(shotOf(chapter), 1.6); crowdMode = CH[chapter].event === 'crowd' && T > 0.999; });
-rail.addEventListener('click', e => {
-  const r = rail.getBoundingClientRect();
-  const m = THREE.MathUtils.clamp((e.clientX - r.left) / r.width, 0, 1) * M_END;
-  stopPlay();
-  goChapter(chapterAt(m));
+  stopPlay(); buildTw = null;
+  dock.pg = scrub.value / 10; dock.pgV = 0; dock.seeking = true;
 });
 
 addEventListener('keydown', e => {
@@ -1795,10 +2751,11 @@ glHost.addEventListener('wheel', e => {
 const btnDims = $('btnDims'), btnKarl = $('btnKarl'), btnNight = $('btnNight'), btnSound = $('btnSound');
 let karl = false, karlMix = 0;
 const press = (b, v) => b.setAttribute('aria-pressed', v ? 'true' : 'false');
-btnNight.addEventListener('click', () => { dayGoal = dayGoal > 0.5 ? 0 : 1; press(btnNight, dayGoal > 0.5); });
+btnNight.addEventListener('click', () => { nightOn = !nightOn; press(btnNight, nightOn); });
 btnDims.addEventListener('click', () => { dimsUserOn = !dimsUserOn; press(btnDims, dimsUserOn); });
 btnKarl.addEventListener('click', () => { karl = !karl; press(btnKarl, karl); if (karl) hornAt = simNow + 2.5; });
-btnSound.addEventListener('click', () => { soundOn = !soundOn; press(btnSound, soundOn); if (soundOn) audioInit(); });
+btnSound.addEventListener('click', () => { soundOn = !soundOn; press(btnSound, soundOn); press($('bSound'), soundOn); if (soundOn) audioInit(); });
+$('bSound').addEventListener('click', () => btnSound.click());
 
 /* ═══════════════════════════ AUDIO ═════════════════════════
    Epidemic Sound layers (audio/golden-gate/CREDITS.md), mixed in Web Audio
@@ -1818,7 +2775,12 @@ async function audioInit() {
   master.connect(comp).connect(actx.destination);
   const names = [...Object.keys(LOOPS), 'blast', 'foghorn'];
   await Promise.all(names.map(async n => {
-    try { const r = await fetch(AUD + n + '.mp3'); buffers[n] = await actx.decodeAudioData(await r.arrayBuffer()); } catch (err) { /* sound is optional */ }
+    /* the water, wind and horn are the site's own Epidemic Sound masters; the work-site layers live in audio/golden-gate/ */
+    const own = { bay: 'audio/hero/ocean.m4a', wind: 'audio/hero/wind.m4a', foghorn: 'audio/hero/foghorn.m4a' }[n];
+    for (const url of [AUD + n + '.mp3', own]) {
+      if (!url || buffers[n]) continue;
+      try { const r = await fetch(url); if (r.ok) buffers[n] = await actx.decodeAudioData(await r.arrayBuffer()); } catch (err) { /* sound is optional */ }
+    }
   }));
   for (const n of Object.keys(LOOPS)) {
     if (!buffers[n]) continue;
@@ -1869,7 +2831,7 @@ function updateAudio(dt) {
   const camY = camera.position.y;
   const mth = Tapplied * M_END;
   const site = workSite(mth) || {};
-  const busy = buildTw || scrubbing ? 1 : 0.75;
+  const busy = buildTw || dock.seeking ? 1 : 0.75;
   scrubVel *= Math.pow(0.02, dt);
   const sv = Math.min(1, scrubVel * 0.15);
   const siteNear = site.x !== undefined ? near(site.x, site.y, site.z, 420) : 0;
@@ -1913,9 +2875,11 @@ function frame(dtFixed) {
     else stopPlay();
   }
   /* build tween */
+  if (introFlyAt && simNow >= introFlyAt) { introFlyAt = 0; flyTo(shotOf(0), 2.4); }
+  if (introCardAt && (simNow >= introCardAt || dock.grab || chapter !== 0)) { introCardAt = 0; document.documentElement.classList.remove('intro'); }
   if (buildTw) {
     const k = THREE.MathUtils.clamp((simNow - buildTw.start) / buildTw.dur, 0, 1);
-    T = THREE.MathUtils.lerp(buildTw.from, buildTw.to, ease(k));
+    setPlayhead(THREE.MathUtils.lerp(buildTw.from, buildTw.to, buildTw.soft ? k * k * (3 - 2 * k) : ease(k)));
     if (k >= 1) buildTw = null;
   }
   if (Math.abs(T - Tapplied) > 0.00005) applyConstruction(T);
@@ -1923,12 +2887,14 @@ function frame(dtFixed) {
 
   /* camera: chapter flight, or free orbit with a slow breathing drift */
   if (fly) {
-    const k = THREE.MathUtils.clamp((uT - fly.start) / fly.dur, 0, 1), e = ease(k);
-    azim = THREE.MathUtils.lerp(fly.a0, fly.a1, e);
-    elev = THREE.MathUtils.lerp(fly.e0, fly.e1, e);
-    dist = distGoal = Math.exp(THREE.MathUtils.lerp(Math.log(fly.d0), Math.log(fly.d1), e));
-    target.lerpVectors(fly.t0, fly.t1, e);
-    if (k >= 1) fly = null;
+    const st = fly.st;
+    azim = damp(azim, fly.a1, 'a', st, dt);
+    elev = damp(elev, fly.e1, 'e', st, dt);
+    dist = distGoal = Math.exp(damp(Math.log(dist), Math.log(fly.d1), 'd', st, dt));
+    target.set(damp(target.x, fly.t1.x, 'x', st, dt), damp(target.y, fly.t1.y, 'y', st, dt), damp(target.z, fly.t1.z, 'z', st, dt));
+    azimV = elevV = 0;
+    if (Math.abs(azim - fly.a1) < 2e-4 && Math.abs(elev - fly.e1) < 2e-4 && Math.abs(Math.log(dist / fly.d1)) < 2e-4
+        && target.distanceToSquared(fly.t1) < 0.01 && Math.abs(camV.a) + Math.abs(camV.e) < 1e-3) fly = null;
   } else {
     if (performance.now() - lastPointer > 4000 && pointers.size === 0 && !CAPTURE) azimV += 0.0000016;
     azim += azimV; elev += elevV;
@@ -1940,13 +2906,17 @@ function frame(dtFixed) {
     target.x + dist * Math.cos(elev) * Math.sin(azim),
     target.y + dist * Math.sin(elev),
     target.z + dist * Math.cos(elev) * Math.cos(azim));
-  if (camPos.y < 3) camPos.y = 3;
+  if (camPos.y < 3 && !(chapter >= 0 && CH[chapter].under && !dock.grab)) camPos.y = 3;      /* one chapter goes below the surface */
   camera.position.copy(camPos);
   camera.lookAt(target);
 
   /* environment — time of day walks its keyframes, Karl blends on top */
   karlMix += ((karl ? 1 : 0) - karlMix) * Math.min(1, dt * 1.6);
-  dayMix += THREE.MathUtils.clamp(dayGoal - dayMix, -dt / 4.5, dt / 4.5);
+  /* the Night switch wins; otherwise the far end of the timeline is the evening */
+  dayGoal = nightOn ? 1 : eve * EVE_MIX;
+  const dayRate = (dock.seeking || buildTw) && !nightOn && dayMix <= EVE_MIX + 0.01 ? 1.5 : 1 / 4.5;
+  dayMix += THREE.MathUtils.clamp(dayGoal - dayMix, -dt * dayRate, dt * dayRate);
+  if (dayHold !== null) dayMix = dayHold;
   const e = envAt(dayMix);
   scene.fog.color.copy(e.fogC).lerp(e.karlC, karlMix * 0.8);
   scene.fog.near = THREE.MathUtils.lerp(e.fogN, 700, karlMix);
@@ -1963,8 +2933,24 @@ function frame(dtFixed) {
   skyU.uHor.value.copy(e.hor).lerp(e.karlC, karlMix * 0.75);
   skyU.uSunDir.value.copy(e.sun);
   skyU.uSunC.value.copy(e.sunC);
-  skyU.uStars.value = e.stars * (1 - karlMix * 0.8);
+  skyU.uStars.value = e.stars * e.stars * (1 - karlMix * 0.8);
   skyU.uCity.value = e.city * (1 - karlMix * 0.7);
+  skyU.uGlow.value.copy(e.glow).multiplyScalar(1 - karlMix * 0.7);
+  skyU.uMid.value.copy(e.mid).lerp(e.karlC, karlMix * 0.55);
+  skyU.uHorB.value.copy(e.horB).lerp(e.karlC, karlMix * 0.75);
+  skyU.uDisc.value = (1.2 + e.sunI * 2.4) * (1 - karlMix * 0.8);
+  skyU.uCloud.value = e.cl * (1 - karlMix * 0.6);
+  skyU.uSkyT.value = uT;
+  waterU.uSunI.value = e.sunI;
+  let ripOn = 0;
+  for (const r of waterU.uRip.value) if (uT - r.z < 30) ripOn = 1;
+  waterU.uEvt.value.set(ripOn, uT - waterU.uBlast.value.z < 60 || uT - waterU.uBlast2.value.z < 60 ? 1 : 0);
+  const lampRun = THREE.MathUtils.smoothstep(e.lamp, 0.12, 0.78);
+  lampU.uLampX.value = -1200 + 2400 * lampRun;
+  lampU.uLampI.value = Math.min(1, e.lamp * 4) * (1 - karlMix * 0.5);
+  lampU.uLampM.value = Tapplied * M_END;
+  lampU.uLampPx.value = bufSize.y / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+  lampGlow.visible = e.lamp > 0.01;
   waterU.uTime.value = uT;
   waterU.uSunDir.value.copy(e.sun);
   waterU.uSunC.value.copy(e.sunC);
@@ -1981,11 +2967,11 @@ function frame(dtFixed) {
   bloom.strength = THREE.MathUtils.lerp(e.bloom, e.bloom * 0.6, karlMix);
   renderer.toneMappingExposure = e.expo;
   const flood = e.lamp * (Tapplied >= 0.99 ? 1 : 0.15) * (1 - karlMix * 0.4);
-  matSteel.emissiveIntensity = flood * 0.38;
-  matCable.emissiveIntensity = flood * 0.2;
+  matSteel.emissiveIntensity = matTower.emissiveIntensity = flood * 0.38;
+  matCable.emissiveIntensity = matRope.emissiveIntensity = flood * 0.2;
   cityMat.opacity = e.city * (1 - karlMix * 0.8);
   cityMesh.visible = cityMat.opacity > 0.02;
-  dims.visible = dimsUserOn && Tapplied >= 0.993 && dayMix < 0.5 && !crowdMode;
+  dims.visible = dimsUserOn && Tapplied >= 0.993 && dayMix < 0.12 && !crowdMode;
   matLamp.emissiveIntensity = 0.05 + e.lamp * 2.6;
   matBeacon.emissiveIntensity = 0.25 + (Math.sin(uT * 2.2) > 0.15 ? 1 : 0.05) * (0.5 + 2.6 * e.lamp);
   const sdim = 1 - dayMix * 0.62;
@@ -2015,41 +3001,113 @@ function frame(dtFixed) {
   /* spinning wheels shuttle tower to tower */
   const spinning = mth >= 33.8 && mth < 40.5;
   for (const w of wheels) {
-    w.m.visible = spinning;
+    w.m.visible = w.wires[0].visible = w.wires[1].visible = spinning;
     if (!spinning) continue;
-    const s = (uT * 0.025 + w.ph) % 1, tri = s < 0.5 ? s * 2 : 2 - s * 2;
+    const s = (uT * 0.0125 + w.ph) % 1, out = s < 0.5, tri = out ? s * 2 : 2 - s * 2;
     const x = -X_END + 2 * X_END * tri;
-    w.m.position.set(x, cableY(x) + 2.2, w.z);
-    w.m.rotation.set(0, 0, uT * 6);
-    w.m.scale.setScalar(THREE.MathUtils.clamp(camera.position.distanceTo(w.m.position) / 220, 1, 4));
-    if (w === wheels[0]) wheelPos.copy(w.m.position);
+    w.m.position.set(x, cableY(x) + WHEEL_Y, w.z);
+    w.m.userData.w.rotation.z = (out ? -1 : 1) * uT * 5;
+    /* true size up close; from across the strait a 1.2 m wheel is less than a pixel, so it is allowed to swell */
+    const k = THREE.MathUtils.clamp(camera.position.distanceTo(w.m.position) / 110, 1, 4);
+    w.m.scale.setScalar(k);
+    /* the loop of wire it is carrying: two wires off the rim, trailing back to the anchorage it left and settling onto the cable */
+    const x0 = out ? -X_END : X_END;
+    for (let wi = 0; wi < 2; wi++) {
+      const pos = w.wires[wi].geometry.attributes.position, off = (wi ? 1 : -1) * WHEEL_R * k;
+      for (let j = 0; j < WIRE_N; j++) {
+        const u = j / (WIRE_N - 1), xj = x + (x0 - x) * u * u, f = sm01(Math.abs(xj - x) / 80);
+        pos.setXYZ(j, xj, cableY(xj) + (WHEEL_Y + off) * (1 - f) + 0.4 * f, w.z + (wi ? 0.1 : -0.1) * f);
+      }
+      pos.needsUpdate = true;
+    }
+    if (w === wheels[3]) wheelPos.copy(w.m.position);
   }
+  /* below the surface the sea is its own weather: green, close, and the light comes from above */
+  const under = camera.position.y < -0.3;
+  SEA.visible = under; water.visible = sky.visible = !under;
+  if (under) {
+    scene.fog.color.setRGB(0.012, 0.085, 0.09).multiplyScalar(1 - 0.75 * dayMix);
+    scene.fog.near = 0.5; scene.fog.far = 36;
+    sun.intensity *= 0.22; hemi.intensity *= 0.35;       /* little daylight gets down here */ scene.background.copy(scene.fog.color);
+    seaBub.uT.value = uT; seaBub.snow.position.set(Math.sin(uT * 0.07) * 1.2, Math.sin(uT * 0.05) * 0.5, uT * 0.05 % 2);
+    const bp = seaBub.pts.geometry.attributes.position;
+    for (let i = 0; i < seaBub.n; i++) {
+      const src = seaBub.src[i % 2], r = ((uT * 0.11 + i * 0.137) % 1) * (i % 3 ? 1 : 0.6);
+      bp.setXYZ(i, src[0] + Math.sin(i * 3.1 + r * 9) * (0.04 + r * 0.9), src[1] + r * 31, src[2] + Math.cos(i * 1.7 + r * 7) * (0.04 + r * 0.9));
+    }
+    bp.needsUpdate = true;
+  }
+  navyU.value += ((chapter >= 0 && CH[chapter].navy ? 1 : 0) - navyU.value) * (1 - Math.exp(-dt * 3.2));
+  /* the spinning chapter rides along with a wheel */
+  if (spinning && chapter >= 0 && CH[chapter].track && !dock.grab) { if (fly) fly.t1.copy(wheelPos); else target.lerp(wheelPos, 1 - Math.exp(-dt * 5)); }
   /* the freighter */
   const sz = shipZ(uT);
   ship.position.set(SHIP_X, Math.sin(uT * 0.55) * 0.25, sz);
   ship.rotation.z = Math.sin(uT * 0.4) * 0.012;
   waterU.uShip.value.set(SHIP_X, sz, 0, -1);
+  /* the car ferry: shore to shore on the bay side of the Gate, the way it ran until 1938 */
+  { const ft = (uT * 0.0075 + 0.31) % 1, out = ft < 0.5, fx = -700 + 1400 * (out ? ft * 2 : 2 - ft * 2);
+    ferry.position.set(fx, Math.sin(uT * 0.5) * 0.2, 560);
+    ferry.rotation.y = ship.rotation.y + (out ? -Math.PI / 2 : Math.PI / 2);
+    const fOn = chapter >= 0 && !!CH[chapter].ferry;
+    /* one boat at a time in the opening: the ferry is the point. The freighter never pops in: once hidden it
+       stays hidden until it is far out in the haze, and sails in from there */
+    if (fOn) ship.visible = false;
+    else if (!ship.visible && Math.abs(sz) > 2600) ship.visible = true;
+    if (!ship.visible) waterU.uShip.value.set(fx, 560, out ? 1 : -1, 0); }
   updateBlasts();
   updateAudio(dt);
+  updateDock(dt);
 
+  renderer.shadowMap.needsUpdate = true;      /* shadows once a frame, shared by the mirror and the main pass */
+  renderMirror();
   composer.render();
 }
 
 /* ═══════════════════════ START ═════════════════════════════ */
 const RAF_LOOP = !RAFSHIM && !CAPTURE;
 if (CAPTURE) document.documentElement.classList.add('cap');
+sizeBuffers();
+measureDock();
 goChapter(0, { instant: true });
+/* it plays by itself: the story starts a beat after the first frame. Touch the bar and it is yours (?noplay keeps it still) */
+/* the opening: the finished bridge, held for a beat, then taken apart back to the empty strait of 1933. Then the story plays */
+let introFlyAt = 0, introCardAt = 0;
+function openingIntro() {
+  setPlayhead(M_END); applyConstruction(T);
+  /* close on the finished bridge, with no card: the first date only appears once the strait is empty and the story begins */
+  snapTo(Object.assign(shotOf(0), { azim: 0.42, elev: 0.085, dist: 1560 * distScale(), target: new THREE.Vector3(60, 100, 0) }));
+  buildTw = { from: M_END, to: 0, start: simNow + 0.6, dur: 1.7, soft: true };
+  document.documentElement.classList.add('intro');
+  introFlyAt = simNow + 1.2; introCardAt = simNow + 3.0;
+  return 3.4;
+}
+if (!CAPTURE && !new URLSearchParams(location.search).has('noplay')) { playing = true; setPlayIcon(); nextAt = simNow + openingIntro() + 1.6; }
+if (CAPTURE) {
+  /* screen captures have no pointer in them, so draw one that follows the synthetic mouse */
+  const cur = document.createElement('div');
+  cur.id = 'capCursor';
+  cur.innerHTML = '<svg viewBox="0 0 22 22" width="22" height="22"><path d="M4 2.5v15.2l4.1-3.6 2.7 6 2.4-1.1-2.7-5.9h5.6z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+  cur.style.transform = 'translate3d(-40px,-40px,0)';
+  document.body.appendChild(cur);
+  addEventListener('pointermove', e => { cur.style.transform = `translate3d(${e.clientX - 4}px,${e.clientY - 2}px,0)`; }, true);
+}
 if (RAFSHIM || CAPTURE) {
   window.__bridge = {
     camera, target, CH,
     set: (a, e, d, tx, ty, tz) => { fly = null; azim = a; elev = e; dist = distGoal = d; if (tx !== undefined) target.set(tx, ty, tz); },
     chapter: (n, instant = true) => { stopPlay(); goChapter(n - 1, { instant }); },
-    month: m => { buildTw = null; T = THREE.MathUtils.clamp(m / M_END, 0, 1); applyConstruction(T); },
+    month: m => { buildTw = null; dock.seeking = false; setPlayhead(m); applyConstruction(T); },
+    dock, playhead: () => P, dbg: { water, bloom, waterU, renderer, composer, sun },
     card: n => setCard(n - 1, true),
-    build: t => { buildTw = null; T = t; applyConstruction(t); },
+    intro: () => openingIntro(),
+    build: t => { buildTw = null; dock.seeking = false; setPlayhead(t * M_END); applyConstruction(T); },
     karl: v => { karl = v; karlMix = v ? 1 : 0; press(btnKarl, v); },
-    night: v => { dayGoal = dayMix = v ? 1 : 0; press(btnNight, v); },
-    dusk: () => { dayGoal = dayMix = 0.5; },
+    night: v => { nightOn = !!v; dayHold = null; dayMix = v ? 1 : 0; press(btnNight, v); },
+    dusk: () => { dayHold = 0.7; },
+    day: v => { dayHold = v; },
+    seek: p => { dock.pg = p; dock.seeking = true; },
+    px: r => setPx(r),
     dims: v => { dimsUserOn = v; press(btnDims, v); },
     ripple: (x, z) => dropRipple(x, z),
     blast: (x, z) => fireBlast(x, z),
@@ -2067,7 +3125,12 @@ if (RAFSHIM || CAPTURE) {
   };
   if (RAFSHIM) setInterval(() => frame(1 / 60), 16);
 } else {
-  renderer.setAnimationLoop(() => frame());
+  let lastRaf = 0;
+  renderer.setAnimationLoop(now => {
+    if (lastRaf && !document.hidden) govern(now - lastRaf);
+    lastRaf = now;
+    frame();
+  });
   setTimeout(() => startPlay(), 1400);
 }
 </script>
