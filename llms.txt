@@ -19,7 +19,7 @@ Start with the brief: it summarises every project and labels how each claim was 
 - [Dearly](https://bhanu.build/cs-dearly.html): designed and built alone. Letters in his own drawn handwriting, with a voice note and a photo. Live at https://dearlynotes.app/
 
 ## Design projects
-- [Golden Gate, 1:1](https://bhanu.build/golden-gate.html): the bridge at true scale in Three.js, built again from 1933 to opening day.
+- [Golden Gate, 1:1](https://bhanu.build/golden-gate.html): the bridge at true scale in Three.js, built again from 1933 to opening day. Case study: https://bhanu.build/cs-golden-gate.html
 - [Orb states](https://bhanu.build/orb-states.html): the WebGL voice orb behind the homepage call, live in its five states, with how it was built.
 
 ## Other
