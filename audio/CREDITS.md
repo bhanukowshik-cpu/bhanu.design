@@ -61,3 +61,19 @@ epidemicsound.com/sound-effects/ (FAQ) · epidemicsound.com/pricing/
 | `chapters/dearly.m4a` | Fire, Crackle, Fireplace, Indoor, Open, Crackling, Transient, Low Intensity | `4c34a487-e5bc-44eb-9d09-399f9baef907` | 2:17 | 45 s loop |
 
 The footer painting reuses the hero files. No music tracks are used.
+
+## Golden Gate page (`golden-gate.html`), added 8 Dec 2026
+
+Downloaded on the owner's go-ahead through the Epidemic Sound connector (MP3), then cut, faded, summed to mono and
+level-adjusted with ffmpeg into `audio/golden-gate/` (96 kbps MP3). The masters were not kept; the IDs re-download them.
+
+| File | Epidemic title | ID | Cut |
+|---|---|---|---|
+| `blast.mp3` | Explosions, Designed, Underwater Explosion, Long, Massive, Deep 04 | `1de9a535-4fd3-4d0c-910e-067cb0c83474` | whole, fade out |
+| `hammer.mp3` | Tools, Hand, Hammer, Hit On Metal Plate | `9ee41057-aaa5-4fc8-a431-e8b32d577e4b` | whole, +8 dB, loop |
+| `crane.mp3` | Motors, Combustion, Generator, Petrol, Small, Operate, Looped | `4e9b2940-9da3-40a9-83af-320f0443f524` | first 20 s, loop |
+| `spin.mp3` | Mechanical, Pulley, Winch, Pull, Squeaky, Rolling | `23327ed9-d5fb-40ed-9c29-2950ba53e4d1` | whole, +6 dB, loop |
+| `crowd.mp3` | Crowds, Walla, Cheltenham Festival, Diffuse Murmur, Parade Ring, United Kingdom 02 | `bdd92c2b-c40a-4a33-8894-3ce14c5f6e0c` | 4 s to 34 s, +10 dB, loop |
+
+The same open licence questions above apply to these files. The page reuses `audio/hero/ocean.m4a`, `wind.m4a` and
+`foghorn.m4a` for water, wind and the horn.
