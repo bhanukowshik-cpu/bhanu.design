@@ -16,7 +16,7 @@ Start with the brief: it summarises every project and labels how each claim was 
 - [EverTutor Studio](https://bhanu.build/cs-evertutor.html#s-sol): sole product designer and lead curriculum designer. The authoring tool that cut content creation from 104 hours to 4.
 
 - [EverTutor Analytics](https://bhanu.build/cs-evertutor-analytics.html): sole product designer. A teacher's dashboard that shows who is struggling and on which step.
-- [Dearly](https://bhanu.build/cs-dearly.html): designed and built alone. Letters in his own drawn handwriting, with a voice note and a photo.
+- [Dearly](https://bhanu.build/cs-dearly.html): designed and built alone. Letters in his own drawn handwriting, with a voice note and a photo. Live at https://dearlynotes.app/
 
 ## Design projects
 - [Golden Gate, 1:1](https://bhanu.build/golden-gate.html): the bridge at true scale in Three.js, built again from 1933 to opening day.

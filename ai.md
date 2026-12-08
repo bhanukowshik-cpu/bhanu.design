@@ -177,7 +177,7 @@ AI tutor says and how content unfolds step by step, with native math support. ~7
 Sole product designer. A teacher's dashboard that shows who is struggling and on which step, with the detail in place;
 live in production.
 
-## Dearly · https://bhanu.build/cs-dearly.html
+## Dearly · https://bhanu.build/cs-dearly.html · live at https://dearlynotes.app/
 
 A solo build in 48 hours: voice letters you can hear and keep. 140+ letters sent, 35 five-star ratings. Built with
 Framer Motion, Supabase and Vercel. Product Hunt: https://www.producthunt.com/products/dearly-notes-that-feel-personal

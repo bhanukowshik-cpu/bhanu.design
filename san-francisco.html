@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downtown San Francisco, in code · Bhanu Kowshik</title>
+<meta name="description" content="Downtown San Francisco as a toy model built entirely in code: streetcars, a cable car and traffic under one signal system, lit by the city’s real sun. Drag it, zoom it, watch it.">
+<link rel="canonical" href="https://bhanu.build/san-francisco.html">
+<link rel="icon" type="image/svg+xml" href="/favicon-dots.svg?v=7">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/px/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/px/favicon-192.png">
+<link rel="apple-touch-icon" href="/images/px/favicon-180.png">
+<meta name="theme-color" content="#FEFDFC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bhanu Kowshik">
+<meta property="og:url" content="https://bhanu.build/san-francisco.html">
+<meta property="og:title" content="Downtown San Francisco, in code · Bhanu Kowshik">
+<meta property="og:description" content="A toy model of downtown San Francisco built entirely in code, with streetcars, a cable car and traffic under one signal system, lit by the city’s real sun.">
+<meta property="og:image" content="https://bhanu.build/images/og/san-francisco.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An isometric toy model of downtown San Francisco: the Ferry Building clock tower, palms along the Embarcadero, a ferry leaving the pier">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Downtown San Francisco, in code · Bhanu Kowshik">
+<meta name="twitter:description" content="A toy model of downtown San Francisco built entirely in code, with streetcars, a cable car and traffic under one signal system, lit by the city’s real sun.">
+<meta name="twitter:image" content="https://bhanu.build/images/og/san-francisco.jpg?v=1">
+<link rel="preload" href="/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/libre-baskerville/lb-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* fonts hosted here (OFL): Inter + Libre Baskerville */
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/inter/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/inter/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/libre-baskerville/lb-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/libre-baskerville/lb-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+</style>
+<style>
+:root{--ink-4:#9F9E9C;--font-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--font-display:'Libre Baskerville',Georgia,serif;
+  --bg:#FEFDFC;--bg-alt:#F6F6F4;--line:#E3E3E1;--ink:#181715;--ink-2:#3E3D3A;--ink-3:#686764;--ease-out:cubic-bezier(.2,.8,.2,1);
+  --water:#5E9199;--go:#3F8F6B;--amber:#E2B33C;--stop:#C8483B}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink-2);font-family:var(--font-sans);font-size:17px;line-height:1.55;letter-spacing:-.006em;-webkit-font-smoothing:antialiased}
+body{position:relative}body::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.3;mix-blend-mode:multiply;background-size:240px auto;background-repeat:repeat;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+a{color:inherit}
+.wrap{width:min(1100px,100% - 48px);margin:0 auto}
+nav{display:flex;justify-content:space-between;align-items:center;width:min(1400px,100% - 48px);margin:0 auto;padding:12px 0}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--ink);font-size:17px}
+nav .nr{display:flex;gap:24px}
+.hero{padding:56px 0 8px}
+.k{font-size:14px;color:var(--ink-3)}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,4.2vw,56px);line-height:1.08;letter-spacing:-.03em;color:var(--ink);margin-top:10px;max-width:18ch;text-wrap:balance}
+.lede{margin-top:18px;max-width:58ch;color:var(--ink-3);font-size:18px}
+
+/* the live model */
+.stage{position:relative;margin:44px auto 0;width:min(1400px,100% - 48px);aspect-ratio:16/10;max-height:calc(100svh - 120px);min-height:420px;border-radius:4px;overflow:hidden;background:var(--water)}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.cover{position:absolute;inset:0;z-index:2;display:grid;place-items:center;padding:0;cursor:grab;border:0;background:transparent;font:inherit}
+.cover[hidden]{display:none}
+.hint{background:rgb(24 23 21 / .72);color:#fff;font-size:14px;padding:9px 15px;border-radius:999px;pointer-events:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tools{position:absolute;z-index:3;right:14px;bottom:14px;display:flex;gap:6px}
+.tools button,.hours button{all:unset;cursor:pointer;display:grid;place-items:center;min-width:40px;height:40px;padding:0 12px;border-radius:999px;background:rgb(254 253 252 / .92);color:var(--ink);font-size:14px;box-sizing:border-box;transition:background .2s var(--ease-out)}
+.tools button:hover,.hours button:hover{background:#fff}
+.tools button:focus-visible,.hours button:focus-visible,.cover:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.hours{position:absolute;z-index:3;left:14px;bottom:14px;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgb(254 253 252 / .6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hours button{height:34px;min-width:0;background:transparent;font-size:13.5px;color:var(--ink-2)}
+.hours button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.under{width:min(1400px,100% - 48px);margin:10px auto 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--ink-3);font-size:14px}
+
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.025em;color:var(--ink);line-height:1.15}
+section{padding-top:88px}
+.sub{margin-top:12px;color:var(--ink-3);max-width:62ch}
+.prose{margin-top:14px;max-width:62ch}
+.prose p+p{margin-top:14px}
+
+.shots{list-style:none;padding:0;margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--bg-alt);border-radius:4px;margin-bottom:14px}
+.shots b,.tech b,.rules b{display:block;font-weight:500;color:var(--ink)}
+.shots span,.tech span,.rules span{display:block;color:var(--ink-3);font-size:15px;margin-top:4px;line-height:1.45}
+.code{margin-top:28px;background:var(--bg-alt);border-radius:4px;padding:18px 20px;font:13.5px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink-2);overflow-x:auto;white-space:pre}
+.code i{font-style:normal;color:var(--ink-3)}
+
+/* the signal cycle, to scale: 7 s · 1 s · 7 s · 1 s */
+.cycle{margin-top:28px}
+.bar{display:grid;grid-template-columns:7fr 1fr 7fr 1fr;height:44px;border-radius:4px;overflow:hidden;position:relative}
+.bar span{display:flex;align-items:center;padding:0 12px;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden}
+.bar .g{background:var(--go)}.bar .r{background:var(--stop);padding:0;justify-content:center}
+.bar .g.z{background:#2F6F86}
+.bar .now{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);left:0}
+.ticks{display:grid;grid-template-columns:7fr 1fr 7fr 1fr;margin-top:8px;font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.rules{list-style:none;padding:0;margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rules li,.tech li{background:var(--bg-alt);border-radius:4px;padding:18px 18px 20px}
+.rules small{display:block;font-size:13px;color:var(--ink-3);margin-bottom:8px;font-variant-numeric:tabular-nums}
+
+.tech{list-style:none;padding:0;margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.steps{list-style:none;padding:0;margin-top:28px;display:grid;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:140px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.steps time{color:var(--ink-3);font-size:15px;font-variant-numeric:tabular-nums}
+.steps b{display:block;font-weight:500;color:var(--ink)}
+.steps p{color:var(--ink-3);font-size:16px;margin-top:2px;max-width:62ch}
+.end{padding:88px 0 96px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--ink-3);font-size:15px}
+.end a{color:var(--ink)}
+@media (max-width:900px){.shots,.rules,.tech{grid-template-columns:1fr 1fr}.stage{aspect-ratio:4/5}}
+@media (max-width:600px){.shots,.rules,.tech{grid-template-columns:1fr}.steps li{grid-template-columns:1fr;gap:4px}
+  .stage,.under{width:calc(100% - 32px)}.hours button{padding:0 9px;font-size:13px}.tools{top:12px;bottom:auto;right:12px}.bar span{font-size:12px;padding:0 8px}}
+</style>
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      /* clarity after load */addEventListener('load',function(){if(navigator.webdriver||/\bClaude\/\d/.test(navigator.userAgent)||/HeadlessChrome|Lighthouse|PageSpeed|bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)||!/^(www\.)?bhanu\.build$|^bhanukowshik\.netlify\.app$/.test(location.hostname))return;var E=["pointermove","scroll","keydown","touchstart"],h=function(){c[a]("set","human","yes");E.forEach(function(e){removeEventListener(e,h,true)})};E.forEach(function(e){addEventListener(e,h,{capture:true,passive:true})});setTimeout(function(){t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);},1200)});
+  })(window, document, "clarity", "script", "xt8r81h0gs");
+</script>
+</head>
+<body>
+<nav aria-label="Site"><a href="/">Bhanu Kowshik</a><span class="nr"><a href="/#work">All work</a><a href="/Bhanu-Kowshik-AI-Native-Designer.pdf" target="_blank" rel="noopener">Résumé</a></span></nav>
+<main>
+  <header class="hero wrap">
+    <p class="k">Side project · designer and builder</p>
+    <h1>Downtown San Francisco, built in code</h1>
+    <p class="lede">A toy model of downtown, made entirely in code. Drag it, zoom it, watch the traffic.</p>
+  </header>
+
+  <div class="stage" id="stage">
+    <iframe src="sf-downtown.html?solo" title="A live toy model of downtown San Francisco. Drag to move, scroll or pinch to zoom." loading="lazy"></iframe>
+    <button class="cover" id="cover" type="button" aria-label="Explore the model: drag to move, scroll or pinch to zoom"><span class="hint">Drag to move · scroll to zoom</span></button>
+    <div class="hours" role="group" aria-label="Time of day">
+      <button type="button" data-h="now" aria-pressed="true">Now in SF</button><button type="button" data-h="9" aria-pressed="false">Morning</button><button type="button" data-h="13" aria-pressed="false">Midday</button><button type="button" data-h="16.4" aria-pressed="false">Golden hour</button><button type="button" data-h="20" aria-pressed="false">Night</button>
+    </div>
+    <div class="tools"><button type="button" data-z="1.4" aria-label="Zoom in">+</button><button type="button" data-z="0.714" aria-label="Zoom out">−</button><button type="button" data-z="home">Reset</button></div>
+  </div>
+  <p class="under"><span></span><span id="sfnow"></span></p>
+
+  <div class="wrap">
+  <section aria-labelledby="h-build">
+    <h2 id="h-build">Every model is a function</h2>
+    <p class="sub">No 3D tool, no downloads. A building is one line of code.</p>
+    <div class="code" role="img" aria-label="Code excerpt"><i>// south of Market: Salesforce Tower and the mid-rises around it</i>
+salesforce(-10, 16.5);
+cityBlock(15.5, 16.5, 6, 10, 22, '#D8CFC2');
+cityBlock(24, 14.5, 6, 6, 15, '#C7CED6');
+cityBlock(30, 17, 5, 9, 9, '#E0C9A9', { awning: '#D9483B' });
+<i>// the foot of Market Street</i>
+ferryBuilding(56.5, 3);          <i>// its clock shows the time in San Francisco</i></div>
+    <ul class="shots">
+      <li><img src="/images/sf-city/ferry.webp" width="1600" height="1000" alt="The Ferry Building clock tower with palms along the Embarcadero and a ferry at the pier" loading="lazy"><b>The Ferry Building</b></li>
+      <li><img src="/images/sf-city/cablecar.webp" width="1600" height="1000" alt="A red cable car on California Street beside Union Square" loading="lazy"><b>The cable car and Union Square</b></li>
+      <li><img src="/images/sf-city/streetcar.webp" width="1600" height="1000" alt="A green F-line streetcar waiting at the Embarcadero light at the foot of Market Street, the Ferry Building beside it" loading="lazy"><b>The F-line</b></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-traffic">
+    <h2 id="h-traffic">One signal, everyone obeys</h2>
+    <p class="sub">Sixteen vehicles, nothing scripted. One clock runs every light.</p>
+    <div class="cycle" aria-label="The signal cycle, 16 seconds">
+      <div class="bar"><span class="g">East–west streets go · 7 s</span><span class="r" title="All red">1</span><span class="g z">North–south streets go · 7 s</span><span class="r" title="All red">1</span><i class="now" id="now" aria-hidden="true"></i></div>
+      <div class="ticks"><span>0 s</span><span>7</span><span>8</span><span>15 → 16</span></div>
+    </div>
+    <ul class="rules">
+      <li><small>Rule 1</small><b>Stop at the line on red</b></li>
+      <li><small>Rule 2</small><b>Clear the crossing</b></li>
+      <li><small>Rule 3</small><b>Keep a gap</b></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-light">
+    <h2 id="h-light">Lit by San Francisco’s sun</h2>
+    <p class="sub">It reads the time in San Francisco and lights itself to match.</p>
+    <ul class="shots">
+      <li><img src="/images/sf-city/morning.webp" width="1600" height="1000" alt="The model in cool morning light" loading="lazy"><b>9:00</b></li>
+      <li><img src="/images/sf-city/golden.webp" width="1600" height="1000" alt="The model in warm golden-hour light" loading="lazy"><b>16:30</b></li>
+      <li><img src="/images/sf-city/night.webp" width="1600" height="1000" alt="The model at night with lit windows and street lamps" loading="lazy"><b>20:00</b></li>
+    </ul>
+  </section>
+
+  <div class="end"><span>Three.js · one HTML file · built with Claude Code</span><a href="/#work">Back to all work</a></div>
+  </div>
+</main>
+<script>
+(function(){
+  var stage=document.getElementById('stage'),cover=document.getElementById('cover'),frame=stage.querySelector('iframe');
+  // the model takes the wheel only after you click into it, so the page still scrolls past it
+  cover.addEventListener('click',function(){cover.hidden=true;frame.focus();});
+  stage.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')cover.hidden=false;});
+  function send(k){try{frame.contentWindow.postMessage({type:'city-zoom',k:k},location.origin);}catch(e){}}
+  [].forEach.call(document.querySelectorAll('.tools button'),function(b){b.addEventListener('click',function(){send(b.dataset.z==='home'?'home':+b.dataset.z);});});
+  function sfHour(){var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+    return (+p.find(function(x){return x.type==='hour';}).value%24)+(+p.find(function(x){return x.type==='minute';}).value)/60;}
+  [].forEach.call(document.querySelectorAll('.hours button'),function(b){b.addEventListener('click',function(){
+    var h=b.dataset.h==='now'?sfHour():+b.dataset.h;
+    try{frame.contentWindow.__world.setHour(h);}catch(e){}
+    [].forEach.call(document.querySelectorAll('.hours button'),function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});});});
+  var out=document.getElementById('sfnow');
+  function clock(){out.textContent='San Francisco, '+new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',minute:'2-digit'}).format(new Date());}
+  clock();setInterval(clock,30000);
+  // the cycle bar's playhead: a 16 s sweep, the length of the model's signal cycle
+  var now=document.getElementById('now'),t0=performance.now();
+  (function tick(){var k=((performance.now()-t0)/1000)%16;now.style.left=(k/16*100)+'%';requestAnimationFrame(tick);})();
+})();
+</script>
+</body>
+</html>
