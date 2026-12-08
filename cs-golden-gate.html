@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Gate, 1:1 · Case study · Bhanu Kowshik</title>
+<meta name="description" content="Case study: the Golden Gate Bridge at true scale in a browser, building itself from 1933 to 1937 on one timeline you can drag. Designed and built by Bhanu Kowshik with Three.js and Claude Code.">
+<link rel="canonical" href="https://bhanu.build/cs-golden-gate.html">
+<link rel="icon" type="image/svg+xml" href="/favicon-dots.svg?v=7">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/px/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/px/favicon-192.png">
+<link rel="apple-touch-icon" href="/images/px/favicon-180.png">
+<meta name="theme-color" content="#FEFDFC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bhanu Kowshik">
+<meta property="og:url" content="https://bhanu.build/cs-golden-gate.html">
+<meta property="og:title" content="Golden Gate, 1:1 · Bhanu Kowshik">
+<meta property="og:description" content="Case study: the Golden Gate Bridge at true scale in a browser, building itself from 1933 to 1937 on one timeline you can drag. Designed and built by Bhanu Kowshik with Three.js and Claude Code.">
+<meta property="og:image" content="https://bhanu.build/images/og/golden-gate.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Golden Gate Bridge rebuilt in 3D, seen across the bay">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Golden Gate, 1:1 · Bhanu Kowshik">
+<meta name="twitter:description" content="Case study: the Golden Gate Bridge at true scale in a browser, building itself from 1933 to 1937 on one timeline you can drag. Designed and built by Bhanu Kowshik with Three.js and Claude Code.">
+<meta name="twitter:image" content="https://bhanu.build/images/og/golden-gate.jpg">
+<link rel="preload" href="/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/libre-baskerville/lb-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* fonts hosted here (OFL): Inter + Libre Baskerville */
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/inter/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/inter/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/libre-baskerville/lb-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/libre-baskerville/lb-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Libre Baskerville';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/libre-baskerville/lb-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Libre Baskerville';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/libre-baskerville/lb-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+.facts .ext{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
+.facts .ext:hover{text-decoration-color:var(--ink)}
+</style>
+<style>
+:root{--ink-4:#9F9E9C;
+  --font-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --bg:#FEFDFC; --bg-alt:#F6F6F4; --line:#E3E3E1; --line-strong:#BEBEBB;
+  --ink:#181715; --ink-2:#3E3D3A; --ink-3:#686764;
+  --accent:var(--ink);
+  /* project fields: ds/fields.py output, 4 Dec 17:00 (media only, never chrome) */
+  --field-vc:#F5F4F2; --field-stressie:#D9CFEE; --field-live:#020705; --field-studio:#01704B;
+  --radius-card:20px; --radius-control:10px; --radius-pill:999px;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --measure:50ch;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink-2);font-family:var(--font-sans);font-optical-sizing:auto;font-size:17px;line-height:1.55;letter-spacing:-.006em;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.meta{font-family:var(--font-sans);font-size:13px;font-weight:500;letter-spacing:0;color:var(--ink-3);line-height:1.35}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+nav .nr{display:flex;gap:28px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--ink);font-size:17px;transition:color .15s var(--ease-out)}
+@media (hover:hover){nav a:hover{color:var(--accent)}}
+
+/* hero = the card */
+.hero{padding-top:16px}
+.card{position:relative;width:min(896px,100%);margin:0 auto}
+.media{position:relative;aspect-ratio:16/10;border-radius:var(--radius-card);overflow:hidden}
+.media video{display:block;width:100%;height:100%;object-fit:cover}
+/* one real UI piece on its field, never shown past its own pixels */
+.media.still{display:grid;place-items:center;padding:6% 6% 10%}
+.media.still img{display:block;width:min(700px,100%);height:auto;border-radius:var(--radius-control)}
+/* a tall crop: sized by height, centred, pill zone kept clear */
+.media.tall img,.media.tall video{position:absolute;inset:4% 0 58px;margin:auto;height:calc(96% - 58px);width:auto;max-width:88%;border-radius:var(--radius-control);outline:1px solid rgb(58 46 34 / .10);outline-offset:-1px}
+/* hero (round 7, gap 1): the full-width card shows his loop through a window on the check-in itself
+   (question, shape, words, slider; source y 220-1220 of 1566). The file is untouched: CSS shows part of it,
+   scaled down only (<= 720 px wide, its own width), so nothing is re-encoded, upscaled, recoloured or redrawn. */
+.media.window{display:flex;justify-content:center;align-items:center;padding:20px 0}
+.media.window .win{position:relative;height:100%;aspect-ratio:720 / 1000;max-width:720px;overflow:hidden;border-radius:var(--radius-control)}
+.media.window .win video{position:absolute;left:0;top:-22%;width:100%;height:auto}
+/* a near-white field on the near-white page gets a 1px hairline edge (HR-15) */
+.media.light{outline:1px solid var(--line);outline-offset:-1px}
+.pill{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;min-height:32px;padding:6px 12px;
+  border-radius:var(--radius-pill);background:rgb(255 255 255 / .74);border:1px solid rgb(255 255 255 / .55);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  font-size:13px;font-weight:500;color:var(--ink);line-height:1}
+.title{width:min(896px,100%);margin:40px auto 0}
+h1{font-size:clamp(32px,2.1rem + 1.2vw,46px);line-height:1.08;letter-spacing:-.03em;font-weight:450;color:var(--ink);max-width:24ch}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.facts dt{margin-bottom:6px}
+.facts dd{margin:0;font-size:16px;line-height:1.45;color:var(--ink-2)}
+.short{margin-top:40px}
+.short ul{list-style:none;padding:0;margin-top:12px;display:grid;gap:10px;max-width:var(--measure)}
+.short li{padding-left:20px;position:relative;color:var(--ink)}
+.short li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:1px;background:var(--ink-3)}
+
+section.block{width:min(896px,100%);margin:128px auto 0}
+h2{font-size:32px;line-height:1.15;letter-spacing:-.025em;font-weight:450;color:var(--ink);max-width:26ch}
+h3{font-size:24px;line-height:1.2;letter-spacing:-.02em;font-weight:450;color:var(--ink);max-width:34ch}
+.block > p{margin-top:16px;max-width:var(--measure)}
+.label{display:block;margin-bottom:12px}
+figure.wide{--w:min(1120px,calc(100vw - 2 * clamp(20px,5vw,48px)));width:var(--w);margin-left:calc((100% - var(--w)) / 2)}
+figure{margin:40px 0 0;background:var(--bg-alt);border-radius:var(--radius-card);padding:40px}
+figure h3{margin-top:4px}
+figcaption{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+figcaption p{max-width:var(--measure);font-size:16px;color:var(--ink-3)}
+.shot{display:block;width:100%;height:auto;border-radius:var(--radius-control)}
+
+/* explorations / decisions / solution */
+.items{list-style:none;padding:0;margin-top:32px;display:grid;gap:56px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:start}
+.item h3{max-width:24ch}
+.item p{margin-top:10px;max-width:44ch}
+.item.textonly{grid-template-columns:minmax(0,1fr)}
+.num{display:block;margin-bottom:8px}
+/* crops of the build on the app's own paper, as big as the column allows, never upscaled */
+.vis{background:#FDF9F0;border-radius:var(--radius-card);padding:28px;display:flex;justify-content:center;align-items:flex-start;gap:16px}
+.vis .shot{min-width:0;flex:none;width:auto;max-width:100%;max-height:560px}
+.vis.dark{background:#3B3833}
+/* every figure panel carries its own title (round 7, gap 3: Rachel Chen's titled panels) */
+.vis{flex-wrap:wrap}
+.vis .ptitle{flex:0 0 100%;margin:0 0 8px;font-size:16px;font-weight:500;line-height:1.35;color:var(--ink)}
+.vis.dark .ptitle{color:#FDF9F0}
+.item.stack{grid-template-columns:minmax(0,1fr)}
+.item.stack .vis .shot{max-width:calc(50% - 8px);max-height:520px}
+
+/* Figure 2: the coin */
+.coins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr);gap:16px;align-items:end;margin-top:28px}
+.coins div{display:flex;flex-direction:column;gap:10px}
+.coins .meta{text-align:center}
+.coins .final .meta{color:var(--ink)}
+
+/* engineering */
+.record{margin-top:24px;padding:16px 0 0 20px;border-left:2px solid var(--line-strong)}
+.record p{margin-top:8px;max-width:var(--measure);color:var(--ink);font-size:16px}
+.eng{display:grid;gap:40px;margin-top:40px}
+.eng p{margin-top:8px;max-width:var(--measure)}
+.refl{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:32px}
+.refl p{margin-top:8px;max-width:var(--measure)}
+
+/* more work */
+.more{margin-top:160px;padding-top:40px;border-top:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:24px}
+.cards .card{width:100%}
+.cardwrap{min-width:0}
+.cards .name{margin-top:14px;font-size:17px;color:var(--ink)}
+.cardlink{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.cardlink::after{content:"";position:absolute;inset:0}
+.cardwrap{position:relative}
+.cards p.line{margin-top:4px;font-size:16px;color:var(--ink-3);max-width:44ch}
+footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;font-size:16px;color:var(--ink-3)}
+
+@media (max-width:1023px){
+  .facts{grid-template-columns:1fr 1fr}
+  .cards{grid-template-columns:1fr 1fr;gap:24px}
+  .item{grid-template-columns:1fr;gap:20px}
+}
+@media (max-width:767px){
+  .media.tall video{inset:4% 0;height:92%} /* the portrait loop uses the full card height; it sits centred, clear of the left pill */
+  .hero .media.window{aspect-ratio:4/5;padding:16px 0 60px} /* portrait card on phones so the check-in is not 80 px wide; pill zone kept clear */
+  section.block{margin-top:96px}
+  figure{padding:24px 16px}
+  .facts{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr;gap:32px}
+  .refl{grid-template-columns:1fr}
+  .vis{padding:20px 12px;gap:10px}
+  .coins{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .coins .final{grid-column:1 / -1}
+  .more{margin-top:112px}
+  footer{flex-direction:column}
+}
+
+/* sticky section index (final review fix 8): wide screens only, built from each section's own label */
+.toc{display:none}
+@media (min-width:1440px){
+  .toc{display:block;position:fixed;top:50%;translate:0 -50%;left:max(20px,calc(50vw - 696px));width:132px;z-index:5;
+    opacity:0;pointer-events:none;transition:opacity .3s var(--ease-out)}
+  .toc.on,.toc:focus-within{opacity:1;pointer-events:auto}
+  .toc a{display:block;min-height:0;padding:6px 0 6px 14px;border-left:1px solid var(--line);font-size:13px;font-weight:500;line-height:1.3;
+    color:var(--ink-4);text-decoration:none;transition:color .2s var(--ease-out),border-color .2s var(--ease-out)}
+  .toc a:hover{color:var(--ink-2)}
+  .toc a.cur{color:var(--ink);border-left-color:var(--ink)}
+}
+.vis video.shot{width:100%;max-height:none}
+.item.stack .vis .shot.full{max-width:100%;max-height:none;width:100%}
+/* Figure: the old three-tool workflow against Studio */
+.flow{display:grid;grid-template-columns:minmax(0,1.4fr) auto minmax(0,1fr);gap:24px;align-items:stretch;margin-top:28px}
+.flow .lane{background:#FDF9F0;border-radius:var(--radius-card);padding:24px 28px;display:flex;flex-direction:column;gap:14px}
+.flow .lane.new{background:#E6F0EA}
+.flow .tools{display:flex;flex-wrap:wrap;gap:8px}
+.flow .tools span{border:1px solid var(--line-strong);border-radius:var(--radius-pill);padding:6px 12px;font-size:14px;color:var(--ink-2)}
+.flow .hrs{font-size:44px;line-height:1;letter-spacing:-.03em;font-weight:450;color:var(--ink);font-variant-numeric:tabular-nums}
+.flow .arrow{align-self:center;font-size:28px;color:var(--ink-4)}
+@media (max-width:767px){.flow{grid-template-columns:1fr}.flow .arrow{justify-self:center;rotate:90deg}}
+/* phones: a smaller pill tucked into the corner, so it never covers the loop's own words */
+@media (max-width:767px){.pill{left:8px;bottom:8px;min-height:22px;padding:3px 8px;font-size:11px}}
+
+/* Headings: display face set below (Libre Baskerville); body stays Inter */
+:root{--font-display:'Libre Baskerville',Georgia,serif}
+h1,h2,h3,.cards .name,.vis .ptitle{font-family:var(--font-display)}
+h1{font-weight:430;letter-spacing:-.04em}
+h2,h3{font-weight:450;letter-spacing:-.03em}
+.cards .name,.vis .ptitle{font-weight:500;letter-spacing:-.015em}
+
+/* audit pass */
+@media (min-width:1024px){.cards{grid-template-columns:repeat(6,minmax(0,1fr))}.cards>*{grid-column:span 2}
+  .cards>:nth-child(3n+1):nth-last-child(2),.cards>:nth-child(3n+1):nth-last-child(2)+*{grid-column:span 3}
+  .cards>:nth-child(3n+1):last-child{grid-column:1/-1}}
+@media (min-width:600px) and (max-width:1023px){.cards>:last-child:nth-child(odd){grid-column:1/-1}}
+footer{align-items:center}
+footer .fl{display:flex;flex-wrap:wrap;gap:4px 24px}
+footer a{color:var(--ink-2);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+@media (hover:hover){footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+.flow .hrs,.stats .hrs{font-family:var(--font-display)}
+.toc a{color:var(--ink-3)}
+/* 12-06: type matches the home page: Libre Baskerville for display, Inter for everything else */
+:root{--font-display:'Libre Baskerville',Georgia,serif}
+h1,h2{font-weight:400}
+/* 12-06: paper grain over the whole page (as on rachelchen.tech): static fractal noise, multiplied in, never catches the pointer */
+body{position:relative}body::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.3;mix-blend-mode:multiply;background-size:240px auto;background-repeat:repeat;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style>
+<style>
+:root{--field-dearly:#4F93E6;--field-analytics:#E4ECE6}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.stats div{background:#FDF9F0;border-radius:var(--radius-card);padding:24px 28px;display:flex;flex-direction:column;gap:10px}
+.stats .hrs{font-size:44px;line-height:1;letter-spacing:-.03em;font-weight:450;color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:767px){.stats{grid-template-columns:1fr}}
+
+/* 12-06f audit: calmer wraps, roomier phone titles */
+h1,h2,h3,.cap,.ptitle{text-wrap:balance}
+p,li{text-wrap:pretty}
+@media (max-width:767px){.hero h1{line-height:1.16}}
+</style>
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      /* clarity after load */addEventListener('load',function(){if(navigator.webdriver||/\bClaude\/\d/.test(navigator.userAgent)||/HeadlessChrome|Lighthouse|PageSpeed|bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)||!/^(www\.)?bhanu\.build$|^bhanukowshik\.netlify\.app$/.test(location.hostname))return;var E=["pointermove","scroll","keydown","touchstart"],h=function(){c[a]("set","human","yes");E.forEach(function(e){removeEventListener(e,h,true)})};E.forEach(function(e){addEventListener(e,h,{capture:true,passive:true})});setTimeout(function(){t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);},1200)});
+  })(window, document, "clarity", "script", "xt8r81h0gs");
+</script>
+<style>/* Golden Gate case study only */
+:root{--field-gg:#B7C4CC}
+.hero .media{aspect-ratio:16/9}
+.try{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:12px 18px;border-radius:999px;background:var(--ink);color:#FEFDFC;font-weight:500;text-decoration:none}
+.try:hover{opacity:.86}
+.try:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.vis.gg{background:var(--field-gg);padding:0;overflow:hidden}
+.vis.gg .shot{width:100%;max-height:none;border-radius:0}
+.src{margin-top:20px;padding-left:1.1em}
+.src li{margin-top:6px}
+</style>
+</head>
+<body data-eval="case-study">
+<div class="wrap">
+<nav aria-label="Site"><a href="/">Bhanu Kowshik</a><span class="nr"><a href="/#work">All work</a><a href="/Bhanu-Kowshik-AI-Native-Designer.pdf" target="_blank" rel="noopener">Résumé</a></span></nav>
+
+<header class="hero" data-eval="hero">
+  <article class="card" data-eval="card">
+    <div class="media" data-eval="media" style="background:var(--field-gg)">
+      <video autoplay muted playsinline loop preload="auto" width="1440" height="810" poster="/loops/posters/golden-gate-build.webp?v=1"
+             aria-label="The Golden Gate Bridge building itself: the south pier is pumped dry, the tower climbs, catwalks cross the strait, the cables are spun and the deck hangs out from both towers">
+        <source src="/loops/golden-gate-build.mp4?v=1" type="video/mp4">
+      </video>
+    </div>
+  </article>
+  <div class="title">
+    <h1>The Golden Gate Bridge, building itself in a browser tab</h1>
+    <dl class="facts">
+      <div><dt class="meta">Role</dt><dd>Designer and builder</dd></div>
+      <div><dt class="meta">Built with</dt><dd>Three.js, hand-written shaders, Claude Code</dd></div>
+      <div><dt class="meta">Scale</dt><dd>1:1, in 17 chapters from 1933 to opening night in 1937</dd></div>
+      <div><dt class="meta">Try it</dt><dd><a class="ext" href="golden-gate.html">bhanu.build/golden-gate.html <span aria-hidden="true">→</span></a></dd></div>
+    </dl>
+    <div class="short">
+      <span class="meta">In short</span>
+      <ul>
+        <li>The real bridge took four years and thousands of workers. This page plays those four years back at true scale.</li>
+        <li>There is one timeline. Drag it and the bridge builds or comes apart under your hand.</li>
+        <li>I designed it and built it with Claude Code, in a single HTML file.</li>
+      </ul>
+      <a class="try" href="golden-gate.html">Open the bridge <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections"></nav>
+<main>
+<section class="block" aria-labelledby="s-why">
+  <span class="meta label">Why</span>
+  <h2 id="s-why">I have wanted to build something like this for a long time</h2>
+  <p>I'm a designer. Until recently a piece like this needed a 3D team. With Claude Code I could build it myself, so I did. I picked the Golden Gate because it is the landmark of the city I live in, and I wanted to show how it was put together, month by month.</p>
+</section>
+
+<section class="block" aria-labelledby="s-dec">
+  <span class="meta label">Decisions</span>
+  <h2 id="s-dec">Four decisions that shaped it</h2>
+  <ol class="items">
+    <li class="item">
+      <div><span class="meta num">Decision 1</span><h3>Time is the only control</h3>
+        <p>There is one timeline along the bottom. Drag it and the bridge builds or unbuilds under your hand. Let go and the camera moves in on whatever was happening that month. Play does the same thing on its own.</p></div>
+      <div class="vis gg" data-eval="media"><img class="shot" src="cs/gg-spin.webp" width="1600" height="1000" alt="October 1935 to May 1936, spinning the cables: the spinning wheel rides the cable above the catwalk, with the timeline along the bottom and an archive photo beside the chapter text" loading="lazy"></div>
+    </li>
+    <li class="item">
+      <div><span class="meta num">Decision 2</span><h3>It opens finished, then takes itself apart</h3>
+        <p>The first thing you see is the whole bridge. In under two seconds it comes apart, down to open water, and the story starts in 1933 with nothing there. You know where it is going before it begins.</p></div>
+      <div class="vis gg" data-eval="media"><img class="shot" src="cs/gg-reverse.webp" width="1600" height="1000" alt="The opening, part way through: the finished bridge coming apart as the timeline runs backwards to 1933" loading="lazy"></div>
+    </li>
+    <li class="item">
+      <div><span class="meta num">Decision 3</span><h3>One camera position and one sentence per chapter</h3>
+        <p>Each of the 17 chapters has a single place to stand and a line or two of text. Where a photograph from that month exists, it sits beside the text, so you can check the model against the real thing.</p></div>
+      <div class="vis gg" data-eval="media"><img class="shot" src="cs/gg-deck.webp" width="1600" height="1000" alt="Summer to autumn 1936: the deck hangs out from both towers with the safety net under it, seen from below, beside a 1936 U.S. Navy photograph" loading="lazy"></div>
+    </li>
+    <li class="item">
+      <div><span class="meta num">Decision 4</span><h3>The deaths are a date and a number</h3>
+        <p>Eleven men died building the bridge, ten of them on February 17, 1937, when a scaffold fell through the safety net. The chapter gives the date, what happened and the number. Nothing falls on screen.</p></div>
+      <div class="vis gg" data-eval="media"><img class="shot" src="cs/gg-scaffold.webp" width="1600" height="1000" alt="February 17, 1937, the scaffold falls: the bridge seen from the water with the safety net under the deck, and a short text card" loading="lazy"></div>
+    </li>
+  </ol>
+</section>
+
+<section class="block" aria-labelledby="s-src">
+  <span class="meta label">Sources</span>
+  <h2 id="s-src">Built from the record</h2>
+  <p>The model uses the bridge's real dimensions, and its cables follow a true parabola. The figures and the history come from the Golden Gate Bridge, Highway and Transportation District. Eleven chapters carry a public-domain photograph from the build.</p>
+  <div class="stats">
+    <div><span class="hrs">1,280 m</span><p class="meta">main span, 4,200 ft</p></div>
+    <div><span class="hrs">227 m</span><p class="meta">towers above the water, 746 ft</p></div>
+    <div><span class="hrs">27,572</span><p class="meta">wires in each main cable</p></div>
+  </div>
+  <ul class="src">
+    <li>Photographs: Library of Congress, U.S. National Archives, U.S. Navy, Bibliothèque nationale de France, and <i>Architect and Engineer</i>, 1933.</li>
+    <li>Sound: Epidemic Sound.</li>
+  </ul>
+</section>
+
+<section class="block" aria-labelledby="s-craft">
+  <span class="meta label">Craft</span>
+  <h2 id="s-craft">How it is made</h2>
+  <div class="eng">
+    <div><h3>One file, no 3D models</h3>
+      <p>Three.js and hand-written shaders in a single HTML file. Every part of the bridge is built in code from its real dimensions; there are no model files to download.</p></div>
+    <div><h3>Water that mirrors the bridge</h3>
+      <p>The bay is a shader with a mirrored reflection of the bridge. Click the water and it ripples.</p></div>
+    <div><h3>Sound that follows the camera</h3>
+      <p>Hammering, cranes, the cable wheel and the opening-day crowd fade in and out with the month on the timeline and with how close the camera is.</p></div>
+  </div>
+  <figure class="wide" data-eval="media" aria-labelledby="f1">
+    <span class="meta">Figure 1</span>
+    <h3 id="f1">One chapter goes under the water</h3>
+    <img class="shot" src="cs/gg-divers.webp" width="1600" height="1000" alt="Divers on the seafloor, 1933 to 1934: two men in hard-hat suits set charges at the base of the south pier, on air hoses, with light coming down through the water" loading="lazy" style="margin-top:24px">
+  </figure>
+</section>
+
+<section class="block" aria-labelledby="s-after">
+  <span class="meta label">After launch</span>
+  <h2 id="s-after">Watching someone use it changed it</h2>
+  <p>In a session recording, a visitor dragged the timeline and then clicked the bridge to make it play again. Nothing happened. Now a click on the scene picks the film back up.</p>
+  <figure class="wide" data-eval="media" aria-labelledby="f2">
+    <span class="meta">Figure 2</span>
+    <h3 id="f2">The last chapter: the lamps come on</h3>
+    <img class="shot" src="cs/gg-lamps.webp" width="1600" height="1000" alt="That evening: the finished bridge at dusk with its streetlamps lit, reflected in the bay" loading="lazy" style="margin-top:24px">
+  </figure>
+</section>
+
+<section class="block" aria-labelledby="s-refl">
+  <span class="meta label">Reflection</span>
+  <h2 id="s-refl">What I would fix next</h2>
+  <p>The hills are soft up close, and six chapters still have no photograph beside them. Both are next.</p>
+  <a class="try" href="golden-gate.html">Open the bridge <span aria-hidden="true">→</span></a>
+</section>
+
+<section class="more" aria-labelledby="s-more">
+  <span class="meta" id="s-more" role="heading" aria-level="2">More work</span>
+  <div class="cards">
+    <div class="cardwrap"><article class="card" data-eval="card">
+      <div class="media" data-eval="media" style="background:var(--field-vc)">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" data-poster="/loops/posters/verified-call.webp?v=5">
+          <source src="/loops/verified-call.mp4?v=5" type="video/mp4">
+        </video>
+      </div>
+    </article>
+      <p class="name"><a class="cardlink" href="cs-verified-call.html">Verified Call</a></p>
+      <p class="line">The trust layer for remote hiring, answered in one badge inside Google Meet.</p>
+    </div>
+    <div class="cardwrap"><article class="card" data-eval="card">
+      <div class="media" data-eval="media" style="background:var(--field-live)">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" data-poster="/loops/posters/evertutor-live.webp?v=5">
+          <source src="/loops/evertutor-live.mp4?v=5" type="video/mp4">
+        </video>
+      </div>
+    </article>
+      <p class="name"><a class="cardlink" href="cs-evertutor.html">EverTutor Live</a></p>
+      <p class="line">A voice tutor that teaches at a whiteboard instead of in a chat window.</p>
+    </div>
+    <div class="cardwrap"><article class="card" data-eval="card">
+      <div class="media" data-eval="media" style="background:var(--field-stressie)">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" data-poster="/loops/posters/stressie-v2.webp?v=5">
+          <source src="/loops/stressie-v2.mp4?v=5" type="video/mp4">
+        </video>
+      </div>
+    </article>
+      <p class="name"><a class="cardlink" href="cs-stressie.html">Stressie</a></p>
+      <p class="line">A stress check-in that earns coins you spend after work. Designed in Figma and built in SwiftUI.</p>
+    </div>
+    <div class="cardwrap"><article class="card" data-eval="card">
+      <div class="media" data-eval="media" style="background:var(--field-studio)">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" data-poster="/loops/posters/evertutor-studio.webp?v=5">
+          <source src="/loops/evertutor-studio.mp4?v=5" type="video/mp4">
+        </video>
+      </div>
+    </article>
+      <p class="name"><a class="cardlink" href="cs-evertutor.html#s-sol">EverTutor Studio</a></p>
+      <p class="line">The content tool that cut content creation from 104 hours to about 4.</p>
+    </div>
+    <div class="cardwrap"><article class="card" data-eval="card">
+      <div class="media light" data-eval="media" style="background:var(--field-analytics)">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" data-poster="/loops/posters/evertutor-analytics.webp?v=5">
+          <source src="/loops/evertutor-analytics.mp4?v=5" type="video/mp4">
+        </video>
+      </div>
+    </article>
+      <p class="name"><a class="cardlink" href="cs-evertutor-analytics.html">EverTutor Analytics</a></p>
+      <p class="line">A teacher's dashboard: who is struggling, on which step, without leaving the page.</p>
+    </div>
+    <div class="cardwrap"><article class="card" data-eval="card">
+      <div class="media" data-eval="media" style="background:var(--field-dearly)">
+        <video muted playsinline loop preload="none" aria-hidden="true" data-lazy width="1920" height="1200" data-poster="/loops/posters/dearly.webp?v=5">
+          <source src="/loops/dearly.mp4?v=5" type="video/mp4">
+        </video>
+      </div>
+    </article>
+      <p class="name"><a class="cardlink" href="cs-dearly.html">Dearly</a></p>
+      <p class="line">Letters in my own drawn handwriting, with a voice note and a photo. Built alone; first version live in about 48 hours.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>Bhanu Kowshik</span>
+  <span class="fl"><a href="mailto:kowshikbhanu1000@gmail.com">Email</a><a href="https://www.linkedin.com/in/bhanukowshik/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/bhanukowshik-cpu" target="_blank" rel="noopener">GitHub</a><a href="/Bhanu-Kowshik-AI-Native-Designer.pdf" target="_blank" rel="noopener">Résumé</a></span>
+</footer>
+</div>
+<script>
+/* sticky section index: one link per section label; shows once the hero has scrolled away */
+(()=>{const toc=document.querySelector('.toc'),secs=[...document.querySelectorAll('main section.block')];
+ secs.forEach(s=>{const l=s.querySelector('.label'),h=s.querySelector('h2');if(!l||!h)return;
+  const a=document.createElement('a');a.href='#'+h.id;a.textContent=l.textContent.trim();toc.appendChild(a);s._a=a;});
+ const set=()=>{const y=innerHeight*.35;let cur=null;secs.forEach(s=>{if(s.getBoundingClientRect().top<y)cur=s});
+  secs.forEach(s=>{if(!s._a)return;s._a.classList.toggle('cur',s===cur);if(s===cur)s._a.setAttribute('aria-current','true');else s._a.removeAttribute('aria-current');});
+  const m=document.querySelector('main').getBoundingClientRect(),more=document.querySelector('.more');
+  toc.classList.toggle('on',m.top<innerHeight*.5&&(!more||more.getBoundingClientRect().top>innerHeight*.5));};
+ addEventListener('scroll',set,{passive:true});addEventListener('resize',set);set();})();
+</script>
+<script>
+/* More work: loops play only while on screen, and load only when first near view */
+(function(){var vs=document.querySelectorAll('video[data-lazy]');function arm(v){if(v.dataset.poster&&!v.getAttribute('poster'))v.poster=v.dataset.poster;}if(!('IntersectionObserver' in window)){vs.forEach(function(v){arm(v);v.preload='auto';v.play();});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){arm(v);v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});},{rootMargin:'200px 0px'});
+vs.forEach(function(v){io.observe(v);});})();
+</script>
+</body>
+</html>
