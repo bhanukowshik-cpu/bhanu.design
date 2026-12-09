@@ -40,7 +40,7 @@
   --font-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
   --bg:#FEFDFC; --bg-alt:#F6F6F4; --line:#E3E3E1; --line-strong:#BEBEBB;
   --ink:#181715; --ink-2:#3E3D3A; --ink-3:#686764; --ink-4:#9A9995;
-  --field-vc:#F5F4F2; --field-stressie:#D8CCF6; --field-live:#04120D; --field-studio:#03140D; --field-dearly:#4F93E6; --field-analytics:#D6EADF; --field-gg:#B7C4CC; --field-city:#726E67; --field-room:#9D9389;
+  --field-vc:#F5F4F2; --field-stressie:#D8CCF6; --field-live:#04120D; --field-studio:#03140D; --field-dearly:#4F93E6; --field-analytics:#D6EADF; --field-gg:#B7C4CC; --field-city:#726E67; --field-room:#9D9389; --field-slack:#3A1040;
   --radius-card:20px; --radius-control:10px; --radius-pill:999px;
   --ease-out:cubic-bezier(.23,1,.32,1);
 }
@@ -278,6 +278,10 @@ h1,h2,.h1{text-wrap:balance}
 @media (max-width:767px){.mgrid{grid-template-columns:1fr;gap:32px}.mphoto{max-width:360px}}
 @media (max-width:767px){.me{margin-top:96px}}
 @media (max-width:420px){.nav-about,.nav-films{display:none}}
+/* Mini case studies: full label on the wide rail, short label in the top bar, hidden on phones like Films/About */
+.nav-mini .mini-l{display:none}
+@media (min-width:1300px){.nav-mini .mini-l{display:inline}.nav-mini .mini-s{display:none}}
+@media (max-width:420px){.nav-mini{display:none}}
 
 /* work cards: name only at rest; details rise over the film on hover */
 .hov{display:none}
@@ -497,6 +501,7 @@ html.calling .nav .llm{visibility:hidden}
       <li><a href="#work">Work</a></li>
       <li class="nav-films"><a href="#films">Films</a></li>
       <li class="nav-about"><a href="#me">About</a></li>
+      <li class="nav-mini"><a href="/mini.html" aria-label="Mini case studies"><span class="mini-l">Mini case studies</span><span class="mini-s" aria-hidden="true">Minis</span></a></li>
       <li class="nav-contact"><a href="#contact">Contact</a></li>
       <li><a href="/Bhanu-Kowshik-AI-Native-Designer.pdf" target="_blank" rel="noopener">Résumé</a></li>
     </ul></nav>
@@ -571,6 +576,16 @@ html.calling .nav .llm{visibility:hidden}
           </div>
           <p class="line" aria-hidden="true">San Francisco, in code <span>/ Designer and builder</span></p>
           <div class="cap"><b>San Francisco, in code</b><span class="role">Designer and builder</span><p>A toy model of downtown, made entirely in code, with traffic that keeps to one signal clock.</p></div>
+        </a>
+
+        <a class="card" href="mini.html#slack-leave-group-dm" data-hov="You can’t leave a Slack group DM" style="--o:11">
+          <div class="media" style="background:var(--field-slack)">
+            <video aria-hidden="true" muted loop playsinline preload="none" width="1600" height="1000" poster="/loops/posters/slack-leave-dm.webp?v=1">
+              <source src="/loops/slack-leave-dm.mp4?v=1" type="video/mp4"></video>
+            <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="#181715" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <p class="line" aria-hidden="true">Leaving a Slack group DM <span>/ Mini case study</span></p>
+          <div class="cap"><b>Leaving a Slack group DM</b><span class="role">Mini case study</span><p>You can’t leave a Slack group DM. An unsolicited fix, with Slack’s public replies from 2016 to 2025.</p></div>
         </a>
       </div>
       <div class="col">

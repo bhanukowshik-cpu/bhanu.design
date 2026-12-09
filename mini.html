@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini case studies · Bhanu Kowshik</title>
+<meta name="description" content="Mini case studies by Bhanu Kowshik: small, unsolicited fixes to products people use every day. First up: you can leave a Slack channel, but you can't leave a group DM.">
+<link rel="canonical" href="https://bhanu.build/mini.html">
+<link rel="icon" type="image/svg+xml" href="/favicon-dots.svg?v=7">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/px/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/px/favicon-192.png">
+<link rel="apple-touch-icon" href="/images/px/favicon-180.png">
+<meta name="theme-color" content="#FEFDFC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bhanu Kowshik">
+<meta property="og:url" content="https://bhanu.build/mini.html">
+<meta property="og:title" content="Mini case studies · Bhanu Kowshik">
+<meta property="og:description" content="Small, unsolicited fixes to products people use every day. First up: you can leave a Slack channel, but you can't leave a group DM.">
+<meta property="og:image" content="https://bhanu.build/images/mini/slack/slide-1.webp">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:image:alt" content="Two Slack menus side by side: the channel menu ends in Leave channel, the group DM menu ends in an empty slot">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mini case studies · Bhanu Kowshik">
+<meta name="twitter:description" content="Small, unsolicited fixes to products people use every day. First up: you can leave a Slack channel, but you can't leave a group DM.">
+<meta name="twitter:image" content="https://bhanu.build/images/mini/slack/slide-1.webp">
+<link rel="preload" href="/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/libre-baskerville/lb-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* fonts hosted here (OFL): Inter + Libre Baskerville, same set as the case studies */
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/inter/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/inter/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/libre-baskerville/lb-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/libre-baskerville/lb-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Libre Baskerville';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/libre-baskerville/lb-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{
+  --font-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-display:'Libre Baskerville',Georgia,serif;
+  --bg:#FEFDFC; --bg-alt:#F6F6F4; --line:#E3E3E1; --line-strong:#BEBEBB;
+  --ink:#181715; --ink-2:#3E3D3A; --ink-3:#686764; --ink-4:#9F9E9C;
+  --plum:#3A1040;
+  --radius-card:20px; --radius-control:10px; --radius-pill:999px;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --measure:50ch;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink-2);font-family:var(--font-sans);font-size:17px;line-height:1.55;letter-spacing:-.006em;-webkit-font-smoothing:antialiased}
+/* paper grain, as on the case studies */
+body{position:relative}body::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.3;mix-blend-mode:multiply;background-size:240px auto;background-repeat:repeat;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.meta{font-size:13px;font-weight:500;color:var(--ink-3);line-height:1.35}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,h3{font-family:var(--font-display);color:var(--ink);text-wrap:balance}
+h1,h2{font-weight:400;letter-spacing:-.04em}
+h3{font-weight:450;letter-spacing:-.03em}
+p,li{text-wrap:pretty}
+
+nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+nav .nr{display:flex;gap:28px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--ink);font-size:17px;transition:color .15s var(--ease-out)}
+nav a[aria-current="page"]{font-weight:500}
+
+.col{width:min(896px,100%);margin:0 auto}
+.intro{padding-top:56px}
+.intro h1{font-size:clamp(32px,2.1rem + 1.2vw,46px);line-height:1.1;max-width:20ch;margin-top:12px}
+.intro p{margin-top:16px;max-width:var(--measure)}
+
+article.mini{margin-top:96px}
+.eyebrow{display:block;margin-bottom:14px}
+article.mini > header h2{font-size:clamp(28px,1.5rem + 1vw,40px);line-height:1.14;max-width:22ch}
+.lede{margin-top:18px;max-width:var(--measure);font-size:18px;color:var(--ink)}
+
+/* the carousel as posted: all five in a row on desktop, swipeable below that */
+.deck{margin-top:40px}
+/* the cover loop: same card as the case-study heroes, the slides follow underneath */
+.cover{position:relative;aspect-ratio:16/10;border-radius:var(--radius-card);overflow:hidden;background:var(--plum);margin-bottom:24px}
+.cover video{display:block;width:100%;height:100%;object-fit:cover}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.strip figure{flex:0 0 clamp(240px,40%,320px);scroll-snap-align:start;margin:0}
+.strip img{display:block;width:100%;height:auto;aspect-ratio:1080/1350;border-radius:var(--radius-control);outline:1px solid rgb(0 0 0 / .06);outline-offset:-1px;background:var(--plum)}
+.strip figcaption{margin-top:8px}
+@media (min-width:1024px){.strip{overflow:visible}.strip figure{flex:1 1 0}}
+
+section.block{margin-top:96px}
+h3{font-size:24px;line-height:1.2;max-width:34ch}
+.label{display:block;margin-bottom:12px}
+.block > p{margin-top:16px;max-width:var(--measure)}
+.block > p + p{margin-top:12px}
+q{font-style:italic}
+
+/* Slack's replies, 2016 to 2025: quiet, on paper */
+.replies{margin-top:28px;background:var(--bg-alt);border-radius:var(--radius-card);padding:12px}
+.replies table{width:100%;border-collapse:collapse}
+.replies td{padding:12px 16px;font-size:16px;color:var(--ink);vertical-align:top}
+.replies td:first-child{width:72px;color:var(--ink-3);font-variant-numeric:tabular-nums;font-size:14px;padding-top:14px}
+.replies tr.hi td{background:#fff}
+.replies tr.hi td:first-child{border-radius:10px 0 0 10px}
+.replies tr.hi td:last-child{border-radius:0 10px 10px 0}
+.caveat{margin-top:14px;font-size:15px;color:var(--ink-3);max-width:var(--measure)}
+
+/* three questions, unnumbered */
+.plain{list-style:none;padding:0;margin-top:0;display:grid;gap:18px;max-width:var(--measure)}
+.plain b{display:block;font-weight:500;color:var(--ink)}
+
+/* the proposal beside the slide that shows it */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:48px;align-items:start;margin-top:28px}
+.split .pic{position:sticky;top:32px}
+.split .pic img{display:block;width:100%;height:auto;border-radius:var(--radius-control);outline:1px solid rgb(0 0 0 / .06);outline-offset:-1px}
+.split .pic p{margin-top:10px}
+
+/* numbered rows: edge cases only */
+.qs{list-style:none;padding:0;margin-top:24px;counter-reset:q;border-top:1px solid var(--line)}
+.qs li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;padding:20px 0;border-bottom:1px solid var(--line);counter-increment:q}
+.qs li > *{grid-column:2}
+.qs li::before{content:counter(q,decimal-leading-zero);grid-column:1;grid-row:1 / span 3;font-size:14px;font-weight:500;color:var(--ink-4);padding-top:3px;font-variant-numeric:tabular-nums}
+.qs b{font-weight:500;color:var(--ink)}
+.qs p{max-width:var(--measure)}
+.qs p + p{margin-top:8px}
+.split .qs{margin-top:0}
+.split .qs li{grid-template-columns:1fr}.split .qs li::before{content:none}.split .qs li > *{grid-column:1}
+.open{display:inline-block;margin-left:8px;padding:2px 9px;border:1px solid var(--line-strong);border-radius:var(--radius-pill);font-size:12px;font-weight:500;color:var(--ink-3);vertical-align:2px}
+
+.limits{margin-top:24px;max-width:var(--measure);display:grid;gap:10px;padding-left:1.1em}
+
+.back{display:inline-flex;align-items:center;gap:8px;margin-top:28px;padding:12px 18px;border-radius:var(--radius-pill);background:var(--ink);color:#FEFDFC;font-weight:500;text-decoration:none}
+.back:hover{opacity:.86}
+
+footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:16px;color:var(--ink-3)}
+footer .fl{display:flex;flex-wrap:wrap;gap:4px 24px}
+footer a{color:var(--ink-2);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+@media (hover:hover){footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}nav a:hover{color:var(--ink-3)}}
+
+@media (max-width:767px){
+  nav a{font-size:15px;white-space:nowrap} nav .nr{gap:16px} nav a[aria-current="page"]{display:none}
+  .intro{padding-top:32px}
+  article.mini{margin-top:72px}
+  section.block{margin-top:96px}
+  .strip figure{flex-basis:78%}
+  .split{grid-template-columns:1fr;gap:28px}
+  .split .pic{position:static;order:-1;max-width:340px}
+  .replies td{padding:10px 10px;font-size:15px}
+  .replies td:first-child{width:52px}
+  footer{flex-direction:column;align-items:flex-start}
+}
+</style>
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      /* clarity after load */addEventListener('load',function(){if(navigator.webdriver||/\bClaude\/\d/.test(navigator.userAgent)||/HeadlessChrome|Lighthouse|PageSpeed|bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)||!/^(www\.)?bhanu\.build$|^bhanukowshik\.netlify\.app$/.test(location.hostname))return;var E=["pointermove","scroll","keydown","touchstart"],h=function(){c[a]("set","human","yes");E.forEach(function(e){removeEventListener(e,h,true)})};E.forEach(function(e){addEventListener(e,h,{capture:true,passive:true})});setTimeout(function(){t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);},1200)});
+  })(window, document, "clarity", "script", "xt8r81h0gs");
+</script>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Site"><a href="/">Bhanu Kowshik</a><span class="nr"><a href="/#work">All work</a><a href="/mini.html" aria-current="page">Mini case studies</a><a href="/Bhanu-Kowshik-AI-Native-Designer.pdf" target="_blank" rel="noopener">Résumé</a></span></nav>
+
+<main>
+<header class="intro col">
+  <span class="meta">Mini case studies</span>
+  <h1>Small fixes to products people use every day</h1>
+  <p>Something that annoys a lot of people, the evidence, and one answer. Unsolicited, not affiliated.</p>
+</header>
+
+<article class="mini col" id="slack-leave-group-dm" aria-labelledby="slack-title">
+  <header>
+    <span class="meta eyebrow">Slack · Unsolicited concept · Posted on X and LinkedIn, Dec 2026</span>
+    <h2 id="slack-title">You can leave a Slack channel. You can't leave a group DM.</h2>
+    <p class="lede">Mute it, close it, it comes back. My fix: leaving marks you as <em>left</em> instead of removing you.</p>
+  </header>
+
+  <div class="deck">
+    <div class="cover">
+      <video autoplay muted playsinline loop preload="auto" width="1600" height="1000" poster="/loops/posters/slack-leave-dm.webp?v=1"
+             aria-label="The group DM menu ends in an empty slot; Leave conversation fills it, and the member list keeps all five people with Bhanu greyed out and tagged Left">
+        <source src="/loops/slack-leave-dm.mp4?v=1" type="video/mp4">
+      </video>
+    </div>
+    <div class="strip" tabindex="0" aria-label="The carousel, five slides">
+      <figure><img src="/images/mini/slack/slide-1.webp" width="1080" height="1350" alt="Slide 1. Headline: You can leave a channel. You can't leave a group DM. Two Slack menus side by side: the channel menu ends in Leave channel, the group DM menu ends in an empty dashed slot with a cursor over it."><figcaption class="meta">1 / 5</figcaption></figure>
+      <figure><img src="/images/mini/slack/slide-2.webp" width="1080" height="1350" loading="lazy" alt="Slide 2. Headline: People keep asking. The answer hasn't changed. A list of Slack's replies from 2016 to 2025, with the 2021 reply highlighted: a bandaid rather than a solution."><figcaption class="meta">2 / 5</figcaption></figure>
+      <figure><img src="/images/mini/slack/slide-3.webp" width="1080" height="1350" loading="lazy" alt="Slide 3. Headline: A group DM has no name. It is its list of people. Five avatars are one chat; four avatars and an empty slot are a different chat."><figcaption class="meta">3 / 5</figcaption></figure>
+      <figure><img src="/images/mini/slack/slide-4.webp" width="1080" height="1350" loading="lazy" alt="Slide 4. Headline: So don't remove anyone. Mark them as left. The group DM menu now ends in Leave conversation, and the member list still shows five people, with Bhanu greyed out and tagged Left, Tue."><figcaption class="meta">4 / 5</figcaption></figure>
+      <figure><img src="/images/mini/slack/slide-5.webp" width="1080" height="1350" loading="lazy" alt="Slide 5. Headline: For you, it goes quiet. For them, it carries on. The chat as the other four see it: Bhanu left, Lena keeps talking, a note says this is hidden from Bhanu even after rejoining, then Bhanu rejoined."><figcaption class="meta">5 / 5</figcaption></figure>
+    </div>
+  </div>
+
+  <section class="block" aria-labelledby="sl-evidence">
+    <span class="meta label">The evidence</span>
+    <h3 id="sl-evidence">Slack has said no in public since 2016</h3>
+    <p>18 replies from Slack's account on X, September 2016 to May 2025.</p>
+    <div class="replies">
+      <table>
+        <tbody>
+          <tr><td>2016</td><td>Start a new group DM instead</td></tr>
+          <tr><td>2018</td><td>Not on the roadmap</td></tr>
+          <tr class="hi"><td>2021</td><td>Converting to a channel is <q>a bandaid rather than a solution</q></td></tr>
+          <tr><td>2025</td><td>Still not possible</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caveat">Paraphrased, except Slack's quoted 2021 words.</p>
+  </section>
+
+  <section class="block" aria-labelledby="sl-why">
+    <span class="meta label">Why it's hard</span>
+    <h3 id="sl-why">Remove one person and it's a different chat</h3>
+    <p>My reading: a group DM has no name, just its members. Four people left behind may already have their own chat, so now there are two.</p>
+  </section>
+
+  <section class="block" aria-labelledby="sl-answer">
+    <span class="meta label">The proposal</span>
+    <h3 id="sl-answer">Mark them as left, don't remove them</h3>
+    <div class="split">
+      <ul class="plain">
+        <li><b>For you, it goes quiet.</b>Read-only, archived, no new messages.</li>
+        <li><b>For them, it carries on.</b>One "Bhanu left" line, same five members.</li>
+        <li><b>What you miss stays hidden.</b>So people talk freely after you go.</li>
+        <li><b>Rejoin anytime.</b>From the archived chat.</li>
+      </ul>
+      <figure class="pic"><img src="/images/mini/slack/slide-5.webp" width="1080" height="1350" loading="lazy" alt="The chat as the other four see it: Bhanu left, Lena keeps talking, a note says this is hidden from Bhanu even after rejoining, then Bhanu rejoined."><p class="meta">What the other four see</p></figure>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="sl-open">
+    <span class="meta label">Still open</span>
+    <h3 id="sl-open">Someone messages the same five people again</h3>
+    <p>It mustn't pull you back in. Either the four start a new channel, or Slack offers "continue with four" or "invite Bhanu back". I haven't picked.</p>
+  </section>
+
+  <section class="block" aria-labelledby="sl-craft">
+    <span class="meta label">Notes</span>
+    <h3 id="sl-craft">Directed with AI, reviewed cold</h3>
+    <p>Product decisions are mine; Claude gathered the replies and rendered the slides. I didn't check a live Slack app, and Slack may have reasons I can't see.</p>
+    <a class="back" href="/#work">See all work <span aria-hidden="true">→</span></a>
+  </section>
+</article>
+</main>
+
+<footer>
+  <span>Bhanu Kowshik</span>
+  <span class="fl"><a href="https://www.linkedin.com/in/bhanukowshik/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/bhanukowshik-cpu" target="_blank" rel="noopener">GitHub</a><a href="/Bhanu-Kowshik-AI-Native-Designer.pdf" target="_blank" rel="noopener">Résumé</a></span>
+</footer>
+</div>
+</body>
+</html>
