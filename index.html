@@ -278,6 +278,10 @@ h1,h2,.h1{text-wrap:balance}
 @media (max-width:767px){.mgrid{grid-template-columns:1fr;gap:32px}.mphoto{max-width:360px}}
 @media (max-width:767px){.me{margin-top:96px}}
 @media (max-width:420px){.nav-about,.nav-films{display:none}}
+/* Mini case studies: full label on the wide rail, short label in the top bar, hidden on phones like Films/About */
+.nav-mini .mini-l{display:none}
+@media (min-width:1300px){.nav-mini .mini-l{display:inline}.nav-mini .mini-s{display:none}}
+@media (max-width:420px){.nav-mini{display:none}}
 
 /* work cards: name only at rest; details rise over the film on hover */
 .hov{display:none}
@@ -497,6 +501,7 @@ html.calling .nav .llm{visibility:hidden}
       <li><a href="#work">Work</a></li>
       <li class="nav-films"><a href="#films">Films</a></li>
       <li class="nav-about"><a href="#me">About</a></li>
+      <li class="nav-mini"><a href="/mini.html" aria-label="Mini case studies"><span class="mini-l">Mini case studies</span><span class="mini-s" aria-hidden="true">Minis</span></a></li>
       <li class="nav-contact"><a href="#contact">Contact</a></li>
       <li><a href="/Bhanu-Kowshik-AI-Native-Designer.pdf" target="_blank" rel="noopener">Résumé</a></li>
     </ul></nav>
