@@ -80,7 +80,7 @@ article.mini > header h2{font-size:clamp(28px,1.5rem + 1vw,40px);line-height:1.1
 .strip figcaption{margin-top:8px}
 @media (min-width:1024px){.strip{overflow:visible}.strip figure{flex:1 1 0}}
 
-section.block{margin-top:128px}
+section.block{margin-top:96px}
 h3{font-size:24px;line-height:1.2;max-width:34ch}
 .label{display:block;margin-bottom:12px}
 .block > p{margin-top:16px;max-width:var(--measure)}
@@ -98,7 +98,7 @@ q{font-style:italic}
 .caveat{margin-top:14px;font-size:15px;color:var(--ink-3);max-width:var(--measure)}
 
 /* three questions, unnumbered */
-.plain{list-style:none;padding:0;margin-top:24px;display:grid;gap:18px;max-width:var(--measure)}
+.plain{list-style:none;padding:0;margin-top:0;display:grid;gap:18px;max-width:var(--measure)}
 .plain b{display:block;font-weight:500;color:var(--ink)}
 
 /* the proposal beside the slide that shows it */
@@ -158,14 +158,14 @@ footer a{color:var(--ink-2);text-decoration:none;min-height:44px;display:inline-
 <header class="intro col">
   <span class="meta">Mini case studies</span>
   <h1>Small fixes to products people use every day</h1>
-  <p>Each one starts with something that annoys a lot of people. I find the evidence, work out why the product behaves that way, and design one answer with its edge cases. They're unsolicited, and I'm not affiliated with any of these companies.</p>
+  <p>Something that annoys a lot of people, the evidence, and one answer. Unsolicited, not affiliated.</p>
 </header>
 
 <article class="mini col" id="slack-leave-group-dm" aria-labelledby="slack-title">
   <header>
     <span class="meta eyebrow">Slack · Unsolicited concept · Posted on X and LinkedIn, Dec 2026</span>
     <h2 id="slack-title">You can leave a Slack channel. You can't leave a group DM.</h2>
-    <p class="lede">My read is that a group DM is defined by its members, so you can't leave one without turning it into a different chat. My proposal: leaving marks you as <em>left</em> instead of removing you, so the chat stays the same five people.</p>
+    <p class="lede">Mute it, close it, it comes back. My fix: leaving marks you as <em>left</em> instead of removing you.</p>
   </header>
 
   <div class="deck">
@@ -178,86 +178,53 @@ footer a{color:var(--ink-2);text-decoration:none;min-height:44px;display:inline-
     </div>
   </div>
 
-  <section class="block" aria-labelledby="sl-problem">
-    <span class="meta label">The problem</span>
-    <h3 id="sl-problem">Mute it, close it, and it comes back</h3>
-    <p>A group DM is a private chat with a few people that isn't a channel. You get one when you start a direct message and add more than one person. If someone adds you to one, there's no way out. You can mute it or close it, but closing only hides it until someone posts again. A channel's menu has a Leave option; a group DM's doesn't.</p>
-  </section>
-
   <section class="block" aria-labelledby="sl-evidence">
     <span class="meta label">The evidence</span>
-    <h3 id="sl-evidence">Slack has been asked this in public since 2016</h3>
-    <p>I read Slack's own replies to users on X. I found 18 of them between September 2016 and May 2025. In every one, Slack tells a user you can't leave a group DM.</p>
+    <h3 id="sl-evidence">Slack has said no in public since 2016</h3>
+    <p>18 replies from Slack's account on X, September 2016 to May 2025.</p>
     <div class="replies">
       <table>
         <tbody>
           <tr><td>2016</td><td>Start a new group DM instead</td></tr>
-          <tr><td>2017</td><td>Ask your teammates to make one without you</td></tr>
           <tr><td>2018</td><td>Not on the roadmap</td></tr>
-          <tr><td>2019</td><td>Counted as a vote for change</td></tr>
-          <tr class="hi"><td>2021</td><td>Converting it to a private channel is <q>a bandaid rather than a solution</q></td></tr>
-          <tr><td>2023</td><td>Agreed it would be useful</td></tr>
-          <tr><td>2025</td><td>Still not possible; convert it to a private channel and leave that</td></tr>
+          <tr class="hi"><td>2021</td><td>Converting to a channel is <q>a bandaid rather than a solution</q></td></tr>
+          <tr><td>2025</td><td>Still not possible</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="caveat">Paraphrased, except the quoted 2021 words, which are Slack's own. 18 is what one search found, so the real number is likely higher.</p>
+    <p class="caveat">Paraphrased, except Slack's quoted 2021 words.</p>
   </section>
 
   <section class="block" aria-labelledby="sl-why">
     <span class="meta label">Why it's hard</span>
-    <h3 id="sl-why">A group DM seems to be defined by who's in it</h3>
-    <p>This is my reading, not something Slack has stated. A group DM has no name and no owner, just its list of people. Take one person out and it's a four-person chat, which is a different conversation. In 2016 Slack said group DMs behave much like one-to-one DMs, which you can't leave either. And Slack's official workaround is to convert the chat to a private channel first, which suggests channels are its answer for groups where people come and go.</p>
-    <p>So a Leave button isn't the whole answer. Leaving raises three questions:</p>
-    <ul class="plain">
-      <li><b>What happens to the leaver's old messages?</b>Do they stay for the other four, or disappear?</li>
-      <li><b>What can the leaver still see?</b>Can they read the history up to the moment they left, or do they lose it?</li>
-      <li><b>What happens to the four who stay?</b>They might already have their own four-person chat. Now there would be two chats with the same four people. This is the question a design has to answer.</li>
-    </ul>
+    <h3 id="sl-why">Remove one person and it's a different chat</h3>
+    <p>My reading: a group DM has no name, just its members. Four people left behind may already have their own chat, so now there are two.</p>
   </section>
 
   <section class="block" aria-labelledby="sl-answer">
     <span class="meta label">The proposal</span>
-    <h3 id="sl-answer">Leaving becomes a state, not a removal</h3>
-    <p>If leaving marks you as <em>left</em> instead of taking you off the member list, the chat is still the chat between the same five people. Its identity never changes, so the collision with a four-person chat never happens.</p>
+    <h3 id="sl-answer">Mark them as left, don't remove them</h3>
     <div class="split">
-      <ol class="qs">
-        <li><b>For you, it goes quiet.</b><p>You stop getting new messages. The chat moves out of your sidebar to an archived place where you can read it up to the moment you left, but not post. As far as I can tell Slack archives channels but not DMs, so this would be a new place in the sidebar.</p></li>
-        <li><b>For them, it carries on.</b><p>Your old messages stay. The chat shows one line, "Bhanu left", and your name stays in the member list, greyed out with a "Left" tag.</p></li>
-        <li><b>What you miss stays hidden.</b><p>Messages sent while you were gone stay hidden from you, so people can talk freely after you leave. The others see one line saying those messages aren't visible to you.</p></li>
-        <li><b>You can rejoin from the archived chat.</b><p>You see the old history and everything from the moment you're back.</p></li>
-      </ol>
+      <ul class="plain">
+        <li><b>For you, it goes quiet.</b>Read-only, archived, no new messages.</li>
+        <li><b>For them, it carries on.</b>One "Bhanu left" line, same five members.</li>
+        <li><b>What you miss stays hidden.</b>So people talk freely after you go.</li>
+        <li><b>Rejoin anytime.</b>From the archived chat.</li>
+      </ul>
       <figure class="pic"><img src="/images/mini/slack/slide-5.webp" width="1080" height="1350" loading="lazy" alt="The chat as the other four see it: Bhanu left, Lena keeps talking, a note says this is hidden from Bhanu even after rejoining, then Bhanu rejoined."><p class="meta">What the other four see</p></figure>
     </div>
   </section>
 
-  <section class="block" aria-labelledby="sl-edges">
-    <span class="meta label">Edge cases</span>
-    <h3 id="sl-edges">Three answers and one open question</h3>
-    <ol class="qs">
-      <li><b>Who gets told?</b><p>One line in the chat.</p></li>
-      <li><b>Can I come back?</b><p>Yes, from the archived chat. You come back by choice, never because someone posted.</p></li>
-      <li><b>What did I miss?</b><p>Nothing you can read. The others see one line marking what's hidden from you.</p></li>
-      <li><b>What if someone messages the same five people again? <span class="open">Open</span></b><p>It must not pull you back in. My first answer was that the other four start a new channel. Reviewing it, that's Slack's current workaround moved onto the other four.</p><p>The alternative: Slack says "Bhanu left this conversation" and offers to continue with the four or invite Bhanu back, as a quiet request he can accept or ignore. I haven't settled between the two.</p></li>
-    </ol>
-  </section>
-
-  <section class="block" aria-labelledby="sl-scope">
-    <span class="meta label">Scope and limits</span>
-    <h3 id="sl-scope">What I left out, and what I didn't check</h3>
-    <ul class="limits">
-      <li>I left out admin controls and message retention. They'd add complexity, and I didn't find complaints about that side.</li>
-      <li>I didn't check a live Slack app. That you can't leave rests on Slack's own replies, the latest from May 2025.</li>
-      <li>The menus in the slides are my reconstruction, not screenshots, and I have no vote counts, only Slack's replies.</li>
-      <li>Slack may have reasons I can't see.</li>
-    </ul>
+  <section class="block" aria-labelledby="sl-open">
+    <span class="meta label">Still open</span>
+    <h3 id="sl-open">Someone messages the same five people again</h3>
+    <p>It mustn't pull you back in. Either the four start a new channel, or Slack offers "continue with four" or "invite Bhanu back". I haven't picked.</p>
   </section>
 
   <section class="block" aria-labelledby="sl-craft">
-    <span class="meta label">How it was made</span>
-    <h3 id="sl-craft">Directed with AI, then reviewed cold</h3>
-    <p>The product decisions are mine. I built the research and the slides with Claude, which gathered Slack's replies and rendered each version.</p>
-    <p>An earlier version had seven slides, and its edge-case slide read like a spec sheet. I alternated Slack's plum with white so each swipe has a clear beat, then cut it to five, one image per slide, and moved the edge cases here. Two AI reviews, one briefed as an art director and one as a cold reader who had never seen the idea, then caught a logic flaw on the last slide. It wasn't clear whose screen it was, so the leaver seemed to read a message meant to be hidden from him. It's now labelled "What the other four see".</p>
+    <span class="meta label">Notes</span>
+    <h3 id="sl-craft">Directed with AI, reviewed cold</h3>
+    <p>Product decisions are mine; Claude gathered the replies and rendered the slides. I didn't check a live Slack app, and Slack may have reasons I can't see.</p>
     <a class="back" href="/#work">See all work <span aria-hidden="true">→</span></a>
   </section>
 </article>
