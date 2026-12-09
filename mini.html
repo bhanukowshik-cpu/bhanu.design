@@ -74,6 +74,9 @@ article.mini > header h2{font-size:clamp(28px,1.5rem + 1vw,40px);line-height:1.1
 
 /* the carousel as posted: all five in a row on desktop, swipeable below that */
 .deck{margin-top:40px}
+/* the cover loop: same card as the case-study heroes, the slides follow underneath */
+.cover{position:relative;aspect-ratio:16/10;border-radius:var(--radius-card);overflow:hidden;background:var(--plum);margin-bottom:24px}
+.cover video{display:block;width:100%;height:100%;object-fit:cover}
 .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
 .strip figure{flex:0 0 clamp(240px,40%,320px);scroll-snap-align:start;margin:0}
 .strip img{display:block;width:100%;height:auto;aspect-ratio:1080/1350;border-radius:var(--radius-control);outline:1px solid rgb(0 0 0 / .06);outline-offset:-1px;background:var(--plum)}
@@ -169,6 +172,12 @@ footer a{color:var(--ink-2);text-decoration:none;min-height:44px;display:inline-
   </header>
 
   <div class="deck">
+    <div class="cover">
+      <video autoplay muted playsinline loop preload="auto" width="1600" height="1000" poster="/loops/posters/slack-leave-dm.webp?v=1"
+             aria-label="The group DM menu ends in an empty slot; Leave conversation fills it, and the member list keeps all five people with Bhanu greyed out and tagged Left">
+        <source src="/loops/slack-leave-dm.mp4?v=1" type="video/mp4">
+      </video>
+    </div>
     <div class="strip" tabindex="0" aria-label="The carousel, five slides">
       <figure><img src="/images/mini/slack/slide-1.webp" width="1080" height="1350" alt="Slide 1. Headline: You can leave a channel. You can't leave a group DM. Two Slack menus side by side: the channel menu ends in Leave channel, the group DM menu ends in an empty dashed slot with a cursor over it."><figcaption class="meta">1 / 5</figcaption></figure>
       <figure><img src="/images/mini/slack/slide-2.webp" width="1080" height="1350" loading="lazy" alt="Slide 2. Headline: People keep asking. The answer hasn't changed. A list of Slack's replies from 2016 to 2025, with the 2021 reply highlighted: a bandaid rather than a solution."><figcaption class="meta">2 / 5</figcaption></figure>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slack group DM · cover loop scene</title>
+<!-- 1600×1000 cover loop for the #work tile and mini.html. Everything is drawn by render(t) (no CSS animation),
+     so record.mjs can step it frame-exact. Preview a moment with ?t=4.8, or play it live with ?play.
+     Story (10 s, seamless): the group DM menu ends in an empty dashed slot → the cursor rests on it and
+     "Leave conversation" fills the slot → click → the member list slides in and Bhanu turns grey, tagged Left
+     → everything eases back to the first frame. UI from carousel.html (slides 1 and 4). -->
+<style>
+@font-face{font-family:'Inter';font-weight:300 600;src:url(/fonts/inter/inter-latin.woff2) format('woff2')}
+:root{--plum:#3A1040;--ink:#1D1C1D;--mute:#5E5B60;--line:#E4E2E4;--blue:#1264A3;--blue-bg:#E8F3FA}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1600px;height:1000px;overflow:hidden}
+body{font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:var(--plum);position:relative}
+.colL,.colR{position:absolute;top:177px;width:600px}
+.colL{left:500px}
+.colR{left:816px;height:646px}
+#stage{position:absolute;inset:0;transform:scale(1.16);transform-origin:50% 50%}
+
+.row{display:flex;align-items:center;gap:18px;height:84px;padding:0 24px;border-radius:12px;background:rgba(255,255,255,.14);font-size:32px;font-weight:500;white-space:nowrap;color:#fff}
+.grp{width:32px;height:32px;position:relative;flex:none}
+.grp::before,.grp::after{content:"";position:absolute;width:21px;height:21px;border-radius:5px;background:rgba(255,255,255,.55)}
+.grp::before{left:0;top:0}.grp::after{right:0;bottom:0;background:#fff}
+
+.panel{background:#fff;color:var(--ink);border-radius:14px}
+.menu{margin-top:14px;padding:12px 0}
+.menu>.it{height:84px;display:flex;align-items:center;padding:0 28px;font-size:30px}
+.menu hr{border:0;height:1.5px;background:var(--line);margin:10px 0}
+.slot{position:relative;height:84px;margin:0 12px}
+.slot .void{position:absolute;inset:0;border:2.5px dashed #BDB9BF;border-radius:10px}
+.slot .fill{position:absolute;inset:0;border-radius:10px;background:var(--blue);color:#fff;font-size:30px;display:flex;align-items:center;padding:0 16px;white-space:nowrap;overflow:hidden}
+
+.members{height:100%;padding:14px 0;display:flex;flex-direction:column}
+.members .hd{height:70px;display:flex;align-items:center;padding:0 28px;font-size:26px;font-weight:600;color:var(--ink);border-bottom:1.5px solid var(--line);margin-bottom:8px}
+.members .hd span{margin-left:12px;font-weight:400;color:var(--mute)}
+.m{flex:1;display:flex;align-items:center;gap:22px;padding:0 28px;font-size:34px}
+.av{width:66px;height:66px;border-radius:15px;display:grid;place-items:center;font-weight:600;font-size:28px;color:var(--ink);flex:none}
+.av.p{background:#7DBFDC}.av.m{background:#2EB67D}.av.d{background:#E8912D}.av.l{background:#B79AE0}.av.b{background:#ECB22E}
+.tag{margin-left:auto;font-size:26px;font-weight:500;color:var(--blue);background:var(--blue-bg);border-radius:999px;padding:10px 20px;white-space:nowrap}
+
+.cursor{position:absolute;left:0;top:0;width:54px;height:54px;transform-origin:5px 3px;z-index:5}
+</style>
+</head>
+<body>
+<div id="stage">
+<div class="colL" id="colL">
+  <div class="row" id="side"><span class="grp"></span>Priya, Marcus, Dev, Lena</div>
+  <div class="panel menu">
+    <div class="it">View conversation details</div><div class="it">Mute conversation</div><div class="it">Change notifications</div><div class="it">Close conversation</div>
+    <hr>
+    <div class="slot" id="slot"><div class="void" id="void"></div><div class="fill" id="fill"><span id="fillTxt">Leave conversation</span></div></div>
+  </div>
+</div>
+<div class="colR" id="colR">
+  <div class="panel members">
+    <div class="hd">Members<span>5</span></div>
+    <div class="m"><span class="av p">P</span>Priya</div>
+    <div class="m"><span class="av m">M</span>Marcus</div>
+    <div class="m"><span class="av d">D</span>Dev</div>
+    <div class="m"><span class="av l">L</span>Lena</div>
+    <div class="m" id="me"><span class="av b" id="meAv">B</span><span id="meName">Bhanu</span><span class="tag" id="tag">Left</span></div>
+  </div>
+</div>
+<svg class="cursor" id="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v17l4.6-4.3 3 6.6 2.9-1.3-3-6.5H19z" fill="#1D1C1D" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const clamp = v => Math.max(0, Math.min(1, v));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const io = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;   // ease in-out cubic
+const out = x => 1 - Math.pow(1 - x, 4);                                    // ease out quart
+const mix = (a, b, k) => a + (b - a) * k;
+const mixC = (a, b, k) => a.map((v, i) => Math.round(mix(v, b[i], k)));
+const rgb = c => `rgb(${c[0]},${c[1]},${c[2]})`;
+const DUR = 10, SHIFT = -316;
+// cursor target = the slot, in stage (unscaled) coordinates, measured before anything moves
+const SLOT = (() => { const sl = document.getElementById('slot'), st = document.getElementById('stage');
+  let x = 0, y = 0, e = sl; while (e && e !== st) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+  return { x: x + sl.offsetWidth * .62, y: y + sl.offsetHeight * .42 }; })();
+
+function render(t) {
+  t = ((t % DUR) + DUR) % DUR;
+  // reset runs the beats backwards, one after another, so frame 300 = frame 0:
+  // members fade (8.2 → 8.8), menu slides home (8.6 → 9.4), slot empties (9.1 → 9.6), cursor returns (9.2 → 9.9)
+  const backM = io(seg(t, 8.2, 8.8)), backS = io(seg(t, 8.6, 9.4)), backF = io(seg(t, 9.1, 9.6));
+
+  // beat 1: the slot fills (1.7 → 2.5)
+  const fillIn = out(seg(t, 1.7, 2.5)) * (1 - backF);
+  $('fill').style.clipPath = `inset(0 ${(1 - fillIn) * 100}% 0 0 round 10px)`;
+  $('void').style.opacity = 1 - fillIn;
+  $('fillTxt').style.opacity = clamp((fillIn - .35) / .65);
+  $('fillTxt').style.transform = `translateX(${(1 - fillIn) * -14}px)`;
+  // click press (2.75 → 3.0): the item darkens a touch
+  const press = Math.sin(Math.PI * seg(t, 2.75, 3.05));
+  $('fill').style.background = rgb(mixC([18, 100, 163], [11, 76, 124], press));
+
+  // beat 2: the menu slides left (3.1 → 4.0), then the members slide in (3.8 → 4.7)
+  const shift = io(seg(t, 3.1, 4.0)) * (1 - backS);
+  $('colL').style.transform = `translateX(${SHIFT * shift}px)`;
+  const mIn = out(seg(t, 3.8, 4.7)) * (1 - backM);
+  $('colR').style.opacity = mIn;
+  $('colR').style.transform = `translateX(${(1 - mIn) * 60}px)`;
+
+  // beat 3: Bhanu is marked left (5.0 → 5.7), the sidebar row goes quiet with it
+  const left = io(seg(t, 5.0, 5.7)) * (1 - backM);
+  $('meAv').style.background = rgb(mixC([236, 178, 46], [228, 226, 228], left));
+  $('meAv').style.color = rgb(mixC([29, 28, 29], [140, 137, 144], left));
+  $('meName').style.color = rgb(mixC([29, 28, 29], [94, 91, 96], left));
+  const tg = out(seg(t, 5.25, 5.85)) * (1 - backM);
+  $('tag').style.opacity = tg;
+  $('tag').style.transform = `scale(${.86 + .14 * tg})`;
+  $('side').style.opacity = 1 - .45 * io(seg(t, 5.0, 5.7)) * (1 - backS);
+
+  // cursor: rests low right, glides onto the slot, clicks, drifts off with the menu, comes back on reset
+  const restX = 1010, restY = 860;                 // start / end
+  const slotX = SLOT.x, slotY = SLOT.y;            // over the slot, right of where the words land
+  const g = io(seg(t, .4, 1.6));
+  let x = mix(restX, slotX, g), y = mix(restY, slotY, g), o = 1;
+  const away = io(seg(t, 3.1, 4.0));
+  x += SHIFT * away + 40 * away; y += 70 * away;     // rides with the menu, then slips below it
+  o = 1 - seg(t, 3.5, 4.1);
+  const ret = io(seg(t, 9.2, 9.9));
+  if (t >= 9.2) { x = restX; y = restY; o = ret; }
+  const s = 1 - .14 * press;
+  $('cur').style.transform = `translate(${x}px,${y}px) scale(${s})`;
+  $('cur').style.opacity = o;
+}
+window.render = render;
+const q = new URLSearchParams(location.search);
+if (q.has('play')) { const t0 = performance.now(); (function f(){ render((performance.now() - t0) / 1000); requestAnimationFrame(f); })(); }
+else render(parseFloat(q.get('t') || '0'));
+</script>
+</body>
+</html>
