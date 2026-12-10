@@ -281,7 +281,7 @@ footer{margin-top:128px;padding:32px 0 48px;border-top:1px solid var(--line);dis
 
 /* sticky section index (final review fix 8): wide screens only, built from each section's own label */
 .toc{display:none}
-@media (min-width:1440px){
+@media (min-width:1680px){
   .toc{display:block;position:fixed;top:50%;translate:0 -50%;left:max(20px,calc(50vw - 696px));width:132px;z-index:5;
     opacity:0;pointer-events:none;transition:opacity .3s var(--ease-out)}
   .toc.on,.toc:focus-within{opacity:1;pointer-events:auto}
@@ -413,6 +413,81 @@ body{position:relative}body::after{content:"";position:absolute;inset:0;z-index:
 h1,h2,h3,.cap,.ptitle{text-wrap:balance}
 p,li{text-wrap:pretty}
 @media (max-width:767px){.hero h1{line-height:1.16}}
+/* 9 Dec makeover: product leads. Wide band for the hero call and the solution surfaces */
+.xw{--w:min(1344px,calc(100vw - 2 * clamp(20px,5vw,48px)));width:var(--w);margin-left:calc((100% - var(--w)) / 2)}
+figure.xw{background:none;padding:0;border-radius:0}
+.vch .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:end;padding:8px 0 24px}
+.vch h1{font-size:clamp(30px,1.6rem + 1vw,40px);line-height:1.12;max-width:21ch}
+.vch .top .facts{grid-template-columns:repeat(4,auto);gap:0 32px;margin:0;padding:0;border:0}
+.vch .top .facts dt{margin-bottom:2px}.vch .top .facts dd{font-size:14px;color:var(--ink)}
+.vch .top .facts div:first-child dd{max-width:22ch}
+.vframe{border-radius:14px;overflow:hidden;background:#202124;box-shadow:0 0 0 1px rgb(0 0 0/.1)}
+.vframe.light{background:#fff;box-shadow:0 0 0 1px var(--line-strong)}
+.chrome{height:36px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#2B2C30;color:#A9ABB2;font-size:12px}
+.chrome i{width:10px;height:10px;border-radius:50%;background:#53545A;flex:none}
+.chrome u{text-decoration:none;margin-left:14px;background:#1D1E21;border-radius:7px;padding:4px 14px;min-width:min(320px,50%)}
+.vframe.light .chrome{background:#F1F0ED;color:var(--ink-3)}.vframe.light .chrome i{background:#D3D2CE}
+.vframe.light .chrome u{background:#fff;box-shadow:0 0 0 1px var(--line)}
+.vframe.mac .chrome{height:30px}.vframe.mac .chrome b{margin:0 auto;transform:translateX(-22px);font-weight:500;font-size:12px;color:var(--ink-3)}
+.vframe img,.vframe video,.vtile img,.vtile video{display:block;width:100%;height:auto}
+.stage{position:relative;overflow:hidden;height:min(calc(clamp(440px,100svh - 316px,2000px) + var(--open,0)*400px),calc(var(--w) * 1436 / 2560))}
+.stage img{position:absolute;left:0;bottom:0;width:100%;height:auto;opacity:0;transition:opacity .9s var(--ease-out)}
+.stage img.on{opacity:1}
+.under{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:16px}
+.tick{display:flex;gap:6px}
+.tick button{all:unset;cursor:pointer;font:500 13px/1 var(--font-sans);color:var(--ink-4);padding:8px 12px 8px 26px;border-radius:99px;position:relative;white-space:nowrap;transition:color .4s var(--ease-out),background .4s var(--ease-out)}
+.tick button::before{content:"";position:absolute;left:11px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:currentColor}
+.tick button.on{color:var(--ink);background:#F1F0ED}
+.tick button.on[data-s=verified]::before{background:var(--pass)}.tick button.on[data-s=look]::before{background:var(--look-fill)}
+.vindex{display:flex;gap:28px;font-size:13px;color:var(--ink-3)}
+.vindex a{color:inherit;text-decoration:none;min-height:0}.vindex a b{font-weight:500;color:var(--ink);margin-right:6px}
+.vch .title{margin-top:56px}.vch .short{margin-top:0}
+.sol .vhead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:48px;margin:80px 0 24px;padding-inline:max(0px,calc((var(--w) - 896px) / 2))}
+.sol .vhead:first-child{margin-top:48px}
+.sol .vhead .meta b{color:var(--ink);font-weight:500;margin-right:10px}
+.sol .vhead h3{font-size:24px;line-height:1.2;letter-spacing:-.02em;margin-top:12px;max-width:none}
+.sol .vhead p{max-width:34ch;font-size:15px;color:var(--ink-3);text-align:right}
+.vtile{position:relative;border-radius:14px;overflow:hidden;background:#202124;box-shadow:0 0 0 1px rgb(0 0 0/.1)}
+.vtile>img,.vtile>video{height:100%;object-fit:cover}
+.vtile .lab{position:absolute;right:12px;top:12px;font:500 12px/1 var(--font-sans);color:#fff;background:rgb(32 33 36/.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:7px 10px;border-radius:99px}
+.g1{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:16px;aspect-ratio:1344/746}
+.g1 .big{grid-row:1/3}
+.g2{display:grid;grid-template-columns:1fr 1.5fr;gap:16px}
+.g2 .col{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.g2b{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.vcal{position:relative;height:520px;background:#fff}
+.vcal .ev{position:absolute;left:48px;top:50%;width:68%;transform:translateY(-50%)}
+.vpop{position:absolute;right:44px;top:0;width:356px;border-radius:0 0 14px 14px;overflow:hidden;box-shadow:0 0 0 1px var(--line-strong);background:#fff;aspect-ratio:600/947}
+.vpop img{position:absolute;inset:0;opacity:0;transition:opacity .9s var(--ease-out)}.vpop img.on{opacity:1}
+.ext-btn{margin-left:auto;margin-right:198px;width:22px;height:22px;border-radius:6px;background:#fff;box-shadow:0 0 0 1px var(--line-strong);display:grid;place-items:center}
+.ext-btn::after{content:"";width:8px;height:8px;border-radius:2px;background:var(--pass)}
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);transition-delay:calc(var(--i,0)*80ms)}
+.js .rv.in{opacity:1;transform:none}
+/* 9 Dec fix list: one text edge, band exit, 2x2 In short, type-only bets, lighter problem stats, compact funnel */
+.js .fn i{transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease-out);transition-delay:calc(var(--i,0)*80ms + 160ms)}
+.js .fn.in i{transform:none}
+@media (min-width:768px){.sol + section.block{margin-top:176px}.vch .short ul{grid-template-columns:1fr 1fr;gap:14px 48px;max-width:none}}
+.bets img{display:none}
+.bets li{border-top:1px solid var(--line);padding-top:16px}
+.g2b .vframe img{aspect-ratio:16/10.5;object-fit:cover;object-position:top}
+#s-problem ~ .stats{gap:28px 48px;margin-top:32px}
+#s-problem ~ .stats li{background:none;border-radius:0;padding:0;gap:6px}
+#s-problem ~ .stats b{font-size:32px}
+#s-problem ~ .stats cite{margin-top:2px}
+.funnel{gap:6px}
+.fn{padding:8px 20px;align-items:center}
+.fn b{font-size:22px}.fn span{font-size:16px}
+@media (min-width:1024px){.g2>.vframe{position:relative}.g2>.vframe .chrome{position:relative;z-index:1}
+  .g2>.vframe img{position:absolute;left:0;top:30px;height:calc((100% - 30px) * 1.11);transform:translateY(-6.4%);object-fit:cover}
+  .vcal .ev{width:min(68%,calc(100% - 412px))}.vpop{width:320px}.ext-btn{margin-right:180px}}
+@media (max-width:1239px){.vch .top{grid-template-columns:1fr;gap:20px}.vindex{display:none}
+  .stage{height:min(calc(clamp(360px,100svh - 388px,2000px) + var(--open,0)*400px),calc(var(--w) * 1436 / 2560))}}
+@media (max-width:1023px){.vch .top{grid-template-columns:1fr;gap:24px}.vch .top .facts{grid-template-columns:repeat(2,auto);gap:16px 32px;justify-content:start}.vindex{display:none}
+  .sol .vhead{grid-template-columns:1fr;gap:8px}.sol .vhead p{text-align:left}
+  .g1{grid-template-columns:1fr;grid-template-rows:none;aspect-ratio:auto}.g1 .big{grid-row:auto}
+  .g2{grid-template-columns:1fr}.vcal{height:auto;padding:24px;display:grid;gap:24px}.vcal .ev{position:static;transform:none;width:100%}
+  .vpop{position:relative;right:auto;width:min(356px,100%);margin:0 auto;border-radius:14px}.ext-btn{display:none}}
+@media (max-width:767px){.stage{height:calc(var(--w) * 1436 / 2560)}.g2b{grid-template-columns:1fr}.sol .vhead h3{font-size:24px}.chrome u{min-width:0}}
 </style>
 <script type="text/javascript">
   (function(c,l,a,r,i,t,y){
@@ -448,7 +523,7 @@ p,li{text-wrap:pretty}
       <ul>
         <li><b>Problem:</b> interviewers can’t tell if the person on the call is real and unaided.</li>
         <li><b>Built:</b> a candidate app, a recruiter extension, and one badge in Google Meet.</li>
-        <li><b>Result:</b> 0 of 3,990 mismatched faces passed; 99.2% of real people cleared.</li>
+        <li><b>Result:</b> 0 of 3,990 mismatched faces passed; 99.2% of real-person sessions cleared, on public research video.</li>
         <li><b>My part:</b> founder, end to end: product, design, engineering, sales.</li>
       </ul>
     </div>
@@ -467,6 +542,44 @@ p,li{text-wrap:pretty}
     <li><b>100+</b><span>US companies hired North Korean workers posing as remote candidates</span><cite>US Department of Justice, 2025</cite></li>
   </ul>
   <p class="src">Survey figures are from vendors in hiring; Gartner’s is a forecast. <a class="inline" href="https://www.hrdive.com/news/fake-job-candidates-ai/757126/" target="_blank" rel="noopener">Gartner via HR Dive</a> · <a class="inline" href="https://www.justice.gov/opa/pr/justice-department-announces-coordinated-nationwide-actions-combat-north-korean-remote" target="_blank" rel="noopener">DOJ</a></p>
+</section>
+
+<section class="block sol" aria-labelledby="s-built">
+  <span class="meta label">The solution</span>
+  <h2 id="s-built">Three surfaces, one badge</h2>
+  <figure class="xw" data-eval="media">
+    <div class="vhead rv" id="vc-meet"><div><span class="meta"><b>01</b>Interviewer · Google Meet</span><h3>One badge, three calm states</h3></div><p>Advise the interviewer, never accuse the candidate.</p></div>
+    <div class="g1">
+      <div class="vtile big rv"><video autoplay muted loop playsinline preload="metadata" width="1200" height="876" poster="/verified-call/screens/a2/panel-loop-poster.jpg" aria-label="In the call, the panel goes from Checking to Verified to Needs a look"><source src="/verified-call/screens/a2/panel-loop.mp4" type="video/mp4"></video><span class="lab">Live in the call</span></div>
+      <div class="vtile rv" style="--i:1"><img src="/verified-call/screens/a2/pop-verified.webp" width="800" height="666" alt="Panel: Alex Chen Verified, every check passed" loading="lazy"><span class="lab">Verified · every check passed</span></div>
+      <div class="vtile rv" style="--i:2"><img src="/verified-call/screens/a2/pop-look.webp" width="800" height="666" alt="Panel: Needs a look, ChatGPT used the microphone, ask them to close other apps" loading="lazy"><span class="lab">Needs a look · says what it saw</span></div>
+    </div>
+
+    <div class="vhead rv" id="vc-app"><div><span class="meta"><b>02</b>Candidate · desktop app</span><h3>A 30-second check, then join</h3></div><p>When a step fails: why, and how to fix it.</p></div>
+    <div class="g2">
+      <div class="col">
+        <div class="vframe light mac rv"><div class="chrome"><i></i><i></i><i></i><b>Read a line aloud</b></div><img src="/verified-call/screens/a2/cand-voice-m.webp" width="1100" height="720" alt="Read this aloud: the candidate reads a sentence while the app watches the mouth" loading="lazy"></div>
+        <div class="vframe light mac rv" style="--i:1"><div class="chrome"><i></i><i></i><i></i><b>Guided head moves</b></div><img src="/verified-call/screens/a2/cand-hands-m.webp" width="1100" height="720" alt="Turn your head to the left, move 2 of 4" loading="lazy"></div>
+      </div>
+      <div class="vframe light mac rv" style="--i:2"><div class="chrome"><i></i><i></i><i></i><b>Verified, join</b></div><img src="/verified-call/screens/a2/desk-done.webp" width="1800" height="1178" alt="Thanks for verifying, with a countdown and Join the meeting" loading="lazy"></div>
+    </div>
+    <div class="g2b">
+      <div class="vframe light mac rv"><div class="chrome"><i></i><i></i><i></i><b>Setup check</b></div><img src="/verified-call/screens/a2/desk-checking.webp" width="1800" height="1178" alt="Checking your setup, about 30 seconds" loading="lazy"></div>
+      <div class="vframe light mac rv" style="--i:1"><div class="chrome"><i></i><i></i><i></i><b>When a step fails</b></div><img src="/verified-call/screens/a2/cand-notpassed-m.webp" width="1100" height="720" alt="We couldn't confirm this one: the colours on your face were hard to read, face a lamp and try again" loading="lazy"></div>
+    </div>
+
+    <div class="vhead rv" id="vc-ext"><div><span class="meta"><b>03</b>Recruiter · Chrome extension</span><h3>One switch, then watch guests verify</h3></div><p>In Google Calendar. Before the call: 1 of 3 verified. After: who verified.</p></div>
+    <div class="vframe light rv">
+      <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><u>calendar.google.com</u><span class="ext-btn"></span></div>
+      <div class="vcal">
+        <img class="ev" src="/verified-call/screens/a2/ext-calendar.webp" width="1200" height="504" alt="Google Calendar event with a Verify attendees switch turned on: 2 guests will get a link" loading="lazy">
+        <div class="vpop" id="vcPop">
+          <img class="on" src="/verified-call/screens/a2/ext-calls.webp" width="600" height="947" alt="Upcoming: product designer interview in 4 minutes, 1 of 3 verified" loading="lazy">
+          <img src="/verified-call/screens/a2/ext-past.webp" width="600" height="947" alt="Past: frontend engineer interview, 2 of 3 verified" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </figure>
 </section>
 
 <section class="block" aria-labelledby="s-why">
@@ -488,52 +601,12 @@ p,li{text-wrap:pretty}
   </ol>
 </section>
 
-<section class="block" aria-labelledby="s-built">
-  <span class="meta label">What I built</span>
-  <h2 id="s-built">Three surfaces, one badge</h2>
-
-  <figure class="wide surf" data-eval="media">
-    <div class="shead"><span class="meta">01 · Desktop app</span><h3>Candidate: a 30-second check, then join</h3></div>
-    <div class="strip s4">
-      <div><img class="shot" src="/verified-call/screens/a2/cand-voice-m.webp" width="1100" height="720" alt="Read this aloud: the candidate reads a sentence while the app watches the mouth" loading="lazy"><span class="meta">Read a line aloud</span></div>
-      <div><img class="shot" src="/verified-call/screens/a2/cand-hands-m.webp" width="1100" height="720" alt="Turn your head to the left, move 2 of 4" loading="lazy"><span class="meta">Guided head moves</span></div>
-      <div><img class="shot" src="/verified-call/screens/a2/desk-checking.webp" width="1800" height="1178" alt="Checking your setup, about 30 seconds" loading="lazy"><span class="meta">Setup check</span></div>
-      <div><img class="shot" src="/verified-call/screens/a2/desk-done.webp" width="1800" height="1178" alt="Thanks for verifying, with a countdown and Join the meeting" loading="lazy"><span class="meta">Verified, join</span></div>
-    </div>
-    <div class="strip s2 alt">
-      <div><img class="shot" src="/verified-call/screens/a2/cand-notpassed-m.webp" width="1100" height="720" alt="We couldn't confirm this one: the colours on your face were hard to read, face a lamp and try again" loading="lazy"><span class="meta">When a step fails: why, and how to fix it</span></div>
-      <div><img class="shot" src="/verified-call/screens/a2/desk-ended-m.webp" width="1100" height="720" alt="Check ended, you can close this app now" loading="lazy"><span class="meta">After the call</span></div>
-    </div>
-  </figure>
-
-  <figure class="wide surf" data-eval="media">
-    <div class="shead"><span class="meta">02 · Chrome extension</span><h3>Recruiter: one switch, then watch guests verify</h3></div>
-    <div class="ext">
-      <div class="cal"><img class="shot" src="cs/vc-calendar-switch.webp" width="640" height="220" alt="Google Calendar event with a Verify attendees switch turned on: 2 guests will get a link" loading="lazy"><span class="meta">In Google Calendar</span></div>
-      <div><img class="shot" src="/verified-call/screens/a2/ext-calls.webp" width="600" height="947" alt="Upcoming: product designer interview in 4 minutes, 1 of 3 verified, one verifying, one checking" loading="lazy"><span class="meta">Before the call: 1 of 3 verified</span></div>
-      <div><img class="shot" src="/verified-call/screens/a2/ext-past.webp" width="600" height="947" alt="Past: frontend engineer interview, 2 of 3 verified, one not started" loading="lazy"><span class="meta">After: who verified</span></div>
-    </div>
-  </figure>
-
-  <figure class="wide surf" data-eval="media">
-    <div class="shead"><span class="meta">03 · Google Meet</span><h3>Interviewer: one badge, three calm states</h3></div>
-    <div class="meet">
-      <div class="mp"><div class="mh"><i class="dot wait" aria-hidden="true"></i><b>Checking</b><span>first seconds</span></div>
-        <ul class="panel"><li class="ck"><i class="spin" aria-hidden="true"></i><b>Real camera</b><em class="g">Checking</em></li><li class="ck"><i class="spin" aria-hidden="true"></i><b>Face match</b><em class="g">Checking</em></li><li class="ck"><i class="spin" aria-hidden="true"></i><b>No hidden apps</b><em class="g">Checking</em></li></ul></div>
-      <div class="mp"><div class="mh"><img src="/verified-call/img/verified-badge.svg" alt="" width="20" height="20"><b class="v">Verified</b><span>every check passed</span></div>
-        <ul class="panel"><li><i class="tick" aria-hidden="true"></i><b>Real camera</b><em>Verified</em></li><li><i class="tick" aria-hidden="true"></i><b>Face match</b><em>Verified</em></li><li><i class="tick" aria-hidden="true"></i><b>No hidden apps</b><em>Verified</em></li></ul></div>
-      <div class="mp"><div class="mh"><i class="dot look" aria-hidden="true"></i><b class="l">Needs a look</b><span>says what it saw</span></div>
-        <ul class="panel"><li><i class="tick" aria-hidden="true"></i><b>Real camera</b><em>Verified</em></li><li><i class="tick" aria-hidden="true"></i><b>Face match</b><em>Verified</em></li><li><i class="warn" aria-hidden="true"></i><b>Open apps</b><em class="a">Needs a look</em><small>ChatGPT used the microphone at 9:07 PM. Ask them to close other apps.</small></li></ul></div>
-    </div>
-  </figure>
-</section>
-
 <section class="block" aria-labelledby="s-worked">
   <span class="meta label">What worked</span>
   <h2 id="s-worked">Each check held against the attack it was built for</h2>
   <ul class="stats">
     <li><b>0 of 3,990</b><span>mismatched faces marked Verified</span><cite>70 people, sealed public data</cite></li>
-    <li><b>99.2%</b><span>of real people cleared</span><cite>962 of 970 sessions</cite></li>
+    <li><b>99.2%</b><span>of real-person sessions cleared</span><cite>962 of 970, public research video</cite></li>
     <li><b>29 of 29</b><span>runs caught, for each of 9 kinds of camera software</span><cite>Sealed test</cite></li>
     <li><b>30 of 30</b><span>runs caught, for each of 4 hidden AI interview tools</span><cite>0 false alarms in 60 normal runs</cite></li>
   </ul>
@@ -680,6 +753,24 @@ vs.forEach(function(v){io.observe(v);});})();
 <script>
 /* fade the right edge only when a figure really scrolls sideways */
 (function(){var els=document.querySelectorAll('.scroll');function f(){els.forEach(function(e){e.classList.toggle('ovf',e.scrollWidth>e.clientWidth+2)})}f();addEventListener('resize',f);addEventListener('load',f);})();
+</script>
+<script>
+/* hero: Meet call crossfades Verified → Needs a look → Checking; ticker pins a state; stage opens on scroll. Solution: reveals + extension Upcoming ↔ Past */
+(function(){document.documentElement.classList.add('js');
+ var still=/[?&]still/.test(location.search),order=['verified','look','checking'],i=0,
+  imgs=document.querySelectorAll('#vcHero .stage img'),btns=document.querySelectorAll('#vcTick button');
+ function set(st){imgs.forEach(function(e){e.classList.toggle('on',e.dataset.s===st)});btns.forEach(function(e){e.classList.toggle('on',e.dataset.s===st)})}
+ var t=still?0:setInterval(function(){i=(i+1)%3;set(order[i])},3400);
+ btns.forEach(function(b){b.onclick=function(){clearInterval(t);set(b.dataset.s)}});
+ var h=document.getElementById('vcHero');if(h)addEventListener('scroll',function(){h.style.setProperty('--open',Math.min(1,scrollY/400))},{passive:true});
+ if(!still)setInterval(function(){document.querySelectorAll('#vcPop img').forEach(function(e){e.classList.toggle('on')})},3400);
+ /* later sections join the same reveal family: label + h2, then each group's children, staggered by --i */
+ ['main section.block > .label, main section.block > h2','#s-problem ~ .stats > li','.gfx','.bets > li','.fgrid > .fc','.fc.wide2','.funnel > .fn','#s-worked ~ .stats > li','.learn > div','.lessons > li'].forEach(function(q){
+  var n=0,par=null;document.querySelectorAll(q).forEach(function(e){if(e.parentNode!==par){par=e.parentNode;n=0}e.classList.add('rv');e.style.setProperty('--i',n++)})});
+ var rv=document.querySelectorAll('.rv');
+ if(still||!('IntersectionObserver' in window)){rv.forEach(function(e){e.classList.add('in')});return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+ rv.forEach(function(e){io.observe(e)});})();
 </script>
 </body>
 </html>
