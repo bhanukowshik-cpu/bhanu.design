@@ -98,7 +98,7 @@
     document.head.appendChild(st);
     var top = document.querySelector('.top'), work = document.querySelector('.work');
     if (top) mountField(top, HERO, top.getBoundingClientRect().top + (window.scrollY || 0), 120, false);
-    if (work) mountField(work, WORK, 140, 140, true);
+    /* 11 Dec: Bhanu asked to drop the light field behind Work; the hero field stays. */
     window.__wf = { render: function (t) { window.__wfFrozen = true; fields.forEach(function (f) { f(t); }); } };
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
