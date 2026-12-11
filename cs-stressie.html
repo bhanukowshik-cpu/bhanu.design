@@ -212,6 +212,218 @@ body{position:relative}body::after{content:"";position:absolute;inset:0;z-index:
 h1,h2,h3,.cap,.ptitle{text-wrap:balance}
 p,li{text-wrap:pretty}
 @media (max-width:767px){.hero h1{line-height:1.16}}
+
+/* 10 Dec rebuild: the app, live. Nine simulator recordings in phone frames */
+.xw{--w:min(1344px,calc(100vw - 2 * clamp(20px,5vw,48px)));width:var(--w);margin-left:calc((100% - var(--w)) / 2)}
+figure.xw{background:none;padding:0;border-radius:0;margin-top:48px}
+.sol .grp{margin:72px 0 20px;color:var(--ink)}.sol .grp:first-child{margin-top:0}
+.beats{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 20px}
+.beat .field{background:var(--field-stressie);border-radius:var(--radius-card);padding:36px 0;display:flex;justify-content:center;overflow:hidden}
+.phone{position:relative;width:min(280px,74%);aspect-ratio:1350/2760;transition:transform .9s var(--ease-out)}
+.phone video{position:absolute;left:5.333%;top:2.5%;width:89.333%;height:95%;object-fit:cover;border-radius:12%/5.6%;background:#FDF9F0}
+.phone .bezel{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+@media (hover:hover){.beat:hover .phone{transform:translateY(-6px) scale(1.015)}}
+.beat .meta{display:block;margin-top:20px}.beat .meta b{color:var(--ink);font-weight:500}
+.beat h3{font-size:21px;margin-top:6px;max-width:none}
+.beat p{margin-top:8px;font-size:15px;line-height:1.5;color:var(--ink-3);max-width:40ch}
+.sol .grp:nth-of-type(2) ~ .beats .field{background:#E9DECB}
+.sol .grp:nth-of-type(3) ~ .beats .field{background:#DCE3D3}
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out);transition-delay:calc(var(--i,0)*90ms)}
+.js .rv.in{opacity:1;transform:none}
+.js .beat .phone{transform:translateY(28px) scale(.97)}.js .beat.in .phone{transform:none;transition-delay:calc(var(--i,0)*90ms + 120ms)}
+@media (min-width:768px){.sol + section.block{margin-top:176px}}
+@media (max-width:1023px){.beats{grid-template-columns:1fr 1fr}}
+@media (max-width:767px){.beats{grid-template-columns:1fr;gap:40px}.phone{width:min(260px,70%)}}
+.heroapp{display:flex;justify-content:center;align-items:center}
+.heroapp .phone{width:auto;height:88%}
+
+/* 10 Dec v2: chapters, each with why and how it's built */
+.chap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:center;margin-top:96px}
+.chap:first-child{margin-top:0}
+.chap .meta b{color:var(--ink);font-weight:500;margin-right:10px}
+.chap h3{margin-top:10px;font-size:26px;max-width:22ch}
+.chap dl{margin-top:24px;display:grid;gap:6px}
+.chap dt{margin-top:14px}.chap dt:first-child{margin-top:0}
+.chap dd{margin:0;font-size:16px;line-height:1.55;color:var(--ink-2);max-width:46ch}
+.chap .field{background:var(--field-stressie);border-radius:var(--radius-card);padding:40px 24px;display:flex;justify-content:center;gap:24px}
+.chap .field .phone{width:min(260px,46%)}
+.chap .field.n1 .phone{width:min(280px,60%)}
+.chap:nth-child(even) .ctext{order:2}
+.chap:nth-child(2) .field{background:#DCE3D3}.chap:nth-child(3) .field,.chap:nth-child(4) .field{background:#E9DECB}
+.js .chap .phone{transform:translateY(28px) scale(.97);transition:transform .9s var(--ease-out)}
+.js .chap.in .phone{transform:none}.js .chap.in .phone+.phone{transition-delay:.12s}
+@media (max-width:1023px){.chap{grid-template-columns:1fr;gap:24px;margin-top:72px}.chap:nth-child(even) .ctext{order:0}}
+@media (max-width:767px){.chap .field{padding:28px 12px;gap:12px}}
+
+/* 10 Dec v3: principles, counts, rules, real code */
+.principles{list-style:none;padding:0;margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding-top:20px}
+.principles li{font-size:15px;line-height:1.5;color:var(--ink-3)}.principles b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
+.counts{list-style:none;padding:0;margin-top:28px;display:flex;gap:48px;flex-wrap:wrap}
+.counts b{display:block;font-family:var(--font-display);font-weight:400;font-size:30px;color:var(--ink);letter-spacing:-.02em}
+.counts span{font-size:14px;color:var(--ink-3)}
+figure.code{margin:20px 0 0;padding:0;background:none;border-radius:0}
+figure.code figcaption{margin:0 0 6px;padding:0;border:0}
+figure.code pre{margin:0;padding:14px 16px;background:#F4F1EA;border-radius:10px;overflow-x:auto;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#3A352D}
+.broke{margin-top:112px;max-width:720px;margin-left:auto;margin-right:auto}
+.broke h3{margin-top:10px}.broke p{margin-top:12px;max-width:var(--measure)}
+@media (max-width:767px){.principles{grid-template-columns:1fr;gap:16px}.counts{gap:24px}}
+
+/* 10 Dec v4: Duolingo-style, screens first */
+.hero .title{margin-top:24px}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:56px;padding:48px 36px;background:var(--field-stressie);border-radius:var(--radius-card)}
+.strip .phone,.trio .phone{width:100%}
+.phone img.scr{position:absolute;left:5.333%;top:2.5%;width:89.333%;height:95%;object-fit:cover;border-radius:12%/5.6%}
+section.block.intro{margin-top:96px}
+.row{margin:112px auto 0}
+.rhead{width:min(896px,100%);margin:0 auto 24px;display:flex;align-items:baseline;gap:20px}
+.rhead .meta b{color:var(--ink);font-weight:500;margin-right:10px}
+.rhead p{font-family:var(--font-display);font-size:22px;letter-spacing:-.02em;color:var(--ink)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:48px clamp(24px,6vw,96px);background:var(--field-stressie);border-radius:var(--radius-card)}
+.row:nth-of-type(3n+2) .trio{background:#DCE3D3}.row:nth-of-type(3n) .trio{background:#E9DECB}
+.trio .phone{max-width:300px;justify-self:center}
+.js .row .phone{transform:translateY(32px);opacity:.001;transition:transform .9s var(--ease-out),opacity .9s var(--ease-out)}
+.js .row.in .phone{transform:none;opacity:1}.js .row.in .phone:nth-child(2){transition-delay:.1s}.js .row.in .phone:nth-child(3){transition-delay:.2s}
+.cut .note{font-size:13px;color:var(--ink-3);text-align:center}
+.cut .counts{margin-top:56px}
+@media (max-width:1023px){.strip{grid-template-columns:repeat(3,minmax(0,1fr));padding:32px 20px}}
+@media (max-width:767px){.strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:24px 12px}.rhead{flex-direction:column;gap:6px}.rhead p{font-size:19px}}
+
+/* v4b: one left edge for text and bands; tighter rows */
+section.block.intro,section.block.cut,.rhead{--w:min(1344px,calc(100vw - 2 * clamp(20px,5vw,48px)));width:var(--w);margin-left:calc((100% - var(--w)) / 2);margin-right:0}
+.rhead{margin-bottom:20px}
+.row{margin-top:88px}
+.trio{padding:40px clamp(24px,8vw,160px);gap:32px}
+.trio .phone{max-width:250px}
+.strip{padding:40px 32px}
+section.block.intro p{max-width:62ch}
+.cut .coins{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;align-items:start}
+.cut .coins>div{display:flex;flex-direction:column;gap:10px}
+.cut .coins img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.cut .coins .final{grid-column:auto}
+@media (max-width:767px){.cut .coins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:end;margin-bottom:28px}
+.rclaim h3{font-family:var(--font-display);font-size:clamp(24px,2.4vw,32px);line-height:1.15;letter-spacing:-.02em;color:var(--ink);margin-top:10px;max-width:16ch}
+.rwhy{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.rwhy dt{font-size:12px;color:var(--ink-3);margin-bottom:6px}
+.rwhy dd{font-size:15px;line-height:1.5;color:var(--ink-2)}
+section.block.intro .principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line,rgba(0,0,0,.08))}
+section.block.intro .principles li{font-size:15px;line-height:1.5;color:var(--ink-2)}
+section.block.intro .principles b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
+@media (max-width:1023px){.rhead{grid-template-columns:1fr;gap:20px}}
+@media (max-width:767px){.rwhy,section.block.intro .principles{grid-template-columns:1fr;gap:16px}}
+/* v4c: rows share the hero's column */
+section.block.intro,section.block.cut,.rhead{width:auto;margin-left:auto;margin-right:auto}
+.row .trio.xw{width:auto;margin-left:0;margin-right:0;padding:40px 48px;gap:24px;background:var(--field-stressie);border-radius:var(--radius-card)}
+.row:nth-of-type(3n+2) .trio.xw{background:#DCE3D3}.row:nth-of-type(3n) .trio.xw{background:#E9DECB}
+.trio .phone{max-width:220px}
+.rhead{grid-template-columns:1fr;gap:16px}
+.rclaim h3{max-width:none}
+.rwhy{gap:32px}
+.row{width:min(896px,100%);margin-left:auto;margin-right:auto}
+section.block.intro,section.block.cut,.rhead{width:min(896px,100%)}
+.hero .media{overflow:hidden}.hero video.homeloop{transform:scale(1.38);transform-origin:50% 50%}
+
+/* v5: custom design-system section */
+@font-face{font-family:"Lora DS";src:url(/cs/stressie/fonts/Lora-Variable.ttf) format("truetype");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Newsreader DS";src:url(/cs/stressie/fonts/Newsreader-Variable.ttf) format("truetype");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Hanken DS";src:url(/cs/stressie/fonts/HankenGrotesk-Variable.ttf) format("truetype");font-weight:100 900;font-display:swap}
+.sys{width:min(896px,100%);margin:112px auto 0}
+.dsnums{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:8px 0 24px;padding:20px 0;border-top:1px solid rgba(58,46,34,.12);border-bottom:1px solid rgba(58,46,34,.12)}
+.dsnums b{display:block;font-family:"Lora DS",serif;font-weight:500;font-size:34px;color:#743A00;letter-spacing:-.02em}
+.dsnums span{font-size:13px;color:var(--ink-3)}
+.dsgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ds{background:#FFFAF2;border-radius:var(--radius-card);padding:28px;color:#3A2E22;overflow:hidden}
+.ds header{margin-bottom:22px}
+.ds h4{font-family:"Lora DS",serif;font-weight:600;font-size:22px;color:#743A00;letter-spacing:-.01em}
+.ds header p{font-family:"Hanken DS",sans-serif;font-size:14px;line-height:1.45;color:#74603F;margin-top:6px;max-width:44ch}
+.ds .tok{font-family:ui-monospace,"JetBrains Mono",monospace;font-size:12px;color:#3A2E22}
+.ds .why{font-family:"Hanken DS",sans-serif;font-size:13px;line-height:1.4;color:#74603F}
+.colour,.lint{grid-column:1/-1}
+.ramp{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:12px;margin-top:10px}
+.rn{font-family:"Hanken DS",sans-serif;font-size:13px;color:#74603F}
+.sw{display:flex;gap:6px}
+.sw i{flex:1;height:72px;border-radius:12px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(58,46,34,.08);display:flex;flex-direction:column;justify-content:flex-end;padding:8px 10px;font-style:normal}
+.sw b,.sw em{font:500 11px/1.3 ui-monospace,monospace;font-style:normal;color:#3A2E22}
+.sw em{opacity:.7}
+.sw i:nth-child(n+4) b,.sw i:nth-child(n+4) em{color:#FFFAF2}
+.ramp:nth-of-type(3) .sw i:nth-child(4) b,.ramp:nth-of-type(3) .sw i:nth-child(4) em{color:#3A2E22}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.roles span{font-family:"Hanken DS",sans-serif;font-size:12px;color:#74603F;background:#FFF2DC;border-radius:999px;padding:6px 12px}
+.roles code{font-family:ui-monospace,monospace;color:#743A00}
+.spec{padding:10px 0;border-bottom:1px solid rgba(58,46,34,.08)}
+.spec p{color:#3A2E22;line-height:1.1}
+.spec span{font-family:ui-monospace,monospace;font-size:11px;color:#96805F}
+.s1{font-family:"Lora DS",serif;font-weight:500;font-size:34px;letter-spacing:-.01em}
+.s2{font-family:"Newsreader DS",serif;font-weight:500;font-size:30px}
+.s3{font-family:"Hanken DS",sans-serif;font-size:17px;line-height:1.4!important}
+.s4{font-family:ui-rounded,"SF Pro Rounded",system-ui,sans-serif;font-weight:600;font-size:28px}
+.glass{background:#2b3324 url(/cs/stressie/ds/forest.webp) center/cover;color:#fff}
+.glass h4{color:#FFFAF2}.glass header p{color:rgba(255,250,242,.8)}
+.mats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mat{border-radius:16px;padding:12px;position:relative;min-height:96px;overflow:hidden}
+.mat .pane{position:absolute;inset:0;border-radius:16px}
+.mat p{position:relative}
+.mat .tok{color:#fff}.mat .why{color:rgba(255,255,255,.85);margin-top:4px}
+.m1 .pane{backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.m2 .pane{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:linear-gradient(135deg,rgba(255,164,92,.32),rgba(238,109,11,.18));box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.m3 .pane{backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);background:rgba(37,37,37,.45)}
+.m4 .pane{backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);background:rgba(255,250,242,.62)}
+.m4 .tok{color:#3A2E22}.m4 .why{color:#74603F}
+.m5 .pane{backdrop-filter:blur(6px) saturate(1.6);-webkit-backdrop-filter:blur(6px) saturate(1.6);background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.18)}
+.m5{grid-column:1/-1}
+.motion .mv{padding:14px 0;border-bottom:1px solid rgba(58,46,34,.08)}
+.track{--run:calc(100% - 22px);height:22px;border-radius:999px;background:#FFF2DC;position:relative;margin-bottom:10px}
+.dot{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:#EE6D0B}
+.track .dot{--run:calc(var(--w,300px) - 22px)}
+.motion .val{font-family:ui-monospace,monospace;font-size:11px;color:#96805F;margin:2px 0 4px}
+.mv0 .dot{animation:mv0 1.86s infinite alternate}@keyframes mv0{0%,8%{left:0;animation-timing-function:linear(0.0,0.0237,0.0847,0.1696,0.2678,0.3713,0.4738,0.571,0.6601,0.7393,0.8079,0.8657,0.9133,0.9513,0.9808,1.0028,1.0185,1.0289,1.0351,1.0379,1.0383,1.0368,1.0341,1.0306,1.0267,1.0228,1.0189,1.0152,1.0119,1.009,1.0066,1.0045,1.0028,1.0014,1.0004,0.9997,0.9991,0.9988,0.9986,0.9985,0.9985,0.9986,0.9987,0.9989,0.999,0.9992,0.9993,0.9995,0.9996,0.9997,0.9998,0.9999,0.9999,1.0,1.0,1.0,1.0,1.0,1.0001,1.0001,1.0001)}38%,100%{left:calc(100% - 22px)}}
+.mv1 .dot{animation:mv1 2.12s infinite alternate}@keyframes mv1{0%,8%{left:0;animation-timing-function:linear(0.0,0.0232,0.0811,0.1596,0.2484,0.3403,0.4302,0.5149,0.5925,0.6619,0.7228,0.7755,0.8204,0.8581,0.8894,0.9151,0.9359,0.9525,0.9657,0.976,0.9839,0.9898,0.9942,0.9974,0.9997,1.0012,1.0021,1.0027,1.0029,1.003,1.0029,1.0027,1.0024,1.0022,1.0019,1.0016,1.0014,1.0011,1.0009,1.0008,1.0006,1.0005,1.0004,1.0003,1.0002,1.0002,1.0001,1.0001,1.0001,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0)}44%,100%{left:calc(100% - 22px)}}
+.mv2 .dot{animation:mv2 2.34s infinite alternate}@keyframes mv2{0%,8%{left:0;animation-timing-function:linear(0.0,0.0233,0.0815,0.1608,0.2507,0.344,0.4353,0.5214,0.6002,0.6707,0.7324,0.7857,0.8309,0.8686,0.8998,0.9251,0.9454,0.9615,0.9739,0.9835,0.9906,0.9958,0.9995,1.002,1.0036,1.0045,1.0049,1.005,1.0048,1.0045,1.0041,1.0036,1.0032,1.0027,1.0023,1.0019,1.0016,1.0013,1.001,1.0008,1.0006,1.0005,1.0003,1.0002,1.0002,1.0001,1.0001,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0)}49%,100%{left:calc(100% - 22px)}}
+
+.rules{display:grid;gap:0}
+.rules li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;padding:12px 0;border-bottom:1px solid rgba(58,46,34,.08);align-items:baseline}
+.rules code{font-family:ui-monospace,monospace;font-size:12.5px;color:#AD4A0A}
+.rules span{font-family:ui-monospace,monospace;font-size:12.5px;color:#3A2E22}
+.lint .file{font-family:ui-monospace,monospace;font-size:12px;color:#96805F;margin-top:14px}
+/* bands: one paper tone, bigger phones */
+.row .trio.xw,.row:nth-of-type(3n+2) .trio.xw,.row:nth-of-type(3n) .trio.xw{background:#EFE7DA;padding:36px 28px}
+.trio .phone{max-width:262px}
+@media (max-width:767px){.dsgrid{grid-template-columns:1fr}.dsnums{grid-template-columns:repeat(3,1fr)}.ramp{grid-template-columns:1fr}.sw i{height:56px}.sw em{display:none}.rules li{grid-template-columns:1fr;gap:4px}}
+/* v5b: Stressie's system, in this site's own style */
+.dsnums li,.rules li{list-style:none}.dsnums li::before,.rules li::before{content:none!important;display:none!important}
+.dsnums{padding-left:0}.rules{padding-left:0}
+.dsnums b{font-family:var(--font-display);font-weight:400;color:var(--ink);font-size:36px}
+.ds{background:#EFE7DA;color:var(--ink)}
+.ds h4{font-family:var(--font-display);font-weight:400;color:var(--ink);font-size:24px}
+.ds header p,.ds .why,.rn{font-family:inherit;color:var(--ink-2)}
+.ds .tok,.rules span{color:var(--ink)}
+.spec span,.motion .val,.lint .file{color:var(--ink-3)}
+.roles span{background:rgba(255,255,255,.55);color:var(--ink-2)}
+.roles code{color:var(--ink)}
+.rules code{color:#AD4A0A}
+.spec{border-color:rgba(0,0,0,.08)}.motion .mv{border:0;padding:0}
+.motion{grid-column:1/-1}
+.motion .mvs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.track{background:rgba(255,255,255,.6)}
+.glass header p,.glass .why{color:rgba(255,250,242,.85)}
+.m4 .why{color:#74603F}
+.ds.glass{background:#2b3324 url(/cs/stressie/ds/forest.webp) center/cover}.ds.glass h4{color:#FFFAF2}
+/* v6: glass legibility */
+.ds.glass{background:#2b3324 url(/cs/stressie/ds/forest.webp) 30% 40%/cover}
+.mat{min-height:110px}
+.mat .tok{color:#fff!important;font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.mat .why{color:rgba(255,255,255,.92)!important;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.m1 .pane{background:rgba(255,255,255,.2);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3)}
+.m3 .pane{background:rgba(20,20,20,.38);backdrop-filter:blur(36px);-webkit-backdrop-filter:blur(36px)}
+.m5 .pane{background:rgba(255,255,255,.14)}
+.m4 .tok,.m4 .why{color:#3A2E22!important;text-shadow:none}
+/* v6: lead phone per chapter */
+
+.dsnums{grid-template-columns:repeat(6,1fr)}
+.hapnote{display:flex;gap:16px;align-items:baseline;margin-top:14px;flex-wrap:wrap}
+.hapnote code{font-family:ui-monospace,monospace;font-size:13px;color:#AD4A0A;background:#EFE7DA;padding:6px 10px;border-radius:8px}
+.hapnote span{font-size:13px;color:var(--ink-3)}
+@media (max-width:767px){.dsnums{grid-template-columns:repeat(3,1fr)}}
 </style>
 <script type="text/javascript">
   (function(c,l,a,r,i,t,y){
@@ -227,11 +439,10 @@ p,li{text-wrap:pretty}
 
 <header class="hero" data-eval="hero">
   <article class="card" data-eval="card">
-    <div class="media" data-eval="media" style="background:var(--field-stressie)">
-        <video autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="/loops/posters/stressie-v2.webp?v=5"
-               aria-label="Stressie's check-in: a cursor drags the slider and the app's circles and words change with the answer">
-          <source src="/loops/stressie-v2.mp4?v=5" type="video/mp4">
-        </video>
+    <div class="media" data-eval="media">
+      <video class="homeloop" autoplay muted playsinline loop preload="auto" width="1920" height="1200" poster="/loops/posters/stressie-v2.webp?v=5" aria-label="Stressie: the app's screens, as on the homepage card">
+        <source src="/loops/stressie-v2.mp4?v=5" type="video/mp4">
+      </video>
     </div>
   </article>
   <div class="title">
@@ -245,136 +456,53 @@ p,li{text-wrap:pretty}
     <div class="short">
       <span class="meta">In short</span>
       <ul>
-        <li>V2 got people to check in: retention reached 17.4% after the redesign.</li>
-        <li>V4 gives the check-in somewhere to go: coins you earn at work and spend after it.</li>
-        <li>V4 has no usage data yet. V2's 17.4% is the bar it has to clear.</li>
+        <li>Designed in Figma and built by me in SwiftUI: every screen here is the build, recorded in the simulator.</li>
       </ul>
     </div>
   </div>
 </header>
 
-<nav class="toc" aria-label="Sections"></nav>
 <main>
-<section class="block" aria-labelledby="s-problem">
-  <span class="meta label">Problem</span>
-  <h2 id="s-problem">V2 got people to check in, then gave them nothing to do</h2>
-  <p>Pilots with Amazon's hardware team and InKind said the app asked for trust too early, the points had no value, and it went quiet after work.</p>
+<section class="block intro" aria-label="About this case study">
+  <p class="lede">Verified Call is the product story. This one is about craft: I designed Stressie V4 in Figma and built every screen myself in SwiftUI, on one design system shared by both.</p>
 </section>
 
-<section class="block" aria-labelledby="s-role">
-  <span class="meta label">My role</span>
-  <h2 id="s-role">I designed V4 in Figma and built it in SwiftUI</h2>
-  <p>I was the founding product designer for V1–V2 (May–Dec 2024) and designed V4 in September 2026. Every screen on this page is the SwiftUI build, captured in the simulator. It runs in English, Spanish and Swahili, switched live. There is no backend yet.</p>
+<section class="row rv" aria-label="Native parts">
+  <div class="rhead"><div class="rclaim"><span class="meta"><b>01</b>Native parts</span><h3>The system's own parts, styled to match</h3></div><dl class="rwhy"><div><dt>Built</dt><dd>UIKit text fields wrapped for SwiftUI set the content type of each field, so iOS offers a strong password and fills the emailed code by itself.</dd></div><div><dt>Why</dt><dd>People already trust the system's password and code fields. Rebuilding them would lose AutoFill and the caret behaviour iOS users expect.</dd></div></dl></div>
+  <div class="trio xw lead"><div class="phone"><img class="bezel" src="/cs/stressie/iphone-17-pro-silver.webp" width="690" height="1380" alt="" aria-hidden="true"><img class="scr" src="/cs/stressie/stills/strongpw.webp?v=2" width="600" height="1304" alt="iOS offers a strong password while every rule ticks off" loading="lazy"></div><div class="phone"><img class="bezel" src="/cs/stressie/iphone-17-pro-silver.webp" width="690" height="1380" alt="" aria-hidden="true"><video muted playsinline loop preload="none" data-play width="600" height="1304" poster="/cs/stressie/auth.webp?v=3" aria-label="Typing the password, then the code filling in"><source src="/cs/stressie/auth.mp4?v=3" type="video/mp4"></video></div><div class="phone"><img class="bezel" src="/cs/stressie/iphone-17-pro-silver.webp" width="690" height="1380" alt="" aria-hidden="true"><img class="scr" src="/cs/stressie/stills/code.webp" width="600" height="1304" alt="The emailed code, filled in" loading="lazy"></div></div>
 </section>
-
-<section class="block" aria-labelledby="s-tried">
-  <span class="meta label">Explorations</span>
-  <h2 id="s-tried">Three things I cut, and why</h2>
-  <ol class="items">
-    <li class="item">
-      <div><h3>A 0 to 10 stress score</h3>
-        <p>A number grades the feeling. The check-in became a slider that names the feeling without grading it.</p></div>
-      <div class="vis" data-eval="media"><p class="ptitle">What replaced it: the V4 check-in</p><img class="shot" src="cs/st-checkin-slider.webp" width="720" height="1120" alt="The V4 check-in: How are you feeling in this moment, the shape, and a slider from very stressed to not stressed" loading="lazy"></div>
-    </li>
-    <li class="item">
-      <div><h3>Questions and permissions on day one</h3>
-        <p>V2 opened with 27 questions, and the pilots said it asked for trust before it had done anything for them.</p></div>
-      <div class="vis" data-eval="media" style="background:#FCE8C8"><p class="ptitle">The cut option: V2's first screen</p><img class="shot" src="cs/st-v2-first-screen.webp" width="484" height="990" alt="Stressie V2's first screen, asking for a few questions before the app does anything, with Start Now and I'll do it later" loading="lazy"></div>
-    </li>
-    <li class="item textonly">
-      <div><h3>Free seats at events</h3>
-        <p>A seat paid for with a week of check-ins gets used. A free one is easy to skip.</p></div>
-    </li>
-  </ol>
+<section class="row rv" aria-label="Motion">
+  <div class="rhead"><div class="rclaim"><span class="meta"><b>02</b>Motion</span><h3>Sheets that move like Apple Maps</h3></div><dl class="rwhy"><div><dt>Built</dt><dd>The map sheet copies Apple Maps: stops, drag, flick, rubber band and settle, on the same spring as every panel. A finger can catch it mid-settle.</dd></div><div><dt>Why</dt><dd>A panel settles without a bounce: a sheet that springs reads as a toy. One spring for every panel keeps the app feeling like one thing.</dd></div></dl></div>
+  <div class="trio xw lead"><div class="phone"><img class="bezel" src="/cs/stressie/iphone-17-pro-silver.webp" width="690" height="1380" alt="" aria-hidden="true"><video muted playsinline loop preload="none" data-play width="600" height="1304" poster="/cs/stressie/sheet.webp?v=3" aria-label="The map sheet flicked between its three stops"><source src="/cs/stressie/sheet.mp4?v=3" type="video/mp4"></video></div><div class="phone"><img class="bezel" src="/cs/stressie/iphone-17-pro-silver.webp" width="690" height="1380" alt="" aria-hidden="true"><video muted playsinline loop preload="none" data-play width="600" height="1304" poster="/cs/stressie/map.webp?v=3" aria-label="Allowing location, then tapping a pin"><source src="/cs/stressie/map.mp4?v=3" type="video/mp4"></video></div><div class="phone"><img class="bezel" src="/cs/stressie/iphone-17-pro-silver.webp" width="690" height="1380" alt="" aria-hidden="true"><video muted playsinline loop preload="none" data-play width="600" height="1304" poster="/cs/stressie/explore.webp?v=3" aria-label="Places in the city, each priced in coins"><source src="/cs/stressie/explore.mp4?v=3" type="video/mp4"></video></div></div>
 </section>
-
-<section class="block" aria-labelledby="s-dec">
-  <span class="meta label">Decisions</span>
-  <h2 id="s-dec">Three decisions about when to ask</h2>
-  <ol class="items">
-    <li class="item">
-      <div><span class="meta num">Decision 1</span><h3>Releasing the slider is the submit</h3>
-        <p>There is no Continue button. The panel with two short films, two quick resets and a way to talk opens on the same drag.</p></div>
-      <div class="vis" data-eval="media"><p class="ptitle">The panel that opens on release</p><img class="shot" src="cs/st-panel-resets.webp" width="676" height="885" alt="The panel that opens when the slider is released: two short films and two quick resets, each with its length" loading="lazy"></div>
-    </li>
-    <li class="item">
-      <div><span class="meta num">Decision 2</span><h3>Nothing asks permission before it is needed</h3>
-        <p>The first check-in comes before the account, and only the map asks for location.</p></div>
-      <div class="vis" data-eval="media"><p class="ptitle">Coins before the account</p><img class="shot" src="cs/st-welcome.webp" width="672" height="1110" alt="Welcome to Stressie, plus 200 coins to start with, shown after the first check-in and before sign-up" loading="lazy"></div>
-    </li>
-    <li class="item">
-      <div><span class="meta num">Decision 3</span><h3>In-person events wait for a person to approve the address</h3>
-        <p>The founders wanted every event live at once. I held the line, because a stranger's address needs a human check before Stressie's name goes beside it. It costs every host a day.</p></div>
-      <div class="vis dark" data-eval="media"><p class="ptitle">Sent for review</p><img class="shot" src="cs/st-published.webp" width="660" height="1095" alt="Your event is sent for review: the host's event card while it is looked over" loading="lazy"></div>
-    </li>
-  </ol>
+<section class="row rv" aria-label="Coins">
+  <div class="rhead"><div class="rclaim"><span class="meta"><b>03</b>Coins</span><h3>A coin you can earn, top up and spend</h3></div><dl class="rwhy"><div><dt>Built</dt><dd>Apple Pay gets Apple's own PKPaymentButton, drawn by iOS. A card gets the app's button with the amount on it. The coin is a RealityKit render.</dd></div><div><dt>Why</dt><dd>Apple Pay's own button is drawn by iOS, so it always matches the system, as Apple's guidelines ask. Only the card path uses the app's style.</dd></div></dl></div>
+  <div class="trio xw lead"><div class="phone"><img class="bezel" src="/cs/stressie/iphone-17-pro-silver.webp" width="690" height="1380" alt="" aria-hidden="true"><img class="scr" src="/cs/stressie/stills/applepay.webp" width="600" height="1304" alt="Apple Pay selected, Apple's own pay button" loading="lazy"></div><div class="phone"><img class="bezel" src="/cs/stressie/iphone-17-pro-silver.webp" width="690" height="1380" alt="" aria-hidden="true"><video muted playsinline loop preload="none" data-play width="600" height="1304" poster="/cs/stressie/topup.webp?v=2" aria-label="Choosing a pack and paying"><source src="/cs/stressie/topup.mp4?v=2" type="video/mp4"></video></div><div class="phone"><img class="bezel" src="/cs/stressie/iphone-17-pro-silver.webp" width="690" height="1380" alt="" aria-hidden="true"><video muted playsinline loop preload="none" data-play width="600" height="1304" poster="/cs/stressie/redeem.webp?v=2" aria-label="Redeeming an offer for a code"><source src="/cs/stressie/redeem.mp4?v=2" type="video/mp4"></video></div></div>
 </section>
-
-<section class="block" aria-labelledby="s-sol">
-  <span class="meta label">Solution</span>
-  <h2 id="s-sol">Check in at work, spend the coins after it</h2>
-  <ol class="items">
-    <li class="item">
-      <div><span class="meta num">01</span><h3>At Work: check in, take a reset, earn coins</h3>
-        <p>Finishing a reset earns coins on the spot, and the same screen shows how far they go toward a partner's offer.</p></div>
-      <div class="vis" data-eval="media"><p class="ptitle">Coins toward a partner's offer</p><img class="shot" src="cs/st-reward-partner.webp" width="720" height="470" alt="After a reset: a partner card, 20% off a first session at Fog and Cedar for 80 coins, 70 coins to go" loading="lazy"></div>
-    </li>
-    <li class="item stack">
-      <div><span class="meta num">02</span><h3>Off Work: Home becomes a map</h3>
-        <p>Every place shows a real offer priced in coins, and a redeemed offer becomes a code for the front desk.</p></div>
-      <div class="vis" data-eval="media"><p class="ptitle">The map, then the code for the front desk</p>
-        <img class="shot" src="cs/st-map.webp" width="720" height="780" alt="Off Work: a map of places near you, with filters and pins" loading="lazy">
-        <img class="shot" src="cs/st-redeem.webp" width="600" height="930" alt="A redeemed offer as a code to show at the front desk" loading="lazy">
-      </div>
-    </li>
-    <li class="item">
-      <div><span class="meta num">03</span><h3>Community: reserve with coins, or host with one form</h3>
-        <p>Name, description, time, capacity, in person or online, free or paid, then a preview of exactly what guests will see.</p></div>
-      <div class="vis dark" data-eval="media"><p class="ptitle">Create an event</p><img class="shot" src="cs/st-create.webp" width="680" height="1150" alt="Create an event: name, description, date, time and capacity" loading="lazy"></div>
-    </li>
-    <li class="item">
-      <div><span class="meta num">04</span><h3>One coin you earn, top up and spend</h3>
-        <p>Five coins per check-in, up to three a day, more for a finished reset, and 200 for a friend who checks in. Coins leave only through a button that names the price.</p></div>
-      <div class="vis" data-eval="media"><p class="ptitle">Rewards: balance and top up</p><img class="shot" src="cs/st-rewards.webp" width="720" height="920" alt="Rewards: the coin balance with a Top up button, and the next reset with the coins still to go" loading="lazy"></div>
-    </li>
-  </ol>
-
-  <figure class="wide" data-eval="media" aria-labelledby="f2">
-    <span class="meta">Figure 1</span>
-    <h3 id="f2">The coin took four rejected rounds before this one</h3>
-    <div class="coins">
-      <div><img class="shot" src="/images/stressie-v4/reject-opal.webp" width="600" height="600" alt="Rejected: an opal gem" loading="lazy"><span class="meta">Opal gem</span></div>
-      <div><img class="shot" src="/images/stressie-v4/reject-agate.webp" width="600" height="600" alt="Rejected: an agate coin" loading="lazy"><span class="meta">Agate coin</span></div>
-      <div><img class="shot" src="/images/stressie-v4/reject-wreath.webp" width="600" height="600" alt="Rejected: a wreath" loading="lazy"><span class="meta">Wreath</span></div>
-      <div><img class="shot" src="/images/stressie-v4/reject-honey.webp" width="600" height="600" alt="Rejected: a honey centre" loading="lazy"><span class="meta">Honey centre</span></div>
-      <div class="final"><img class="shot" src="/images/stressie-v4/coin-final.webp" width="900" height="900" alt="The final coin: gold, three raised petals" loading="lazy"><span class="meta">Final</span></div>
-    </div>
-    <figcaption><p>The final coin is gold with three raised petals, rendered once from one scene.</p></figcaption>
-  </figure>
+<section class="row rv" aria-label="Feedback">
+  <div class="rhead"><div class="rclaim"><span class="meta"><b>04</b>Feedback</span><h3>Every confirmation you can feel</h3></div><dl class="rwhy"><div><dt>Built</dt><dd>35 haptics across the app, each from SwiftUI's sensoryFeedback: 17 selection, 12 success, 6 impact. Reminders are local notifications, listed in the inbox.</dd></div><div><dt>Why</dt><dd>Three kinds only, selection, success and impact, so the same kind of moment always feels the same.</dd></div></dl></div>
+  <div class="trio xw lead"><div class="phone"><img class="bezel" src="/cs/stressie/iphone-17-pro-silver.webp" width="690" height="1380" alt="" aria-hidden="true"><video muted playsinline loop preload="none" data-play width="600" height="1304" poster="/cs/stressie/groups.webp?v=3" aria-label="Reserving an event ends on confetti"><source src="/cs/stressie/groups.mp4?v=3" type="video/mp4"></video></div><div class="phone"><img class="bezel" src="/cs/stressie/iphone-17-pro-silver.webp" width="690" height="1380" alt="" aria-hidden="true"><img class="scr" src="/cs/stressie/stills/going.webp" width="600" height="1304" alt="You're going, with reminders on" loading="lazy"></div><div class="phone"><img class="bezel" src="/cs/stressie/iphone-17-pro-silver.webp" width="690" height="1380" alt="" aria-hidden="true"><video muted playsinline loop preload="none" data-play width="600" height="1304" poster="/cs/stressie/notif.webp?v=3" aria-label="The notification prompt, then the inbox"><source src="/cs/stressie/notif.mp4?v=3" type="video/mp4"></video></div></div>
+  <p class="hapnote"><code>.sensoryFeedback(.success, trigger: burst)</code><span>EventOutcomeScreen.swift, on the moment you join</span></p>
 </section>
-
-<section class="block" aria-labelledby="s-eng">
-  <span class="meta label">Engineering × design</span>
-  <h2 id="s-eng">13 of 13 Figma frames have a matching build state</h2>
-  <p>The event page's Figma render and the simulator build were overlaid pixel for pixel. The design system lives in code, and a lint fails the build if a screen names its own values.</p>
-  <div class="record" role="note">
-    <span class="meta">From the lint script's header</span>
-    <p>Screens may not name raw design values. Every colour, type size, icon size and corner radius has to come from the design system, so that changing one is a change in one place.</p>
-  </div>
-  <div class="eng">
-    <div><h3>Building it changed the design</h3>
-      <p>The reward haptic fires from the coin's completion handler, on the visual landing. In Figma it was a note. In code it became the timing.</p></div>
-    <div><h3>171 Swift files, three languages</h3>
-      <p>Onboarding, At Work, Off Work, Community, Talk, Rewards and a manager-only Insights tab, in English, Spanish and Swahili. Talk has no model behind it yet.</p></div>
-  </div>
+<section class="row rv" aria-label="Languages">
+  <div class="rhead"><div class="rclaim"><span class="meta"><b>05</b>Languages</span><h3>Three languages, switched live</h3></div><dl class="rwhy"><div><dt>Built</dt><dd>Every string lives in one String Catalog, in English, Spanish and Swahili. Changing language redraws the screen in place, no restart.</dd></div><div><dt>Why</dt><dd>Spanish and Swahili run longer than English, so answers wrap to two lines and the cards grow with them instead of cutting words off.</dd></div></dl></div>
+  <div class="trio xw lead"><div class="phone"><img class="bezel" src="/cs/stressie/iphone-17-pro-silver.webp" width="690" height="1380" alt="" aria-hidden="true"><video muted playsinline loop preload="none" data-play width="600" height="1304" poster="/cs/stressie/lang.webp?v=3" aria-label="Switching the app from English to Spanish to Swahili"><source src="/cs/stressie/lang.mp4?v=3" type="video/mp4"></video></div><div class="phone"><img class="bezel" src="/cs/stressie/iphone-17-pro-silver.webp" width="690" height="1380" alt="" aria-hidden="true"><img class="scr" src="/cs/stressie/stills/lang-es.webp" width="600" height="1304" alt="The same question in Spanish" loading="lazy"></div><div class="phone"><img class="bezel" src="/cs/stressie/iphone-17-pro-silver.webp" width="690" height="1380" alt="" aria-hidden="true"><img class="scr" src="/cs/stressie/stills/lang-sw.webp" width="600" height="1304" alt="The same question in Swahili" loading="lazy"></div></div>
 </section>
-
-<section class="block" aria-labelledby="s-refl">
-  <span class="meta label">Reflection</span>
-  <h2 id="s-refl">What I would do differently</h2>
-  <div class="refl">
-    <div><h3>Put a person behind the approval queue first</h3><p>Right now the queue is a state, not a reviewer. The first in-person host will find that out.</p></div>
-    <div><h3>Build the sink with the coin</h3><p>I built earning before redemptions. An economy with no exit is just points again.</p></div>
+<section class="sys rv" aria-labelledby="s-sys">
+  <div class="rhead"><div class="rclaim"><span class="meta"><b>06</b>The system</span><h3 id="s-sys">One system, in Figma and in code</h3></div><dl class="rwhy"><div><dt>Built</dt><dd>Every colour, size, radius, material and curve is a token in Swift, named for its role. Screens may only use the names.</dd></div><div><dt>Why</dt><dd>A change to the design is a change in one place, and no one has to review a screen for pixel values.</dd></div></dl></div>
+  <ul class="dsnums"><li><b>103</b><span>base colours</span></li><li><b>306</b><span>named colour roles</span></li><li><b>58</b><span>type roles</span></li><li><b>41</b><span>motion tokens</span></li><li><b>5</b><span>glass materials</span></li><li><b>13 of 13</b><span>Figma frames built</span></li></ul>
+  <div class="dsgrid">
+    <article class="ds colour"><header><h4>Colour</h4><p>Amber, sand and sage ramps. Screens never name a step, only a role.</p></header><div class="ramp"><span class="rn">Amber</span><div class="sw"><i style="--c:#FFE8D2"><b>100</b><em>#FFE8D2</em></i><i style="--c:#FFCFA6"><b>200</b><em>#FFCFA6</em></i><i style="--c:#FFA45C"><b>400</b><em>#FFA45C</em></i><i style="--c:#EE6D0B"><b>600</b><em>#EE6D0B</em></i><i style="--c:#AD4A0A"><b>800</b><em>#AD4A0A</em></i><i style="--c:#743A00"><b>900</b><em>#743A00</em></i></div></div><div class="ramp"><span class="rn">Sand</span><div class="sw"><i style="--c:#FFFCF8"><b>05</b><em>#FFFCF8</em></i><i style="--c:#FFFAF2"><b>10</b><em>#FFFAF2</em></i><i style="--c:#F7E3BF"><b>100</b><em>#F7E3BF</em></i><i style="--c:#B08A55"><b>300</b><em>#B08A55</em></i><i style="--c:#74603F"><b>600</b><em>#74603F</em></i><i style="--c:#3A2E22"><b>900</b><em>#3A2E22</em></i></div></div><div class="ramp"><span class="rn">Sage</span><div class="sw"><i style="--c:#F4F5EB"><b>100</b><em>#F4F5EB</em></i><i style="--c:#D8E6CD"><b>200</b><em>#D8E6CD</em></i><i style="--c:#A9C097"><b>300</b><em>#A9C097</em></i><i style="--c:#6F8B5D"><b>500</b><em>#6F8B5D</em></i><i style="--c:#4E8B10"><b>700</b><em>#4E8B10</em></i></div></div>
+      <p class="roles"><span><code>ground</code> → sand 10</span><span><code>inkHeadline</code> → amber 900</span><span><code>accent</code> → amber 600</span></p></article>
+    <article class="ds type"><header><h4>Type</h4><p>Lora for headlines, Newsreader for the editorial lines, Hanken Grotesk for reading, SF Pro Rounded for figures.</p></header>
+      <div class="spec"><p class="s1">Steady is a pace</p><span>display · Lora Medium 34</span></div>
+      <div class="spec"><p class="s2">Free Drink</p><span>perkTitle · Newsreader Medium 30</span></div>
+      <div class="spec"><p class="s4">2,000 coins</p><span>figures · SF Pro Rounded</span></div>
+      <div class="spec"><p class="s3">Small resets create a calmer tomorrow.</p><span>body · Hanken Grotesk</span></div>
+      <p class="roles"><span>Every role scales with Dynamic Type</span></p></article>
+    <article class="ds glass"><header><h4>Five materials</h4><p>Each Figma effect maps to one material. Anything else translucent fails the build.</p></header><div class="mats"><div class="mat m1"><div class="pane"></div><p class="tok">AuthGlassPane</p><p class="why">A light pane over a photo, on the account screens</p></div><div class="mat m2"><div class="pane"></div><p class="tok">TintedGlass</p><p class="why">Glass with a tint in it and Figma's light at −45°</p></div><div class="mat m3"><div class="pane"></div><p class="tok">BackdropBlur</p><p class="why">A blur behind a dark sheet, no glass edge</p></div><div class="mat m4"><div class="pane"></div><p class="tok">FrostedPane</p><p class="why">Frost with no refraction: paper over colour</p></div><div class="mat m5"><div class="pane"></div><p class="tok">GlassPanel</p><p class="why">Grouped controls, Liquid Glass on iOS 26</p></div></div></article>
+    <article class="ds motion"><header><h4>Motion</h4><p>Named springs, each with its reason written next to it.</p></header><div class="mvs"><div class="mv mv0"><div class="track"><span class="dot"></span></div><p class="tok">Motion.quick</p><p class="val">spring 0.30 / 0.72</p><p class="why">Selection, toggles: anything that should feel immediate.</p></div><div class="mv mv1"><div class="track"><span class="dot"></span></div><p class="tok">Motion.pullOver</p><p class="val">spring 0.42 / 0.88</p><p class="why">A panel arriving over the screen. Settles without a bounce; a sheet that springs reads as a toy.</p></div><div class="mv mv2"><div class="track"><span class="dot"></span></div><p class="tok">Motion.elasticRelease</p><p class="val">spring 0.52 / 0.86</p><p class="why">A line that folds away rather than cutting. Restrained, not bouncy.</p></div></div></article>
+    <article class="ds lint"><header><h4>The rule that holds it</h4><p>A build step reads every screen. In strict mode a raw value is an error, and the build stops. Today it passes with none.</p></header><ul class="rules"><li><code>Color(red:  hex(0x  Color.white</code><span>raw colour in a screen — use a Palette token (add one if none fits)</span></li><li><code>.font(.system(</code><span>raw font — Font.serif / Font.sans for text, Font.icon for SF Symbols</span></li><li><code>cornerRadius: 12</code><span>literal corner radius — use Radius or Metrics</span></li><li><code>.ultraThinMaterial  .glassEffect(</code><span>translucency outside the five materials — use a material from Materials.swift</span></li><li><code>.spring(  .easeOut(</code><span>animation curve in a screen — use a Motion token</span></li></ul><p class="file">Scripts/lint-design-system.sh --strict</p></article>
   </div>
 </section>
 
@@ -466,6 +594,15 @@ p,li{text-wrap:pretty}
 (function(){var vs=document.querySelectorAll('video[data-lazy]');function arm(v){if(v.dataset.poster&&!v.getAttribute('poster'))v.poster=v.dataset.poster;}if(!('IntersectionObserver' in window)){vs.forEach(function(v){arm(v);v.preload='auto';v.play();});return;}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){arm(v);v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});},{rootMargin:'200px 0px'});
 vs.forEach(function(v){io.observe(v);});})();
+</script>
+<script>
+/* the app recordings: reveal on scroll; each plays from the top while on screen */
+(function(){document.documentElement.classList.add('js');var rv=document.querySelectorAll('.rv'),vs=document.querySelectorAll('video[data-play]');
+if(!('IntersectionObserver' in window)){rv.forEach(function(e){e.classList.add('in')});vs.forEach(function(v){v.preload='auto';v.play()});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+rv.forEach(function(e){io.observe(e)});
+var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.preload!=='auto'){v.preload='auto';v.currentTime=0}var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.35});
+vs.forEach(function(v){vo.observe(v)});})();
 </script>
 </body>
 </html>
